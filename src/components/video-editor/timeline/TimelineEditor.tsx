@@ -11,6 +11,7 @@ import { TimelineLanesScroller } from "./components/viewport/TimelineLanesScroll
 import TimelineWrapper from "./components/wrapper/TimelineWrapper";
 import { calculateTimelineScale } from "./core/time";
 import type { TimelineEditorHandle, TimelineEditorProps } from "./core/timelineTypes";
+import { buildZoomActivityTicks } from "./core/zoomActivityTicks";
 import { useSelectedLaneScroll } from "./hooks/useSelectedLaneScroll";
 import { useTimelineDragPreview } from "./hooks/useTimelineDragPreview";
 import { useTimelineEditorRuntime } from "./hooks/useTimelineEditorRuntime";
@@ -34,6 +35,15 @@ function TimelineEditorView(editor: TimelineEditorProps, ref: ForwardedRef<Timel
 		[timelineScale.minItemDurationMs, totalMs],
 	);
 
+	const zoomActivityTicks = useMemo(
+		() =>
+			buildZoomActivityTicks(
+				editor.cursorTelemetry,
+				editor.keystrokeTimesMs,
+				editor.clipRegions,
+			),
+		[editor.cursorTelemetry, editor.keystrokeTimesMs, editor.clipRegions],
+	);
 	const timelineContainerRef = useRef<HTMLDivElement>(null);
 	const isTimelineFocusedRef = useRef(false);
 	const { setRange, clampedRange, handleTimelineWheel } = useTimelineRange({
@@ -119,6 +129,9 @@ function TimelineEditorView(editor: TimelineEditorProps, ref: ForwardedRef<Timel
 					<TimelineCanvas
 						videoPath={editor.videoPath}
 						items={runtime.timelineItems}
+						zoomInDurationMs={editor.zoomInDurationMs}
+						zoomOutDurationMs={editor.zoomOutDurationMs}
+						zoomActivityTicks={zoomActivityTicks}
 						videoDurationMs={totalMs}
 						onSeek={editor.onSeek}
 						onAddZoomAtMs={runtime.addZoomAtMs}

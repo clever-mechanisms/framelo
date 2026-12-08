@@ -1,5 +1,7 @@
 {
 	"zoom": {
+		"clickActivity": "Click",
+		"typingActivity": "Typing",
 		"cannotPlace": "Can't add a zoom here",
 		"existsOrNoSpace": "There's already a zoom here, or not enough room before the next zoom or the end of the clip.",
 		"suggestHandlerUnavailable": "Zoom suggestions aren't available right now.",

@@ -5,6 +5,28 @@
 		"saveFailed": "Failed to change the update channel."
 	},
 	"zoom": {
+		"scale": "Zoom scale",
+		"frameHint": "Drag the preview frame to move it. Drag a corner to resize it.",
+		"autoPreset": "Auto-zoom preset",
+		"presets": {
+			"subtle": {
+				"label": "Subtle",
+				"description": "Emphasize fewer moments with a gentle zoom."
+			},
+			"balanced": {
+				"label": "Balanced",
+				"description": "Frame the main interactions at a moderate scale."
+			},
+			"dynamic": {
+				"label": "Dynamic",
+				"description": "Follow more interactions with closer framing."
+			}
+		},
+		"regenerate": "Regenerate auto zooms (replace)",
+		"editorialAi": {
+			"button": "Editorial AI zoom",
+			"analyzing": "Analyzing recording…"
+		},
 		"level": "Zoom Level",
 		"deleteZoom": "Delete zoom",
 		"suggest": "Suggest zooms from cursor",
@@ -26,7 +48,7 @@
 			}
 		},
 		"glide": "Glide between nearby zooms",
-		"glideDescription": "Moves straight to the next zoom instead of zooming out in between.",
+		"glideDescription": "Moves the frame toward the next focus and pulls back for longer moves.",
 		"motionBlur": "Motion blur",
 		"motionBlurDescription": "Softens the picture during fast zoom moves.",
 		"zoomInDuration": "Zoom in duration",
@@ -41,7 +63,7 @@
 		"amount": "Amount",
 		"whereToLook": "Where to look",
 		"followCursor": "Follow the cursor",
-		"followCursorDescription": "Re-centers when the cursor nears the edge of the zoomed view.",
+		"followCursorDescription": "Follows the cursor and holds the frame steady during small movements.",
 		"followCursorClassicDescription": "Classic animation is on, so this zoom stays on its spot. Turn it off in the Zoom tab to follow the cursor.",
 		"fixedSpot": "Fixed spot",
 		"fixedSpotDescription": "Drag the target on the preview to pick the spot.",

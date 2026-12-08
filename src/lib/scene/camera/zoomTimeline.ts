@@ -1,7 +1,7 @@
 // Ported from Cap (github.com/CapSoftware/Cap, AGPL-3.0): crates/rendering/src/zoom_spring.rs
 // and crates/rendering/src/zoom.rs (from_amount_center, snap_to_edges, calculate_follow_center).
 //
-// Deterministic, precomputed zoom camera. Three channels (zoom amount, framing
+// Deterministic, precomputed zoom camera. Three channels (viewport width, framing
 // center and a 0/1 "zoom active" activity) are integrated by analytic springs
 // chasing step-function targets every 8 ms. A frame is a pure function of its
 // timeline time: the preview (playing or scrubbing), both exporters and the
@@ -10,16 +10,26 @@
 import { type ClipRegion, mapTimelineTimeToSourceTime } from "@/lib/scene/model/clips";
 import type { CursorTelemetryPoint } from "@/lib/scene/model/cursor";
 import type { CropRegion } from "@/lib/scene/model/framing";
-import { ZOOM_DEPTH_SCALES, type ZoomRegion } from "@/lib/scene/model/zoom";
-import { SpringMassDamper, type SpringMassDamperConfig } from "./springMassDamper";
 import {
-	buildCursorClusters,
-	type ClickCluster,
-	clusterCenterAt,
-	createCropMap,
-	partitionPoint,
-} from "./zoomCursorClusters";
+	MAX_ZOOM_SCALE,
+	resolveZoomScale,
+	type ZoomFocus,
+	type ZoomRegion,
+} from "@/lib/scene/model/zoom";
+import { interpolateCursorPosition } from "../model/cursorPosition";
+import { SpringMassDamper, type SpringMassDamperConfig } from "./springMassDamper";
+import { partitionPoint } from "./zoomCursorClusters";
+import { prepareGimbalTelemetry, ZoomGimbal } from "./zoomGimbal";
+import { sampleZoomGlide } from "./zoomGlideArc";
+import { opticalAmount, opticalSpring, panSpring } from "./zoomOptical";
 import { CHAINED_ZOOM_PAN_GAP_MS } from "./zoomRegionUtils";
+
+export {
+	CAP_SCREEN_MOVEMENT_SPRING,
+	DEFAULT_CAMERA_SPRING_MULTIPLIERS,
+	getZoomSpringTimeScale,
+	resolveZoomTimelineSpring,
+} from "./zoomOptical";
 
 /**
  * Which zoom camera a project uses. "timeline" is the precomputed spring camera;
@@ -41,31 +51,10 @@ export const ZOOM_TIMELINE_STEP_MS = 8;
  * visible whatever the center, so the center jumps to its target: an incoming
  * zoom launches already aimed at its focus.
  */
-const CENTER_PREAIM_MAX_AMOUNT = 1.0005;
-/** Cap's per-segment `edge_snap_ratio` default (Framelo's auto snap ratio is the same). */
-const EDGE_SNAP_RATIO = 0.25;
-/** Cap's `ScreenMovementSpring` default. */
-export const CAP_SCREEN_MOVEMENT_SPRING = { stiffness: 200, damping: 40, mass: 2.25 } as const;
-/**
- * Framelo's default camera spring multipliers (stiffness, damping, mass). They map onto the
- * Cap spring relative to these values, so a project on the defaults gets Cap's spring exactly.
- */
-export const DEFAULT_CAMERA_SPRING_MULTIPLIERS = {
-	stiffness: 1,
-	damping: 1.13,
-	mass: 1.12,
-} as const;
-/**
- * The zoom in/out durations (Focused 200 ms, Smooth ~1.5 s / ~1 s) stretch the spring in
- * time: the Focused duration keeps Cap's spring, every extra 600 ms (about one settle of
- * that spring) adds one more settle time.
- */
-const SPRING_REFERENCE_DURATION_MS = 200;
-const SPRING_SETTLE_MS = 600;
-const MIN_SPRING_TIME_SCALE = 0.25;
+const CENTER_PREAIM_MAX_AMOUNT = 1.03;
 /** Hard stop for precompute after the last zoom, should the springs never come to rest. */
 const SETTLE_SAFETY_TAIL_MS = 10_000;
-/** Floats stored per precomputed step: amount, center x, center y, activity. */
+/** Floats stored per precomputed step: viewport width, center x, center y, activity. */
 const SAMPLE_STRIDE = 4;
 
 export interface ZoomTimelineSample {
@@ -103,61 +92,6 @@ export function clampUnitOrCenter(value: number) {
 	return Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0.5;
 }
 
-function multiplierRatio(value: number | undefined, defaultValue: number) {
-	const clamped =
-		typeof value === "number" && Number.isFinite(value)
-			? Math.min(3, Math.max(0.25, value))
-			: defaultValue;
-	return clamped / defaultValue;
-}
-
-/** Time stretch for a zoom in/out duration: 1 at the Focused preset's 200 ms. */
-export function getZoomSpringTimeScale(durationMs: number | undefined) {
-	if (typeof durationMs !== "number" || !Number.isFinite(durationMs)) return 1;
-	return Math.max(
-		MIN_SPRING_TIME_SCALE,
-		1 + (durationMs - SPRING_REFERENCE_DURATION_MS) / SPRING_SETTLE_MS,
-	);
-}
-
-/**
- * Cap's screen spring scaled by the camera multipliers (relative to Framelo's defaults)
- * and stretched in time by `timeScale` (k / s², c / s keeps the damping ratio).
- */
-export function resolveZoomTimelineSpring(
-	settings: Pick<
-		ZoomTimelineSettings,
-		| "cameraSpringStiffnessMultiplier"
-		| "cameraSpringDampingMultiplier"
-		| "cameraSpringMassMultiplier"
-	>,
-	timeScale = 1,
-): SpringMassDamperConfig {
-	const scale = Math.max(MIN_SPRING_TIME_SCALE, timeScale);
-	return {
-		tension:
-			(CAP_SCREEN_MOVEMENT_SPRING.stiffness *
-				multiplierRatio(
-					settings.cameraSpringStiffnessMultiplier,
-					DEFAULT_CAMERA_SPRING_MULTIPLIERS.stiffness,
-				)) /
-			(scale * scale),
-		friction:
-			(CAP_SCREEN_MOVEMENT_SPRING.damping *
-				multiplierRatio(
-					settings.cameraSpringDampingMultiplier,
-					DEFAULT_CAMERA_SPRING_MULTIPLIERS.damping,
-				)) /
-			scale,
-		mass:
-			CAP_SCREEN_MOVEMENT_SPRING.mass *
-			multiplierRatio(
-				settings.cameraSpringMassMultiplier,
-				DEFAULT_CAMERA_SPRING_MULTIPLIERS.mass,
-			),
-	};
-}
-
 /** Remaps a scalar so the outer `ratio` band sticks to the edges: [r, 1-r] -> [0, 1]. */
 export function snapToEdges(scalar: number, ratio: number) {
 	if (ratio <= 0) return scalar;
@@ -183,21 +117,71 @@ export function travelCenterToFocus(center: number, amount: number) {
 	return center * (1 - 1 / safeAmount) + 1 / (2 * safeAmount);
 }
 
+export function getSoftEdgeMargin(amount: number) {
+	return Math.min(0.12, 0.4 / Math.max(1, amount));
+}
+
+export function focusToSoftTravelCenter(focus: number, amount: number) {
+	// Limit extra edge bias to a fraction of the viewport, including at maximum zoom.
+	const center = focusToTravelCenter(focus, amount);
+	const margin = getSoftEdgeMargin(amount);
+	return Math.max(0, Math.min(1, (center - margin) / (1 - 2 * margin)));
+}
+
 interface PreparedRegion {
 	startMs: number;
 	endMs: number;
 	amount: number;
-	/** Travel-space center from the region's own focus. */
-	center: { x: number; y: number };
-	/** Cursor clusters for regions that follow the cursor; null keeps the region's focus. */
-	clusters: ClickCluster[] | null;
-	clustersTimeOrdered: boolean;
+	focus: ZoomFocus;
+	gimbal: ZoomGimbal | null;
+}
+
+function prepareRegions(regions: ZoomRegion[], followCursor: boolean): PreparedRegion[] {
+	return regions
+		.filter(
+			(region) =>
+				Number.isFinite(region.startMs) &&
+				Number.isFinite(region.endMs) &&
+				region.endMs > region.startMs,
+		)
+		.sort((a, b) => a.startMs - b.startMs || a.endMs - b.endMs)
+		.map((region) => {
+			const focus = {
+				cx: clampUnitOrCenter(region.focus?.cx ?? 0.5),
+				cy: clampUnitOrCenter(region.focus?.cy ?? 0.5),
+			};
+			const approachEnd =
+				region.startMs + Math.min(450, (region.endMs - region.startMs) * 0.35);
+			return {
+				startMs: region.startMs,
+				endMs: region.endMs,
+				focus,
+				amount: resolveZoomScale(region),
+				gimbal:
+					followCursor && region.mode !== "manual"
+						? new ZoomGimbal(focus, approachEnd)
+						: null,
+			};
+		});
 }
 
 interface GlideWindow {
 	startMs: number;
 	endMs: number;
-	amount: number;
+	from: PreparedRegion;
+	to: PreparedRegion;
+}
+
+function glideWindows(regions: PreparedRegion[]) {
+	const windows: GlideWindow[] = [];
+	for (let i = 1; i < regions.length; i++) {
+		const from = regions[i - 1];
+		const to = regions[i];
+		const gap = to.startMs - from.endMs;
+		if (gap > 0 && gap <= CHAINED_ZOOM_PAN_GAP_MS)
+			windows.push({ from, to, startMs: from.endMs, endMs: to.startMs });
+	}
+	return windows;
 }
 
 interface StepTargets {
@@ -205,7 +189,21 @@ interface StepTargets {
 	centerX: number;
 	centerY: number;
 	activity: number;
-	segmentActive: boolean;
+	speed: number;
+	onset?: boolean;
+	glide?: boolean;
+	releaseStepMs?: number;
+}
+
+function framingTarget(focus: ZoomFocus, amount: number, following: boolean) {
+	const center = following ? focusToSoftTravelCenter : focusToTravelCenter;
+	return {
+		amount,
+		centerX: center(focus.cx, amount),
+		centerY: center(focus.cy, amount),
+		activity: 1,
+		speed: 0,
+	};
 }
 
 export class ZoomTimeline {
@@ -222,73 +220,27 @@ export class ZoomTimeline {
 	private sampleCount = 0;
 	private centerSim: SpringMassDamper | null = null;
 	private auxSim: SpringMassDamper | null = null;
+	private readonly telemetry: ReturnType<typeof prepareGimbalTelemetry>;
+	private lastRegion: PreparedRegion | null = null;
+	private glideStart: {
+		window: GlideWindow;
+		amount: number;
+		exit: ZoomFocus;
+		centerX: number;
+		centerY: number;
+	} | null = null;
 	private heldCenter = { x: 0.5, y: 0.5 };
 
 	constructor(settings: ZoomTimelineSettings) {
 		this.clipRegions =
 			settings.clipRegions && settings.clipRegions.length > 0 ? settings.clipRegions : null;
-		this.springIn = resolveZoomTimelineSpring(
-			settings,
-			getZoomSpringTimeScale(settings.zoomInDurationMs),
-		);
-		this.springOut = resolveZoomTimelineSpring(
-			settings,
-			getZoomSpringTimeScale(settings.zoomOutDurationMs),
-		);
+		this.springIn = opticalSpring(settings, settings.zoomInDurationMs);
+		this.springOut = opticalSpring(settings, settings.zoomOutDurationMs);
 
-		const telemetry = settings.cursorTelemetry ?? [];
-		const followCursor = settings.zoomClassicMode !== true && telemetry.length > 0;
-		const telemetryOrdered = telemetry.every(
-			(point, index) => index === 0 || telemetry[index - 1].timeMs <= point.timeMs,
-		);
-		const crop = createCropMap(settings.cropRegion);
-
-		this.regions = settings.zoomRegions
-			.filter(
-				(region) =>
-					Number.isFinite(region.startMs) &&
-					Number.isFinite(region.endMs) &&
-					region.endMs > region.startMs,
-			)
-			.sort((a, b) => a.startMs - b.startMs || a.endMs - b.endMs)
-			.map((region) => {
-				const amount = Math.max(1, ZOOM_DEPTH_SCALES[region.depth] ?? 1);
-				const center = {
-					x: focusToTravelCenter(region.focus?.cx ?? 0.5, amount),
-					y: focusToTravelCenter(region.focus?.cy ?? 0.5, amount),
-				};
-				if (!followCursor || region.mode === "manual") {
-					return {
-						startMs: region.startMs,
-						endMs: region.endMs,
-						amount,
-						center,
-						clusters: null,
-						clustersTimeOrdered: true,
-					};
-				}
-				const cursorStart = this.toCursorTimeMs(region.startMs);
-				const cursorEnd = Math.max(cursorStart, this.toCursorTimeMs(region.endMs));
-				const clusters = buildCursorClusters(
-					telemetry,
-					telemetryOrdered,
-					cursorStart,
-					cursorEnd,
-					amount,
-					crop,
-				);
-				return {
-					startMs: region.startMs,
-					endMs: region.endMs,
-					amount,
-					center,
-					clusters: clusters.length > 0 ? clusters : null,
-					clustersTimeOrdered: clusters.every(
-						(cluster, index) =>
-							index === 0 || clusters[index - 1].startTimeMs <= cluster.startTimeMs,
-					),
-				};
-			});
+		this.telemetry = settings.zoomClassicMode
+			? []
+			: prepareGimbalTelemetry(settings.cursorTelemetry ?? [], settings.cropRegion);
+		this.regions = prepareRegions(settings.zoomRegions, this.telemetry.length > 0);
 
 		let runningMax = Number.NEGATIVE_INFINITY;
 		this.maxEnds = this.regions.map((region) => {
@@ -296,24 +248,7 @@ export class ZoomTimeline {
 			return runningMax;
 		});
 
-		// "Glide between nearby zooms": hold the outgoing zoom through a short gap so the
-		// camera pans straight to the next one instead of zooming out in between.
-		this.glides = [];
-		if (settings.connectZooms) {
-			for (let index = 0; index < this.regions.length - 1; index += 1) {
-				const current = this.regions[index];
-				const next = this.regions[index + 1];
-				const gapMs = next.startMs - current.endMs;
-				if (gapMs > 0 && gapMs <= CHAINED_ZOOM_PAN_GAP_MS) {
-					this.glides.push({
-						startMs: current.endMs,
-						endMs: next.startMs,
-						amount: current.amount,
-					});
-				}
-			}
-			this.glides.sort((a, b) => a.startMs - b.startMs);
-		}
+		this.glides = settings.connectZooms ? glideWindows(this.regions) : [];
 
 		this.lastEventMs = this.maxEnds.at(-1) ?? 0;
 		this.maxSamples =
@@ -340,37 +275,81 @@ export class ZoomTimeline {
 		return glide && timeMs <= glide.endMs ? glide : null;
 	}
 
-	private targetsAt(timeMs: number): StepTargets {
-		const region = this.activeRegionAt(timeMs);
-		if (region) {
-			let { x, y } = region.center;
-			if (region.clusters) {
-				const focus = clusterCenterAt(
-					region.clusters,
-					region.clustersTimeOrdered,
-					this.toCursorTimeMs(timeMs),
-				);
-				if (focus) {
-					x = snapToEdges(clampUnitOrCenter(focus.x), EDGE_SNAP_RATIO);
-					y = snapToEdges(clampUnitOrCenter(focus.y), EDGE_SNAP_RATIO);
-				}
-			}
-			return {
-				amount: region.amount,
-				centerX: x,
-				centerY: y,
-				activity: 1,
-				segmentActive: true,
+	private regionTarget(region: PreparedRegion, timeMs: number): StepTargets {
+		const onset = this.lastRegion !== region;
+		this.lastRegion = region;
+		this.glideStart = null;
+		let focus = region.focus;
+		if (region.gimbal) {
+			const cursor = interpolateCursorPosition(
+				this.telemetry,
+				this.toCursorTimeMs(timeMs),
+				250,
+			);
+			if (cursor) focus = region.gimbal.track(cursor, timeMs, region.amount);
+		}
+		const target = framingTarget(focus, region.amount, Boolean(region.gimbal));
+		this.heldCenter = { x: target.centerX, y: target.centerY };
+		return { ...target, onset, speed: region.gimbal?.speed ?? 0 };
+	}
+
+	private gapTarget(window: GlideWindow, timeMs: number): StepTargets {
+		const gap = window.endMs - window.startMs;
+		const exit = window.from.gimbal?.focus ?? window.from.focus;
+		if (this.glideStart?.window !== window) {
+			const amount = this.auxSim ? opticalAmount(this.auxSim.position.x) : window.from.amount;
+			this.glideStart = {
+				window,
+				amount,
+				exit,
+				centerX: this.centerSim?.position.x ?? this.heldCenter.x,
+				centerY: this.centerSim?.position.y ?? this.heldCenter.y,
 			};
 		}
-		const glide = this.glideAt(timeMs);
+		const u = (timeMs - window.startMs) / gap;
+		const arc = sampleZoomGlide(
+			this.glideStart.exit,
+			window.to.focus,
+			this.glideStart.amount,
+			window.to.amount,
+			gap,
+			u,
+		);
+		if (!arc) {
+			// A distant cut must finish its release in the available gap, even with Smooth timing.
+			// Advance the release clock faster as the cut approaches, retaining the outgoing focus.
+			const remaining = Math.max(ZOOM_TIMELINE_STEP_MS, window.endMs - timeMs);
+			return {
+				...this.idleTarget(),
+				releaseStepMs: (ZOOM_TIMELINE_STEP_MS * gap) / remaining,
+			};
+		}
+		const end = framingTarget(window.to.focus, window.to.amount, Boolean(window.to.gimbal));
+		const { centerX, centerY } = this.glideStart;
 		return {
-			amount: glide ? glide.amount : 1,
-			// Hold the last framing so the outgoing shot stays anchored while zooming out.
+			...end,
+			amount: arc.amount,
+			centerX: centerX + (end.centerX - centerX) * arc.progress,
+			centerY: centerY + (end.centerY - centerY) * arc.progress,
+			glide: true,
+		};
+	}
+
+	private targetsAt(timeMs: number): StepTargets {
+		const region = this.activeRegionAt(timeMs);
+		if (region) return this.regionTarget(region, timeMs);
+		this.lastRegion = null;
+		const glide = this.glideAt(timeMs);
+		return glide ? this.gapTarget(glide, timeMs) : this.idleTarget();
+	}
+
+	private idleTarget(): StepTargets {
+		return {
+			amount: 1,
 			centerX: this.heldCenter.x,
 			centerY: this.heldCenter.y,
-			activity: glide ? 1 : 0,
-			segmentActive: false,
+			activity: 0,
+			speed: 0,
 		};
 	}
 
@@ -381,7 +360,7 @@ export class ZoomTimeline {
 			this.samples = grown;
 		}
 		const offset = this.sampleCount * SAMPLE_STRIDE;
-		this.samples[offset] = amount;
+		this.samples[offset] = 1 / amount;
 		this.samples[offset + 1] = clampUnitOrCenter(centerX);
 		this.samples[offset + 2] = clampUnitOrCenter(centerY);
 		this.samples[offset + 3] = Math.min(1, Math.max(0, activity));
@@ -402,7 +381,7 @@ export class ZoomTimeline {
 		this.centerSim.position = { x: initial.centerX, y: initial.centerY };
 		this.centerSim.target = { ...this.centerSim.position };
 		this.auxSim = new SpringMassDamper(this.springIn);
-		this.auxSim.position = { x: initial.amount, y: initial.activity };
+		this.auxSim.position = { x: 1 / initial.amount, y: initial.activity };
 		this.auxSim.target = { ...this.auxSim.position };
 	}
 
@@ -412,34 +391,33 @@ export class ZoomTimeline {
 		if (!centerSim || !auxSim) return;
 		const stepMs = this.sampleCount * ZOOM_TIMELINE_STEP_MS;
 		const targets = this.targetsAt(stepMs);
-		if (targets.segmentActive) this.heldCenter = { x: targets.centerX, y: targets.centerY };
-
-		// Zooming in (or holding a zoom) uses the zoom-in timing, zooming out the zoom-out one.
-		const spring = targets.activity > 0 ? this.springIn : this.springOut;
-		centerSim.setConfig(spring);
-		auxSim.setConfig(spring);
+		centerSim.setConfig(panSpring(targets.speed));
+		auxSim.setConfig(targets.activity > 0 ? this.springIn : this.springOut);
 		centerSim.target = { x: targets.centerX, y: targets.centerY };
-		auxSim.target = { x: targets.amount, y: targets.activity };
+		auxSim.target = { x: 1 / targets.amount, y: targets.activity };
 
-		if (auxSim.position.x <= CENTER_PREAIM_MAX_AMOUNT) {
+		if (targets.onset && opticalAmount(auxSim.position.x) <= CENTER_PREAIM_MAX_AMOUNT) {
 			centerSim.position = { x: targets.centerX, y: targets.centerY };
 			centerSim.velocity = { x: 0, y: 0 };
 		}
 		centerSim.run(ZOOM_TIMELINE_STEP_MS);
-		auxSim.run(ZOOM_TIMELINE_STEP_MS);
+		auxSim.run(targets.releaseStepMs ?? ZOOM_TIMELINE_STEP_MS);
 
-		// A sprung amount below 1 would show background around the frame ("bounce-out").
-		if (auxSim.position.x < 1) {
-			auxSim.position = { x: 1, y: auxSim.position.y };
-			auxSim.velocity = { x: 0, y: auxSim.velocity.y };
+		// A glide already supplies an eased optical trajectory. Applying the scale spring
+		// a second time would delay the pull-back and miss the incoming scale.
+		if (targets.glide) {
+			centerSim.position = { ...centerSim.target };
+			centerSim.velocity = { x: 0, y: 0 };
+			auxSim.position.x = auxSim.target.x;
+			auxSim.velocity.x = 0;
+		}
+		const amount = opticalAmount(auxSim.position.x);
+		if (auxSim.position.x > 1 || auxSim.position.x < 1 / MAX_ZOOM_SCALE) {
+			auxSim.position.x = 1 / amount;
+			auxSim.velocity.x = 0;
 		}
 
-		this.pushSample(
-			auxSim.position.x,
-			centerSim.position.x,
-			centerSim.position.y,
-			auxSim.position.y,
-		);
+		this.pushSample(amount, centerSim.position.x, centerSim.position.y, auxSim.position.y);
 
 		// Past the last zoom and at rest, every later step repeats this sample.
 		if (
@@ -481,7 +459,7 @@ export class ZoomTimeline {
 			this.samples[a + offset] +
 			(this.samples[b + offset] - this.samples[a + offset]) * fraction;
 		return {
-			amount: Math.max(1, lerp(0)),
+			amount: opticalAmount(lerp(0)),
 			centerX: lerp(1),
 			centerY: lerp(2),
 			activity: Math.min(1, Math.max(0, lerp(3))),
