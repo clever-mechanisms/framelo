@@ -4,6 +4,7 @@ import {
 	buildInteractionZoomSuggestions,
 	CLICK_CLUSTER_MERGE_GAP_MS,
 	CLICK_CLUSTER_PAD_MS,
+	normalizeCursorTelemetry,
 } from "./zoomSuggestionUtils";
 
 function makeClick(
@@ -34,6 +35,7 @@ describe("buildInteractionZoomSuggestions (click-cluster logic)", () => {
 			cursorTelemetry: telemetry,
 			totalMs: TOTAL_MS,
 			defaultDurationMs: 3_000,
+			padMs: CLICK_CLUSTER_PAD_MS,
 		});
 
 		expect(result.status).toBe("ok");
@@ -49,6 +51,7 @@ describe("buildInteractionZoomSuggestions (click-cluster logic)", () => {
 			cursorTelemetry: [makeClick(5_000)],
 			totalMs: TOTAL_MS,
 			defaultDurationMs: 3_000,
+			padMs: CLICK_CLUSTER_PAD_MS,
 		});
 
 		expect(result.status).toBe("ok");
@@ -63,6 +66,7 @@ describe("buildInteractionZoomSuggestions (click-cluster logic)", () => {
 			cursorTelemetry: withMoves([makeClick(5_000, 0.5, 0.5, interactionType)], TOTAL_MS),
 			totalMs: TOTAL_MS,
 			defaultDurationMs: 3_000,
+			padMs: CLICK_CLUSTER_PAD_MS,
 		});
 
 		expect(result.status).toBe("ok");
@@ -73,7 +77,7 @@ describe("buildInteractionZoomSuggestions (click-cluster logic)", () => {
 		expect(suggestion.end).toBe(5_000 + CLICK_CLUSTER_PAD_MS);
 	});
 
-	it("merges two clicks within 2500ms into one zoom track", () => {
+	it("merges two clicks within 2200ms into one zoom track", () => {
 		const telemetry = withMoves(
 			[makeClick(4_000), makeClick(4_000 + CLICK_CLUSTER_MERGE_GAP_MS - 1)],
 			TOTAL_MS,
@@ -83,6 +87,7 @@ describe("buildInteractionZoomSuggestions (click-cluster logic)", () => {
 			cursorTelemetry: telemetry,
 			totalMs: TOTAL_MS,
 			defaultDurationMs: 3_000,
+			padMs: CLICK_CLUSTER_PAD_MS,
 		});
 
 		expect(result.status).toBe("ok");
@@ -94,7 +99,7 @@ describe("buildInteractionZoomSuggestions (click-cluster logic)", () => {
 		expect(s.end).toBe(lastClickMs + CLICK_CLUSTER_PAD_MS);
 	});
 
-	it("splits two clicks more than 2500ms apart into separate zoom tracks", () => {
+	it("splits two clicks more than 2200ms apart into separate zoom tracks", () => {
 		const click1 = 3_000;
 		const click2 = 3_000 + CLICK_CLUSTER_MERGE_GAP_MS + 1; // just outside the merge gap
 
@@ -104,6 +109,7 @@ describe("buildInteractionZoomSuggestions (click-cluster logic)", () => {
 			cursorTelemetry: telemetry,
 			totalMs: TOTAL_MS,
 			defaultDurationMs: 3_000,
+			padMs: CLICK_CLUSTER_PAD_MS,
 		});
 
 		expect(result.status).toBe("ok");
@@ -116,14 +122,15 @@ describe("buildInteractionZoomSuggestions (click-cluster logic)", () => {
 		expect(b.end).toBe(click2 + CLICK_CLUSTER_PAD_MS);
 	});
 
-	it("chains multiple clicks: 3 in a row within 2500ms each become one track", () => {
-		// click at 0, 2000, 4000 — each gap is 2000ms < 2500ms
+	it("chains multiple clicks: 3 in a row within 2200ms each become one track", () => {
+		// click at 0, 2000, 4000 — each gap is 2000ms < 2200ms
 		const telemetry = withMoves([makeClick(0), makeClick(2_000), makeClick(4_000)], TOTAL_MS);
 
 		const result = buildInteractionZoomSuggestions({
 			cursorTelemetry: telemetry,
 			totalMs: TOTAL_MS,
 			defaultDurationMs: 3_000,
+			padMs: CLICK_CLUSTER_PAD_MS,
 		});
 
 		expect(result.status).toBe("ok");
@@ -147,6 +154,7 @@ describe("buildInteractionZoomSuggestions (click-cluster logic)", () => {
 			cursorTelemetry: telemetry,
 			totalMs: TOTAL_MS,
 			defaultDurationMs: 3_000,
+			padMs: CLICK_CLUSTER_PAD_MS,
 		});
 
 		expect(result.status).toBe("no-interactions");
@@ -165,6 +173,7 @@ describe("buildInteractionZoomSuggestions (click-cluster logic)", () => {
 			cursorTelemetry: telemetry,
 			totalMs: TOTAL_MS,
 			defaultDurationMs: 3_000,
+			padMs: CLICK_CLUSTER_PAD_MS,
 		});
 
 		expect(result.status).toBe("no-interactions");
@@ -178,6 +187,7 @@ describe("buildInteractionZoomSuggestions (click-cluster logic)", () => {
 			cursorTelemetry: withMoves([makeClick(click)], TOTAL_MS),
 			totalMs: TOTAL_MS,
 			defaultDurationMs: 3_000,
+			padMs: CLICK_CLUSTER_PAD_MS,
 			reservedSpans: [{ start: 4_000, end: 6_000 }], // overlaps the cluster window
 		});
 
@@ -190,6 +200,7 @@ describe("buildInteractionZoomSuggestions (click-cluster logic)", () => {
 			cursorTelemetry: withMoves([makeClick(200)], 1_000),
 			totalMs: 1_000,
 			defaultDurationMs: 3_000,
+			padMs: CLICK_CLUSTER_PAD_MS,
 		});
 
 		expect(result.status).toBe("ok");
@@ -197,4 +208,26 @@ describe("buildInteractionZoomSuggestions (click-cluster logic)", () => {
 		expect(s.start).toBeGreaterThanOrEqual(0);
 		expect(s.end).toBeLessThanOrEqual(1_000);
 	});
+});
+
+it("uses asymmetric timing when padding is omitted", () => {
+	const [region] = buildInteractionZoomSuggestions({
+		cursorTelemetry: [makeClick(1000)],
+		totalMs: 5000,
+		defaultDurationMs: 3000,
+	}).suggestions;
+	expect(region).toMatchObject({ start: 650, end: 2200, source: "auto", scale: 1.8 });
+});
+it("preserves native telemetry and freeze metadata without mutating samples", () => {
+	const sample = {
+		...makeClick(1000),
+		cx: 2,
+		inBounds: false,
+		pressure: 0.6,
+		freezeStartMs: 620,
+		semanticTarget: { role: "AXButton", pid: 21 },
+	};
+	const [normalized] = normalizeCursorTelemetry([sample], 5000);
+	expect(normalized).toMatchObject({ ...sample, cx: 1 });
+	expect(sample.cx).toBe(2);
 });

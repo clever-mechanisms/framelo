@@ -12,11 +12,36 @@ export class FreshRecordingAutoZoom {
 	/** The video URL whose zooms were suggested (or added by hand) already. */
 	private suggestedPath: string | null = null;
 	/** The telemetry sample count the pending suggestion was scheduled for. */
-	private scheduledTelemetryCount = 0;
+	private scheduledTelemetryCount: number | null = null;
 	private timeout: number | null = null;
+
+	// The panel sees loaded keystrokes while the fresh-recording scheduler lives in its parent.
+	private keyboardPath: string | null = null;
+	private keyboardCount = 0;
+	private readonly keyboardListeners = new Set<() => void>();
+
+	setKeystrokeCount(path: string | null, count: number): void {
+		if (path === this.keyboardPath && count === this.keyboardCount) return;
+		this.keyboardPath = path;
+		this.keyboardCount = count;
+		for (const listener of this.keyboardListeners) listener();
+	}
+	keystrokeCountFor(path: string | null): number {
+		return this.keyboardPath === path ? this.keyboardCount : 0;
+	}
+	subscribeKeystrokes = (listener: () => void) => {
+		this.keyboardListeners.add(listener);
+		return () => {
+			this.keyboardListeners.delete(listener);
+		};
+	};
 
 	/** Makes `path` the fresh recording that waits for auto zooms; null: none waits. */
 	awaitRecording(path: string | null): void {
+		if (this.awaitingPath !== path) {
+			this.cancel();
+			this.scheduledTelemetryCount = null;
+		}
 		this.awaitingPath = path;
 	}
 
@@ -35,7 +60,8 @@ export class FreshRecordingAutoZoom {
 
 	/** Forgets the previous source's suggestion (a new source starts over). */
 	resetSource(): void {
-		this.scheduledTelemetryCount = 0;
+		this.cancel();
+		this.scheduledTelemetryCount = null;
 		this.suggestedPath = null;
 	}
 
@@ -50,8 +76,8 @@ export class FreshRecordingAutoZoom {
 			return;
 		}
 		if (this.scheduledTelemetryCount === telemetryCount) return;
-		this.scheduledTelemetryCount = telemetryCount;
 		this.cancel();
+		this.scheduledTelemetryCount = telemetryCount;
 		this.timeout = window.setTimeout(() => {
 			this.timeout = null;
 			if (this.isAwaiting(path)) suggest();
@@ -61,6 +87,7 @@ export class FreshRecordingAutoZoom {
 	/** Drops the pending suggestion, if any. */
 	cancel(): void {
 		if (this.timeout === null) return;
+		this.scheduledTelemetryCount = null;
 		window.clearTimeout(this.timeout);
 		this.timeout = null;
 	}
