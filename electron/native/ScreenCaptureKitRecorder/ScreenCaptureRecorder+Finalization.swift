@@ -183,6 +183,10 @@ extension ScreenCaptureRecorder {
 			}
 			.first ?? audioFailure
 		let path = outputURL?.path ?? ""
+		if finalizeFailure == nil, let outputURL {
+			do { try dirtyRectTracker.writeActivitySidecar(forVideoURL: outputURL) }
+			catch { fputs("Unable to save frame activity: \(error)\n", stderr) }
+		}
 		resetAfterFinish()
 
 		// Report a half-written file as a failure instead of handing the editor a
@@ -225,6 +229,7 @@ extension ScreenCaptureRecorder {
 		stopTimelineTime = nil
 		lastInlineAudioPresentationTime = .invalid
 		lastInlineAudioDuration = .zero
+		dirtyRectTracker = DirtyRectTracker()
 		frameCount = 0
 		capturesSystemAudio = false
 		capturesMicrophone = false

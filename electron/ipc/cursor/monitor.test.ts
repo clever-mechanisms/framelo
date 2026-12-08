@@ -13,6 +13,7 @@ vi.mock("../paths/binaries", () => ({
 	ensureNativeCursorMonitorBinary,
 }));
 vi.mock("./interaction", () => ({
+	recordActivityLine: vi.fn(),
 	recordCursorMouseDown: vi.fn(),
 	recordCursorMouseUp: vi.fn(),
 	recordKeyboardTransition,
@@ -20,6 +21,7 @@ vi.mock("./interaction", () => ({
 
 import { ipcState } from "../../ipcCore/state";
 import { cursorCaptureSession } from "./captureSession";
+import { recordActivityLine, recordCursorMouseDown, recordCursorMouseUp } from "./interaction";
 import { startKeystrokeCapture, stopKeystrokeCapture } from "./keystrokes";
 import { startNativeCursorMonitor, stopNativeCursorMonitor } from "./monitor";
 
@@ -242,4 +244,54 @@ it("forwards key lines from the helper as key transitions", async () => {
 		{ type: "up", code: "CapsLock", modifiers: [], rawCode: 57 },
 	]);
 	expect(ipcState.currentCursorVisualType).toBe("text");
+});
+
+it("aligns stamped interactions to CLOCK_SYNC and still accepts legacy records", async () => {
+	const helper = await startActiveHelper();
+	helper.stdout.emit("data", Buffer.from("CLOCK_SYNC:10000:100\nINTERACTION:mousedown:2:-5.5:"));
+	helper.stdout.emit(
+		"data",
+		Buffer.from(
+			"20:109.5\nINTERACTION:mouseup:2:0:1:111\nINTERACTION:mousedown\nINTERACTION:mouseup\n",
+		),
+	);
+	expect(recordCursorMouseDown).toHaveBeenCalledWith(2, {
+		screenPoint: { x: -5.5, y: 20 },
+		timestampMs: 10009.5,
+	});
+	expect(recordCursorMouseUp).toHaveBeenCalledWith({
+		screenPoint: { x: 0, y: 1 },
+		timestampMs: 10011,
+	});
+	expect(recordCursorMouseDown).toHaveBeenLastCalledWith(1);
+	expect(recordCursorMouseUp).toHaveBeenLastCalledWith();
+});
+
+it("resets the fallback clock per helper and ignores late chunks from the old process", async () => {
+	vi.setSystemTime(20_000);
+	const old = await startActiveHelper();
+	old.stdout.emit("data", Buffer.from("INTERACTION:mousedown:1:1:2:100\n"));
+	vi.setSystemTime(21_000);
+	old.stdout.emit("data", Buffer.from("INTERACTION:mouseup:1:1:2:120\n"));
+	expect(recordCursorMouseUp).toHaveBeenLastCalledWith({
+		screenPoint: { x: 1, y: 2 },
+		timestampMs: 20020,
+	});
+	const next = await startActiveHelper();
+	old.stdout.emit("data", Buffer.from("CLOCK_SYNC:300:10\n"));
+	next.stdout.emit("data", Buffer.from("INTERACTION:mousedown:1:1:2:120\n"));
+	expect(recordCursorMouseDown).toHaveBeenLastCalledWith(1, {
+		screenPoint: { x: 1, y: 2 },
+		timestampMs: 21000,
+	});
+});
+
+it("decodes app titles split inside a UTF-8 character", async () => {
+	const helper = await startActiveHelper();
+	const line = 'APP_SWITCH:{"appName":"編集","monotonicMs":12}';
+	const bytes = Buffer.from(line + "\n");
+	const split = bytes.indexOf(Buffer.from("編")) + 1;
+	helper.stdout.emit("data", bytes.subarray(0, split));
+	helper.stdout.emit("data", bytes.subarray(split));
+	expect(recordActivityLine).toHaveBeenCalledWith(line, expect.any(Function));
 });

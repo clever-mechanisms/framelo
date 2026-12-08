@@ -1,22 +1,20 @@
-import fs from "node:fs/promises";
 import { ipcState } from "../../ipcCore/state";
 import * as ipc from "../../ipcCore/typedIpc";
 import type { CursorTelemetryPoint } from "../../ipcCore/types";
-import {
-	getTelemetryPathForVideo,
-	normalizeVideoSourcePath,
-	parseJsonWithByteOrderMark,
-} from "../../ipcCore/utils";
+import { normalizeVideoSourcePath } from "../../ipcCore/utils";
 import { resumeWindowBoundsCapture, suspendWindowBoundsCapture } from "../cursor/bounds";
 import { cursorCaptureSession } from "../cursor/captureSession";
 import { readKeystrokeTelemetry } from "../cursor/keystrokes";
 import {
-	normalizeCursorTelemetrySamples,
+	loadCursorTelemetry,
 	pauseCursorCaptureAtBoundary,
+	replaceCursorTelemetrySamples,
 	sampleCursorPoint,
 	startCursorSampling,
-	writeCursorTelemetry,
 } from "../cursor/telemetry";
+
+import { configureTrackedWindowStream } from "../cursor/trackedWindowStream";
+import { nativeCaptureSession } from "../recording/nativeCaptureSession";
 
 function normalizeRendererTimestampMs(value: unknown) {
 	const nowMs = Date.now();
@@ -29,6 +27,10 @@ function normalizeRendererTimestampMs(value: unknown) {
 
 /** Cursor and keystroke telemetry: pausing its capture, and reading or saving it per video. */
 export function registerRecordingTelemetryHandlers() {
+	configureTrackedWindowStream(() => {
+		const stream = nativeCaptureSession.process?.stdout;
+		return stream ? { stream, initialOutput: nativeCaptureSession.output } : null;
+	});
 	ipc.handle("pause-cursor-capture", (_, pausedAtMs?: unknown) => {
 		pauseCursorCaptureAtBoundary(normalizeRendererTimestampMs(pausedAtMs));
 		// Paused spans are cut from both the video and the telemetry clock, so
@@ -82,18 +84,9 @@ export function registerRecordingTelemetryHandlers() {
 			return { success: true, samples: [] };
 		}
 
-		const telemetryPath = getTelemetryPathForVideo(targetVideoPath);
 		try {
-			const content = await fs.readFile(telemetryPath, "utf-8");
-			const parsed = parseJsonWithByteOrderMark<unknown>(content);
-			const samples = normalizeCursorTelemetrySamples(parsed);
-
-			return { success: true, samples };
+			return await loadCursorTelemetry(targetVideoPath);
 		} catch (error) {
-			const nodeError = error as NodeJS.ErrnoException;
-			if (nodeError.code === "ENOENT") {
-				return { success: true, samples: [] };
-			}
 			console.error("Failed to load cursor telemetry:", error);
 			return {
 				success: false,
@@ -120,7 +113,10 @@ export function registerRecordingTelemetryHandlers() {
 			}
 
 			try {
-				const normalizedSamples = await writeCursorTelemetry(targetVideoPath, samples);
+				const normalizedSamples = await replaceCursorTelemetrySamples(
+					targetVideoPath,
+					samples,
+				);
 				return { success: true, samples: normalizedSamples };
 			} catch (error) {
 				console.error("Failed to save cursor telemetry:", error);

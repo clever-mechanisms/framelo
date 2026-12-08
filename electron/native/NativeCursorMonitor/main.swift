@@ -17,7 +17,7 @@ let strictSignatureAcceptanceThresholds: [String: Int] = [
 ]
 
 let systemWideElement = AXUIElementCreateSystemWide()
-let totalScreenHeight = NSScreen.screens.reduce(CGFloat(0)) { max($0, $1.frame.maxY) }
+AXUIElementSetMessagingTimeout(systemWideElement, 0.05)
 let axEditableAttribute = "AXEditable"
 let axLinkRole = "AXLink"
 
@@ -40,6 +40,16 @@ if CommandLine.arguments.contains("--export-images") {
 	exit(0)
 }
 
+print("CLOCK_SYNC:\(Date().timeIntervalSince1970 * 1000):\(monotonicTimestampMs())")
+fflush(stdout)
+let activationObserver = NSWorkspace.shared.notificationCenter.addObserver(
+	forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main
+) { notification in
+	guard let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication else { return }
+	queryActivatedWindow(pid: app.processIdentifier, name: app.localizedName,
+						 bundle: app.bundleIdentifier, time: monotonicTimestampMs())
+}
+
 let mouseEventTypes: [CGEventType] = [
 	.leftMouseDown,
 	.leftMouseUp,
@@ -47,6 +57,7 @@ let mouseEventTypes: [CGEventType] = [
 	.rightMouseUp,
 	.otherMouseDown,
 	.otherMouseUp,
+	.scrollWheel,
 ]
 let mouseEventMask = mouseEventTypes.reduce(CGEventMask(0)) { mask, type in
 	mask | (CGEventMask(1) << type.rawValue)

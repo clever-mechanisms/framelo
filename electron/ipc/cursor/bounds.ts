@@ -10,6 +10,18 @@ import { parseWindowId } from "../../ipcCore/utils";
 import { ensureNativeWindowListBinary } from "../paths/binaries";
 import { cursorCaptureSession } from "./captureSession";
 
+import {
+	startTrackedWindowStream,
+	stopTrackedWindowStream,
+	streamedBoundsFresh,
+} from "./trackedWindowStream";
+
+export {
+	applyTrackedWindowBounds,
+	attachTrackedWindowBoundsStream,
+	parseWindowBoundsLine,
+} from "./trackedWindowStream";
+
 const execFileAsync = promisify(execFile);
 
 let pendingNativeMacWindowSources: Promise<NativeMacWindowSource[]> | null = null;
@@ -154,6 +166,7 @@ let windowBoundsCaptureGeneration = 0;
 let windowBoundsRefreshInFlight: { generation: number; promise: Promise<void> } | null = null;
 
 export function stopWindowBoundsCapture() {
+	stopTrackedWindowStream();
 	windowBoundsCaptureEnabled = false;
 	// Results of lookups started before this stop must not repopulate the bounds.
 	windowBoundsCaptureGeneration += 1;
@@ -163,6 +176,7 @@ export function stopWindowBoundsCapture() {
 
 /** Refreshes the selected window bounds, skipping the call while a lookup is still running. */
 function refreshSelectedWindowBounds(): Promise<void> {
+	if (streamedBoundsFresh()) return Promise.resolve();
 	const generation = windowBoundsCaptureGeneration;
 	if (windowBoundsRefreshInFlight?.generation === generation) {
 		return windowBoundsRefreshInFlight.promise;
@@ -181,7 +195,7 @@ function refreshSelectedWindowBounds(): Promise<void> {
 		} catch {
 			bounds = null;
 		}
-		if (generation === windowBoundsCaptureGeneration) {
+		if (generation === windowBoundsCaptureGeneration && !streamedBoundsFresh()) {
 			cursorCaptureSession.setWindowBounds(bounds);
 		}
 	})().finally(() => {
@@ -210,6 +224,7 @@ export function startWindowBoundsCapture() {
 	}
 
 	windowBoundsCaptureEnabled = true;
+	startTrackedWindowStream();
 	void refreshSelectedWindowBounds();
 	scheduleWindowBoundsRefresh();
 }

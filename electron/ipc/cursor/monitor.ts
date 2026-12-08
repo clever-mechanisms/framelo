@@ -1,55 +1,60 @@
 import { spawn } from "node:child_process";
+import { StringDecoder } from "node:string_decoder";
 import {
 	ipcState,
 	setCurrentCursorVisualType,
 	setNativeCursorMonitorOutputBuffer,
 	setNativeCursorMonitorProcess,
 } from "../../ipcCore/state";
-import type { CursorVisualType } from "../../ipcCore/types";
 import { ensureNativeCursorMonitorBinary } from "../paths/binaries";
 import { cursorCaptureSession } from "./captureSession";
 import {
+	recordActivityLine,
 	recordCursorMouseDown,
 	recordCursorMouseUp,
 	recordKeyboardTransition,
 } from "./interaction";
 import { isKeystrokeCaptureEnabled, parseMacKeyLine } from "./keystrokes";
 
-const CURSOR_VISUAL_TYPES = new Set<string>([
-	"arrow",
-	"text",
-	"pointer",
-	"crosshair",
-	"open-hand",
-	"closed-hand",
-	"resize-ew",
-	"resize-ns",
-	"not-allowed",
-]);
+import { isCursorVisualType, numericFields } from "./semanticTelemetry";
 
-/** Handles an `INTERACTION:mousedown[:button]` / `INTERACTION:mouseup` line. */
-function handleInteractionLine(line: string): boolean {
-	const interactionMatch = /^INTERACTION:(mousedown|mouseup)(?::([123]))?$/.exec(line);
-	if (!interactionMatch) return false;
+let clockOffset: number | undefined;
 
-	if (interactionMatch[1] === "mouseup") {
-		recordCursorMouseUp();
-	} else {
-		const button = Number(interactionMatch[2]);
-		recordCursorMouseDown(button === 2 || button === 3 ? button : 1);
+function toEpoch(monotonicMs: number) {
+	clockOffset ??= Date.now() - monotonicMs;
+	return clockOffset + monotonicMs;
+}
+
+function handleClockSync(line: string) {
+	const sync = numericFields(line.slice("CLOCK_SYNC:".length), 2);
+	if (sync) clockOffset = sync[0] - sync[1];
+}
+
+function handleInteractionLine(line: string) {
+	const match = /^INTERACTION:(mousedown|mouseup)(?::([123])(?::(.+))?)?$/.exec(line);
+	if (!match) return;
+	const button = match[2] === "2" ? 2 : match[2] === "3" ? 3 : 1;
+	if (!match[3]) {
+		if (match[1] === "mouseup") recordCursorMouseUp();
+		else recordCursorMouseDown(button);
+		return;
 	}
-	return true;
+	const values = numericFields(match[3], 3);
+	if (!values) return;
+	const [x, y, time] = values;
+	const stamp = { screenPoint: { x, y }, timestampMs: toEpoch(time) };
+	if (match[1] === "mouseup") recordCursorMouseUp(stamp);
+	else recordCursorMouseDown(button, stamp);
 }
 
 /** Handles a `KEY:...` line. */
-function handleKeyLine(line: string): boolean {
+function handleKeyLine(line: string) {
 	const keyTransitions = parseMacKeyLine(line);
-	if (!keyTransitions) return false;
+	if (!keyTransitions) return;
 
 	for (const transition of keyTransitions) {
 		recordKeyboardTransition(transition);
 	}
-	return true;
 }
 
 /** Handles a `STATE:<cursor type>` line, ignoring unknown cursor types. */
@@ -57,19 +62,22 @@ function handleCursorStateLine(line: string) {
 	const match = /^STATE:(.+)$/.exec(line);
 	if (!match) return;
 	const next = match[1].trim();
-	if (CURSOR_VISUAL_TYPES.has(next) && ipcState.currentCursorVisualType !== next) {
-		setCurrentCursorVisualType(next as CursorVisualType);
+	if (isCursorVisualType(next) && ipcState.currentCursorVisualType !== next) {
+		setCurrentCursorVisualType(next);
 	}
 }
 
-function handleCursorMonitorStdout(chunk: Buffer) {
-	setNativeCursorMonitorOutputBuffer(ipcState.nativeCursorMonitorOutputBuffer + chunk.toString());
+function handleCursorMonitorStdout(chunk: string) {
+	setNativeCursorMonitorOutputBuffer(ipcState.nativeCursorMonitorOutputBuffer + chunk);
 	const lines = ipcState.nativeCursorMonitorOutputBuffer.split(/\r?\n/);
 	setNativeCursorMonitorOutputBuffer(lines.pop() ?? "");
 
 	for (const line of lines) {
-		if (handleInteractionLine(line) || handleKeyLine(line)) continue;
-		handleCursorStateLine(line);
+		if (line.startsWith("INTERACTION:")) handleInteractionLine(line);
+		else if (line.startsWith("CLOCK_SYNC:")) handleClockSync(line);
+		else if (line.startsWith("STATE:")) handleCursorStateLine(line);
+		else if (line.startsWith("KEY:")) handleKeyLine(line);
+		else recordActivityLine(line, toEpoch);
 	}
 }
 
@@ -82,6 +90,7 @@ let respawnAttempts = 0;
 let respawnTimer: ReturnType<typeof setTimeout> | null = null;
 
 export function stopNativeCursorMonitor() {
+	clockOffset = undefined;
 	nativeCursorMonitorGeneration += 1;
 	if (respawnTimer !== null) {
 		clearTimeout(respawnTimer);
@@ -188,7 +197,12 @@ export async function startNativeCursorMonitor(resetRespawnLadder = true) {
 			}
 		});
 
-		if (spawned.stdout) spawned.stdout.on("data", handleCursorMonitorStdout);
+		const decoder = new StringDecoder("utf8");
+		spawned.stdout?.on("data", (chunk: Buffer) => {
+			if (ipcState.nativeCursorMonitorProcess === spawned) {
+				handleCursorMonitorStdout(decoder.write(chunk));
+			}
+		});
 		if (spawned.stderr) {
 			spawned.stderr.on("data", () => {
 				// Drain stderr so helper logging cannot block the process.

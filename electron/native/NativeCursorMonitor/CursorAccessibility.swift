@@ -5,24 +5,18 @@ import Foundation
 // The cursor the element under the pointer implies (text field, link, button), for when
 // the cursor image is unavailable or matches no known cursor.
 
-func attributeString(_ element: AXUIElement, _ attribute: String) -> String? {
+func attributeValue(_ element: AXUIElement, _ attribute: String) -> CFTypeRef? {
 	var value: CFTypeRef?
-	let error = AXUIElementCopyAttributeValue(element, attribute as CFString, &value)
-	guard error == .success else {
-		return nil
-	}
+	guard AXUIElementCopyAttributeValue(element, attribute as CFString, &value) == .success else { return nil }
+	return value
+}
 
-	return value as? String
+func attributeString(_ element: AXUIElement, _ attribute: String) -> String? {
+	attributeValue(element, attribute) as? String
 }
 
 func attributeBool(_ element: AXUIElement, _ attribute: String) -> Bool? {
-	var value: CFTypeRef?
-	let error = AXUIElementCopyAttributeValue(element, attribute as CFString, &value)
-	guard error == .success else {
-		return nil
-	}
-
-	return value as? Bool
+	attributeValue(element, attribute) as? Bool
 }
 
 func actionNames(_ element: AXUIElement) -> [String] {
@@ -36,38 +30,31 @@ func actionNames(_ element: AXUIElement) -> [String] {
 }
 
 func currentElement() -> AXUIElement? {
-	guard let location = CGEvent(source: nil)?.location else {
-		return nil
-	}
+	return CGEvent(source: nil).flatMap { elementAtPosition($0.location) }
+}
 
+func elementAtPosition(_ point: CGPoint) -> AXUIElement? {
 	var element: AXUIElement?
-	let y = totalScreenHeight > 0 ? totalScreenHeight - location.y : location.y
-	let error = AXUIElementCopyElementAtPosition(systemWideElement, Float(location.x), Float(y), &element)
-	guard error == .success else {
-		return nil
-	}
+	let error = AXUIElementCopyElementAtPosition(systemWideElement, Float(point.x), Float(point.y), &element)
+	return error == .success ? timedElement(element) : nil
+}
 
+func timedElement(_ element: AXUIElement?) -> AXUIElement? {
+	if let element { AXUIElementSetMessagingTimeout(element, 0.05) }
 	return element
 }
 
-func focusedElement() -> AXUIElement? {
-	var value: CFTypeRef?
-	let error = AXUIElementCopyAttributeValue(systemWideElement, kAXFocusedUIElementAttribute as CFString, &value)
-	guard error == .success, let value else {
-		return nil
-	}
+func relatedElement(_ element: AXUIElement, _ attribute: String) -> AXUIElement? {
+	guard let value = attributeValue(element, attribute), CFGetTypeID(value) == AXUIElementGetTypeID() else { return nil }
+	return timedElement(unsafeBitCast(value, to: AXUIElement.self))
+}
 
-	return unsafeBitCast(value, to: AXUIElement.self)
+func focusedElement() -> AXUIElement? {
+	relatedElement(systemWideElement, kAXFocusedUIElementAttribute)
 }
 
 func parentElement(of element: AXUIElement) -> AXUIElement? {
-	var value: CFTypeRef?
-	let error = AXUIElementCopyAttributeValue(element, kAXParentAttribute as CFString, &value)
-	guard error == .success, let value else {
-		return nil
-	}
-
-	return unsafeBitCast(value, to: AXUIElement.self)
+	relatedElement(element, kAXParentAttribute)
 }
 
 func hasAttribute(_ element: AXUIElement, _ attribute: String) -> Bool {

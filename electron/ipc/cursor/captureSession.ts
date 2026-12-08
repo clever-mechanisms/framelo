@@ -1,5 +1,15 @@
 import { MAX_CURSOR_SAMPLES } from "../../ipcCore/constants";
-import type { CursorTelemetryPoint, WindowBounds } from "../../ipcCore/types";
+import type { WindowBounds } from "../../ipcCore/types";
+
+import type { AppSwitch, CaptureEvents, CapturePoint, ScrollEvent } from "./semanticTelemetry";
+
+function freshEvents(): CaptureEvents {
+	return { scrollEvents: [], appSwitches: [] };
+}
+
+function snapshot<T>(pending: T[], active: T[]) {
+	return [...new Set([...pending, ...active])];
+}
 
 type LeftClick = { timeMs: number; cx: number; cy: number };
 
@@ -12,8 +22,11 @@ class CursorCaptureSession {
 	#startTimeMs = 0;
 	#accumulatedPausedMs = 0;
 	#pauseStartedAtMs: number | null = null;
-	#samples: CursorTelemetryPoint[] = [];
-	#pendingSamples: CursorTelemetryPoint[] = [];
+	#events = freshEvents();
+	#pendingEvents = freshEvents();
+	#segmentStartMs = 0;
+	#samples: CapturePoint[] = [];
+	#pendingSamples: CapturePoint[] = [];
 	#samplingTimer: NodeJS.Timeout | null = null;
 	#lastLeftClick: LeftClick | null = null;
 	#windowBounds: WindowBounds | null = null;
@@ -30,11 +43,11 @@ class CursorCaptureSession {
 		return this.#pauseStartedAtMs !== null;
 	}
 	/** The samples of the capture in progress. */
-	get samples(): readonly CursorTelemetryPoint[] {
+	get samples(): readonly CapturePoint[] {
 		return this.#samples;
 	}
 	/** Samples of a stopped capture, kept until its video is saved. */
-	get pendingSamples(): readonly CursorTelemetryPoint[] {
+	get pendingSamples(): readonly CapturePoint[] {
 		return this.#pendingSamples;
 	}
 	/** The recorded window's bounds, which cursor positions are normalized to. */
@@ -48,8 +61,8 @@ class CursorCaptureSession {
 	/** Starts a capture on a clock that began at `epochMs`, with no samples yet. */
 	begin(epochMs: number) {
 		this.#active = true;
-		this.#samples = [];
-		this.#pendingSamples = [];
+		this.clearSamples();
+		this.clearPendingSamples();
 		this.#startTimeMs = epochMs;
 		this.resetClock();
 		this.#lastLeftClick = null;
@@ -62,6 +75,7 @@ class CursorCaptureSession {
 	}
 
 	resetClock() {
+		this.#segmentStartMs = this.#startTimeMs;
 		this.#accumulatedPausedMs = 0;
 		this.#pauseStartedAtMs = null;
 	}
@@ -72,6 +86,7 @@ class CursorCaptureSession {
 
 	resume(resumedAtMs: number) {
 		if (this.#pauseStartedAtMs === null) return;
+		this.#segmentStartMs = resumedAtMs;
 		this.#accumulatedPausedMs += Math.max(0, resumedAtMs - this.#pauseStartedAtMs);
 		this.#pauseStartedAtMs = null;
 	}
@@ -95,8 +110,26 @@ class CursorCaptureSession {
 		);
 	}
 
+	/** A delayed native event can arrive after a pause/resume or a new recording. */
+	eventTime(timestampMs = Date.now()) {
+		if (!this.active || this.paused || timestampMs < this.#segmentStartMs) return null;
+		return this.elapsedMs(timestampMs);
+	}
+
+	addScroll(event: ScrollEvent) {
+		this.#events.scrollEvents.push(event);
+	}
+
+	addAppSwitch(event: AppSwitch) {
+		this.#events.appSwitches.push(event);
+	}
+
+	get pendingEvents() {
+		return this.#pendingEvents;
+	}
+
 	/** Adds a sample, dropping the oldest beyond MAX_CURSOR_SAMPLES. */
-	push(sample: CursorTelemetryPoint) {
+	push(sample: CapturePoint) {
 		this.#samples.push(sample);
 		if (this.#samples.length > MAX_CURSOR_SAMPLES) {
 			this.#samples.shift();
@@ -105,32 +138,35 @@ class CursorCaptureSession {
 
 	/** Drops the samples taken after `timeMs` (they fall in a paused span). */
 	keepSamplesUntil(timeMs: number) {
+		this.#events.scrollEvents = this.#events.scrollEvents.filter(
+			(event) => event.timeMs <= timeMs,
+		);
+		this.#events.appSwitches = this.#events.appSwitches.filter(
+			(event) => event.timeMs <= timeMs,
+		);
 		this.#samples = this.#samples.filter((sample) => sample.timeMs <= timeMs);
 	}
 
 	clearSamples() {
+		this.#events = freshEvents();
 		this.#samples = [];
 	}
 
 	/** Adds the samples taken since the last snapshot to the ones kept for persistence. */
 	snapshotSamples() {
-		if (this.#samples.length === 0) {
-			return;
-		}
-
-		if (this.#pendingSamples.length === 0) {
-			this.#pendingSamples = [...this.#samples];
-			return;
-		}
-
-		const lastPendingTimeMs = this.#pendingSamples.at(-1)?.timeMs ?? -1;
-		this.#pendingSamples = [
-			...this.#pendingSamples,
-			...this.#samples.filter((sample) => sample.timeMs > lastPendingTimeMs),
-		];
+		this.#pendingEvents.scrollEvents = snapshot(
+			this.#pendingEvents.scrollEvents,
+			this.#events.scrollEvents,
+		);
+		this.#pendingEvents.appSwitches = snapshot(
+			this.#pendingEvents.appSwitches,
+			this.#events.appSwitches,
+		);
+		this.#pendingSamples = snapshot(this.#pendingSamples, this.#samples);
 	}
 
 	clearPendingSamples() {
+		this.#pendingEvents = freshEvents();
 		this.#pendingSamples = [];
 	}
 

@@ -10,6 +10,16 @@ func mouseInteractionCallback(
 	event: CGEvent,
 	refcon: UnsafeMutableRawPointer?
 ) -> Unmanaged<CGEvent>? {
+	if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
+		if let mouseEventTap { CGEvent.tapEnable(tap: mouseEventTap, enable: true) }
+		return Unmanaged.passUnretained(event)
+	}
+	let location = event.location
+	let ts = monotonicTimestampMs()
+	if type == .scrollWheel {
+		recordScroll(event, at: ts)
+		return Unmanaged.passUnretained(event)
+	}
 	let action: String
 	let button: Int
 	switch type {
@@ -41,8 +51,9 @@ func mouseInteractionCallback(
 		return Unmanaged.passUnretained(event)
 	}
 
-	print("INTERACTION:\(action):\(button)")
+	print(String(format: "INTERACTION:%@:%d:%.2f:%.2f:%.1f", action, button, location.x, location.y, ts))
 	fflush(stdout)
+	if action == "mousedown" { querySemanticTarget(at: location, time: ts) }
 	return Unmanaged.passUnretained(event)
 }
 
@@ -74,10 +85,13 @@ func keyboardInteractionCallback(
 		return Unmanaged.passUnretained(event)
 	}
 	secureInputWasEnabled = false
+	let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
 
 	let action: String
 	switch type {
 	case .keyDown:
+		let now = monotonicTimestampMs()
+		if typingQueries.shouldQuery(at: now, keyCode: keyCode) { querySemanticTarget(at: nil, time: now) }
 		guard event.getIntegerValueField(.keyboardEventAutorepeat) == 0 else {
 			return Unmanaged.passUnretained(event)
 		}
@@ -90,7 +104,6 @@ func keyboardInteractionCallback(
 		return Unmanaged.passUnretained(event)
 	}
 
-	let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
 	print("KEY:\(action):\(keyCode):\(event.flags.rawValue)")
 	fflush(stdout)
 	return Unmanaged.passUnretained(event)
