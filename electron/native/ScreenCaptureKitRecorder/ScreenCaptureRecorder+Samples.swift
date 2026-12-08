@@ -114,6 +114,7 @@ extension ScreenCaptureRecorder {
 			appended = false
 		}
 		if appended {
+			recordDamage(sampleBuffer, at: presentationTime)
 			pendingFirstFrame = nil
 			lastVideoPresentationTime = presentationTime
 			lastVideoDuration = sampleBuffer.duration
@@ -133,6 +134,17 @@ extension ScreenCaptureRecorder {
 			// A failed append must not leave an empty interval before frame one.
 			timeline.firstSampleTime = .zero
 		}
+	}
+
+	private func recordDamage(_ buffer: CMSampleBuffer, at time: CMTime) {
+		guard let info = CMSampleBufferGetSampleAttachmentsArray(buffer, createIfNecessary: false) as? [[SCStreamFrameInfo: Any]],
+			  let rects = info.first?[.dirtyRects] as? [NSDictionary], !rects.isEmpty else { return }
+		let image = CMSampleBufferGetImageBuffer(buffer)
+		let width = image.map(CVPixelBufferGetWidth) ?? streamConfiguration?.width ?? 0
+		let height = image.map(CVPixelBufferGetHeight) ?? streamConfiguration?.height ?? 0
+		dirtyRectTracker.recordFrame(timeMs: CMTimeGetSeconds(time) * 1000,
+									 dirtyRects: rects.compactMap { CGRect(dictionaryRepresentation: $0 as CFDictionary) },
+									 frameWidth: Double(width), frameHeight: Double(height))
 	}
 
 	/// Writes the frame that arrived before the writer was ready, so recording a still

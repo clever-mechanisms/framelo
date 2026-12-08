@@ -1,14 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CURSOR_TELEMETRY_VERSION } from "../../ipcCore/constants";
 
-const { writeFile, rm } = vi.hoisted(() => ({
+const { writeFile, readFile, rm } = vi.hoisted(() => ({
 	writeFile: vi.fn(),
+	readFile: vi.fn(),
 	rm: vi.fn(),
 }));
 
 vi.mock("node:fs/promises", () => ({
 	default: {
 		writeFile,
+		readFile,
 		rm,
 	},
 }));
@@ -21,6 +23,7 @@ vi.mock("electron", () => ({
 
 vi.mock("../../ipcCore/utils", () => ({
 	getTelemetryPathForVideo: vi.fn(() => "/tmp/recording.cursor.json"),
+	parseJsonWithByteOrderMark: (text: string) => JSON.parse(text),
 	getScreen: vi.fn(() => ({
 		getCursorScreenPoint: () => ({ x: 0, y: 0 }),
 		getPrimaryDisplay: () => ({ scaleFactor: 1 }),
@@ -30,6 +33,7 @@ vi.mock("../../ipcCore/utils", () => ({
 }));
 
 import { cursorCaptureSession } from "./captureSession";
+import { recordActivityLine } from "./interaction";
 import {
 	getActiveKeystrokes,
 	recordKeystroke,
@@ -37,10 +41,13 @@ import {
 	stopKeystrokeCapture,
 } from "./keystrokes";
 import {
+	loadCursorTelemetry,
 	normalizeCursorTelemetrySamples,
 	pauseCursorCaptureAtBoundary,
 	persistPendingCursorTelemetry,
 	pushCursorSample,
+	replaceCursorTelemetrySamples,
+	sampleCursorPoint,
 	snapshotCursorTelemetryForPersistence,
 	writeCursorTelemetry,
 } from "./telemetry";
@@ -113,6 +120,109 @@ describe("cursor telemetry pause clock", () => {
 			"utf-8",
 		);
 		expect(rm).not.toHaveBeenCalled();
+	});
+
+	it("preserves validated semantic data and only explicit boolean inBounds values", () => {
+		sampleCursorPoint();
+		expect(cursorCaptureSession.samples[0].inBounds).toBe(true);
+		const [point, legacy] = normalizeCursorTelemetrySamples([
+			{
+				timeMs: 0,
+				inBounds: false,
+				semanticTarget: { role: "AXButton", bounds: { x: -1, y: 0, width: 2, height: 1 } },
+			},
+			{ timeMs: 1, inBounds: 1, semanticTarget: {} },
+		]);
+		expect(point).toMatchObject({
+			inBounds: false,
+			semanticTarget: { role: "AXButton", bounds: { x: 0, y: 0, width: 1, height: 1 } },
+		});
+		expect(legacy).not.toHaveProperty("inBounds");
+		expect(legacy).not.toHaveProperty("semanticTarget");
+	});
+
+	it("persists event-only snapshots once, trims boundaries and rejects delayed paused events", async () => {
+		const add = (time: number) => {
+			recordActivityLine("SCROLL:-5:3:10:" + time, Number);
+			recordActivityLine(
+				"APP_SWITCH:" + JSON.stringify({ appName: "Docs", monotonicMs: time }),
+				Number,
+			);
+		};
+		add(1100);
+		add(1300);
+		pauseCursorCaptureAtBoundary(1200);
+		add(1400);
+		cursorCaptureSession.resume(1500);
+		add(1450);
+		add(1600);
+		snapshotCursorTelemetryForPersistence();
+		snapshotCursorTelemetryForPersistence();
+		cursorCaptureSession.clearSamples();
+		await persistPendingCursorTelemetry("/tmp/recording.mp4");
+		const result = JSON.parse(writeFile.mock.calls[0][1]);
+		expect(result).toEqual({
+			version: CURSOR_TELEMETRY_VERSION,
+			samples: [],
+			scrollEvents: [100, 300].map((timeMs) => ({
+				timeMs,
+				deltaX: -5,
+				deltaY: 3,
+				velocity: 10,
+			})),
+			appSwitches: [100, 300].map((timeMs) => ({ timeMs, appName: "Docs" })),
+		});
+		snapshotCursorTelemetryForPersistence();
+		await persistPendingCursorTelemetry("/tmp/recording.mp4");
+		expect(writeFile).toHaveBeenCalledTimes(1);
+	});
+
+	it("keeps a second recording's samples when a previous write finishes late", async () => {
+		pushCursorSample(0.1, 0.1, 10, "click");
+		snapshotCursorTelemetryForPersistence();
+		const saving = persistPendingCursorTelemetry("/tmp/first.mp4");
+		cursorCaptureSession.begin(3000);
+		pushCursorSample(0.2, 0.2, 20, "click");
+		snapshotCursorTelemetryForPersistence();
+		await saving;
+		expect(JSON.parse(writeFile.mock.calls[0][1]).samples[0].timeMs).toBe(10);
+		expect(cursorCaptureSession.pendingSamples[0].timeMs).toBe(20);
+	});
+
+	it("loads activity even when the video has no cursor sidecar", async () => {
+		const dirtyRects = [
+			{ timeMs: 120, totalCoverage: 1, rects: [], isFullScreenTransition: true },
+		];
+		readFile.mockRejectedValueOnce(Object.assign(new Error("absent"), { code: "ENOENT" }));
+		readFile.mockResolvedValueOnce(JSON.stringify({ version: 1, dirtyRects }));
+		expect(await loadCursorTelemetry("/tmp/recording.mp4")).toEqual({
+			success: true,
+			samples: [],
+			dirtyRects,
+		});
+	});
+
+	it("prefers inline damage and keeps all event channels when replacing samples", async () => {
+		const channels = {
+			scrollEvents: [{ timeMs: 12, deltaX: -1, deltaY: 3 }],
+			appSwitches: [{ timeMs: 20, appName: "Xcode", windowTitle: "Editor" }],
+			dirtyRects: [
+				{ timeMs: 0, totalCoverage: 0.9, rects: [], isFullScreenTransition: true },
+			],
+		};
+		readFile.mockReset().mockResolvedValue(JSON.stringify({ samples: [], ...channels }));
+		expect(await loadCursorTelemetry("/tmp/recording.mp4")).toEqual({
+			success: true,
+			samples: [],
+			...channels,
+		});
+		expect(readFile).toHaveBeenCalledTimes(1);
+		await replaceCursorTelemetrySamples("/tmp/recording.mp4", [{ cx: 0.5, cy: 0, timeMs: 11 }]);
+		expect(JSON.parse(writeFile.mock.calls[0][1])).toEqual({
+			version: CURSOR_TELEMETRY_VERSION,
+			samples: [{ cx: 0.5, cy: 0, timeMs: 11 }],
+			...channels,
+		});
 	});
 
 	it("removes the sidecar when saving an empty cursor telemetry payload", async () => {

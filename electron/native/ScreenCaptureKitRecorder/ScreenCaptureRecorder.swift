@@ -52,6 +52,7 @@ final class ScreenCaptureRecorder: NSObject, SCStreamOutput, SCStreamDelegate {
 	var isRecording = false
 	var webcamRecorder: WebcamRecorder?
 	var sessionStarted = false
+	var dirtyRectTracker = DirtyRectTracker()
 	var frameCount = 0
 	var outputURL: URL?
 	var microphoneOutputURL: URL?
@@ -124,6 +125,7 @@ final class ScreenCaptureRecorder: NSObject, SCStreamOutput, SCStreamDelegate {
 		sessionStarted = true
 		isRecording = true
 		timeline = RecordingTimeline()
+		dirtyRectTracker = DirtyRectTracker()
 		frameCount = 0
 		lastVideoPresentationTime = .zero
 		lastVideoDuration = .zero

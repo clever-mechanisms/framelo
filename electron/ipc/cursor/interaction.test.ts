@@ -27,7 +27,12 @@ vi.mock("../../ipcCore/utils", async (importOriginal) => ({
 import { setSelectedSource } from "../../ipcCore/state";
 import type { SelectedSource } from "../../ipcCore/types";
 import { cursorCaptureSession } from "./captureSession";
-import { recordCursorMouseDown, recordKeyboardTransition } from "./interaction";
+import {
+	recordActivityLine,
+	recordCursorMouseDown,
+	recordCursorMouseUp,
+	recordKeyboardTransition,
+} from "./interaction";
 import { getActiveKeystrokes, startKeystrokeCapture, stopKeystrokeCapture } from "./keystrokes";
 
 describe("recordKeyboardTransition", () => {
@@ -140,6 +145,72 @@ describe("recordCursorMouseDown", () => {
 			[0, "click", 0.5, 1],
 			[1000, "click", 0, 1],
 		]);
+	});
+
+	it("records stamped coordinates and time, including releases outside the capture", () => {
+		recordCursorMouseDown(2, { screenPoint: { x: 1500, y: 200 }, timestampMs: 10_010 });
+		recordCursorMouseUp({ screenPoint: { x: 999, y: 1001 }, timestampMs: 10_025 });
+		expect(recordedClicks()).toEqual([
+			[10, "right-click", 0.25, 0.2],
+			[25, "mouseup", 0, 1],
+		]);
+		expect(cursorCaptureSession.samples.map((sample) => sample.inBounds)).toEqual([
+			true,
+			false,
+		]);
+	});
+
+	it("matches asynchronous AX against the closest click and its original window frame", () => {
+		setSelectedSource({ id: "window:7:0", name: "Docs" } as SelectedSource);
+		cursorCaptureSession.setWindowBounds({ x: 1500, y: 0, width: 1000, height: 500 });
+		clickAt(20);
+		clickAt(100);
+		cursorCaptureSession.setWindowBounds({ x: 100, y: 100, width: 500, height: 500 });
+		const raw = {
+			trigger: "mousedown",
+			role: "AXButton",
+			monotonicMs: 22,
+			bounds: { x: 1500, y: 0, width: 100, height: 50 },
+		};
+		recordActivityLine("SEMANTIC:" + JSON.stringify(raw), (t) => 10_000 + t);
+		expect(cursorCaptureSession.samples[0].semanticTarget?.bounds).toEqual({
+			x: 0,
+			y: 0,
+			width: 0.1,
+			height: 0.1,
+		});
+		recordActivityLine(
+			"SEMANTIC:" + JSON.stringify({ ...raw, monotonicMs: 251 }),
+			(t) => 10_000 + t,
+		);
+		expect(cursorCaptureSession.samples[1]).not.toHaveProperty("semanticTarget");
+	});
+
+	it("attaches typing to the latest nearby sample or inserts a timestamped caret sample", () => {
+		clickAt(20);
+		clickAt(100);
+		const typing = (time: number) =>
+			recordActivityLine(
+				"SEMANTIC:" +
+					JSON.stringify({
+						trigger: "typing",
+						monotonicMs: time,
+						role: "AXTextField",
+						caretBounds: { x: 1500, y: 100, width: 0, height: 20 },
+					}),
+				(t) => 10_000 + t,
+			);
+		typing(30);
+		typing(305);
+		expect(cursorCaptureSession.samples[0].semanticTarget).toBeUndefined();
+		expect(cursorCaptureSession.samples[1].semanticTarget?.role).toBe("AXTextField");
+		expect(cursorCaptureSession.samples[2]).toMatchObject({
+			timeMs: 305,
+			interactionType: "move",
+			cx: 0.25,
+			cy: 0.1,
+			semanticTarget: { caretBounds: { x: 0.25, width: 0, height: expect.closeTo(0.02) } },
+		});
 	});
 
 	it("skips clicks while capture is paused or inactive", () => {

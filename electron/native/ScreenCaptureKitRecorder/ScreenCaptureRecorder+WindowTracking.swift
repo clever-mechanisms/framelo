@@ -2,6 +2,15 @@ import CoreGraphics
 import Foundation
 import ScreenCaptureKit
 
+func formatWindowBoundsLine(_ rect: CGRect) -> String {
+	String(format: "WINDOW_BOUNDS:%.2f:%.2f:%.2f:%.2f", rect.minX, rect.minY, rect.width, rect.height)
+}
+
+private func emitWindowBounds(_ rect: CGRect) {
+	print(formatWindowBoundsLine(rect))
+	fflush(stdout)
+}
+
 extension ScreenCaptureRecorder {
 	/// Follows the recorded window as it moves, resizes or changes display. The crop
 	/// keeps the accessibility inset measured at start by moving with the window frame.
@@ -20,11 +29,15 @@ extension ScreenCaptureRecorder {
 		}
 
 		windowValidationTask?.cancel()
+		let visibleFrame = initialCaptureFrame.intersection(CGDisplayBounds(initialDisplayId))
+		let initialBounds = visibleFrame.isEmpty ? initialCaptureFrame : visibleFrame
+		emitWindowBounds(initialBounds)
 		windowValidationTask = Task.detached(priority: .userInitiated) { [weak self] in
 			var currentDisplayId = initialDisplayId
 			var currentSourceRect = streamConfiguration.sourceRect
 			var displays: [SCDisplay] = []
 			var lastWindowFrame: CGRect? = initialWindowFrame
+			var lastCaptureRect = initialBounds
 			var stillPolls = 0
 			while !Task.isCancelled {
 				try? await Task.sleep(nanoseconds: stillPolls < 15 ? 33_000_000 : 250_000_000)
@@ -57,6 +70,9 @@ extension ScreenCaptureRecorder {
 
 				if windowFrame == lastWindowFrame {
 					stillPolls += 1
+					if stillPolls > 15 && stillPolls.isMultiple(of: 4) {
+						emitWindowBounds(lastCaptureRect)
+					}
 					continue
 				}
 				stillPolls = 0
@@ -112,6 +128,8 @@ extension ScreenCaptureRecorder {
 						continue
 					}
 				}
+				lastCaptureRect = captureRect
+				emitWindowBounds(captureRect)
 				lastWindowFrame = windowFrame
 			}
 		}

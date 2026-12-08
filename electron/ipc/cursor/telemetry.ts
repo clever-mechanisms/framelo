@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { clamp } from "../../../src/lib/valueNormalization";
+import { clamp, isFiniteNumber } from "../../../src/lib/valueNormalization";
 import {
 	CURSOR_SAMPLE_INTERVAL_MS,
 	CURSOR_TELEMETRY_VERSION,
@@ -12,14 +12,31 @@ import type {
 	CursorVisualType,
 	SelectedSource,
 } from "../../ipcCore/types";
-import { getScreen, getTelemetryPathForVideo } from "../../ipcCore/utils";
+import {
+	getScreen,
+	getTelemetryPathForVideo,
+	parseJsonWithByteOrderMark,
+} from "../../ipcCore/utils";
 import { getSourceArea } from "../sourceArea";
 import { cursorCaptureSession } from "./captureSession";
+import {
+	type DirtyRectEnvelope,
+	normalizeDirtyRectEnvelopes,
+	readActivityDirtyRects,
+} from "./dirtyRects";
 import {
 	persistPendingKeystrokes,
 	snapshotKeystrokesForPersistence,
 	trimKeystrokesAfter,
 } from "./keystrokes";
+import {
+	type CaptureEvents,
+	type CapturePoint,
+	fields,
+	isCursorVisualType,
+	normalizeSemanticTarget,
+	optionalCaptureEvents,
+} from "./semanticTelemetry";
 
 /** The sample list: either the value itself or its `samples` field. */
 function readRawCursorSamples(rawSamples: unknown): unknown[] {
@@ -28,15 +45,13 @@ function readRawCursorSamples(rawSamples: unknown): unknown[] {
 	return Array.isArray(nested) ? nested : [];
 }
 
-export function normalizeCursorTelemetrySamples(rawSamples: unknown): CursorTelemetryPoint[] {
+export function normalizeCursorTelemetrySamples(rawSamples: unknown): CapturePoint[] {
 	const samples = readRawCursorSamples(rawSamples);
 	const boundedSamples = samples.slice(0, MAX_CURSOR_SAMPLES);
 
 	return boundedSamples
 		.filter((sample: unknown) => Boolean(sample && typeof sample === "object"))
-		.map((sample: unknown) =>
-			normalizeCursorTelemetryPoint(sample as Partial<CursorTelemetryPoint>),
-		)
+		.map((sample: unknown) => normalizeCursorTelemetryPoint(sample as Partial<CapturePoint>))
 		.sort((a, b) => a.timeMs - b.timeMs);
 }
 
@@ -49,45 +64,77 @@ const CURSOR_INTERACTION_TYPES: ReadonlySet<unknown> = new Set<CursorInteraction
 	"mouseup",
 ]);
 
-const CURSOR_VISUAL_TYPES: ReadonlySet<unknown> = new Set<CursorVisualType>([
-	"arrow",
-	"text",
-	"pointer",
-	"crosshair",
-	"open-hand",
-	"closed-hand",
-	"resize-ew",
-	"resize-ns",
-	"not-allowed",
-]);
-
-function isFiniteNumber(value: unknown): value is number {
-	return typeof value === "number" && Number.isFinite(value);
-}
-
-function normalizeCursorTelemetryPoint(point: Partial<CursorTelemetryPoint>): CursorTelemetryPoint {
+function normalizeCursorTelemetryPoint(point: Partial<CapturePoint>): CapturePoint {
+	const semanticTarget = normalizeSemanticTarget(point.semanticTarget);
 	return {
+		...(typeof point.inBounds === "boolean" && { inBounds: point.inBounds }),
+		...(semanticTarget && { semanticTarget }),
 		timeMs: isFiniteNumber(point.timeMs) ? Math.max(0, point.timeMs) : 0,
 		cx: isFiniteNumber(point.cx) ? clamp(point.cx, 0, 1) : 0.5,
 		cy: isFiniteNumber(point.cy) ? clamp(point.cy, 0, 1) : 0.5,
 		interactionType: CURSOR_INTERACTION_TYPES.has(point.interactionType)
 			? point.interactionType
 			: undefined,
-		cursorType: CURSOR_VISUAL_TYPES.has(point.cursorType) ? point.cursorType : undefined,
+		cursorType: isCursorVisualType(point.cursorType) ? point.cursorType : undefined,
 	};
+}
+
+type TelemetryResponse = {
+	success: true;
+	samples: CursorTelemetryPoint[];
+} & Partial<CaptureEvents> & {
+		dirtyRects?: DirtyRectEnvelope[];
+	};
+
+async function readCursorSidecar(videoPath: string): Promise<unknown> {
+	try {
+		const content = await fs.readFile(getTelemetryPathForVideo(videoPath), "utf-8");
+		return parseJsonWithByteOrderMark<unknown>(content);
+	} catch (error) {
+		if ((error as NodeJS.ErrnoException).code === "ENOENT") return {};
+		throw error;
+	}
+}
+
+export async function loadCursorTelemetry(videoPath: string): Promise<TelemetryResponse> {
+	const parsed = await readCursorSidecar(videoPath);
+	const inline = normalizeDirtyRectEnvelopes(fields(parsed).dirtyRects);
+	const dirtyRects = inline.length ? inline : await readActivityDirtyRects(videoPath);
+	return {
+		success: true,
+		samples: normalizeCursorTelemetrySamples(parsed),
+		...optionalCaptureEvents(parsed),
+		...(dirtyRects.length > 0 && { dirtyRects }),
+	};
+}
+
+export async function replaceCursorTelemetrySamples(videoPath: string, samples: unknown) {
+	let previous: unknown;
+	try {
+		previous = await readCursorSidecar(videoPath);
+	} catch (error) {
+		// A replacement can also repair an unreadable JSON payload.
+		if (!(error instanceof SyntaxError)) throw error;
+	}
+	return writeCursorTelemetry(videoPath, { ...fields(previous), samples });
 }
 
 export async function writeCursorTelemetry(videoPath: string, samples: unknown) {
 	const telemetryPath = getTelemetryPathForVideo(videoPath);
 	const normalizedSamples = normalizeCursorTelemetrySamples(samples);
 
-	if (normalizedSamples.length === 0) {
+	const dirtyRects = normalizeDirtyRectEnvelopes(fields(samples).dirtyRects);
+	const events = {
+		...optionalCaptureEvents(samples),
+		...(dirtyRects.length > 0 && { dirtyRects }),
+	};
+	if (normalizedSamples.length === 0 && Object.keys(events).length === 0) {
 		await fs.rm(telemetryPath, { force: true });
 	} else {
 		await fs.writeFile(
 			telemetryPath,
 			JSON.stringify(
-				{ version: CURSOR_TELEMETRY_VERSION, samples: normalizedSamples },
+				{ version: CURSOR_TELEMETRY_VERSION, samples: normalizedSamples, ...events },
 				null,
 				2,
 			),
@@ -109,12 +156,13 @@ export function pauseCursorCaptureAtBoundary(pausedAtMs: number) {
 	cursorCaptureSession.pause(pausedAtMs);
 }
 
-type Rect = { x: number; y: number; width: number; height: number };
-
-function normalizeToBounds(point: Electron.Point, bounds: Rect) {
+function normalizeToBounds(point: Electron.Point, bounds: Electron.Rectangle) {
+	const rawX = (point.x - bounds.x) / Math.max(1, bounds.width);
+	const rawY = (point.y - bounds.y) / Math.max(1, bounds.height);
 	return {
-		cx: clamp((point.x - bounds.x) / Math.max(1, bounds.width), 0, 1),
-		cy: clamp((point.y - bounds.y) / Math.max(1, bounds.height), 0, 1),
+		cx: clamp(rawX, 0, 1),
+		cy: clamp(rawY, 0, 1),
+		inBounds: rawX >= 0 && rawX <= 1 && rawY >= 0 && rawY <= 1,
 	};
 }
 
@@ -126,11 +174,14 @@ function getSourceDisplay(source: SelectedSource | null, cursor: Electron.Point)
 				.getAllDisplays()
 				.find((candidate) => candidate.id === displayId)
 		: undefined;
-	return display ?? getScreen().getDisplayNearestPoint(cursor);
+	return (
+		display ??
+		getScreen().getDisplayNearestPoint({ x: Math.round(cursor.x), y: Math.round(cursor.y) })
+	);
 }
 
 /** The rectangle cursor positions are normalized to: the recorded window or area, else display. */
-function getCursorReferenceBounds(cursor: Electron.Point): Rect {
+export function getCaptureReferenceBounds(cursor: Electron.Point): Electron.Rectangle {
 	const source = ipcState.selectedSource;
 	// Areas are fixed rectangles, so they normalize like a window that never moves.
 	const fixedBounds = source?.id?.startsWith("window:")
@@ -139,9 +190,16 @@ function getCursorReferenceBounds(cursor: Electron.Point): Rect {
 	return fixedBounds ?? getSourceDisplay(source, cursor).bounds;
 }
 
+export function normalizeScreenPointToCaptureBounds(
+	point: Electron.Point,
+	bounds = getCaptureReferenceBounds(point),
+) {
+	return normalizeToBounds(point, bounds);
+}
+
 export function getNormalizedCursorPoint() {
 	const cursor = getScreen().getCursorScreenPoint();
-	return normalizeToBounds(cursor, getCursorReferenceBounds(cursor));
+	return normalizeScreenPointToCaptureBounds(cursor);
 }
 
 export function pushCursorSample(
@@ -150,22 +208,35 @@ export function pushCursorSample(
 	timeMs: number,
 	interactionType: CursorInteractionType = "move",
 	cursorType?: CursorVisualType,
+	inBounds?: boolean,
 ) {
-	cursorCaptureSession.push({
+	const sample: CapturePoint = {
 		timeMs: Math.max(0, timeMs),
 		cx,
 		cy,
 		interactionType,
 		cursorType: cursorType ?? ipcState.currentCursorVisualType,
-	} as CursorTelemetryPoint);
+		...(inBounds !== undefined && { inBounds }),
+	};
+	cursorCaptureSession.push(sample);
+	return sample;
 }
 
 export function sampleCursorPoint() {
 	const point = getNormalizedCursorPoint();
-	pushCursorSample(point.cx, point.cy, cursorCaptureSession.elapsedMs(), "move");
+	pushCursorSample(
+		point.cx,
+		point.cy,
+		cursorCaptureSession.elapsedMs(),
+		"move",
+		undefined,
+		point.inBounds,
+	);
 }
 
 export async function persistPendingCursorTelemetry(videoPath: string) {
+	const samples = cursorCaptureSession.pendingSamples;
+	const { scrollEvents, appSwitches } = cursorCaptureSession.pendingEvents;
 	// Keystrokes (opt-in) are saved next to the cursor telemetry; their failure must not block it.
 	try {
 		await persistPendingKeystrokes(videoPath);
@@ -173,19 +244,11 @@ export async function persistPendingCursorTelemetry(videoPath: string) {
 		console.warn("[CursorTelemetry] Failed to persist keystrokes:", error);
 	}
 
-	const telemetryPath = getTelemetryPathForVideo(videoPath);
-	if (cursorCaptureSession.pendingSamples.length > 0) {
-		await fs.writeFile(
-			telemetryPath,
-			JSON.stringify(
-				{ version: CURSOR_TELEMETRY_VERSION, samples: cursorCaptureSession.pendingSamples },
-				null,
-				2,
-			),
-			"utf-8",
-		);
+	if (samples.length || scrollEvents.length || appSwitches.length) {
+		await writeCursorTelemetry(videoPath, { samples, scrollEvents, appSwitches });
 	}
-	cursorCaptureSession.clearPendingSamples();
+	// A later snapshot may already belong to the next video.
+	if (samples === cursorCaptureSession.pendingSamples) cursorCaptureSession.clearPendingSamples();
 }
 
 export function snapshotCursorTelemetryForPersistence() {
