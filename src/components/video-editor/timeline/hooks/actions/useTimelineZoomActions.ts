@@ -1,12 +1,50 @@
 import type { Span } from "dnd-timeline";
-import { useCallback, useEffect, useMemo } from "react";
+import {
+	createContext,
+	useCallback,
+	useContext,
+	useEffect,
+	useLayoutEffect,
+	useMemo,
+	useRef,
+} from "react";
 import { useScopedT } from "@/contexts/I18nContext";
+import type { KeystrokeEvent } from "@/lib/keystrokes";
+import {
+	isAutoZoomRegion,
+	type SmartAutoZoomPreset,
+	type SmartZoomRegionMetadata,
+	type SmartZoomTelemetryExtras,
+	type VideoFrameSampler,
+} from "@/lib/scene/camera/smartZoomTypes";
 import type { CursorTelemetryPoint } from "@/lib/scene/model/cursor";
 import type { ZoomFocus, ZoomRegion } from "@/lib/scene/model/zoom";
-import { buildInteractionZoomSuggestions } from "../../zoomSuggestionUtils";
+import { findClipBoundsForTime, type ZoomClip } from "../../../autoZoom/clipTelemetryMapping";
+import {
+	buildInteractionZoomSuggestions,
+	buildSmartAutoZoomSuggestions,
+	type InteractionZoomSuggestionResult,
+	type SuggestedZoomRegion,
+} from "../../zoomSuggestionUtils";
 import { timelineNotifications } from "../utils/timelineNotifications";
 
-interface UseTimelineZoomActionsParams {
+interface SmartZoomInputs {
+	keystrokeEvents?: KeystrokeEvent[];
+	telemetryExtras?: SmartZoomTelemetryExtras;
+	autoZoomPreset?: SmartAutoZoomPreset;
+	frameSampler?: VideoFrameSampler | (() => VideoFrameSampler | null);
+	onReplaceAutoZooms?: (suggestions: SuggestedZoomRegion[]) => void;
+}
+type NativeExtrasReader = () => Promise<SmartZoomTelemetryExtras | undefined>;
+export const TimelineSmartZoomContext = createContext<
+	SmartZoomInputs & { loadTelemetryExtras?: NativeExtrasReader }
+>({});
+export interface SuggestZoomsOptions {
+	quiet?: boolean;
+	replaceAuto?: boolean;
+	preset?: SmartAutoZoomPreset;
+}
+interface UseTimelineZoomActionsParams extends SmartZoomInputs {
 	timeline: {
 		videoDuration: number;
 		totalMs: number;
@@ -15,7 +53,7 @@ interface UseTimelineZoomActionsParams {
 	};
 	regions: {
 		zoom: ZoomRegion[];
-		clip: { startMs: number; endMs: number }[];
+		clip: ZoomClip[];
 	};
 	cursorTelemetry: CursorTelemetryPoint[];
 	options: {
@@ -24,9 +62,24 @@ interface UseTimelineZoomActionsParams {
 	autoSuggestZoomsTrigger: number;
 	onAutoSuggestZoomsConsumed?: () => void;
 	onZoomAdded: (span: Span) => void;
-	onZoomSuggested?: (span: Span, focus: ZoomFocus) => void;
+	onZoomSuggested?: (span: Span, focus: ZoomFocus, metadata?: SmartZoomRegionMetadata) => void;
 }
 
+const emptyMessage = {
+	"no-telemetry": ["zoom.noUsableTelemetry", "zoom.notEnoughMovement"],
+	"no-interactions": ["zoom.noInteractionMoments", "zoom.tryRecording"],
+	"no-slots": ["zoom.noAutoZoomSlots", "zoom.dwellPointsOverlap"],
+} as const;
+function generateSuggestions(
+	params: Parameters<typeof buildInteractionZoomSuggestions>[0],
+	frames: SmartZoomInputs["frameSampler"],
+) {
+	if (frames && !params.telemetryExtras?.dirtyRects?.length) {
+		const sampler = typeof frames === "function" ? frames() : frames;
+		if (sampler) return buildSmartAutoZoomSuggestions({ ...params, frameSampler: sampler });
+	}
+	return buildInteractionZoomSuggestions(params);
+}
 export function useTimelineZoomActions({
 	timeline,
 	regions,
@@ -36,6 +89,7 @@ export function useTimelineZoomActions({
 	onAutoSuggestZoomsConsumed,
 	onZoomAdded,
 	onZoomSuggested,
+	...inputs
 }: UseTimelineZoomActionsParams) {
 	const { videoDuration, totalMs, getCurrentTimeMs } = timeline;
 	const { zoom: zoomRegions, clip: clipRegions } = regions;
@@ -58,7 +112,7 @@ export function useTimelineZoomActions({
 			const activeClip =
 				clipRegions.length === 0
 					? { startMs: 0, endMs: totalMs }
-					: clipRegions.find((clip) => startPos >= clip.startMs && startPos < clip.endMs);
+					: findClipBoundsForTime(startPos, clipRegions);
 			if (!activeClip) {
 				return false;
 			}
@@ -108,83 +162,119 @@ export function useTimelineZoomActions({
 		addZoomAtMs(getCurrentTimeMs());
 	}, [videoDuration, totalMs, getCurrentTimeMs, addZoomAtMs]);
 
-	// `quiet` is used for the automatic run after a fresh recording: "nothing found"
-	// there is not something the user asked for, so skip those info toasts.
+	const context = useContext(TimelineSmartZoomContext);
+	const { keystrokeEvents, telemetryExtras, autoZoomPreset, frameSampler, onReplaceAutoZooms } = {
+		...context,
+		...inputs,
+	};
+	const { loadTelemetryExtras } = context;
+	const runId = useRef(0);
+	const committedHandler = useRef<((opts?: boolean | SuggestZoomsOptions) => void) | null>(null);
+	const finish = useCallback(
+		(result: InteractionZoomSuggestionResult, opts: SuggestZoomsOptions) => {
+			const { suggestions, status } = result;
+			if (
+				status !== "ok" &&
+				!(opts.replaceAuto && onReplaceAutoZooms && status !== "no-telemetry")
+			) {
+				const [title, detail] = emptyMessage[status];
+				if (!opts.quiet) timelineNotifications.info(t(title), t(detail));
+				return;
+			}
+			if (opts.replaceAuto && onReplaceAutoZooms) onReplaceAutoZooms(suggestions);
+			else
+				for (const s of suggestions)
+					onZoomSuggested?.({ start: s.start, end: s.end }, s.focus, s);
+			const count = suggestions.length;
+			const key =
+				opts.replaceAuto && onReplaceAutoZooms
+					? "zoom.regenerated"
+					: count === 1
+						? "zoom.addedSuggestionsOne"
+						: "zoom.addedSuggestionsMany";
+			timelineNotifications.success(t(key, undefined, { count }));
+		},
+		[onZoomSuggested, onReplaceAutoZooms, t],
+	);
 	const handleSuggestZooms = useCallback(
-		(quiet?: unknown) => {
-			const notifyInfo: typeof timelineNotifications.info = (...args) => {
-				if (quiet !== true) timelineNotifications.info(...args);
-			};
-			if (!videoDuration || videoDuration === 0 || totalMs === 0) {
+		(quietOrOptions?: boolean | SuggestZoomsOptions): void | Promise<void> => {
+			const opts =
+				typeof quietOrOptions === "boolean"
+					? { quiet: quietOrOptions }
+					: (quietOrOptions ?? {});
+			if (
+				!videoDuration ||
+				totalMs <= 0 ||
+				(quietOrOptions === true && disableAutoSuggestedZooms)
+			)
 				return;
-			}
-
-			// Turning off automatic zooms only stops the run after a fresh recording;
-			// the "Suggest zooms from cursor" button always works.
-			if (quiet === true && disableAutoSuggestedZooms) {
-				return;
-			}
-
-			if (!onZoomSuggested) {
+			if (!onZoomSuggested && !(opts.replaceAuto && onReplaceAutoZooms)) {
 				timelineNotifications.error(t("zoom.suggestHandlerUnavailable"));
 				return;
 			}
-
-			if (cursorTelemetry.length < 2) {
-				notifyInfo(t("zoom.noTelemetry"), t("zoom.recordFirst"));
-				return;
-			}
-
-			const defaultDuration = Math.min(defaultRegionDurationMs, totalMs);
-			if (defaultDuration <= 0) {
-				return;
-			}
-
-			const result = buildInteractionZoomSuggestions({
+			const run = ++runId.current;
+			const params = {
 				cursorTelemetry,
 				totalMs,
-				defaultDurationMs: defaultDuration,
+				defaultDurationMs: defaultRegionDurationMs,
+				clipRegions,
+				keystrokeEvents,
+				telemetryExtras,
+				preset: opts.preset ?? autoZoomPreset,
 				reservedSpans: zoomRegions
-					.map((region) => ({ start: region.startMs, end: region.endMs }))
-					.sort((a, b) => a.start - b.start),
-			});
-
-			if (result.status === "no-telemetry") {
-				notifyInfo(t("zoom.noUsableTelemetry"), t("zoom.notEnoughMovement"));
-				return;
+					.filter((r) => !opts.replaceAuto || !isAutoZoomRegion(r))
+					.map((r) => ({ start: r.startMs, end: r.endMs })),
+			};
+			const current = () =>
+				run === runId.current && committedHandler.current === handleSuggestZooms;
+			const apply = (result: InteractionZoomSuggestionResult) => {
+				if (current()) finish(result, opts);
+			};
+			if (!telemetryExtras && loadTelemetryExtras) {
+				return loadTelemetryExtras().then(async (extras) => {
+					if (current())
+						apply(
+							await generateSuggestions(
+								{ ...params, telemetryExtras: extras },
+								frameSampler,
+							),
+						);
+				});
 			}
-
-			if (result.status === "no-interactions") {
-				notifyInfo(t("zoom.noInteractionMoments"), t("zoom.tryRecording"));
-				return;
-			}
-
-			if (result.status === "no-slots" || result.suggestions.length === 0) {
-				notifyInfo(t("zoom.noAutoZoomSlots"), t("zoom.dwellPointsOverlap"));
-				return;
-			}
-
-			for (const region of result.suggestions) {
-				onZoomSuggested({ start: region.start, end: region.end }, region.focus);
-			}
-
-			const count = result.suggestions.length;
-			timelineNotifications.success(
-				count === 1
-					? t("zoom.addedSuggestionsOne")
-					: t("zoom.addedSuggestionsMany", undefined, { count }),
-			);
+			const result = generateSuggestions(params, frameSampler);
+			if (result instanceof Promise) return result.then(apply);
+			finish(result, opts);
 		},
 		[
 			videoDuration,
 			totalMs,
 			disableAutoSuggestedZooms,
 			onZoomSuggested,
+			onReplaceAutoZooms,
+			t,
 			cursorTelemetry,
 			defaultRegionDurationMs,
+			clipRegions,
+			keystrokeEvents,
+			telemetryExtras,
+			autoZoomPreset,
 			zoomRegions,
-			t,
+			frameSampler,
+			loadTelemetryExtras,
+			finish,
 		],
+	);
+	// Discard an in-flight decode when its source, edit, or destination changes.
+	useLayoutEffect(() => {
+		committedHandler.current = handleSuggestZooms;
+		return () => {
+			committedHandler.current = null;
+		};
+	}, [handleSuggestZooms]);
+	const handleRegenerateAutoZooms = useCallback(
+		(opts?: Pick<SuggestZoomsOptions, "preset" | "quiet">) =>
+			handleSuggestZooms({ ...opts, replaceAuto: true }),
+		[handleSuggestZooms],
 	);
 
 	useEffect(() => {
@@ -200,6 +290,7 @@ export function useTimelineZoomActions({
 		defaultRegionDurationMs,
 		canPlaceZoomAtMs,
 		addZoomAtMs,
+		handleRegenerateAutoZooms,
 		handleAddZoom,
 		handleSuggestZooms,
 	};

@@ -15,6 +15,7 @@
 		"dwellPointsOverlap": "Every moment found already has a zoom.",
 		"addedSuggestionsOne": "Added 1 suggested zoom",
 		"addedSuggestionsMany": "Added {{count}} suggested zooms",
+		"regenerated": "Regenerated automatic zooms ({{count}})",
 		"label": "Zoom {{index}}",
 		"modeShort": {
 			"auto": "Cursor",

@@ -1,5 +1,8 @@
 import type { Span } from "dnd-timeline";
-import { memo, type RefObject, useCallback, useMemo } from "react";
+import { memo, type RefObject, useCallback, useLayoutEffect, useMemo } from "react";
+import type { SmartZoomTelemetryExtras } from "@/lib/scene/camera/smartZoomTypes";
+import { createHtmlVideoFrameSampler } from "@/lib/scene/camera/visualOutcomeDiff";
+import { mapCursorTelemetryToTimeline } from "../autoZoom/clipTelemetryMapping";
 import {
 	resolveSelectedCaptionFragmentId,
 	retimeCaptionFragment,
@@ -13,6 +16,7 @@ import {
 	useEditorTimeline,
 } from "../state/editorStore";
 import { selectedIdOf, type TimelineSelection } from "../timeline/core/timelineSelection";
+import { TimelineSmartZoomContext } from "../timeline/hooks/actions/useTimelineZoomActions";
 import TimelineEditor from "../timeline/TimelineEditor";
 import {
 	countTimelineTrackLanes,
@@ -45,15 +49,39 @@ function getTimelinePanelMinHeight(laneCount: number) {
 	return `min(${lanesPx}px, max(${TIMELINE_PANEL_FLOOR_PX}px, calc(100% - ${EDITOR_AREA_MIN_HEIGHT_PX}px)))`;
 }
 
+// The cursor loader stores only samples. Read the other native collections on the first
+// suggestion request for this source and share that read across subsequent generations.
+function nativeExtrasReader(path: string | null) {
+	let cached: Promise<SmartZoomTelemetryExtras | undefined> | undefined;
+	async function read() {
+		if (!path) return;
+		try {
+			const result = await window.electronAPI.getCursorTelemetry(path);
+			if (result.success) {
+				const { dirtyRects, scrollEvents, appSwitches } = result as typeof result &
+					SmartZoomTelemetryExtras;
+				return { dirtyRects, scrollEvents, appSwitches };
+			}
+		} catch {
+			/* Older recordings can still use the frame sampler. */
+		}
+		cached = undefined;
+	}
+	return () => {
+		cached ??= read();
+		return cached;
+	};
+}
 /** The timeline under the preview: every track of the edit, over the editor store. */
 function EditorTimelinePanelView({ panelRef }: { panelRef?: RefObject<HTMLDivElement | null> }) {
 	const timeline = useEditorTimeline();
 	const { videoPath, videoSourcePath } = useEditorProject();
-	const { timelineRef } = useEditorRefs();
+	const { timelineRef, freshZoom, videoPlaybackRef } = useEditorRefs();
 	const { autoSuggestZoomsTrigger } = useEditorSession();
 	const disableAutoSuggestedZooms = !useEditorAppearance().autoApplyFreshRecordingAutoZooms;
 	const {
 		cursor,
+		keystrokes,
 		projection,
 		playback,
 		audio,
@@ -67,6 +95,33 @@ function EditorTimelinePanelView({ panelRef }: { panelRef?: RefObject<HTMLDivEle
 	} = useEditingController();
 	const { cursorTelemetrySourcePath } = timeline;
 	const { normalizedCursorTelemetry } = cursor;
+	const keyCount = keystrokes.length;
+	useLayoutEffect(
+		() => freshZoom.setKeystrokeCount(videoPath, keyCount),
+		[freshZoom, videoPath, keyCount],
+	);
+	const timelineCursorTelemetry = useMemo(
+		() => mapCursorTelemetryToTimeline(normalizedCursorTelemetry, timeline.edit.clipRegions),
+		[normalizedCursorTelemetry, timeline.edit.clipRegions],
+	);
+	const loadTelemetryExtras = useMemo(
+		() => nativeExtrasReader(videoSourcePath),
+		[videoSourcePath],
+	);
+	const smartInputs = useMemo(
+		() => ({
+			keystrokeEvents: keystrokes,
+			loadTelemetryExtras,
+			frameSampler: () => {
+				const video = videoPlaybackRef.current?.video;
+				return video
+					? createHtmlVideoFrameSampler(video, undefined, undefined, { isolated: true })
+					: null;
+			},
+			onReplaceAutoZooms: zoomCommands.handleReplaceAutoZooms,
+		}),
+		[keystrokes, loadTelemetryExtras, videoPlaybackRef, zoomCommands.handleReplaceAutoZooms],
+	);
 	const { effectiveCaptionRegions } = projection;
 	const { handleTimelineSeek } = playback;
 	const { handleCaptionRetime, handleSelectCaption, handleCaptionDelete } = captionCommands;
@@ -130,53 +185,55 @@ function EditorTimelinePanelView({ panelRef }: { panelRef?: RefObject<HTMLDivEle
 				maxHeight: TIMELINE_PANEL_MAX_HEIGHT_PX,
 			}}
 		>
-			<TimelineEditor
-				ref={timelineRef}
-				videoDuration={projection.timelineDuration}
-				onSeek={handleTimelineSeek}
-				videoPath={videoPath}
-				videoSourcePath={videoSourcePath}
-				cursorTelemetrySourcePath={cursorTelemetrySourcePath}
-				cursorTelemetry={normalizedCursorTelemetry}
-				autoSuggestZoomsTrigger={autoSuggestZoomsTrigger}
-				onAutoSuggestZoomsConsumed={handleAutoSuggestZoomsConsumed}
-				disableAutoSuggestedZooms={disableAutoSuggestedZooms}
-				zoomRegions={timeline.edit.zoomRegions}
-				onZoomAdded={zoomCommands.handleZoomAdded}
-				onZoomSuggested={zoomCommands.handleZoomSuggested}
-				onZoomSpanChange={zoomCommands.handleZoomSpanChange}
-				onZoomDelete={zoomCommands.handleZoomDelete}
-				selection={timelineSelection}
-				onClearSelection={timeline.clearSelection}
-				onSelectZoom={zoomCommands.handleSelectZoom}
-				clipRegions={timeline.edit.clipRegions}
-				onClipSplit={clipCommands.handleClipSplit}
-				onClipDelete={clipCommands.handleClipDelete}
-				onClipSpanChange={clipCommands.handleClipSpanChange}
-				onSelectClip={clipCommands.handleSelectClip}
-				audioRegions={timeline.edit.audioRegions}
-				onAudioAdded={audioCommands.handleAudioAdded}
-				onAudioSpanChange={audioCommands.handleAudioSpanChange}
-				onAudioDelete={audioCommands.handleAudioDelete}
-				onSelectAudio={audioCommands.handleSelectAudio}
-				captionRegions={effectiveCaptionRegions}
-				onCaptionSpanChange={handleCaptionSpanChange}
-				onSelectCaption={handleSelectCaptionFragment}
-				onCaptionDelete={handleCaptionFragmentDelete}
-				onCaptionAdded={captionCommands.handleCaptionAdded}
-				captionsEnabled={timeline.edit.autoCaptionSettings.enabled}
-				captionQuickAddEnabled={timeline.edit.autoCaptionSettings.timelineQuickAdd}
-				annotationRegions={timeline.edit.annotationRegions}
-				onAnnotationAdded={annotationCommands.handleAnnotationAdded}
-				onAnnotationSpanChange={annotationCommands.handleAnnotationSpanChange}
-				onAnnotationDelete={annotationCommands.handleAnnotationDelete}
-				onSelectAnnotation={handleSelectAnnotation}
-				showSourceAudioTrack={showSourceAudioTrack}
-				sourceAudioResourceVersion={timeline.sourceAudioFallbackRefreshKey}
-				getSourceAudioTrackSettingsForClip={audio.getSourceAudioTrackSettingsForClip}
-				onSourceAudioAvailabilityChange={timeline.setHasClipSourceAudio}
-				onSourceAudioTracksMetaChange={audio.onSourceAudioTracksMetaChange}
-			/>
+			<TimelineSmartZoomContext.Provider value={smartInputs}>
+				<TimelineEditor
+					ref={timelineRef}
+					videoDuration={projection.timelineDuration}
+					onSeek={handleTimelineSeek}
+					videoPath={videoPath}
+					videoSourcePath={videoSourcePath}
+					cursorTelemetrySourcePath={cursorTelemetrySourcePath}
+					cursorTelemetry={timelineCursorTelemetry}
+					autoSuggestZoomsTrigger={autoSuggestZoomsTrigger}
+					onAutoSuggestZoomsConsumed={handleAutoSuggestZoomsConsumed}
+					disableAutoSuggestedZooms={disableAutoSuggestedZooms}
+					zoomRegions={timeline.edit.zoomRegions}
+					onZoomAdded={zoomCommands.handleZoomAdded}
+					onZoomSuggested={zoomCommands.handleZoomSuggested}
+					onZoomSpanChange={zoomCommands.handleZoomSpanChange}
+					onZoomDelete={zoomCommands.handleZoomDelete}
+					selection={timelineSelection}
+					onClearSelection={timeline.clearSelection}
+					onSelectZoom={zoomCommands.handleSelectZoom}
+					clipRegions={timeline.edit.clipRegions}
+					onClipSplit={clipCommands.handleClipSplit}
+					onClipDelete={clipCommands.handleClipDelete}
+					onClipSpanChange={clipCommands.handleClipSpanChange}
+					onSelectClip={clipCommands.handleSelectClip}
+					audioRegions={timeline.edit.audioRegions}
+					onAudioAdded={audioCommands.handleAudioAdded}
+					onAudioSpanChange={audioCommands.handleAudioSpanChange}
+					onAudioDelete={audioCommands.handleAudioDelete}
+					onSelectAudio={audioCommands.handleSelectAudio}
+					captionRegions={effectiveCaptionRegions}
+					onCaptionSpanChange={handleCaptionSpanChange}
+					onSelectCaption={handleSelectCaptionFragment}
+					onCaptionDelete={handleCaptionFragmentDelete}
+					onCaptionAdded={captionCommands.handleCaptionAdded}
+					captionsEnabled={timeline.edit.autoCaptionSettings.enabled}
+					captionQuickAddEnabled={timeline.edit.autoCaptionSettings.timelineQuickAdd}
+					annotationRegions={timeline.edit.annotationRegions}
+					onAnnotationAdded={annotationCommands.handleAnnotationAdded}
+					onAnnotationSpanChange={annotationCommands.handleAnnotationSpanChange}
+					onAnnotationDelete={annotationCommands.handleAnnotationDelete}
+					onSelectAnnotation={handleSelectAnnotation}
+					showSourceAudioTrack={showSourceAudioTrack}
+					sourceAudioResourceVersion={timeline.sourceAudioFallbackRefreshKey}
+					getSourceAudioTrackSettingsForClip={audio.getSourceAudioTrackSettingsForClip}
+					onSourceAudioAvailabilityChange={timeline.setHasClipSourceAudio}
+					onSourceAudioTracksMetaChange={audio.onSourceAudioTracksMetaChange}
+				/>
+			</TimelineSmartZoomContext.Provider>
 		</div>
 	);
 }

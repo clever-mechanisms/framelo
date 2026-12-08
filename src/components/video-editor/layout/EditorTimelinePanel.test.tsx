@@ -1,4 +1,4 @@
-import { act, createRef } from "react";
+import { act, type ContextType, createRef } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { projectCaptionCues } from "../captions/captionTimeline";
@@ -7,26 +7,30 @@ import {
 	EditorControllersProvider,
 } from "../controllers/editorControllers";
 import { type EditorRefs, EditorStoreValues } from "../state/editorStore";
+import { FreshRecordingAutoZoom } from "../state/freshRecordingAutoZoom";
 import type { AppearanceState } from "../state/useAppearanceState";
 import type { EditorPlayback, EditorPreview, EditorSession } from "../state/useEditorSessionState";
 import type { ProjectState } from "../state/useProjectState";
 import type { TimelineState } from "../state/useTimelineState";
 import { installMinimalDom } from "../testing/minimalDom";
+import { TimelineSmartZoomContext } from "../timeline/hooks/actions/useTimelineZoomActions";
 import type { TimelineEditorProps } from "../timeline/TimelineEditor";
 import { editorPlayheadStore } from "../videoPlayback/playheadStore";
 import { EditorTimelinePanel } from "./EditorTimelinePanel";
 
 const probe = vi.hoisted(() => ({
 	renders: 0,
+	smart: null as ContextType<typeof TimelineSmartZoomContext> | null,
 	props: null as TimelineEditorProps | null,
 }));
 
 // A memoized stand-in for the timeline: it re-renders only when the panel passes it
 // changed props, which is what the real (memoized) TimelineEditor does.
 vi.mock("../timeline/TimelineEditor", async () => {
-	const { memo } = await vi.importActual<typeof import("react")>("react");
+	const { memo, useContext } = await vi.importActual<typeof import("react")>("react");
 	return {
 		default: memo((props: TimelineEditorProps) => {
+			probe.smart = useContext(TimelineSmartZoomContext);
 			probe.renders += 1;
 			probe.props = props;
 			return null;
@@ -47,7 +51,7 @@ const captionFragments = projectCaptionCues(
 );
 
 /** The panel over stand-in store and controller values, with one caption cue selected or none. */
-function renderPanel(selectedCaptionId: string | null) {
+function renderPanel(selectedCaptionId: string | null, videoSourcePath: string | null = null) {
 	const stable = () => undefined;
 	const timeline = {
 		edit: {
@@ -64,13 +68,24 @@ function renderPanel(selectedCaptionId: string | null) {
 		sourceAudioFallbackRefreshKey: 0,
 		setHasClipSourceAudio: stable,
 	} as unknown as TimelineState;
-	const project = { videoPath: null, videoSourcePath: null } as unknown as ProjectState;
+	const project = { videoPath: null, videoSourcePath } as unknown as ProjectState;
 	const appearance = { autoApplyFreshRecordingAutoZooms: true } as unknown as AppearanceState;
 	const session = { autoSuggestZoomsTrigger: 0 } as unknown as EditorSession;
-	const refs = { timelineRef: createRef() } as unknown as EditorRefs;
+	const refs = {
+		timelineRef: createRef(),
+		videoPlaybackRef: createRef(),
+		freshZoom: new FreshRecordingAutoZoom(),
+	} as unknown as EditorRefs;
 	const controllers = {
 		editing: {
-			cursor: { normalizedCursorTelemetry: [] },
+			keystrokes: [],
+			cursor: {
+				normalizedCursorTelemetry: [1500, 4000, 7500].map((timeMs) => ({
+					timeMs,
+					cx: 0.5,
+					cy: 0.6,
+				})),
+			},
 			projection: { timelineDuration: 3, effectiveCaptionRegions: captionFragments },
 			playback: { handleTimelineSeek: stable },
 			audio: {
@@ -145,6 +160,7 @@ describe("EditorTimelinePanel playhead subscription", () => {
 		expect(probe.props).not.toHaveProperty("currentTime");
 		expect(probe.props).not.toHaveProperty("playheadTime");
 		expect(probe.props?.selection).toBeNull();
+		expect(probe.props?.cursorTelemetry.map((p) => p.timeMs)).toEqual([500, 2500]);
 	});
 
 	it("moves the caption highlight with the playhead, re-rendering only when it changes", () => {
@@ -181,4 +197,26 @@ describe("EditorTimelinePanel playhead subscription", () => {
 		expect(probe.props?.onCaptionSpanChange).toBe(before?.onCaptionSpanChange);
 		expect(probe.props?.onCaptionDelete).toBe(before?.onCaptionDelete);
 	});
+});
+
+it("reads native outcome collections on demand and shares the read for a source", async () => {
+	const dirtyRects = [{ timeMs: 1500, rects: [], totalCoverage: 0.6 }];
+	const getCursorTelemetry = vi.fn(async () => ({
+		success: true,
+		samples: [],
+		dirtyRects,
+		appSwitches: [],
+		scrollEvents: [],
+	}));
+	Object.assign(window, { electronAPI: { getCursorTelemetry } });
+	renderPanel(null, "rec.mov");
+	expect(getCursorTelemetry).not.toHaveBeenCalled();
+	const inputs = probe.smart;
+	const values = await Promise.all([
+		inputs?.loadTelemetryExtras?.(),
+		inputs?.loadTelemetryExtras?.(),
+	]);
+	expect(getCursorTelemetry).toHaveBeenCalledExactlyOnceWith("rec.mov");
+	expect(values[0]).toBe(values[1]);
+	expect(values[0]).toEqual({ dirtyRects, appSwitches: [], scrollEvents: [] });
 });

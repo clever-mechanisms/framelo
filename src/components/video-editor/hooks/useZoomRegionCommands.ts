@@ -1,18 +1,29 @@
 import type { Span } from "dnd-timeline";
 import { type Dispatch, type SetStateAction, useCallback, useMemo } from "react";
 import type { UpdateEditTimeline } from "@/components/video-editor/state/useTimelineState";
+import {
+	attachSmartZoomMetadata,
+	isAutoZoomRegion,
+	type SmartZoomRegionMetadata,
+	scaleToNearestZoomDepth,
+} from "@/lib/scene/camera/smartZoomTypes";
 import type { EditorIds } from "@/lib/scene/editorIds";
 import {
 	clampFocusToDepth,
 	DEFAULT_ZOOM_DEPTH,
+	ZOOM_DEPTH_SCALES,
 	type ZoomDepth,
 	type ZoomFocus,
 	type ZoomMode,
 	type ZoomRegion,
 } from "@/lib/scene/model/zoom";
 import type { EditorEffectSection } from "../../../lib/editorSections";
+import type { SuggestedZoomRegion } from "../autoZoom/smartAutoZoomEngine";
+import { useEditorRefs } from "../state/editorStore";
 import type { FreshRecordingAutoZoom } from "../state/freshRecordingAutoZoom";
 import type { SelectTimelineItem } from "../timeline/core/timelineSelection";
+
+type SuggestionMetadata = SmartZoomRegionMetadata & { mode?: ZoomMode };
 
 interface UseZoomRegionCommandsParams {
 	select: SelectTimelineItem;
@@ -23,7 +34,21 @@ interface UseZoomRegionCommandsParams {
 	ids: EditorIds;
 	freshZoom: FreshRecordingAutoZoom;
 }
-
+function makeRegion(id: string, span: Span, focus: ZoomFocus, metadata: SuggestionMetadata) {
+	const { source = "auto", scale, visualOutcome, targetRect } = metadata;
+	const depth = scale === undefined ? DEFAULT_ZOOM_DEPTH : scaleToNearestZoomDepth(scale);
+	return attachSmartZoomMetadata(
+		{
+			id,
+			startMs: Math.round(span.start),
+			endMs: Math.round(span.end),
+			focus: clampFocusToDepth(focus, depth),
+			depth,
+			mode: metadata.mode ?? (targetRect ? "manual" : "auto"),
+		},
+		{ source, scale, visualOutcome, targetRect },
+	);
+}
 export function useZoomRegionCommands({
 	select,
 	videoPath,
@@ -33,115 +58,109 @@ export function useZoomRegionCommands({
 	ids,
 	freshZoom,
 }: UseZoomRegionCommandsParams) {
+	const { readLatest } = useEditorRefs();
 	const handleSelectZoom = useCallback(
 		(id: string | null) => {
 			select("zoom", id);
-			// Deselecting keeps the Zoom tab open so the breadcrumb leads back to it.
 			if (id) setActiveEffectSection("zoom");
 		},
 		[select, setActiveEffectSection],
 	);
-
-	const markFreshRecordingSuggestion = useCallback(() => {
-		freshZoom.markSuggested(videoPath);
-	}, [freshZoom, videoPath]);
-
+	const add = useCallback(
+		(span: Span, focus: ZoomFocus, metadata: SuggestionMetadata) => {
+			const region = makeRegion(ids.next("zoom"), span, focus, metadata);
+			freshZoom.markSuggested(videoPath);
+			update("zoomRegions", (current) => [...current, region]);
+			return region.id;
+		},
+		[ids, freshZoom, videoPath, update],
+	);
 	const handleZoomAdded = useCallback(
 		(span: Span) => {
-			const id = ids.next("zoom");
-			const depth = DEFAULT_ZOOM_DEPTH;
-			const newRegion: ZoomRegion = {
-				id,
-				startMs: Math.round(span.start),
-				endMs: Math.round(span.end),
-				depth,
-				focus: clampFocusToDepth({ cx: 0.5, cy: 0.5 }, depth),
-				// Mode describes camera tracking behavior, not how the region was created.
-				mode: "auto",
-			};
-			markFreshRecordingSuggestion();
-			update("zoomRegions", (current) => [...current, newRegion]);
-			select("zoom", id);
+			select("zoom", add(span, { cx: 0.5, cy: 0.5 }, { source: "manual" }));
 		},
-		[markFreshRecordingSuggestion, ids, select, update],
+		[select, add],
 	);
-
 	const handleZoomSuggested = useCallback(
-		(span: Span, focus: ZoomFocus) => {
-			const newRegion: ZoomRegion = {
-				id: ids.next("zoom"),
-				startMs: Math.round(span.start),
-				endMs: Math.round(span.end),
-				depth: DEFAULT_ZOOM_DEPTH,
-				focus: clampFocusToDepth(focus, DEFAULT_ZOOM_DEPTH),
-				mode: "auto",
-			};
-			markFreshRecordingSuggestion();
-			update("zoomRegions", (current) => [...current, newRegion]);
+		(span: Span, focus: ZoomFocus, metadata: SuggestionMetadata = {}) => {
+			add(span, focus, metadata);
 		},
-		[markFreshRecordingSuggestion, ids, update],
+		[add],
 	);
-
-	const handleZoomSpanChange = useCallback(
-		(id: string, span: Span) => {
+	const edit = useCallback(
+		(
+			id: string | null,
+			change: (region: ZoomRegion) => Partial<ZoomRegion & SmartZoomRegionMetadata>,
+		) => {
+			if (id === null) return;
 			update("zoomRegions", (current) =>
 				current.map((region) =>
-					region.id === id
-						? {
-								...region,
-								startMs: Math.round(span.start),
-								endMs: Math.round(span.end),
-							}
-						: region,
+					region.id === id ? { ...region, ...change(region), source: "manual" } : region,
 				),
 			);
 		},
 		[update],
+	);
+	const handleZoomSpanChange = useCallback(
+		(id: string, span: Span) =>
+			edit(id, () => ({ startMs: Math.round(span.start), endMs: Math.round(span.end) })),
+		[edit],
 	);
 	const handleZoomFocusChange = useCallback(
-		(id: string, focus: ZoomFocus) => {
-			update("zoomRegions", (current) =>
-				current.map((region) =>
-					region.id === id
-						? { ...region, focus: clampFocusToDepth(focus, region.depth) }
-						: region,
-				),
-			);
+		(id: string, focus: ZoomFocus) =>
+			edit(id, (r) => ({ focus: clampFocusToDepth(focus, r.depth) })),
+		[edit],
+	);
+	const handleZoomScaleChange = useCallback(
+		(value: number) => {
+			if (!Number.isFinite(value)) return;
+			const scale = Math.min(5, Math.max(1.1, value)),
+				depth = scaleToNearestZoomDepth(scale);
+			edit(selectedZoomId, (r) => ({
+				scale,
+				depth,
+				focus: clampFocusToDepth(r.focus, depth),
+			}));
 		},
-		[update],
+		[edit, selectedZoomId],
 	);
 	const handleZoomDepthChange = useCallback(
-		(depth: ZoomDepth) => {
-			if (!selectedZoomId) return;
-			update("zoomRegions", (current) =>
-				current.map((region) =>
-					region.id === selectedZoomId
-						? { ...region, depth, focus: clampFocusToDepth(region.focus, depth) }
-						: region,
-				),
-			);
-		},
-		[selectedZoomId, update],
+		(depth: ZoomDepth) => handleZoomScaleChange(ZOOM_DEPTH_SCALES[depth]),
+		[handleZoomScaleChange],
 	);
 	const handleZoomModeChange = useCallback(
-		(mode: ZoomMode) => {
-			if (!selectedZoomId) return;
-			update("zoomRegions", (current) =>
-				current.map((region) =>
-					region.id === selectedZoomId ? { ...region, mode } : region,
-				),
-			);
-		},
-		[selectedZoomId, update],
+		(mode: ZoomMode) => edit(selectedZoomId, () => ({ mode })),
+		[edit, selectedZoomId],
 	);
 	const handleZoomDelete = useCallback(
 		(id: string) => {
-			update("zoomRegions", (current) => current.filter((region) => region.id !== id));
+			update("zoomRegions", (current) => current.filter((r) => r.id !== id));
 			if (selectedZoomId === id) select("zoom", null);
 		},
-		[select, selectedZoomId, update],
+		[update, select, selectedZoomId],
 	);
-
+	const handleReplaceAutoZooms = useCallback(
+		(suggestions: SuggestedZoomRegion[]) => {
+			const next = suggestions.map((s) =>
+				makeRegion(ids.next("zoom"), s, s.focus, { ...s, source: "auto" }),
+			);
+			const selected = readLatest().timeline.edit.zoomRegions.find(
+				(r) => r.id === selectedZoomId,
+			);
+			freshZoom.markSuggested(videoPath);
+			update("zoomRegions", (current) => {
+				const pinned = current.filter((r) => !isAutoZoomRegion(r));
+				return [
+					...pinned,
+					...next.filter(
+						(r) => !pinned.some((p) => r.endMs > p.startMs && r.startMs < p.endMs),
+					),
+				];
+			});
+			if (selected && isAutoZoomRegion(selected)) select("zoom", null);
+		},
+		[ids, update, readLatest, selectedZoomId, freshZoom, videoPath, select],
+	);
 	return useMemo(
 		() => ({
 			handleSelectZoom,
@@ -150,8 +169,10 @@ export function useZoomRegionCommands({
 			handleZoomSpanChange,
 			handleZoomFocusChange,
 			handleZoomDepthChange,
+			handleZoomScaleChange,
 			handleZoomModeChange,
 			handleZoomDelete,
+			handleReplaceAutoZooms,
 		}),
 		[
 			handleSelectZoom,
@@ -160,8 +181,10 @@ export function useZoomRegionCommands({
 			handleZoomSpanChange,
 			handleZoomFocusChange,
 			handleZoomDepthChange,
+			handleZoomScaleChange,
 			handleZoomModeChange,
 			handleZoomDelete,
+			handleReplaceAutoZooms,
 		],
 	);
 }
