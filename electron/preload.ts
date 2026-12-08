@@ -89,6 +89,34 @@ function settleNativeVideoExportPendingRequests(
 	}
 }
 
+/** Native menus can open an editor before React has mounted its dashboard listeners. */
+function subscribeEditorMenu(channel: "menu-load-project" | "menu-open-preferences") {
+	const listeners = new Set<() => void>();
+	let pending = false;
+	subscribe(channel, () => {
+		pending = listeners.size === 0;
+		for (const listener of listeners) listener();
+	});
+	return (listener: () => void) => {
+		listeners.add(listener);
+		if (pending) {
+			pending = false;
+			listener();
+		}
+		return () => {
+			listeners.delete(listener);
+		};
+	};
+}
+
+const pendingHudSettings = new Set<Promise<unknown>>();
+function trackHudSettings<T>(read: Promise<T>): Promise<T> {
+	pendingHudSettings.add(read);
+	const done = () => pendingHudSettings.delete(read);
+	void read.then(done, done);
+	return read;
+}
+
 const electronAPI = {
 	hudOverlaySetIgnoreMouse: (ignore) => send("hud-overlay-set-ignore-mouse", ignore),
 	hudOverlaySetSourceSelectionActive: (active) =>
@@ -211,6 +239,30 @@ const electronAPI = {
 	completeCapturePick: (pick) => invoke("complete-capture-pick", pick),
 	getCapturePickerContext: (displayId) => invoke("get-capture-picker-context", displayId),
 	capturePickerReady: () => send("capture-picker-ready"),
+	getAppShellPreferences: () => invoke("get-app-shell-preferences"),
+	setAppShellPreferences: (prefs) => invoke("set-app-shell-preferences", prefs),
+	getLastCaptureArea: () => invoke("get-last-capture-area"),
+	selectLastCaptureArea: () => invoke("select-last-capture-area"),
+	onLastCaptureAreaChanged: (callback) => subscribe("last-capture-area-changed", callback),
+	onTrayRecorderCommand: (callback) => {
+		const dispose = subscribe("tray-recorder-command", callback);
+		// On a cold start the recorder is still loading its audio, camera and countdown defaults.
+		let subscribed = true;
+		void Promise.allSettled([...pendingHudSettings]).then(() =>
+			setTimeout(() => {
+				if (subscribed) send("tray-recorder-ready");
+			}, 0),
+		);
+		return () => {
+			subscribed = false;
+			dispose();
+		};
+	},
+	startAfterRecordingCardDrag: () => send("after-recording-card:start-drag"),
+	setAfterRecordingCardCollapsed: (collapsed) =>
+		invoke("after-recording-card:set-collapsed", collapsed),
+	onAfterRecordingCardGifProgress: (callback) =>
+		subscribe("after-recording-card-gif-progress", callback),
 	getSelectedSource: () => invoke("get-selected-source"),
 	onSelectedSourceChanged: (callback) => subscribe("selected-source-changed", callback),
 	startNativeScreenRecording: (source, options) =>
@@ -225,8 +277,16 @@ const electronAPI = {
 	getLastNativeCaptureDiagnostics: () => invoke("get-last-native-capture-diagnostics"),
 	pauseNativeScreenRecording: () => invoke("pause-native-screen-recording"),
 	resumeNativeScreenRecording: () => invoke("resume-native-screen-recording"),
-	pauseCursorCapture: (pausedAtMs) => invoke("pause-cursor-capture", pausedAtMs),
-	resumeCursorCapture: (resumedAtMs) => invoke("resume-cursor-capture", resumedAtMs),
+	pauseCursorCapture: async (pausedAtMs) => {
+		const result = await invoke("pause-cursor-capture", pausedAtMs);
+		if (result.success) send("tray-cursor-pause-changed", true);
+		return result;
+	},
+	resumeCursorCapture: async (resumedAtMs) => {
+		const result = await invoke("resume-cursor-capture", resumedAtMs);
+		if (result.success) send("tray-cursor-pause-changed", false);
+		return result;
+	},
 	storeRecordedVideo: (videoData, fileName) =>
 		invoke("store-recorded-video", videoData, fileName),
 	openRecordingFileStream: (fileName) => invoke("open-recording-file-stream", fileName),
@@ -320,11 +380,11 @@ const electronAPI = {
 	previewUpdateToast: () => invoke("preview-update-toast"),
 	checkForAppUpdates: () => invoke("check-for-app-updates"),
 	onUpdateToastStateChanged: (callback) => subscribe("update-toast-state", callback),
-	onMenuLoadProject: (callback) => subscribe("menu-load-project", callback),
+	onMenuLoadProject: subscribeEditorMenu("menu-load-project"),
 	onOpenProjectFileRequest: (callback) => subscribe("open-project-file-request", callback),
 	onMenuSaveProject: (callback) => subscribe("menu-save-project", callback),
 	onMenuSaveProjectAs: (callback) => subscribe("menu-save-project-as", callback),
-	onMenuOpenPreferences: (callback) => subscribe("menu-open-preferences", callback),
+	onMenuOpenPreferences: subscribeEditorMenu("menu-open-preferences"),
 	getWindowChrome: () => invoke("get-window-chrome"),
 	onWindowChromeChanged: (callback) => subscribe("window-chrome-changed", callback),
 	revealInFolder: (filePath) => invoke("reveal-in-folder", filePath),
@@ -356,10 +416,10 @@ const electronAPI = {
 		}),
 	getAppVersion: () => invoke("app:getVersion"),
 	getAnnouncements: () => invoke("announcements:get"),
-	getRecordingPreferences: () => invoke("get-recording-preferences"),
+	getRecordingPreferences: () => trackHudSettings(invoke("get-recording-preferences")),
 	getRecordingAudioLabConfig: () => invoke("get-recording-audio-lab-config"),
 	setRecordingPreferences: (prefs) => invoke("set-recording-preferences", prefs),
-	getCountdownDelay: () => invoke("get-countdown-delay"),
+	getCountdownDelay: () => trackHudSettings(invoke("get-countdown-delay")),
 	setCountdownDelay: (delay) => invoke("set-countdown-delay", delay),
 	getMaxDisplayRefreshRate: () => invoke("get-max-display-refresh-rate"),
 	finishRecordingStartup: () => invoke("finish-recording-startup"),

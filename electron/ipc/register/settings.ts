@@ -1,6 +1,11 @@
 import fs from "node:fs/promises";
 import { app, BrowserWindow } from "electron";
+import {
+	type AppShellPreferences,
+	REMEMBER_LAST_AREA_SETTING,
+} from "../../../shared/domain/appShell";
 import { hasAppSetting, readAppSettingsStore, writeAppSettingsStore } from "../../appSettingsStore";
+import { getAppShellPreferences, setAppShellPreferences } from "../../dockVisibility";
 import {
 	COUNTDOWN_SETTINGS_FILE,
 	RECORDINGS_SETTINGS_FILE,
@@ -10,6 +15,7 @@ import { ipcState } from "../../ipcCore/state";
 import * as ipc from "../../ipcCore/typedIpc";
 import { getScreen, parseJsonWithByteOrderMark } from "../../ipcCore/utils";
 import { getCountdownController } from "../countdown";
+import { notifyLastCaptureAreaChanged } from "../recording/lastArea";
 import {
 	createRecordingPreferencesStore,
 	pickRendererRecordingPreferences,
@@ -37,7 +43,13 @@ function getBrowserMicrophoneProfileFromEnv() {
 	};
 }
 
-export function registerSettingsHandlers() {
+export function registerSettingsHandlers(applyShell?: (preferences: AppShellPreferences) => void) {
+	ipc.handle("get-app-shell-preferences", getAppShellPreferences);
+	ipc.handle("set-app-shell-preferences", (_event, patch) => {
+		const preferences = setAppShellPreferences(patch);
+		applyShell?.(preferences);
+		return preferences;
+	});
 	ipc.handle("app:getVersion", () => {
 		return app.getVersion();
 	});
@@ -77,6 +89,7 @@ export function registerSettingsHandlers() {
 			const store = readAppSettingsStore();
 			store[key] = value;
 			writeAppSettingsStore(store);
+			if (key === REMEMBER_LAST_AREA_SETTING) notifyLastCaptureAreaChanged();
 			event.returnValue = { success: true };
 		} catch (error) {
 			console.error("Failed to save app setting:", error);

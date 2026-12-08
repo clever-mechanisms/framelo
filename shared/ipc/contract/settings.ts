@@ -1,4 +1,5 @@
 /** IPC for preferences: app settings, shortcuts, global hotkeys and recording preferences. */
+import type { AppShellPreferences } from "../../domain/appShell";
 import type {
 	GlobalHotkey,
 	GlobalHotkeyAction,
@@ -18,6 +19,11 @@ export type SetGlobalHotkeyResult =
 	  };
 
 export interface SettingsInvokeContract {
+	"get-app-shell-preferences": { args: []; result: AppShellPreferences & { success: true } };
+	"set-app-shell-preferences": {
+		args: [prefs: Partial<AppShellPreferences>];
+		result: AppShellPreferences & { success: true };
+	};
 	// Global hotkeys
 	"get-global-hotkeys": { args: []; result: GlobalHotkeysState };
 	"set-global-hotkey": {

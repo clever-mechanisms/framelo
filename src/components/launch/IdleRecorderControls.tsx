@@ -74,11 +74,13 @@ export type IdleSourceState = {
 	sourceBusy: boolean;
 	onRecordScreen: () => void;
 	onPickOnScreen: () => void;
+	onSelectLastArea?: () => void;
 };
 
 /** The recorder bar before recording: what to record, the setup pills, Record and More. */
 export function IdleRecorderControls({
 	recorder,
+	micPopoverOpen,
 	source,
 	microphones,
 	cameras,
@@ -87,6 +89,7 @@ export function IdleRecorderControls({
 	moreActions,
 	t,
 }: {
+	micPopoverOpen: boolean;
 	recorder: ReturnType<typeof useScreenRecorder>;
 	source: IdleSourceState;
 	microphones: ReturnType<typeof useMicrophoneDevices>;
@@ -107,10 +110,14 @@ export function IdleRecorderControls({
 				disabled={source.sourceBusy || recording || finalizing}
 				onRecordScreen={source.onRecordScreen}
 				onPickOnScreen={source.onPickOnScreen}
+				onSelectLastArea={source.onSelectLastArea}
 			/>
 			<BarSeparator />
 
 			<MicrophonePill
+				starting={recorder.starting}
+				countdownActive={recorder.countdownActive}
+				micPopoverOpen={micPopoverOpen}
 				disabled={recording}
 				enabled={recorder.microphoneEnabled}
 				onEnabledChange={recorder.setMicrophoneEnabled}

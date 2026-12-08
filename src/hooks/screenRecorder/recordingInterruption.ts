@@ -1,4 +1,6 @@
+import { toast } from "@heroui/react";
 import { notifyToastError } from "@/lib/notifications/toastBus";
+import { SYSTEM_STOP_SAVED_MESSAGE } from "../../../shared/domain/afterRecording";
 import type { RecorderSessionPort as RecorderSession } from "./recorderSessionTypes";
 import { recoverNativeRecordingSession } from "./recordingFinalization";
 
@@ -142,6 +144,7 @@ export async function handleRecordingInterrupted(
 						microphoneStartDelayMs,
 					);
 		if (settled) {
+			if (state.reason === "system-stop-sharing") toast(SYSTEM_STOP_SAVED_MESSAGE);
 			return;
 		}
 
@@ -151,7 +154,11 @@ export async function handleRecordingInterrupted(
 			await window.electronAPI.openSourceSelector();
 		} else {
 			console.error(state.message);
-			notifyToastError(state.message);
+			notifyToastError(
+				state.reason === "system-stop-sharing"
+					? "Couldn’t recover the recording after macOS stopped screen sharing."
+					: state.message,
+			);
 		}
 	} finally {
 		session.dispatch("finalizingEnded");

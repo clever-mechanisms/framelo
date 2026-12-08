@@ -1,7 +1,9 @@
 import fs from "node:fs/promises";
 import { dialog, shell } from "electron";
+import type { InvokeResult } from "../../../shared/ipc/contract";
 import { beginHudCaptureProtection } from "../../hudOverlayCaptureProtection";
-import { ipcState } from "../../ipcCore/state";
+import { getHudOverlayWindow } from "../../hudOverlayState";
+import { ipcState, setCurrentRecordingSession } from "../../ipcCore/state";
 import * as ipc from "../../ipcCore/typedIpc";
 import type {
 	NativeMacRecordingOptions,
@@ -9,6 +11,7 @@ import type {
 	SelectedSource,
 } from "../../ipcCore/types";
 import { getTelemetryPathForVideo } from "../../ipcCore/utils";
+import { rememberApprovedLocalReadPath } from "../project/manager";
 import { backgroundAudioMixer } from "../recording/backgroundAudioMix";
 import { getRecordingDiagnosticsPath } from "../recording/diagnostics";
 import {
@@ -96,8 +99,39 @@ async function confirmKeepInterruptedRecording() {
 	return response === 0;
 }
 
+async function recoverWithoutHud(showRecovered?: () => Promise<unknown>) {
+	const result: InvokeResult<"recover-native-screen-recording"> | null =
+		await nativeCaptureSession.recover();
+	if (!result?.success || !result.path) return;
+	await rememberApprovedLocalReadPath(result.path);
+	await rememberApprovedLocalReadPath(result.webcamPath ?? null);
+	setCurrentRecordingSession({
+		videoPath: result.path,
+		webcamPath: result.webcamPath,
+		timeOffsetMs: result.webcamTimeOffsetMs,
+	});
+	await showRecovered?.();
+}
+
 /** The ScreenCaptureKit capture: start, stop, pause, recovery and discard. */
-export function registerNativeCaptureHandlers(recordingState: RecordingStateControl) {
+export function registerNativeCaptureHandlers(
+	recordingState: RecordingStateControl,
+	onPause?: (paused: boolean) => void,
+	showRecovered?: () => Promise<unknown>,
+) {
+	nativeCaptureSession.onInterrupted(() => {
+		recordingState.setRecordingState(false);
+		const hud = getHudOverlayWindow();
+		if (hud && !hud.webContents.isDestroyed() && !hud.webContents.isCrashed()) return;
+		void recoverWithoutHud(showRecovered).catch((error) =>
+			console.warn("Could not present recovered recording", error),
+		);
+	});
+	const setPaused = async (paused: boolean) => {
+		const result = await nativeCaptureSession.setPaused(paused);
+		if (result.success) onPause?.(paused);
+		return result;
+	};
 	let lastStopEndedUserRecording = false;
 	let stoppedCountdownPath: string | null = null;
 	// Every start-native-screen-recording call still running, so recovery can wait for them.
@@ -172,8 +206,8 @@ export function registerNativeCaptureHandlers(recordingState: RecordingStateCont
 	});
 
 	ipc.handle("confirm-keep-interrupted-recording", confirmKeepInterruptedRecording);
-	ipc.handle("pause-native-screen-recording", () => nativeCaptureSession.setPaused(true));
-	ipc.handle("resume-native-screen-recording", () => nativeCaptureSession.setPaused(false));
+	ipc.handle("pause-native-screen-recording", () => setPaused(true));
+	ipc.handle("resume-native-screen-recording", () => setPaused(false));
 
 	ipc.handle("get-last-native-capture-diagnostics", async () => {
 		return { success: true, diagnostics: ipcState.lastNativeCaptureDiagnostics };

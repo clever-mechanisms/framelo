@@ -1,3 +1,4 @@
+import { EventEmitter } from "node:events";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -5,38 +6,31 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
 	root: "",
+	resize: vi.fn(),
+	transcode: vi.fn(),
+	collapsed: vi.fn(() => true),
 	handlers: new Map<string, (...args: unknown[]) => unknown>(),
 	settings: {} as Record<string, unknown>,
-	cardContents: { id: "card", isLoading: () => false, send: vi.fn() },
+	cardContents: { startDrag: vi.fn(), id: "card", isLoading: () => false, send: vi.fn() },
 	cardOpen: false,
 	trashed: [] as string[],
 	/** Background audio mix calls and trash calls, in order. */
 	events: [] as string[],
 	finishMix: async (_videoPath: string): Promise<string | null> => null,
-	approved: [] as Array<string | null>,
-	libraryChanged: 0,
-	hud: null as null | {
-		closed: Array<() => void>;
-		once: (event: string, listener: () => void) => void;
-		removeListener: (event: string, listener: () => void) => void;
-		isDestroyed: () => boolean;
-	},
+	approve: vi.fn(),
+	libraryChanged: vi.fn(),
+	hud: null as null | (EventEmitter & { isDestroyed: () => boolean }),
 }));
 
-function makeHud() {
-	const hud = {
-		closed: [] as Array<() => void>,
-		once: (_event: string, listener: () => void) => hud.closed.push(listener),
-		removeListener: (_event: string, listener: () => void) => {
-			hud.closed = hud.closed.filter((entry) => entry !== listener);
-		},
-		isDestroyed: () => false,
-	};
-	return hud;
-}
+const makeHud = () => Object.assign(new EventEmitter(), { isDestroyed: () => false });
 
 vi.mock("electron", () => ({
+	nativeImage: {
+		createThumbnailFromPath: async () => ({ isEmpty: () => false, resize: mocks.resize }),
+	},
 	ipcMain: {
+		on: (channel: string, handler: (...args: unknown[]) => unknown) =>
+			mocks.handlers.set(channel, handler),
 		handle: (channel: string, handler: (...args: unknown[]) => unknown) =>
 			mocks.handlers.set(channel, handler),
 	},
@@ -54,10 +48,6 @@ vi.mock("electron", () => ({
 vi.mock("../../appSettingsStore", () => ({
 	readAppSetting: (key: string) => mocks.settings[key] ?? null,
 }));
-vi.mock("../../mediaProtocol", async () => {
-	const { buildLocalMediaUrl } = await import("../../../src/lib/localMediaUrl");
-	return { buildMediaUrl: (file: string) => buildLocalMediaUrl(path.resolve(file)) };
-});
 vi.mock("./backgroundAudioMix", () => ({
 	backgroundAudioMixer: {
 		finish: vi.fn(async (videoPath: string) => {
@@ -70,6 +60,7 @@ vi.mock("./backgroundAudioMix", () => ({
 	},
 }));
 vi.mock("../../windows", () => ({
+	setAfterRecordingCardCollapsed: mocks.collapsed,
 	showAfterRecordingCardWindow: vi.fn(() => {
 		mocks.cardOpen = true;
 		return { webContents: mocks.cardContents };
@@ -81,22 +72,18 @@ vi.mock("../../windows", () => ({
 	}),
 }));
 vi.mock("../../hudOverlayState", () => ({ getHudOverlayWindow: () => mocks.hud }));
-vi.mock("./events", () => ({
-	emitRecordingLibraryChanged: () => {
-		mocks.libraryChanged++;
-	},
-}));
-vi.mock("../project/manager", () => ({
-	rememberApprovedLocalReadPath: async (file: string | null) => {
-		mocks.approved.push(file);
-	},
-}));
+vi.mock("./events", () => ({ emitRecordingLibraryChanged: mocks.libraryChanged }));
+vi.mock("../project/manager", () => ({ rememberApprovedLocalReadPath: mocks.approve }));
 vi.mock("../../ipcCore/utils", () => ({
 	getRecordingsDir: async () => mocks.root,
 	normalizeVideoSourcePath: (file: string | null) => file,
 }));
 
-import { shell } from "electron";
+vi.mock("../export/gifTranscode", () => ({ transcodeMp4ToGif: mocks.transcode }));
+vi.mock("../ffmpeg/binary", () => ({ getFfmpegBinaryPath: () => "ffmpeg" }));
+vi.mock("../ffmpeg/metadata", () => ({ probeNativeVideoMetadata: async () => ({ duration: 2 }) }));
+
+import { clipboard, shell } from "electron";
 import { AFTER_RECORDING_SETTING } from "../../../src/lib/afterRecording";
 import * as state from "../../ipcCore/state";
 import * as windows from "../../windows";
@@ -108,6 +95,14 @@ registerAfterRecordingCardHandlers({ openEditor });
 const fromCard = { sender: mocks.cardContents };
 const invoke = (channel: string, event: unknown = {}, ...args: unknown[]) =>
 	mocks.handlers.get(channel)?.(event, ...args) as Promise<unknown>;
+
+const cardAction = (action: string) => invoke("after-recording-card:action", fromCard, action);
+const cardPayload = () => invoke("after-recording-card:get");
+const ok = { success: true };
+const failure = (error: string) => ({ success: false, error });
+const enableCard = () => {
+	mocks.settings[AFTER_RECORDING_SETTING] = "showCard";
+};
 
 async function touch(name: string, bytes = 1) {
 	const file = path.join(mocks.root, name);
@@ -123,14 +118,14 @@ async function finishRecording(videoName = "recording-1.mp4", webcamPath: string
 }
 
 beforeEach(async () => {
-	mocks.root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "framelo-card-")));
+	const sandbox = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "framelo-card-")));
+	mocks.root = path.join(sandbox, "recordings");
+	await fs.mkdir(mocks.root);
 	mocks.settings = {};
 	mocks.cardOpen = false;
 	mocks.trashed = [];
 	mocks.events = [];
 	mocks.finishMix = async () => null;
-	mocks.approved = [];
-	mocks.libraryChanged = 0;
 	mocks.hud = null;
 	vi.clearAllMocks();
 	state.setCurrentVideoPath(null);
@@ -139,7 +134,7 @@ beforeEach(async () => {
 });
 
 afterEach(async () => {
-	await fs.rm(mocks.root, { recursive: true, force: true });
+	await fs.rm(path.dirname(mocks.root), { recursive: true, force: true });
 });
 
 describe("recording-finished", () => {
@@ -155,8 +150,8 @@ describe("recording-finished", () => {
 		const { videoPath, result } = await finishRecording();
 		expect(result).toEqual({ view: "card" });
 		expect(openEditor).not.toHaveBeenCalled();
-		expect(mocks.approved).toContain(videoPath);
-		expect(await invoke("after-recording-card:get")).toEqual({
+		expect(mocks.approve).toHaveBeenCalledWith(videoPath);
+		expect(await cardPayload()).toEqual({
 			id: expect.any(Number),
 			fileName: "recording-1.mp4",
 			mediaUrl: `framelo-media://local/video?path=${encodeURIComponent(videoPath)}`,
@@ -179,20 +174,14 @@ describe("recording-finished", () => {
 });
 
 describe("after-recording-card:action", () => {
-	beforeEach(() => {
-		mocks.settings[AFTER_RECORDING_SETTING] = "showCard";
-	});
+	beforeEach(enableCard);
 
 	it("only answers the card window and known actions", async () => {
 		await finishRecording();
-		expect(await invoke("after-recording-card:action", { sender: {} }, "delete")).toEqual({
-			success: false,
-			error: "failed",
-		});
-		expect(await invoke("after-recording-card:action", fromCard, "export")).toEqual({
-			success: false,
-			error: "failed",
-		});
+		expect(await invoke("after-recording-card:action", { sender: {} }, "delete")).toEqual(
+			failure("failed"),
+		);
+		expect(await cardAction("export")).toEqual(failure("failed"));
 		expect(mocks.trashed).toEqual([]);
 	});
 
@@ -201,9 +190,7 @@ describe("after-recording-card:action", () => {
 		state.setCurrentVideoPath("/elsewhere/other.mp4");
 		state.setCurrentRecordingSession({ videoPath: "/elsewhere/other.mp4" });
 		state.setCurrentProjectPath("/elsewhere/project.framelo");
-		expect(await invoke("after-recording-card:action", fromCard, "edit")).toEqual({
-			success: true,
-		});
+		expect(await cardAction("edit")).toEqual(ok);
 		expect(state.ipcState.currentVideoPath).toBe(videoPath);
 		expect(state.ipcState.currentRecordingSession).toEqual({
 			videoPath,
@@ -213,13 +200,13 @@ describe("after-recording-card:action", () => {
 		expect(state.ipcState.currentProjectPath).toBeNull();
 		expect(openEditor).toHaveBeenCalledTimes(1);
 		expect(windows.closeAfterRecordingCardWindow).toHaveBeenCalled();
-		expect(await invoke("after-recording-card:get")).toBeNull();
+		expect(await cardPayload()).toBeNull();
 	});
 
 	it("Open and Reveal act on the recording and keep the card", async () => {
 		const { videoPath } = await finishRecording();
-		await invoke("after-recording-card:action", fromCard, "open");
-		await invoke("after-recording-card:action", fromCard, "reveal");
+		await cardAction("open");
+		await cardAction("reveal");
 		expect(shell.openPath).toHaveBeenCalledWith(videoPath);
 		expect(shell.showItemInFolder).toHaveBeenCalledWith(videoPath);
 		expect(mocks.cardOpen).toBe(true);
@@ -236,7 +223,7 @@ describe("after-recording-card:action", () => {
 			mocks.events.push(`open ${path.basename(file)}`);
 			return "";
 		});
-		await invoke("after-recording-card:action", fromCard, "open");
+		await cardAction("open");
 		expect(mocks.events).toEqual(["finish recording-1.mp4", "open recording-1.mp4"]);
 		expect(mocks.cardContents.send).toHaveBeenLastCalledWith(
 			"after-recording-card-changed",
@@ -244,8 +231,8 @@ describe("after-recording-card:action", () => {
 		);
 		mocks.events = [];
 		mocks.finishMix = async () => null;
-		await invoke("after-recording-card:action", fromCard, "reveal");
-		await invoke("after-recording-card:action", fromCard, "copy");
+		await cardAction("reveal");
+		await cardAction("copy");
 		expect(mocks.events).toEqual(["finish recording-1.mp4", "finish recording-1.mp4"]);
 		expect(shell.showItemInFolder).toHaveBeenCalledWith(videoPath);
 	});
@@ -253,9 +240,7 @@ describe("after-recording-card:action", () => {
 	it("Delete stops the background audio mix before trashing anything", async () => {
 		await touch("recording-1.mic.m4a");
 		await finishRecording();
-		expect(await invoke("after-recording-card:action", fromCard, "delete")).toEqual({
-			success: true,
-		});
+		expect(await cardAction("delete")).toEqual(ok);
 		expect(mocks.events[0]).toBe("discard recording-1.mp4");
 		expect(mocks.events.slice(1).sort()).toEqual([
 			"trash recording-1.mic.m4a",
@@ -266,15 +251,13 @@ describe("after-recording-card:action", () => {
 
 	it("Close and Edit leave the background audio mix alone", async () => {
 		await finishRecording();
-		await invoke("after-recording-card:action", fromCard, "edit");
+		await cardAction("edit");
 		expect(mocks.events).toEqual([]);
 	});
 
 	it("Close dismisses the card and leaves every file in place", async () => {
 		const { videoPath } = await finishRecording();
-		expect(await invoke("after-recording-card:action", fromCard, "close")).toEqual({
-			success: true,
-		});
+		expect(await cardAction("close")).toEqual(ok);
 		expect(mocks.cardOpen).toBe(false);
 		await expect(fs.stat(videoPath)).resolves.toBeTruthy();
 		expect(state.ipcState.currentVideoPath).toBe(videoPath);
@@ -302,9 +285,7 @@ describe("after-recording-card:action", () => {
 			"recording-1.mp4",
 			path.join(mocks.root, "webcam-1700000000500.webm"),
 		);
-		expect(await invoke("after-recording-card:action", fromCard, "delete")).toEqual({
-			success: true,
-		});
+		expect(await cardAction("delete")).toEqual(ok);
 		expect([...mocks.trashed].sort()).toEqual([...sidecars, videoPath].sort());
 		// The video goes last so a failure part-way leaves it for another try.
 		expect(mocks.trashed.at(-1)).toBe(videoPath);
@@ -317,7 +298,7 @@ describe("after-recording-card:action", () => {
 	it("Delete keeps a newer session that replaced the card's recording", async () => {
 		await finishRecording();
 		state.setCurrentRecordingSession({ videoPath: "/elsewhere/other.mp4" });
-		await invoke("after-recording-card:action", fromCard, "delete");
+		await cardAction("delete");
 		expect(state.ipcState.currentRecordingSession).toEqual({
 			videoPath: "/elsewhere/other.mp4",
 		});
@@ -326,10 +307,7 @@ describe("after-recording-card:action", () => {
 	it("reports a failed action without closing the card", async () => {
 		await finishRecording();
 		vi.mocked(shell.trashItem).mockRejectedValueOnce(new Error("Trash unavailable"));
-		expect(await invoke("after-recording-card:action", fromCard, "delete")).toEqual({
-			success: false,
-			error: "failed",
-		});
+		expect(await cardAction("delete")).toEqual(failure("failed"));
 		expect(mocks.cardOpen).toBe(true);
 	});
 
@@ -338,10 +316,7 @@ describe("after-recording-card:action", () => {
 		try {
 			await finishRecording();
 			vi.mocked(shell.openPath).mockResolvedValueOnce("No application knows how to open it");
-			expect(await invoke("after-recording-card:action", fromCard, "open")).toEqual({
-				success: false,
-				error: "failed",
-			});
+			expect(await cardAction("open")).toEqual(failure("failed"));
 			// The detail is logged instead.
 			expect(warn).toHaveBeenCalledWith(
 				"[after-recording] open failed:",
@@ -356,10 +331,7 @@ describe("after-recording-card:action", () => {
 		const { videoPath } = await finishRecording();
 		await fs.rm(videoPath);
 		for (const action of ["open", "copy", "reveal", "delete"]) {
-			expect(await invoke("after-recording-card:action", fromCard, action)).toEqual({
-				success: false,
-				error: "missing",
-			});
+			expect(await cardAction(action)).toEqual(failure("missing"));
 		}
 		expect(shell.openPath).not.toHaveBeenCalled();
 		expect(shell.showItemInFolder).not.toHaveBeenCalled();
@@ -367,75 +339,59 @@ describe("after-recording-card:action", () => {
 	});
 
 	it("refuses to delete a recording outside the recordings folder", async () => {
-		const outside = await fs.mkdtemp(path.join(os.tmpdir(), "framelo-outside-"));
-		try {
-			const videoPath = path.join(outside, "clip.mp4");
-			await fs.writeFile(videoPath, "x");
-			state.setCurrentRecordingSession({ videoPath });
-			await invoke("recording-finished");
-			expect(await invoke("after-recording-card:action", fromCard, "delete")).toEqual({
-				success: false,
-				error: "outsideRecordings",
-			});
-			await expect(fs.stat(videoPath)).resolves.toBeTruthy();
-		} finally {
-			await fs.rm(outside, { recursive: true, force: true });
-		}
+		const videoPath = path.join(path.dirname(mocks.root), "clip.mp4");
+		await fs.writeFile(videoPath, "x");
+		state.setCurrentRecordingSession({ videoPath });
+		await invoke("recording-finished");
+		expect(await cardAction("delete")).toEqual(failure("outsideRecordings"));
+		await expect(fs.stat(videoPath)).resolves.toBeTruthy();
 	});
 
 	it("answers with an error once the card is gone", async () => {
 		await finishRecording();
-		await invoke("after-recording-card:action", fromCard, "close");
+		await cardAction("close");
 		mocks.cardOpen = true; // a stale window that missed the close
-		expect(await invoke("after-recording-card:action", fromCard, "open")).toEqual({
-			success: false,
-			error: "unavailable",
-		});
+		expect(await cardAction("open")).toEqual(failure("unavailable"));
 	});
 });
 
 describe("Videos library refresh", () => {
-	beforeEach(() => {
-		mocks.settings[AFTER_RECORDING_SETTING] = "showCard";
-	});
+	beforeEach(enableCard);
 
 	it("tells every window when the card adds or deletes a recording", async () => {
 		await finishRecording();
 		// The new recording joins the library while Home stays as it was (often hidden).
-		expect(mocks.libraryChanged).toBe(1);
+		expect(mocks.libraryChanged).toHaveBeenCalledTimes(1);
 		for (const action of ["open", "reveal", "copy"]) {
-			await invoke("after-recording-card:action", fromCard, action);
+			await cardAction(action);
 		}
-		expect(mocks.libraryChanged).toBe(1);
-		await invoke("after-recording-card:action", fromCard, "delete");
-		expect(mocks.libraryChanged).toBe(2);
+		expect(mocks.libraryChanged).toHaveBeenCalledTimes(1);
+		await cardAction("delete");
+		expect(mocks.libraryChanged).toHaveBeenCalledTimes(2);
 	});
 
 	it("also after a Delete that failed part-way", async () => {
 		await touch("recording-1.mic.m4a");
 		await finishRecording();
-		mocks.libraryChanged = 0;
+		mocks.libraryChanged.mockClear();
 		// The sidecar goes first; the video then fails to move.
 		vi.mocked(shell.trashItem)
 			.mockImplementationOnce(async (file: string) => {
 				await fs.rm(file);
 			})
 			.mockRejectedValueOnce(new Error("Trash unavailable"));
-		expect(await invoke("after-recording-card:action", fromCard, "delete")).toEqual({
-			success: false,
-			error: "failed",
-		});
-		expect(mocks.libraryChanged).toBe(1);
+		expect(await cardAction("delete")).toEqual(failure("failed"));
+		expect(mocks.libraryChanged).toHaveBeenCalledTimes(1);
 	});
 
 	it("Edit and Close leave the library alone", async () => {
 		await finishRecording();
-		mocks.libraryChanged = 0;
-		await invoke("after-recording-card:action", fromCard, "close");
+		mocks.libraryChanged.mockClear();
+		await cardAction("close");
 		await finishRecording("recording-2.mp4");
-		mocks.libraryChanged = 0;
-		await invoke("after-recording-card:action", fromCard, "edit");
-		expect(mocks.libraryChanged).toBe(0);
+		mocks.libraryChanged.mockClear();
+		await cardAction("edit");
+		expect(mocks.libraryChanged).toHaveBeenCalledTimes(0);
 	});
 });
 
@@ -448,9 +404,7 @@ describe("waiting for the recorder's background work", () => {
 	it("Delete waits for the late webcam and trashes it with the recording", async () => {
 		const { videoPath } = await finishRecording("recording-3.mp4");
 		let settled = false;
-		const deleting = (
-			invoke("after-recording-card:action", fromCard, "delete") as Promise<unknown>
-		).then((result) => {
+		const deleting = cardAction("delete").then((result) => {
 			settled = true;
 			return result;
 		});
@@ -466,9 +420,9 @@ describe("waiting for the recorder's background work", () => {
 		expect(settled).toBe(false);
 		await invoke("after-recording-card:recording-ready", {}, videoPath);
 
-		expect(await deleting).toEqual({ success: true });
+		expect(await deleting).toEqual(ok);
 		expect([...mocks.trashed].sort()).toEqual([videoPath, webcamPath].sort());
-		expect(mocks.hud?.closed).toEqual([]);
+		expect(mocks.hud?.listenerCount("closed")).toBe(0);
 	});
 
 	it("updates the card's size once the recorder rewrote the file", async () => {
@@ -480,37 +434,35 @@ describe("waiting for the recorder's background work", () => {
 			"after-recording-card-changed",
 			expect.objectContaining({ bytes: 4096 }),
 		);
-		expect(await invoke("after-recording-card:get")).toMatchObject({ bytes: 4096 });
+		expect(await cardPayload()).toMatchObject({ bytes: 4096 });
 	});
 
 	it("stops waiting when the recorder bar closes", async () => {
 		const { videoPath } = await finishRecording("recording-5.mp4");
-		const deleting = invoke("after-recording-card:action", fromCard, "delete");
-		for (const listener of mocks.hud?.closed ?? []) listener();
-		expect(await deleting).toEqual({ success: true });
+		const deleting = cardAction("delete");
+		mocks.hud?.emit("closed");
+		expect(await deleting).toEqual(ok);
 		expect(mocks.trashed).toEqual([videoPath]);
 	});
 
 	it("Close and Edit never wait", async () => {
 		await finishRecording("recording-6.mp4");
-		expect(await invoke("after-recording-card:action", fromCard, "edit")).toEqual({
-			success: true,
-		});
+		expect(await cardAction("edit")).toEqual(ok);
 		expect(openEditor).toHaveBeenCalledTimes(1);
 	});
 
 	it("a slow Delete never closes the card of a newer recording", async () => {
 		const firstHud = mocks.hud;
 		const first = await finishRecording("recording-7.mp4");
-		const deleting = invoke("after-recording-card:action", fromCard, "delete");
+		const deleting = cardAction("delete");
 		mocks.hud = makeHud();
 		await finishRecording("recording-8.mp4");
 		// The first recording's background work ends while the second card is up.
-		for (const listener of firstHud?.closed ?? []) listener();
-		expect(await deleting).toEqual({ success: true });
+		firstHud?.emit("closed");
+		expect(await deleting).toEqual(ok);
 		expect(mocks.trashed).toEqual([first.videoPath]);
 		expect(mocks.cardOpen).toBe(true);
-		expect(await invoke("after-recording-card:get")).toMatchObject({
+		expect(await cardPayload()).toMatchObject({
 			fileName: "recording-8.mp4",
 		});
 	});
@@ -518,35 +470,85 @@ describe("waiting for the recorder's background work", () => {
 
 describe("trashRecordingBundle", () => {
 	it("refuses recordings outside the recordings folder", async () => {
-		const outside = await fs.mkdtemp(path.join(os.tmpdir(), "framelo-outside-"));
-		try {
-			const videoPath = path.join(outside, "clip.mp4");
-			await fs.writeFile(videoPath, "x");
-			const trash = vi.fn(async () => undefined);
-			const discard = vi.fn(async () => undefined);
-			await expect(trashRecordingBundle({ videoPath }, trash, discard)).rejects.toThrow(
-				"recordings folder",
-			);
-			expect(trash).not.toHaveBeenCalled();
-			// A refused delete must not cost the recording its audio mix.
-			expect(discard).not.toHaveBeenCalled();
-		} finally {
-			await fs.rm(outside, { recursive: true, force: true });
-		}
+		const videoPath = path.join(path.dirname(mocks.root), "clip.mp4");
+		await fs.writeFile(videoPath, "x");
+		const trash = vi.fn();
+		const discard = vi.fn();
+		await expect(trashRecordingBundle({ videoPath }, trash, discard)).rejects.toThrow(
+			"recordings folder",
+		);
+		expect(trash).not.toHaveBeenCalled();
+		// A refused delete must not cost the recording its audio mix.
+		expect(discard).not.toHaveBeenCalled();
 	});
 
 	it("never trashes a linked webcam outside the recordings folder", async () => {
-		const outside = await fs.mkdtemp(path.join(os.tmpdir(), "framelo-outside-"));
-		try {
-			const webcamPath = path.join(outside, "cam.webm");
-			await fs.writeFile(webcamPath, "x");
-			const videoPath = await touch("recording-2.mp4");
-			const trash = vi.fn(async () => undefined);
-			expect(await trashRecordingBundle({ videoPath, webcamPath }, trash)).toEqual([
-				videoPath,
-			]);
-		} finally {
-			await fs.rm(outside, { recursive: true, force: true });
+		const webcamPath = path.join(path.dirname(mocks.root), "cam.webm");
+		await fs.writeFile(webcamPath, "x");
+		const videoPath = await touch("recording-2.mp4");
+		const trash = vi.fn();
+		expect(await trashRecordingBundle({ videoPath, webcamPath }, trash)).toEqual([videoPath]);
+	});
+});
+
+describe("quick access", () => {
+	beforeEach(enableCard);
+	it("rejects drag and collapse from other windows", async () => {
+		await finishRecording();
+		expect(await invoke("after-recording-card:set-collapsed", {}, true)).toEqual({
+			success: false,
+		});
+		await invoke("after-recording-card:start-drag", { sender: {} });
+		expect(mocks.cardContents.startDrag).not.toHaveBeenCalled();
+		expect(await invoke("after-recording-card:set-collapsed", fromCard, true)).toEqual(ok);
+		expect(mocks.collapsed).toHaveBeenCalledWith(true);
+	});
+	it("waits for the final file, publishes a 15 fps GIF and drags and copies it", async () => {
+		mocks.hud = makeHud();
+		const { videoPath } = await finishRecording();
+		const encode = cardAction("quickGif");
+		expect(mocks.transcode).not.toHaveBeenCalled();
+		mocks.transcode.mockImplementationOnce(async (opts) => {
+			expect(mocks.events).toContain("finish recording-1.mp4");
+			expect(opts).toMatchObject({ inputPath: videoPath, frameRate: 15, durationSec: 2 });
+			opts.onProgress(0.5);
+			await fs.writeFile(opts.outputPath, "GIF89a");
+		});
+		await invoke("after-recording-card:recording-ready", {}, videoPath);
+		expect(await encode).toEqual(ok);
+		const gifPath = path.join(mocks.root, "recording-1.gif");
+		expect(await fs.readFile(gifPath, "utf8")).toBe("GIF89a");
+		expect(mocks.approve).toHaveBeenCalledWith(gifPath);
+		expect(mocks.cardContents.send).toHaveBeenCalledWith("after-recording-card-gif-progress", {
+			cardId: expect.any(Number),
+			progress: 0.5,
+		});
+		expect(await cardPayload()).toMatchObject({
+			gifReady: true,
+			gifFileName: "recording-1.gif",
+		});
+		mocks.resize.mockReturnValue("thumbnail");
+		await invoke("after-recording-card:start-drag", fromCard);
+		await vi.waitFor(() =>
+			expect(mocks.cardContents.startDrag).toHaveBeenCalledWith({
+				file: gifPath,
+				icon: "thumbnail",
+			}),
+		);
+		for (const action of ["copy", "quickGif"]) {
+			await cardAction(action);
+			expect(vi.mocked(clipboard.writeBuffer).mock.lastCall?.[1].toString()).toContain(
+				"recording-1.gif",
+			);
 		}
+		expect(mocks.transcode).toHaveBeenCalledOnce();
+		await cardAction("reveal");
+		expect(shell.showItemInFolder).toHaveBeenCalledWith(gifPath);
+	});
+	it("removes unfinished GIF files on failure and leaves the original intact", async () => {
+		const { videoPath } = await finishRecording();
+		mocks.transcode.mockRejectedValueOnce(new Error("encoder failed"));
+		expect(await cardAction("quickGif")).toEqual(failure("failed"));
+		expect(await fs.readdir(mocks.root)).toEqual([path.basename(videoPath)]);
 	});
 });

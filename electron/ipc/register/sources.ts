@@ -16,6 +16,7 @@ import { getSessionCaptureSource } from "../captureSelection";
 import { stopWindowBoundsCapture } from "../cursor/bounds";
 import { cursorCaptureSession } from "../cursor/captureSession";
 import { isExportInProgress } from "../export/exportActivity";
+import { saveLastCaptureArea } from "../recording/lastArea";
 import { getDesktopSources } from "../sources/desktopSources";
 
 const execFileAsync = promisify(execFile);
@@ -25,6 +26,12 @@ export function broadcastSelectedSourceChange() {
 		if (!window.isDestroyed()) {
 			ipc.send(window.webContents, "selected-source-changed", ipcState.selectedSource);
 		}
+	}
+}
+
+export function rememberAreaSource(source: SelectedSource) {
+	if (source.area && source.display_id && source.id === "area:" + source.display_id) {
+		saveLastCaptureArea({ ...source.area, displayId: Number(source.display_id) });
 	}
 }
 
@@ -120,6 +127,7 @@ export function registerSourceHandlers({
 		if (cursorCaptureSession.active) return ipcState.selectedSource;
 		if (fromSelector && getSourceSelectorWindow()?.webContents !== event.sender)
 			return ipcState.selectedSource;
+		rememberAreaSource(source);
 		setSelectedSource(source);
 		broadcastSelectedSourceChange();
 		stopWindowBoundsCapture();
@@ -165,10 +173,11 @@ export function registerSourceHandlers({
 				ipc.send(window.webContents, "recording-permissions-requested");
 		}
 	});
-	ipc.handle("show-project-dashboard", () => {
+	const openDashboard = () => {
 		setHudRecordingPreparationActive(false);
 		recordingNavigation.open(false);
-	});
+	};
+	ipc.handle("show-project-dashboard", openDashboard);
 	const switchToEditor = () => {
 		setHudRecordingPreparationActive(false);
 		console.log("[switch-to-editor] Opening editor window");
@@ -179,5 +188,5 @@ export function registerSourceHandlers({
 		recordingNavigation.open();
 	};
 	ipc.handle("switch-to-editor", switchToEditor);
-	return { switchToEditor };
+	return { switchToEditor, openDashboard };
 }

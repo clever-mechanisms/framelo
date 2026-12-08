@@ -18,6 +18,15 @@ type Send<K extends SendChannel> = (...args: SendArgs<K>) => void;
 type Subscribe<K extends EventChannel> = (callback: (...args: EventArgs<K>) => void) => () => void;
 
 export interface ElectronAPI {
+	getAppShellPreferences: Invoke<"get-app-shell-preferences">;
+	setAppShellPreferences: Invoke<"set-app-shell-preferences">;
+	getLastCaptureArea: Invoke<"get-last-capture-area">;
+	selectLastCaptureArea: Invoke<"select-last-capture-area">;
+	onLastCaptureAreaChanged: Subscribe<"last-capture-area-changed">;
+	onTrayRecorderCommand: Subscribe<"tray-recorder-command">;
+	startAfterRecordingCardDrag: Send<"after-recording-card:start-drag">;
+	setAfterRecordingCardCollapsed: Invoke<"after-recording-card:set-collapsed">;
+	onAfterRecordingCardGifProgress: Subscribe<"after-recording-card-gif-progress">;
 	// HUD overlay
 	hudOverlaySetIgnoreMouse: Send<"hud-overlay-set-ignore-mouse">;
 	hudOverlaySetSourceSelectionActive: Send<"hud-overlay-set-source-selection-active">;

@@ -12,6 +12,7 @@ import {
 	formatCardDuration,
 	formatCardSize,
 	getAfterRecordingCardBounds,
+	getAfterRecordingCollapsedBounds,
 	isAfterRecordingCardAction,
 	parseAfterRecordingBehaviour,
 } from "./afterRecording";
@@ -35,7 +36,7 @@ describe("parseAfterRecordingBehaviour", () => {
 
 describe("isAfterRecordingCardAction", () => {
 	it("accepts the card's actions and nothing else", () => {
-		for (const action of ["edit", "open", "copy", "reveal", "delete", "close"]) {
+		for (const action of ["edit", "open", "copy", "quickGif", "reveal", "delete", "close"]) {
 			expect(isAfterRecordingCardAction(action)).toBe(true);
 		}
 		for (const junk of ["export", "upload", "", "Edit", null, 3, { action: "edit" }]) {
@@ -156,5 +157,22 @@ describe("afterRecordingCardErrorMessage", () => {
 				}
 			}
 		}
+	});
+});
+
+it("centres the peek tab on the same vertical band and hugs the left display edge", () => {
+	const area = { x: -1800, y: -100, width: 1800, height: 1000 };
+	const card = getAfterRecordingCardBounds(area);
+	expect(getAfterRecordingCollapsedBounds(area)).toEqual({
+		x: -1800,
+		y: card.y + (card.height - 96) / 2,
+		width: 36,
+		height: 96,
+	});
+	expect(getAfterRecordingCollapsedBounds({ x: 4, y: 3, width: 16, height: 64 })).toEqual({
+		x: 4,
+		y: 3,
+		width: 16,
+		height: 64,
 	});
 });

@@ -4,6 +4,7 @@ import type { NativeMacRecordingOptions, SelectedSource, WindowBounds } from "..
 import { getCountdownController } from "../countdown";
 import { discardNativeMacCaptureOutput, recoverNativeMacCaptureOutput } from "./mac";
 import {
+	isSystemStopSharingInterruption,
 	reportNativeCaptureInterrupted,
 	waitForNativeCaptureCommand,
 	waitForNativeCaptureStart,
@@ -34,6 +35,13 @@ const PAUSE_COMMANDS = {
  * discards that capture; everything else only reads it.
  */
 export class NativeCaptureSession implements NativeCaptureSessionControl {
+	#interrupted: NativeCaptureView | null = null;
+	#recovery: ReturnType<typeof recoverNativeMacCaptureOutput> | null = null;
+	#listeners = new Set<(info: { reason: string; message: string }) => void>();
+	onInterrupted(listener: (info: { reason: string; message: string }) => void) {
+		this.#listeners.add(listener);
+		return () => this.#listeners.delete(listener);
+	}
 	#active = false;
 	#process: ChildProcessWithoutNullStreams | null = null;
 	#output = "";
@@ -72,6 +80,8 @@ export class NativeCaptureSession implements NativeCaptureSessionControl {
 		options: NativeMacRecordingOptions | undefined,
 		visibleWindowBounds: WindowBounds | null,
 	) {
+		if (this.#recovery)
+			return { success: false, message: "The previous recording is still being saved." };
 		this.#discardStaleProcess();
 		if (this.#process) {
 			return { success: false, message: "A native screen recording is already active." };
@@ -88,6 +98,11 @@ export class NativeCaptureSession implements NativeCaptureSessionControl {
 		} catch (error) {
 			return handleNativeCaptureStartFailure(this, error, source, helper);
 		}
+	}
+
+	wasStoppedFromSharingControls(videoPath: string) {
+		const capture = this.#interrupted;
+		return capture?.targetPath === videoPath && isSystemStopSharingInterruption(capture.output);
 	}
 
 	/** Stops the active capture, or recovers the output of one that already ended. */
@@ -128,14 +143,20 @@ export class NativeCaptureSession implements NativeCaptureSessionControl {
 
 	/** Finalizes the files of a capture that ended without a Stop; null when there are none. */
 	recover() {
-		return recoverNativeMacCaptureOutput(this);
+		this.#recovery ??= recoverNativeMacCaptureOutput(this.#interrupted ?? this).finally(() => {
+			this.#recovery = null;
+		});
+		return this.#recovery;
 	}
 
 	/** Deletes the files of a capture that ended; false while one runs or when there are none. */
 	async discard() {
-		const discarded = await discardNativeMacCaptureOutput(this);
+		if (this.#recovery) await this.#recovery;
+		const interrupted = this.#interrupted;
+		const discarded = await discardNativeMacCaptureOutput(interrupted ?? this);
 		if (!discarded) return false;
 		// File removal yields: leave the files of a capture that started meanwhile.
+		if (this.#interrupted === interrupted) this.#interrupted = null;
 		if (this.#targetPath === discarded.videoPath) this.#targetPath = null;
 		if (this.#systemAudioPath === discarded.systemAudioPath) this.#systemAudioPath = null;
 		if (this.#microphonePath === discarded.microphonePath) this.#microphonePath = null;
@@ -144,6 +165,7 @@ export class NativeCaptureSession implements NativeCaptureSessionControl {
 
 	/** Starts tracking a capture that writes `outputs`, before its helper spawns. */
 	begin(outputs: NativeCaptureOutputs) {
+		this.#interrupted = null;
 		this.#output = "";
 		this.#targetPath = outputs.outputPath;
 		this.#systemAudioPath = outputs.systemAudioOutputPath;
@@ -164,6 +186,7 @@ export class NativeCaptureSession implements NativeCaptureSessionControl {
 
 	/** Clears every piece of capture state once a capture ends or fails to start. */
 	reset() {
+		this.#interrupted = null;
 		this.#active = false;
 		this.#process = null;
 		this.#targetPath = null;
@@ -180,7 +203,9 @@ export class NativeCaptureSession implements NativeCaptureSessionControl {
 			stdio: ["pipe", "pipe", "pipe"],
 		});
 		this.#process = helper;
-		helper.once("close", () => this.#onHelperClosed());
+		helper.once("close", () => {
+			if (this.#process === helper) this.#onHelperClosed();
+		});
 		if (options?.prepareCountdown) {
 			// The helper takes ~200 ms to deliver its first frame; the countdown
 			// window loads in that time instead of after the helper is ready.
@@ -203,13 +228,20 @@ export class NativeCaptureSession implements NativeCaptureSessionControl {
 			return;
 		}
 
-		this.#active = false;
-		console.log("[mac-finalize] Optimization active: skipping safety-net muxing.");
-		this.#targetPath = null;
-		this.#stopRequested = false;
-		this.#systemAudioPath = null;
-		this.#microphonePath = null;
-		reportNativeCaptureInterrupted(this.#output);
+		// Release the live helper but keep an immutable view of its files for recovery or discard.
+		const interrupted: NativeCaptureView = {
+			active: false,
+			process: null,
+			output: this.#output,
+			targetPath: this.#targetPath,
+			systemAudioPath: this.#systemAudioPath,
+			microphonePath: this.#microphonePath,
+		};
+		this.reset();
+		this.#interrupted = interrupted;
+		reportNativeCaptureInterrupted(this.#output, (info) => {
+			for (const listener of this.#listeners) listener(info);
+		});
 	}
 
 	/** Kills a helper left over from a capture that never became active. */

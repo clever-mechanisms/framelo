@@ -3,7 +3,7 @@
 // overlay) and apps/desktop/src/routes/recordings-overlay.tsx (Close, Edit, Open, Copy actions).
 import fs from "node:fs/promises";
 import path from "node:path";
-import { clipboard, shell } from "electron";
+import { clipboard, nativeImage, shell, type WebContents } from "electron";
 import {
 	AFTER_RECORDING_SETTING,
 	type AfterRecordingCardAction,
@@ -25,12 +25,17 @@ import * as ipc from "../../ipcCore/typedIpc";
 import type { RecordingSessionData } from "../../ipcCore/types";
 import { getRecordingsDir, normalizeVideoSourcePath } from "../../ipcCore/utils";
 import { buildMediaUrl } from "../../mediaProtocol";
+import { createIdleTrayIcon } from "../../trayIcon";
 import {
 	closeAfterRecordingCardWindow,
 	getAfterRecordingCardWindow,
+	setAfterRecordingCardCollapsed,
 	showAfterRecordingCardWindow,
 } from "../../windows";
 import { copyFileToClipboard } from "../export/fileClipboard";
+import { transcodeMp4ToGif } from "../export/gifTranscode";
+import { getFfmpegBinaryPath } from "../ffmpeg/binary";
+import { probeNativeVideoMetadata } from "../ffmpeg/metadata";
 import { rememberApprovedLocalReadPath } from "../project/manager";
 import { backgroundAudioMixer } from "./backgroundAudioMix";
 import { emitRecordingLibraryChanged } from "./events";
@@ -38,6 +43,8 @@ import { selectRecordingBundleFiles } from "./recordingFiles";
 
 type CardState = {
 	payload: AfterRecordingCardPayload;
+	gifPath?: string;
+	encoding?: Promise<void>;
 	session: RecordingSessionData;
 	/**
 	 * Settles once the recorder has finished the recording's background work (webcam file,
@@ -48,6 +55,11 @@ type CardState = {
 };
 
 let card: CardState | null = null;
+let onLibraryChanged: (() => void) | undefined;
+function libraryChanged() {
+	emitRecordingLibraryChanged();
+	onLibraryChanged?.();
+}
 let nextCardId = 1;
 
 /** Upper bound on waiting for the recorder's background work (it normally takes seconds). */
@@ -101,10 +113,7 @@ async function refreshCardSize(state: CardState) {
 	const stat = await fs.stat(state.session.videoPath).catch(() => null);
 	if (card !== state || !stat?.isFile() || stat.size === state.payload.bytes) return;
 	state.payload = { ...state.payload, bytes: stat.size };
-	const win = getAfterRecordingCardWindow();
-	if (win && !win.webContents.isLoading()) {
-		ipc.send(win.webContents, "after-recording-card-changed", state.payload);
-	}
+	pushCard(state);
 }
 
 /** The recorder publishes a late webcam to the current session; the card follows it. */
@@ -212,7 +221,7 @@ async function showAfterRecordingCard(session: RecordingSessionData): Promise<bo
 		ipc.send(win.webContents, "after-recording-card-changed", card.payload);
 	}
 	// Home stays as it was (often hidden) instead of becoming the editor: list the new recording.
-	emitRecordingLibraryChanged();
+	libraryChanged();
 	return true;
 }
 
@@ -226,26 +235,103 @@ async function markAfterRecordingReady(videoPath: unknown) {
 	await refreshCardSize(current);
 }
 
+function pushCard(state: CardState) {
+	const win = getAfterRecordingCardWindow();
+	if (card === state && win && !win.webContents.isLoading())
+		ipc.send(win.webContents, "after-recording-card-changed", state.payload);
+}
+
+async function encodeGif(state: CardState) {
+	const inputPath = state.session.videoPath;
+	const root = await getRecordingsDir();
+	const folder = await fs.mkdtemp(path.join(root, ".quick-gif-"));
+	const outputPath = path.join(folder, "output.gif");
+	try {
+		const ffmpegPath = getFfmpegBinaryPath();
+		const { duration } = await probeNativeVideoMetadata(ffmpegPath, inputPath);
+		await transcodeMp4ToGif({
+			ffmpegPath,
+			inputPath,
+			outputPath,
+			palettePath: path.join(folder, "palette.png"),
+			frameRate: 15,
+			durationSec: duration,
+			onProgress(progress) {
+				const win = getAfterRecordingCardWindow();
+				if (card === state && win)
+					ipc.send(win.webContents, "after-recording-card-gif-progress", {
+						cardId: state.payload.id,
+						progress,
+					});
+			},
+		});
+		const base = path.parse(inputPath).name;
+		let file = path.join(root, base + ".gif");
+		try {
+			await fs.link(outputPath, file);
+		} catch (error) {
+			if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+			file = path.join(root, base + "-" + path.basename(folder).slice(-6) + ".gif");
+			await fs.link(outputPath, file);
+		}
+		await rememberApprovedLocalReadPath(file);
+		state.gifPath = file;
+		state.payload = { ...state.payload, gifReady: true, gifFileName: path.basename(file) };
+		pushCard(state);
+		libraryChanged();
+	} finally {
+		await fs.rm(folder, { recursive: true, force: true });
+	}
+}
+
+async function startDrag(sender: WebContents, state: CardState) {
+	await waitUntilReady(state);
+	if (!state.gifPath) await finishAudioMix(state);
+	const file = state.gifPath ?? state.session.videoPath;
+	const size = { width: 48, height: 48 };
+	const preview = await nativeImage.createThumbnailFromPath(file, size).catch(() => null);
+	if (card !== state || sender !== getAfterRecordingCardWindow()?.webContents) return;
+	sender.startDrag({
+		file,
+		icon: preview && !preview.isEmpty() ? preview.resize(size) : createIdleTrayIcon(),
+	});
+}
+
+async function deleteCardRecording(current: CardState) {
+	try {
+		await trashRecordingBundle(current.session);
+	} finally {
+		libraryChanged();
+	}
+	if (sameSession(ipcState.currentRecordingSession, current.session)) {
+		setCurrentVideoPath(null);
+		setCurrentRecordingSession(null);
+	}
+	dismissCard(current);
+}
+
+async function prepareAction(action: AfterRecordingCardAction, current: CardState) {
+	if (action === "close" || action === "edit") refreshCardSession(current);
+	else {
+		await waitUntilReady(current);
+		const useGif = action !== "delete" && current.gifPath;
+		if (action !== "delete" && !useGif) await finishAudioMix(current);
+		const stat = await fs.stat(useGif || current.session.videoPath).catch(() => null);
+		if (!stat?.isFile()) return "missing";
+	}
+	if (card !== current && action !== "delete") return "unavailable";
+	return null;
+}
+
 async function runAfterRecordingCardAction(
 	action: AfterRecordingCardAction,
 	openEditor: () => void,
 ): Promise<AfterRecordingCardActionResult> {
 	const current = card;
 	if (!current) return cardFailure(action, "unavailable");
-	if (action === "copy" || action === "open" || action === "reveal" || action === "delete") {
-		await waitUntilReady(current);
-	} else {
-		refreshCardSession(current);
-	}
-	// Delete discards the mix instead (trashRecordingBundle).
-	if (action === "copy" || action === "open" || action === "reveal") {
-		await finishAudioMix(current);
-	}
-	const video = current.session.videoPath;
-	if (action !== "close" && action !== "edit") {
-		const stat = await fs.stat(video).catch(() => null);
-		if (!stat?.isFile()) return cardFailure(action, "missing");
-	}
+	const failure = await prepareAction(action, current);
+	if (failure) return cardFailure(action, failure);
+	const video = current.gifPath ?? current.session.videoPath;
 	switch (action) {
 		case "close":
 			dismissCard(current);
@@ -265,20 +351,17 @@ async function runAfterRecordingCardAction(
 			return { success: true };
 		case "copy":
 			return copyFileToClipboard(video, clipboard);
-		case "delete": {
-			try {
-				await trashRecordingBundle(current.session);
-			} finally {
-				// A failure part-way may already have trashed sidecars the library lists.
-				emitRecordingLibraryChanged();
-			}
-			if (sameSession(ipcState.currentRecordingSession, current.session)) {
-				setCurrentVideoPath(null);
-				setCurrentRecordingSession(null);
-			}
-			dismissCard(current);
+		case "quickGif":
+			if (current.gifPath) return copyFileToClipboard(current.gifPath, clipboard);
+			current.encoding ??= encodeGif(current).finally(() => {
+				current.encoding = undefined;
+			});
+			await current.encoding;
 			return { success: true };
-		}
+		case "delete":
+			await current.encoding;
+			await deleteCardRecording(current);
+			return { success: true };
 	}
 }
 
@@ -286,8 +369,14 @@ async function runAfterRecordingCardAction(
  * `recording-finished` replaces `switch-to-editor` at the end of a recording: it opens the
  * editor (default) or, when Preferences opt into it, the after-recording card.
  */
-export function registerAfterRecordingCardHandlers({ openEditor }: { openEditor: () => void }) {
-	ipc.handle("recording-finished", async () => {
+export function registerAfterRecordingCardHandlers(options: {
+	openEditor: () => void;
+	libraryChanged?: () => void;
+	onEditorPresented?: (videoPath: string) => void;
+}) {
+	const { openEditor } = options;
+	onLibraryChanged = options.libraryChanged;
+	const present = async () => {
 		const behaviour = parseAfterRecordingBehaviour(readAppSetting(AFTER_RECORDING_SETTING));
 		const session = ipcState.currentRecordingSession;
 		if (behaviour === "showCard" && session) {
@@ -302,8 +391,22 @@ export function registerAfterRecordingCardHandlers({ openEditor }: { openEditor:
 			}
 		}
 		openEditor();
+		if (session) options.onEditorPresented?.(session.videoPath);
 		return { view: "editor" as const };
+	};
+	ipc.handle("recording-finished", present);
+	ipc.on("after-recording-card:start-drag", ({ sender }) => {
+		if (card && sender === getAfterRecordingCardWindow()?.webContents)
+			void startDrag(sender, card).catch((error) =>
+				console.warn("Could not drag recording", error),
+			);
 	});
+	ipc.handle("after-recording-card:set-collapsed", ({ sender }, collapsed) => ({
+		success:
+			typeof collapsed === "boolean" &&
+			sender === getAfterRecordingCardWindow()?.webContents &&
+			setAfterRecordingCardCollapsed(collapsed),
+	}));
 	ipc.handle("after-recording-card:get", () => card?.payload ?? null);
 	ipc.handle("after-recording-card:recording-ready", (_event, videoPath: unknown) =>
 		markAfterRecordingReady(videoPath),
@@ -325,4 +428,8 @@ export function registerAfterRecordingCardHandlers({ openEditor }: { openEditor:
 			);
 		}
 	});
+	return async () => {
+		const result = await present();
+		if (result.view === "card") card?.markReady();
+	};
 }

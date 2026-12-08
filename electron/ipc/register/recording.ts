@@ -10,6 +10,7 @@ import { cursorCaptureSession } from "../cursor/captureSession";
 import { startKeystrokeCapture } from "../cursor/keystrokes";
 import { startNativeCursorMonitor } from "../cursor/monitor";
 import { sampleCursorPoint, startCursorSampling } from "../cursor/telemetry";
+import { getValidatedLastCaptureArea, selectLastCaptureArea } from "../recording/lastArea";
 import { nativeCaptureSession } from "../recording/nativeCaptureSession";
 import { stopCursorRecordingResources, watchRecordingRenderer } from "../recording/sessionTeardown";
 import { getSourceArea } from "../sourceArea";
@@ -30,7 +31,7 @@ function broadcastRecordingState(
 		hideAreaRecordingBorder();
 	}
 	BrowserWindow.getAllWindows().forEach((window) => {
-		if (!window.isDestroyed()) {
+		if (!window.isDestroyed() && !window.webContents.isCrashed?.()) {
 			ipc.send(window.webContents, "recording-state-changed", {
 				recording,
 				sourceName: source.name,
@@ -114,9 +115,15 @@ function registerRecordingStateHandlers(
 	return { isUserRecording: () => userRecordingActive, setRecordingState };
 }
 
-export function registerRecordingHandlers(onRecordingStateChange?: (recording: boolean) => void) {
+export function registerRecordingHandlers(
+	onRecordingStateChange?: (recording: boolean) => void,
+	onPause?: (paused: boolean) => void,
+	showRecovered?: () => Promise<unknown>,
+) {
+	ipc.handle("get-last-capture-area", getValidatedLastCaptureArea);
+	ipc.handle("select-last-capture-area", selectLastCaptureArea);
 	const recordingState = registerRecordingStateHandlers(onRecordingStateChange);
-	registerNativeCaptureHandlers(recordingState);
+	registerNativeCaptureHandlers(recordingState, onPause, showRecovered);
 	registerRecordingSidecarHandlers();
 	registerRecordingFileHandlers();
 	registerRecordingTelemetryHandlers();

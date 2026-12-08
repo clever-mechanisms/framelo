@@ -1,6 +1,9 @@
-import { BrowserWindow } from "electron";
+import { BrowserWindow, Notification } from "electron";
+import { SYSTEM_STOP_SAVED_MESSAGE } from "../../shared/domain/afterRecording";
+import type { AppShellPreferences } from "../../shared/domain/appShell";
 import { ipcState } from "../ipcCore/state";
 import { registerAfterRecordingCardHandlers } from "./recording/afterRecordingCard";
+import { nativeCaptureSession } from "./recording/nativeCaptureSession";
 import { registerAnnouncementHandlers } from "./register/announcements";
 import { registerAssetHandlers } from "./register/assets";
 import { registerCaptionHandlers } from "./register/captions";
@@ -33,15 +36,36 @@ export function registerIpcHandlers(
 	createSourceSelectorWindow: () => BrowserWindow,
 	getSourceSelectorWindow: () => BrowserWindow | null,
 	onRecordingStateChange?: (recording: boolean) => void,
+	shell?: {
+		apply: (prefs: AppShellPreferences) => void;
+		paused: (paused: boolean) => void;
+		refreshRecent: () => void;
+	},
 ) {
-	const { switchToEditor } = registerSourceHandlers({
+	const { switchToEditor, openDashboard } = registerSourceHandlers({
 		createEditorWindow,
 		createSourceSelectorWindow,
 		getSourceSelectorWindow,
 	});
 	registerCapturePickerHandlers();
-	registerAfterRecordingCardHandlers({ openEditor: switchToEditor });
-	registerRecordingHandlers(onRecordingStateChange);
+	const showRecovered = registerAfterRecordingCardHandlers({
+		openEditor: switchToEditor,
+		libraryChanged: shell?.refreshRecent,
+		onEditorPresented: (videoPath) => {
+			// The editor flow closes the HUD, taking its renderer toast with it.
+			if (
+				nativeCaptureSession.wasStoppedFromSharingControls(videoPath) &&
+				Notification.isSupported()
+			) {
+				new Notification({
+					title: "Framelo",
+					body: SYSTEM_STOP_SAVED_MESSAGE,
+					silent: true,
+				}).show();
+			}
+		},
+	});
+	registerRecordingHandlers(onRecordingStateChange, shell?.paused, showRecovered);
 	registerUnfinishedRecordingHandlers();
 	registerPermissionHandlers();
 	registerAnnouncementHandlers();
@@ -53,6 +77,7 @@ export function registerIpcHandlers(
 	registerRecordingLibraryHandlers();
 	registerRecordingsFolderHandlers();
 	registerEditorSessionHandlers();
-	registerSettingsHandlers();
+	registerSettingsHandlers(shell?.apply);
 	registerVoiceCleanupHandlers();
+	return openDashboard;
 }

@@ -2,6 +2,7 @@ export const AFTER_RECORDING_CARD_ACTIONS = [
 	"edit",
 	"open",
 	"copy",
+	"quickGif",
 	"reveal",
 	"delete",
 	"close",
@@ -16,6 +17,8 @@ export type AfterRecordingCardPayload = {
 	fileName: string;
 	mediaUrl: string | null;
 	bytes: number;
+	gifFileName?: string;
+	gifReady?: boolean;
 };
 
 /**
@@ -34,3 +37,5 @@ export type AfterRecordingCardError =
 export type AfterRecordingCardActionResult =
 	| { success: true }
 	| { success: false; error: AfterRecordingCardError };
+
+export const SYSTEM_STOP_SAVED_MESSAGE = "Recording saved after macOS stopped screen sharing.";

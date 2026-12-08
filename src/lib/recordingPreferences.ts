@@ -1,3 +1,4 @@
+import { REMEMBER_LAST_AREA_SETTING } from "../../shared/domain/appShell";
 import {
 	AFTER_RECORDING_SETTING,
 	type AfterRecordingBehaviour,
@@ -112,4 +113,12 @@ export function subscribeAutoGenerateCaptionsPreference(
 	listener: (enabled: boolean) => void,
 ): () => void {
 	return subscribe(AUTO_GENERATE_CAPTIONS_SETTING, parseBoolean, listener);
+}
+
+export function loadRememberLastAreaPreference() {
+	return loadAppSetting(REMEMBER_LAST_AREA_SETTING) !== false;
+}
+
+export function saveRememberLastAreaPreference(enabled: boolean) {
+	return saveAppSetting(REMEMBER_LAST_AREA_SETTING, enabled);
 }
