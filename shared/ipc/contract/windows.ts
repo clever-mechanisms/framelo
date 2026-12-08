@@ -7,6 +7,10 @@ import type {
 import type { HudOverlayBarLayoutState, HudOverlayDragDetails } from "../types";
 
 export interface WindowsInvokeContract {
+	"after-recording-card:set-collapsed": {
+		args: [collapsed: boolean];
+		result: { success: boolean };
+	};
 	// HUD overlay and windows
 	"get-hud-overlay-bar-layout": { args: []; result: HudOverlayBarLayoutState };
 	"get-editor-mode": { args: []; result: boolean };
@@ -36,6 +40,9 @@ export interface WindowsInvokeContract {
 }
 
 export interface WindowsSendContract {
+	"after-recording-card:start-drag": [];
+	"tray-recorder-ready": [];
+	"tray-cursor-pause-changed": [paused: boolean];
 	"hud-overlay-set-ignore-mouse": [ignore: boolean];
 	"hud-overlay-set-source-selection-active": [active: boolean];
 	"hud-overlay-drag": [
@@ -57,6 +64,7 @@ export interface WindowsSyncContract {
 }
 
 export interface WindowsEventContract {
+	"after-recording-card-gif-progress": [state: { cardId: number; progress: number }];
 	"hud-overlay-bar-layout-changed": [layout: HudOverlayBarLayoutState];
 	"hud-overlay-visibility-changed": [visible: boolean];
 	"editor-mode-changed": [inEditor: boolean];

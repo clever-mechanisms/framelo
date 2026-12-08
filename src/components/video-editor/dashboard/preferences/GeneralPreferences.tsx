@@ -14,11 +14,13 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { toast } from "@/components/ui/toast";
 import { useI18n, useScopedT } from "@/contexts/I18nContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import type { AppLocale } from "@/i18n/config";
 import { APP_LANGUAGE_LABELS, SUPPORTED_LOCALES } from "@/i18n/config";
+import type { AppShellPreferences } from "../../../../../shared/domain/appShell";
 import { useRevealLabel } from "./useRevealLabel";
 
 function OnboardingPreference({ onShowOnboarding }: { onShowOnboarding: () => void }) {
@@ -94,6 +96,64 @@ function LanguagePreference() {
 	);
 }
 
+function MenuBarPreferences() {
+	const t = useScopedT("settings");
+	const [prefs, setPrefs] = useState<AppShellPreferences | null>(null);
+	const [busy, setBusy] = useState(false);
+	useEffect(() => {
+		void window.electronAPI
+			.getAppShellPreferences()
+			.then(setPrefs)
+			.catch((error) => toast.error(String(error)));
+	}, []);
+	const update = async (patch: Partial<AppShellPreferences>) => {
+		setBusy(true);
+		try {
+			setPrefs(await window.electronAPI.setAppShellPreferences(patch));
+		} catch (error) {
+			toast.error(String(error));
+		} finally {
+			setBusy(false);
+		}
+	};
+	const rows = [
+		["menuBarIconEnabled", t("preferences.general.menuBarIcon", "Show menu bar icon")],
+		["hideDockWhenIdle", t("preferences.general.hideDock", "Hide Dock icon when idle")],
+		["launchAtLogin", t("preferences.general.launchAtLogin", "Launch at login")],
+	] as const;
+	const description = prefs?.menuBarIconEnabled
+		? t(
+				"preferences.general.hideDockDescription",
+				"The Dock icon reappears when the Editor, Library, or Preferences is open.",
+			)
+		: t(
+				"preferences.general.hideDockDisabled",
+				"Turn on the menu bar icon to hide the Dock icon when idle.",
+			);
+	return (
+		<PreferenceGroup title={t("preferences.general.menuBarStartup", "Menu bar & startup")}>
+			{rows.map(([key, title]) => (
+				<PreferenceRow
+					key={key}
+					title={title}
+					description={key === "hideDockWhenIdle" ? description : undefined}
+				>
+					<Switch
+						aria-label={title}
+						checked={prefs?.[key] ?? key === "menuBarIconEnabled"}
+						disabled={
+							!prefs ||
+							busy ||
+							(key === "hideDockWhenIdle" && !prefs.menuBarIconEnabled)
+						}
+						onCheckedChange={(value) => void update({ [key]: value })}
+					/>
+				</PreferenceRow>
+			))}
+		</PreferenceGroup>
+	);
+}
+
 /** Preferences > General: appearance, language, onboarding and the projects folder. */
 export function GeneralPreferences({ onShowOnboarding }: { onShowOnboarding?: () => void }) {
 	const tSettings = useScopedT("settings");
@@ -118,6 +178,9 @@ export function GeneralPreferences({ onShowOnboarding }: { onShowOnboarding?: ()
 				<LanguagePreference />
 				{onShowOnboarding && <OnboardingPreference onShowOnboarding={onShowOnboarding} />}
 			</PreferenceGroup>
+			{typeof navigator !== "undefined" && /Mac/.test(navigator.platform) && (
+				<MenuBarPreferences />
+			)}
 			<PreferenceGroup
 				title={tSettings("preferences.general.whereProjectsGo", "Where projects are saved")}
 				footer={

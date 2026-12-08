@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import {
 	MicrophoneIcon,
 	MicrophoneSlashIcon,
@@ -12,6 +12,7 @@ import type { useScopedT } from "../../contexts/I18nContext";
 import type { useMicrophoneDevices } from "../../hooks/useMicrophoneDevices";
 import type { useVideoDevices } from "../../hooks/useVideoDevices";
 import type { useWebcamPreviewOverlay } from "./hooks/useWebcamPreviewOverlay";
+import { MicWaveform } from "./MicWaveform";
 import { CountdownPopover } from "./popovers/CountdownPopover";
 import type { DeviceOption } from "./popovers/launchPopoverTypes";
 import { MicPopover } from "./popovers/MicPopover";
@@ -75,6 +76,9 @@ function devicePillTrigger(pill: DevicePill, enabled: boolean) {
 }
 
 export function MicrophonePill({
+	starting,
+	countdownActive,
+	micPopoverOpen,
 	disabled,
 	enabled,
 	onEnabledChange,
@@ -83,6 +87,9 @@ export function MicrophonePill({
 	microphones,
 	t,
 }: {
+	starting: boolean;
+	countdownActive: boolean;
+	micPopoverOpen: boolean;
 	disabled: boolean;
 	enabled: boolean;
 	onEnabledChange: (enabled: boolean) => void;
@@ -91,6 +98,10 @@ export function MicrophonePill({
 	microphones: ReturnType<typeof useMicrophoneDevices>;
 	t: LaunchT;
 }) {
+	const [visible, setVisible] = useState(
+		() => typeof document === "undefined" || !document.hidden,
+	);
+	useEffect(() => window.electronAPI.onHudOverlayVisibilityChanged(setVisible), []);
 	const { devices, selectedDeviceId, setSelectedDeviceId } = microphones;
 	const pill = describeDevicePill(
 		"microphone",
@@ -102,6 +113,16 @@ export function MicrophonePill({
 			offState: t("recording.off"),
 		},
 	);
+	if (enabled)
+		pill.icon = (
+			<span className="flex items-center gap-1">
+				{pill.icon}
+				<MicWaveform
+					deviceId={deviceId}
+					live={visible && !disabled && !starting && !countdownActive && !micPopoverOpen}
+				/>
+			</span>
+		);
 	return (
 		<MicPopover
 			disabled={disabled}

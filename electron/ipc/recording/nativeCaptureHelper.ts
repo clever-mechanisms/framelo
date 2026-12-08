@@ -1,7 +1,4 @@
 import type { ChildProcessWithoutNullStreams } from "node:child_process";
-import { BrowserWindow } from "electron";
-import { ipcState } from "../../ipcCore/state";
-import * as ipc from "../../ipcCore/typedIpc";
 import { emitRecordingInterrupted } from "./events";
 import type { NativeCaptureView } from "./nativeCaptureTypes";
 import { type StopWatchdogOptions, watchStoppingProcess } from "./stopWatchdog";
@@ -163,29 +160,33 @@ export function waitForNativeCaptureStop(
 	});
 }
 
-/** Tells every window that the helper stopped recording on its own, and why. */
-export function reportNativeCaptureInterrupted(helperOutput: string) {
-	const sourceName = ipcState.selectedSource?.name ?? "Screen";
-	BrowserWindow.getAllWindows().forEach((window) => {
-		if (!window.isDestroyed()) {
-			ipc.send(window.webContents, "recording-state-changed", {
-				recording: false,
-				sourceName,
-			});
-		}
-	});
-
-	const streamStoppedMatch = /STREAM_STOPPED:\s*(.+)/.exec(helperOutput);
-	const reason = getCaptureInterruptionReason(helperOutput, streamStoppedMatch !== null);
-	const message =
-		reason === "window-unavailable"
-			? "The selected window is no longer capturable. Please reselect a window."
-			: streamStoppedMatch?.[1]?.trim() || "Recording stopped unexpectedly.";
-
-	emitRecordingInterrupted(reason, message);
+export function isSystemStopSharingInterruption(output: string) {
+	return /STREAM_STOPPED:[^\r\n]*(?:stopped by the (?:user|system)|user stopped|stop sharing|userstopped|-3808)/i.test(
+		output,
+	);
 }
 
-function getCaptureInterruptionReason(helperOutput: string, streamStopped: boolean) {
-	if (helperOutput.includes("WINDOW_UNAVAILABLE")) return "window-unavailable";
-	return streamStopped ? "stream-stopped" : "capture-stopped";
+function getCaptureInterruptionReason(output: string) {
+	if (output.includes("WINDOW_UNAVAILABLE")) return "window-unavailable";
+	if (isSystemStopSharingInterruption(output)) return "system-stop-sharing";
+	return /STREAM_STOPPED:/i.test(output) ? "stream-stopped" : "capture-stopped";
+}
+
+export function reportNativeCaptureInterrupted(
+	output: string,
+	notify: (info: { reason: string; message: string }) => void,
+) {
+	const reason = getCaptureInterruptionReason(output);
+	const messages: Record<string, string> = {
+		"window-unavailable":
+			"The selected window is no longer capturable. Please reselect a window.",
+		"system-stop-sharing":
+			"Recording stopped from macOS screen sharing controls. Saving your recording…",
+	};
+	const message =
+		messages[reason] ??
+		/STREAM_STOPPED:[ \t]*(.+)/i.exec(output)?.[1]?.trim() ??
+		"Recording stopped unexpectedly.";
+	notify({ reason, message });
+	emitRecordingInterrupted(reason, message);
 }

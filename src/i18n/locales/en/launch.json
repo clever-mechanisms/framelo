@@ -78,7 +78,8 @@
 			"availableGenericTitle": "An update is available."
 		},
 		"preparing": "Preparing recording",
-		"preparingSubtitle": "Opening the editor in a moment"
+		"preparingSubtitle": "Opening the editor in a moment",
+		"lastArea": "Last area"
 	},
 	"sourceSelector": {
 		"loadingSources": "Loading sources...",
@@ -157,6 +158,11 @@
 			"copyFailed": "Couldn’t copy the recording.",
 			"revealFailed": "Couldn’t show the recording in its folder.",
 			"deleteFailed": "Couldn’t move the recording to the Trash."
-		}
+		},
+		"expand": "Expand recording card",
+		"collapse": "Collapse to edge",
+		"drag": "Drag to share",
+		"quickGif": "Quick GIF",
+		"copyGif": "Copy GIF"
 	}
 }

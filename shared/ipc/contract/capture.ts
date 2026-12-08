@@ -1,4 +1,5 @@
 /** IPC for choosing what to record: desktop sources, the source selector and the capture picker. */
+import type { SavedCaptureArea } from "../../domain/appShell";
 import type {
 	CaptureArea,
 	CapturePick,
@@ -8,6 +9,11 @@ import type {
 } from "../types";
 
 export interface CaptureInvokeContract {
+	"get-last-capture-area": { args: []; result: SavedCaptureArea | null };
+	"select-last-capture-area": {
+		args: [];
+		result: { success: true; source: SelectedSource } | { success: false; message: string };
+	};
 	"get-sources": { args: [opts: Electron.SourcesOptions]; result: ProcessedDesktopSource[] };
 	"open-source-selector": { args: []; result: void };
 	"select-source": { args: [source: ProcessedDesktopSource]; result: SelectedSource | null };
@@ -40,5 +46,6 @@ export interface CaptureSendContract {
 }
 
 export interface CaptureEventContract {
+	"last-capture-area-changed": [area: SavedCaptureArea | null];
 	"selected-source-changed": [source: SelectedSource | null];
 }

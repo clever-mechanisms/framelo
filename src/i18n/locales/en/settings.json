@@ -739,7 +739,13 @@
 			"showOnboarding": "Show onboarding",
 			"whereProjectsGo": "Where projects are saved",
 			"projectsFolder": "Projects folder",
-			"projectsFolderDescription": "Named projects save here automatically. Previews refresh when you return to the Library."
+			"projectsFolderDescription": "Named projects save here automatically. Previews refresh when you return to the Library.",
+			"menuBarStartup": "Menu bar & startup",
+			"menuBarIcon": "Show menu bar icon",
+			"hideDock": "Hide Dock icon when idle",
+			"hideDockDescription": "The Dock icon reappears when the Editor, Library, or Preferences is open.",
+			"hideDockDisabled": "Turn on the menu bar icon to hide the Dock icon when idle.",
+			"launchAtLogin": "Launch at login"
 		},
 		"folder": {
 			"showInFinder": "Show in Finder",
@@ -782,7 +788,8 @@
 			"afterRecordingOpenEditor": "Open the editor",
 			"afterRecordingShowCard": "Show a card",
 			"autoGenerateCaptions": "Auto-generate captions",
-			"autoGenerateCaptionsDescription": "Runs locally when a new recording opens in the editor if a speech model is already installed."
+			"autoGenerateCaptionsDescription": "Runs locally when a new recording opens in the editor if a speech model is already installed.",
+			"rememberLastArea": "Remember last area"
 		},
 		"shortcuts": {
 			"description": "Shortcuts work in the editor when you're not typing in a text field.",

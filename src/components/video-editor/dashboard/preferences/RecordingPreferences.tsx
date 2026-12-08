@@ -17,11 +17,13 @@ import {
 	loadAutoGenerateCaptionsPreference,
 	loadFloatingCameraPreviewPreference,
 	loadRecordKeystrokesPreference,
+	loadRememberLastAreaPreference,
 	saveAfterRecordingBehaviour,
 	saveAutoGenerateCaptionsPreference,
 	saveCountdownDelay,
 	saveFloatingCameraPreviewPreference,
 	saveRecordKeystrokesPreference,
+	saveRememberLastAreaPreference,
 	subscribeAutoGenerateCaptionsPreference,
 	subscribeCountdownDelay,
 	subscribeFloatingCameraPreviewPreference,
@@ -38,6 +40,25 @@ import {
 } from "@/lib/recordingQuality";
 import { NewRecordingLookGroup } from "./NewRecordingLookGroup";
 import { useRevealLabel } from "./useRevealLabel";
+
+function RememberAreaPreference() {
+	const t = useScopedT("settings");
+	const [remember, setRemember] = useState(loadRememberLastAreaPreference);
+	const label = t("preferences.recording.rememberLastArea", "Remember last area");
+	return (
+		<PreferenceRow title={label}>
+			<Switch
+				aria-label={label}
+				checked={remember}
+				onCheckedChange={(enabled) => {
+					if (saveRememberLastAreaPreference(enabled)) setRemember(enabled);
+					else
+						toast.error(t("preferences.saveFailed", "Could not save this preference."));
+				}}
+			/>
+		</PreferenceRow>
+	);
+}
 
 /** Recording defaults: where files go, video quality, the countdown, and what the recorder bar shows. */
 export function RecordingPreferences() {
@@ -332,6 +353,7 @@ export function RecordingPreferences() {
 						))}
 					</ChoiceGroup>
 				</PreferenceRow>
+				<RememberAreaPreference />
 				<PreferenceRow
 					title={hideRecorderBarLabel}
 					description={tSettings(

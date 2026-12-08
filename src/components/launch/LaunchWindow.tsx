@@ -14,6 +14,7 @@ import { useRecorderBarDensity } from "./hooks/useRecorderBarDensity";
 import { useRecorderGlobalHotkeys } from "./hooks/useRecorderGlobalHotkeys";
 import { useRecordingSourceSelection } from "./hooks/useRecordingSourceSelection";
 import { useRecordingTimer } from "./hooks/useRecordingTimer";
+import { useTrayRecorderCommands } from "./hooks/useTrayRecorderCommands";
 import { useUnfinishedRecordings } from "./hooks/useUnfinishedRecordings";
 import { useWebcamPreviewOverlay } from "./hooks/useWebcamPreviewOverlay";
 import { IdleRecorderControls } from "./IdleRecorderControls";
@@ -259,19 +260,21 @@ function LaunchWindowContent() {
 		[handleHudMouseEnter, handleHudMouseLeave],
 	);
 
-	const { sourceBusy, handlePickOnScreen, handleRecordScreen } = useRecordingSourceSelection({
-		recording,
-		finalizing,
-		cancelRecordingStart: recorder.cancelRecordingStart,
-		preparePermissions: recorder.preparePermissions,
-		beginInteractiveHudAction,
-		syncSelectedSource: sourceActions.syncSelectedSource,
-		lastScreenSource: sourceActions.lastScreenSource,
-		selectedSourceRef: sourceActions.selectedSourceRef,
-		t,
-	});
+	const { sourceBusy, selectLastArea, handlePickOnScreen, handleRecordScreen } =
+		useRecordingSourceSelection({
+			recording,
+			finalizing,
+			cancelRecordingStart: recorder.cancelRecordingStart,
+			preparePermissions: recorder.preparePermissions,
+			beginInteractiveHudAction,
+			syncSelectedSource: sourceActions.syncSelectedSource,
+			lastScreenSource: sourceActions.lastScreenSource,
+			selectedSourceRef: sourceActions.selectedSourceRef,
+			t,
+		});
 	const pickOnScreen = () => void handlePickOnScreen();
 
+	useTrayRecorderCommands(recorder, pickOnScreen);
 	useRecorderGlobalHotkeys(recorder, {
 		hasSelectedSource: sourceActions.hasSelectedSource,
 		sourceBusy,
@@ -300,6 +303,7 @@ function LaunchWindowContent() {
 		idle: (
 			<IdleRecorderControls
 				recorder={recorder}
+				micPopoverOpen={openId === "mic"}
 				source={{
 					selectedSource: sourceActions.selectedSource,
 					selectedSourceKind: sourceActions.selectedSourceKind,
@@ -308,6 +312,7 @@ function LaunchWindowContent() {
 					sourceBusy,
 					onRecordScreen: () => void handleRecordScreen(),
 					onPickOnScreen: pickOnScreen,
+					onSelectLastArea: selectLastArea,
 				}}
 				microphones={microphones}
 				cameras={cameras}

@@ -15,10 +15,10 @@ import { cursorCaptureSession } from "../cursor/captureSession";
 import { createAreaSource, createWindowSource, normalizeCapturePick } from "../sourceArea";
 import { getDesktopSources } from "../sources/desktopSources";
 import { getScreenSourceIdForDisplay } from "../sources/sourceMapping";
-import { broadcastSelectedSourceChange } from "./sources";
+import { broadcastSelectedSourceChange, rememberAreaSource } from "./sources";
 
 /** The same source the screen list offers for this display. */
-async function createScreenSource(displayId: number): Promise<SelectedSource | null> {
+export async function createScreenSource(displayId: number): Promise<SelectedSource | null> {
 	const displays = getScreen().getAllDisplays();
 	const index = displays.findIndex((display) => display.id === displayId);
 	if (index < 0) return null;
@@ -107,6 +107,7 @@ export function registerCapturePickerHandlers() {
 
 		if (cursorCaptureSession.active) return { success: false, canceled: true };
 		// Recording brings the selected window forward; selection need not wait for it.
+		if (pick.kind === "area") rememberAreaSource(source);
 		setSelectedSource(source);
 		broadcastSelectedSourceChange();
 		stopWindowBoundsCapture();

@@ -41,6 +41,7 @@ const AFTER_RECORDING_CARD_FAILED_MESSAGES: Record<
 	AfterRecordingCardAction,
 	{ key: string; fallback: string }
 > = {
+	quickGif: { key: "afterRecordingCard.actionFailed", fallback: "That didn’t work." },
 	edit: {
 		key: "afterRecordingCard.errors.editFailed",
 		fallback: "Couldn’t open the recording in the editor.",
@@ -127,5 +128,16 @@ export function getAfterRecordingCardBounds(workArea: CardRect): CardRect {
 		y: Math.round(workArea.y + workArea.height - height - marginY),
 		width: Math.round(width),
 		height: Math.round(height),
+	};
+}
+
+export function getAfterRecordingCollapsedBounds(workArea: CardRect): CardRect {
+	const card = getAfterRecordingCardBounds(workArea);
+	const height = Math.min(96, card.height);
+	return {
+		x: workArea.x,
+		y: card.y + Math.round((card.height - height) / 2),
+		width: Math.min(36, card.width),
+		height,
 	};
 }

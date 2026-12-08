@@ -82,6 +82,7 @@ export function RecordingSourceControl({
 	disabled,
 	onRecordScreen,
 	onPickOnScreen,
+	onSelectLastArea,
 }: {
 	selectedName: string;
 	selectedKind: RecordingSourceKind;
@@ -91,6 +92,7 @@ export function RecordingSourceControl({
 	disabled: boolean;
 	onRecordScreen: () => void;
 	onPickOnScreen: () => void;
+	onSelectLastArea?: () => void;
 }) {
 	const t = useScopedT("launch");
 	const windowSelected = hasSelectedSource && selectedKind === "window";
@@ -133,6 +135,18 @@ export function RecordingSourceControl({
 				disabled={disabled}
 				onPress={onPickOnScreen}
 			/>
+			{onSelectLastArea && (
+				<Segment
+					selected={false}
+					icon={<BoundingBox />}
+					label={t("recording.lastArea", "Last area")}
+					marquee={false}
+					title={t("recording.lastArea", "Last area")}
+					ariaLabel={t("recording.lastArea", "Last area")}
+					disabled={disabled}
+					onPress={onSelectLastArea}
+				/>
+			)}
 		</fieldset>
 	);
 }

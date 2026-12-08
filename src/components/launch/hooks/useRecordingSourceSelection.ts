@@ -1,10 +1,33 @@
 import { type RefObject, useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "@/components/ui/toast";
+import type { SavedCaptureArea } from "../../../../shared/domain/appShell";
 import type { ProcessedDesktopSource } from "../../../../shared/ipc/types";
 import type { useScopedT } from "../../../contexts/I18nContext";
 import type { RecordingSource, useLaunchWindowActions } from "./useLaunchWindowActions";
 
 type LaunchT = ReturnType<typeof useScopedT>;
+
+function useLastCaptureArea() {
+	const [area, setArea] = useState<SavedCaptureArea | null>(null);
+	useEffect(() => {
+		let useInitial = true;
+		const unsubscribe = window.electronAPI.onLastCaptureAreaChanged((next) => {
+			useInitial = false;
+			setArea(next);
+		});
+		void window.electronAPI
+			.getLastCaptureArea()
+			.then((next) => {
+				if (useInitial) setArea(next);
+			})
+			.catch(() => undefined);
+		return () => {
+			useInitial = false;
+			unsubscribe();
+		};
+	}, []);
+	return area;
+}
 
 /**
  * Changing what to record from the recorder bar (pick on screen, or back to a screen), and
@@ -32,6 +55,7 @@ export function useRecordingSourceSelection({
 	selectedSourceRef: RefObject<RecordingSource | null>;
 	t: LaunchT;
 }) {
+	const lastArea = useLastCaptureArea();
 	const pickerPending = useRef(false);
 	const [isPickerPending, setIsPickerPending] = useState(false);
 	const [sourceReady, setSourceReady] = useState(false);
@@ -137,7 +161,22 @@ export function useRecordingSourceSelection({
 		};
 	}, [syncSelectedSource, t]);
 
+	const handleSelectLastArea = () =>
+		runSourceChange(async () => {
+			const result = await window.electronAPI.selectLastCaptureArea();
+			if (result.success) syncSelectedSource(result.source);
+			else toast.error(result.message);
+		});
+	const selected = selectedSourceRef.current;
+	const sameArea =
+		lastArea &&
+		selected?.id === "area:" + lastArea.displayId &&
+		selected.area?.x === lastArea.x &&
+		selected.area.y === lastArea.y &&
+		selected.area.width === lastArea.width &&
+		selected.area.height === lastArea.height;
 	return {
+		selectLastArea: lastArea && !sameArea ? handleSelectLastArea : undefined,
 		sourceBusy: isPickerPending || !sourceReady,
 		handlePickOnScreen,
 		handleRecordScreen,

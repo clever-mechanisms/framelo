@@ -1,32 +1,56 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { app, nativeImage, shell } from "electron";
+import { app, nativeImage, screen, shell, type WebContents } from "electron";
+import type { AppShellPreferences, TrayRecorderCommand } from "../shared/domain/appShell";
 import { type GlobalHotkeyAction, resolveGlobalHotkeyDispatch } from "../src/lib/globalHotkeys";
 import { setupApplicationMenu } from "./applicationMenu";
 import { RECORDINGS_DIR } from "./appPaths";
 import { isBenchExportLaunch, logBenchExportStart } from "./benchExportLaunch";
+import { getAppShellPreferences, observeDockVisibility } from "./dockVisibility";
 import { IS_E2E_RUN } from "./e2eGuard";
+import { setHudRecordingPreparationActive } from "./hudEditorModeState";
 import { getHudOverlayWindow } from "./hudOverlayState";
-import { setHudOverlayRecordingActive } from "./hudOverlayWindow";
+import { createHudOverlayWindow, setHudOverlayRecordingActive } from "./hudOverlayWindow";
+import { cursorCaptureSession } from "./ipc/cursor/captureSession";
 import {
 	cleanupAllExportStreams,
 	cleanupNativeVideoExportSessions,
 	registerIpcHandlers,
 } from "./ipc/handlers";
+import { rememberApprovedLocalReadPath } from "./ipc/project/manager";
+import { resolveRecordingSession } from "./ipc/project/session";
 import { installBackgroundAudioMixLifecycle } from "./ipc/recording/backgroundAudioMixLifecycle";
-import { clearRecordingTrashUndo } from "./ipc/recording/library";
+import {
+	getValidatedLastCaptureArea,
+	notifyLastCaptureAreaChanged,
+	onLastCaptureAreaChanged,
+	selectLastCaptureArea,
+} from "./ipc/recording/lastArea";
+import { clearRecordingTrashUndo, listRecordings } from "./ipc/recording/library";
+import { nativeCaptureSession } from "./ipc/recording/nativeCaptureSession";
+import { createScreenSource } from "./ipc/register/capturePicker";
 import { registerGlobalHotkeyHandlers } from "./ipc/register/globalHotkeys";
+import { broadcastSelectedSourceChange } from "./ipc/register/sources";
 import { registerUpdateHandlers, sendUpdateToastToWindows } from "./ipc/register/updates";
 import { registerWindowHandlers } from "./ipc/register/windows";
 import { PROJECT_FILE_EXTENSIONS } from "./ipcCore/constants";
+import {
+	setCurrentProjectPath,
+	setCurrentRecordingSession,
+	setCurrentVideoPath,
+	setSelectedSource,
+} from "./ipcCore/state";
 import * as ipc from "./ipcCore/typedIpc";
 import {
 	createWindow,
 	focusOrCreateMainWindow,
+	getExistingEditorWindow,
 	getMainWindow,
 	getSourceSelectorWindow,
 	getUpdateDialogWindow,
+	hasEditorUnsavedChanges,
+	isEditorWindow,
 	openEditorWindow,
 	openSourceSelectorWindow,
 	restoreWindowSafely,
@@ -40,6 +64,7 @@ import {
 	installSessionPermissionHandlers,
 } from "./sessionPermissions";
 import { createSystemProjectOpenQueue } from "./systemProjectOpen";
+import { createTrayController } from "./tray";
 import { getCurrentUpdateToastPayload, previewUpdateToast, setupAutoUpdates } from "./updater";
 
 const electronMainDir = path.dirname(fileURLToPath(import.meta.url));
@@ -187,6 +212,9 @@ app.on("before-quit", () => {
 });
 
 app.on("will-quit", () => {
+	for (const dispose of shellCleanup) dispose();
+	tray.dispose();
+	dock?.dispose();
 	disposeGlobalHotkeys?.();
 	disposeGlobalHotkeys = null;
 });
@@ -215,11 +243,148 @@ app.on("second-instance", (_event, commandLine, workingDirectory) => {
 	focusOrCreateMainWindow();
 });
 
+let dock: ReturnType<typeof observeDockVisibility> | undefined;
+let openDashboard: (() => void) | undefined;
+const readyHuds = new WeakSet<WebContents>();
+const pendingTrayCommands = new WeakMap<WebContents, TrayRecorderCommand>();
+const shellCleanup: Array<() => void> = [];
+
+function sendEditorAction(action: "menu-open-preferences" | "menu-load-project") {
+	openDashboard?.();
+	const win = openEditorWindow();
+	const send = () => {
+		if (!win.isDestroyed()) ipc.send(win.webContents, action);
+	};
+	if (win.webContents.isLoadingMainFrame()) win.webContents.once("did-finish-load", send);
+	else send();
+}
+
+async function saveBeforeChangingRecording() {
+	const editor = getExistingEditorWindow();
+	if (!editor || !hasEditorUnsavedChanges()) return true;
+	const request = -Date.now();
+	return new Promise<boolean>((resolve) => {
+		const finish = (saved: boolean) => {
+			unsubscribe();
+			clearTimeout(timer);
+			resolve(saved);
+		};
+		const unsubscribe = ipc.on("save-before-close-done", (event, saved, id) => {
+			if (event.sender === editor.webContents && id === request) finish(saved);
+		});
+		const timer = setTimeout(() => finish(false), 30_000);
+		ipc.send(editor.webContents, "request-save-before-close", request);
+	});
+}
+
+async function openRecent(videoPath: string) {
+	const session = (await resolveRecordingSession(videoPath)) ?? { videoPath };
+	await rememberApprovedLocalReadPath(session.videoPath);
+	await rememberApprovedLocalReadPath(session.webcamPath ?? null);
+	if (!(await saveBeforeChangingRecording())) return;
+	const existing = getExistingEditorWindow();
+	setCurrentVideoPath(videoPath);
+	setCurrentRecordingSession(session);
+	setCurrentProjectPath(null);
+	const editor = openEditorWindow();
+	if (editor === existing) editor.reload();
+}
+
+async function selectTrayRecordingSource(kind: TrayRecorderCommand["kind"]) {
+	if (recordingActive || !(await saveBeforeChangingRecording())) return false;
+	if (kind === "record-display") {
+		const display = screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
+		const source = await createScreenSource(display.id);
+		if (!source || recordingActive) return false;
+		setSelectedSource(source);
+		broadcastSelectedSourceChange();
+	}
+	return kind !== "record-last-area" || selectLastCaptureArea().success;
+}
+
+async function dispatchTrayCommand(kind: TrayRecorderCommand["kind"]) {
+	let hud = getHudOverlayWindow();
+	if (kind.startsWith("record-")) {
+		if (!(await selectTrayRecordingSource(kind))) return;
+		setHudRecordingPreparationActive(true);
+		hud ??= createHudOverlayWindow();
+		if (hud.webContents.isCrashed()) {
+			readyHuds.delete(hud.webContents);
+			hud.reload();
+		}
+		hud.showInactive();
+	} else if (!hud || hud.webContents.isCrashed()) {
+		if (kind === "pause" || kind === "resume") {
+			const paused = kind === "pause";
+			if ((await nativeCaptureSession.setPaused(paused)).success) tray.setPaused(paused);
+		}
+		return;
+	}
+	if (readyHuds.has(hud.webContents))
+		ipc.send(hud.webContents, "tray-recorder-command", { kind });
+	else pendingTrayCommands.set(hud.webContents, { kind });
+}
+
+const tray = createTrayController({
+	command: (kind) => {
+		void dispatchTrayCommand(kind).catch(console.warn);
+	},
+	listRecent: async () => (await listRecordings(false)).slice(0, 5).map((entry) => entry.path),
+	lastArea: getValidatedLastCaptureArea,
+	openRecent: (file) => {
+		void openRecent(file).catch(console.warn);
+	},
+	openLibrary: () => sendEditorAction("menu-load-project"),
+	openPreferences: () => sendEditorAction("menu-open-preferences"),
+	quit: () => app.quit(),
+});
+
+function applyShell(prefs: AppShellPreferences) {
+	if (!dock) return;
+	tray.setEnabled(prefs.menuBarIconEnabled);
+	dock.update(prefs);
+}
+
+function installMacShell() {
+	if (process.platform !== "darwin" || IS_BENCH_EXPORT || IS_E2E_RUN) return;
+	const prefs = getAppShellPreferences();
+	dock = observeDockVisibility(
+		(win) =>
+			isEditorWindow(win) ||
+			win === getSourceSelectorWindow() ||
+			win.webContents.getURL().includes("windowType=update-toast"),
+		prefs,
+	);
+	applyShell(prefs);
+	shellCleanup.push(onLastCaptureAreaChanged(tray.updateMenu));
+	screen.on("display-added", notifyLastCaptureAreaChanged);
+	screen.on("display-removed", notifyLastCaptureAreaChanged);
+	screen.on("display-metrics-changed", notifyLastCaptureAreaChanged);
+	shellCleanup.push(() => {
+		screen.off("display-added", notifyLastCaptureAreaChanged);
+		screen.off("display-removed", notifyLastCaptureAreaChanged);
+		screen.off("display-metrics-changed", notifyLastCaptureAreaChanged);
+	});
+	shellCleanup.push(
+		ipc.on("tray-cursor-pause-changed", (event, paused) => {
+			if (event.sender === getHudOverlayWindow()?.webContents) tray.setPaused(paused);
+		}),
+	);
+	shellCleanup.push(
+		ipc.on("tray-recorder-ready", ({ sender }) => {
+			if (sender !== getHudOverlayWindow()?.webContents) return;
+			if (!readyHuds.has(sender))
+				sender.once("did-start-loading", () => readyHuds.delete(sender));
+			readyHuds.add(sender);
+			const pending = pendingTrayCommands.get(sender);
+			if (pending) ipc.send(sender, "tray-recorder-command", pending);
+			pendingTrayCommands.delete(sender);
+		}),
+	);
+}
+
 /** Dock, menu, recordings folder and (packaged) renderer server, before any window opens. */
 async function prepareAppShell() {
-	if (app.dock) {
-		await app.dock.show();
-	}
 	syncDockIcon();
 	setupApplicationMenu();
 	await Promise.all([
@@ -233,10 +398,16 @@ async function prepareAppShell() {
 					);
 				}),
 	]);
+	installMacShell();
 }
 
 function handleRecordingStateChange(recording: boolean) {
 	recordingActive = recording;
+	tray.setRecordingState({
+		recording,
+		paused: false,
+		startedAtMs: cursorCaptureSession.startTimeMs,
+	});
 	setHudOverlayRecordingActive(recording);
 	if (!recording) {
 		restoreWindowSafely(getMainWindow());
@@ -284,11 +455,12 @@ app.whenReady().then(async () => {
 	installSessionPermissionHandlers();
 	await prepareAppShell();
 
-	registerIpcHandlers(
+	openDashboard = registerIpcHandlers(
 		openEditorWindow,
 		openSourceSelectorWindow,
 		getSourceSelectorWindow,
 		handleRecordingStateChange,
+		{ apply: applyShell, paused: tray.setPaused, refreshRecent: tray.refreshRecent },
 	);
 	installBackgroundAudioMixLifecycle();
 

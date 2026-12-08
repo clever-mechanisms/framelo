@@ -2,6 +2,7 @@
  * IPC for a recording: the native capture session and its recovery, renderer-side file
  * streams and sidecars, cursor and keystroke telemetry, and the start countdown.
  */
+import type { TrayRecorderCommand } from "../../domain/appShell";
 import type { KeystrokeEvent } from "../../domain/keystrokes";
 import type {
 	CursorTelemetryPoint,
@@ -123,6 +124,7 @@ export interface RecordingInvokeContract {
 }
 
 export interface RecordingEventContract {
+	"tray-recorder-command": [command: TrayRecorderCommand];
 	"recording-state-changed": [state: { recording: boolean; sourceName: string }];
 	"recording-interrupted": [state: { reason: string; message: string }];
 	"recording-session-changed": [session: RecordingSessionData | null];

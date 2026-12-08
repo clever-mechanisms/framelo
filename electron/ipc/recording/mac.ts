@@ -196,20 +196,27 @@ export async function recoverNativeMacCaptureOutput(session: NativeCaptureView) 
 		// already finalized: mixing it here as well would swap the file under the editor.
 		const backgroundMixPending = backgroundAudioMixer.isPending(candidatePath);
 		if (!backgroundMixPending) {
-			await repairNativeMacCaptureFiles([candidatePath, systemAudioPath, microphonePath]);
-			if (systemAudioPath || microphonePath) {
-				await muxNativeMacRecordingWithAudio(
-					candidatePath,
+			const completedPath = /^Recording stopped\. Output path: (.+)$/m
+				.exec(webcamOutput)?.[1]
+				?.trim();
+			if (completedPath !== candidatePath) {
+				await repairNativeMacCaptureFiles([candidatePath, systemAudioPath, microphonePath]);
+			}
+			const mix =
+				systemAudioPath || microphonePath
+					? await muxNativeMacRecordingWithAudio(
+							candidatePath,
+							systemAudioPath,
+							microphonePath,
+						)
+					: null;
+			if (!mix?.artifactsVerified) {
+				await assertRequestedMacAudioArtifacts({
+					videoPath: candidatePath,
 					systemAudioPath,
 					microphonePath,
-				);
+				});
 			}
-
-			await assertRequestedMacAudioArtifacts({
-				videoPath: candidatePath,
-				systemAudioPath,
-				microphonePath,
-			});
 		}
 		return await finalizeNativeWebcamSession(
 			await finalizeStoredVideo(candidatePath, { keepCaptureMarker: backgroundMixPending }),

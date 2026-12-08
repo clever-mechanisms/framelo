@@ -1,5 +1,8 @@
 import { app, BrowserWindow, type WebContents } from "electron";
-import { getAfterRecordingCardBounds } from "../src/lib/afterRecording";
+import {
+	getAfterRecordingCardBounds,
+	getAfterRecordingCollapsedBounds,
+} from "../src/lib/afterRecording";
 import {
 	createAppWindow,
 	getScreen,
@@ -84,6 +87,17 @@ export function showAfterRecordingCardWindow(): BrowserWindow {
 	});
 	void loadRendererWindow(win, { windowType: "after-recording-card" });
 	return win;
+}
+
+export function setAfterRecordingCardCollapsed(collapsed: boolean) {
+	const win = afterRecordingCard.get();
+	if (!win) return false;
+	const area = getScreen().getDisplayMatching(win.getBounds()).workArea;
+	win.setBounds(
+		collapsed ? getAfterRecordingCollapsedBounds(area) : getAfterRecordingCardBounds(area),
+		false,
+	);
+	return true;
 }
 
 export function closeAfterRecordingCardWindow(): void {
