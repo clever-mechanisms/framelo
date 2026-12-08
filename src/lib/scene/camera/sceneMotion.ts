@@ -1,6 +1,6 @@
 import type { CursorTelemetryPoint } from "@/lib/scene/model/cursor";
 import type { ZoomFocus, ZoomRegion } from "@/lib/scene/model/zoom";
-import { ZOOM_DEPTH_SCALES } from "@/lib/scene/model/zoom";
+import { resolveZoomScale } from "@/lib/scene/model/zoom";
 import { DEFAULT_FOCUS } from "./constants";
 import {
 	type CursorFollowCameraState,
@@ -92,7 +92,7 @@ export function resolveSceneZoomTarget({
 		return { scale: 1, focus: DEFAULT_FOCUS, progress: 0 };
 	}
 
-	const scale = blendedScale ?? ZOOM_DEPTH_SCALES[region.depth];
+	const scale = blendedScale ?? resolveZoomScale(region);
 	let focus = region.focus;
 	if (
 		!zoomClassicMode &&

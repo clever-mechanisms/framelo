@@ -11,6 +11,7 @@ import Item from "../../item/TimelineItem";
 import { GhostLaneBlock } from "../viewport/LaneAddGhost";
 import type { GhostLane } from "../viewport/useGhostLane";
 import type { TrackLane, TrackLaneContext } from "./trackLanes";
+import { ZoomActivityTicks } from "./ZoomActivityTicks";
 
 /** What a row's item renderer gets: its lane, what the rows share, and its add ghost. */
 export interface TrackItemsProps {
@@ -183,6 +184,9 @@ export function ZoomLaneItems({ lane, context, ghost }: TrackItemsProps) {
 	const { clipPresentation, direction, hiddenIds, selection, selectHandlers } = context;
 	return (
 		<>
+			{context.zoomActivityTicks && (
+				<ZoomActivityTicks ticks={context.zoomActivityTicks} clips={clipPresentation} />
+			)}
 			{ghost && (
 				<GhostLaneBlock
 					kind="zoom"
@@ -205,6 +209,9 @@ export function ZoomLaneItems({ lane, context, ghost }: TrackItemsProps) {
 						}
 						onSelectId={selectHandlers?.zoom}
 						zoomDepth={item.zoomDepth}
+						zoomScale={item.zoomScale}
+						zoomInDurationMs={context.zoomInDurationMs}
+						zoomOutDurationMs={context.zoomOutDurationMs}
 						zoomMode={item.zoomMode}
 						variant="zoom"
 					>

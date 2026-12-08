@@ -1,9 +1,23 @@
 import { Description } from "@heroui/react";
+import { useCallback, useLayoutEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ChoiceGroup, ChoiceItem } from "@/components/ui/choice-group";
 import { CaretDown } from "@/components/ui/icons";
 import { useScopedT } from "@/contexts/I18nContext";
-import type { ZoomDepth, ZoomMode } from "@/lib/scene/model/zoom";
+import { clampFocusToScale } from "@/lib/scene/camera/focusUtils";
+import {
+	formatZoomScaleLabel,
+	MAX_ZOOM_SCALE,
+	MIN_ZOOM_SCALE,
+	nearestZoomDepth,
+	resolveZoomScale,
+	ZOOM_DEPTH_SCALES,
+	ZOOM_DEPTHS,
+	ZOOM_SCALE_STEP,
+	type ZoomDepth,
+	type ZoomFocus,
+	type ZoomMode,
+} from "@/lib/scene/model/zoom";
 import { useEditingController } from "../controllers/editorControllers";
 import {
 	DeleteItemButton,
@@ -11,20 +25,13 @@ import {
 	InspectorGroup,
 	InspectorStack,
 } from "../controls/primitives";
-import { useSceneGroup } from "../state/editorStore";
+import { SliderControl } from "../controls/SliderControl";
+import { useEditorTimeline, useSceneGroup } from "../state/editorStore";
+import { bindZoomScaleChange } from "../videoPlayback/overlayUtils";
 import { getCameraMotionLabel, useMotionPreset } from "./CameraMotionPicker";
 import { InspectorBreadcrumb } from "./InspectorHeader";
 import { InspectorPanel } from "./InspectorPanel";
 import type { InspectorItemPanelProps } from "./inspectorItem";
-
-const ZOOM_DEPTH_OPTIONS: Array<{ depth: ZoomDepth; label: string }> = [
-	{ depth: 1, label: "1.25×" },
-	{ depth: 2, label: "1.5×" },
-	{ depth: 3, label: "1.8×" },
-	{ depth: 4, label: "2.2×" },
-	{ depth: 5, label: "3.5×" },
-	{ depth: 6, label: "5×" },
-];
 
 /** What the chosen "where to look" mode does for this zoom. */
 function modeDescription(
@@ -46,7 +53,7 @@ function modeDescription(
 	}
 	return tSettings(
 		"zoom.followCursorDescription",
-		"Re-centers when the cursor nears the edge of the zoomed view.",
+		"Follows the cursor and holds the frame steady during small movements.",
 	);
 }
 
@@ -57,7 +64,35 @@ export function ZoomItemPanel({ item, onBack }: InspectorItemPanelProps<"zoom">)
 	const { activePresetId } = useMotionPreset();
 	// Classic animation (Zoom tab > Fine-tune timing): zooms hold their spot and skip the motion setting.
 	const zoomClassicMode = useSceneGroup("camera").value.classicMode;
-	const { depth } = item.region;
+	const { update } = useEditorTimeline();
+	const scale = resolveZoomScale(item.region);
+	const setAmount = useCallback(
+		(depth: ZoomDepth, continuous?: number, focus?: ZoomFocus) => {
+			update("zoomRegions", (regions) =>
+				regions.map((region) =>
+					region.id === item.id
+						? {
+								...region,
+								depth,
+								scale: continuous,
+								focus: clampFocusToScale(
+									focus ?? region.focus,
+									continuous ?? ZOOM_DEPTH_SCALES[depth],
+								),
+							}
+						: region,
+				),
+			);
+		},
+		[item.id, update],
+	);
+	useLayoutEffect(
+		() =>
+			bindZoomScaleChange(zoomCommands.handleZoomFocusChange, (id, scale, focus) => {
+				if (id === item.id) setAmount(nearestZoomDepth(scale), scale, focus);
+			}),
+		[zoomCommands.handleZoomFocusChange, item.id, setAmount],
+	);
 	const mode = item.region.mode ?? "auto";
 	// Classic animation replaces the zoom motion and ignores the cursor, so name it instead.
 	const motionLabel = zoomClassicMode
@@ -78,22 +113,31 @@ export function ZoomItemPanel({ item, onBack }: InspectorItemPanelProps<"zoom">)
 				<InspectorGroup title={tSettings("zoom.amount", "Amount")}>
 					<ChoiceGroup
 						aria-label={tSettings("zoom.level", "Zoom level")}
-						value={String(depth)}
-						onValueChange={(value) =>
-							zoomCommands.handleZoomDepthChange(Number(value) as ZoomDepth)
-						}
+						value={item.region.scale === undefined ? String(item.region.depth) : ""}
+						onValueChange={(value) => setAmount(Number(value) as ZoomDepth)}
 						className="grid grid-cols-3 gap-2"
 					>
-						{ZOOM_DEPTH_OPTIONS.map((option) => (
-							<ChoiceItem
-								key={option.depth}
-								value={String(option.depth)}
-								className="tabular-nums"
-							>
-								{option.label}
+						{ZOOM_DEPTHS.map((depth) => (
+							<ChoiceItem key={depth} value={String(depth)} className="tabular-nums">
+								{formatZoomScaleLabel(ZOOM_DEPTH_SCALES[depth])}
 							</ChoiceItem>
 						))}
 					</ChoiceGroup>
+					<SliderControl
+						label={tSettings("zoom.scale", "Zoom scale")}
+						value={scale}
+						min={MIN_ZOOM_SCALE}
+						max={MAX_ZOOM_SCALE}
+						step={ZOOM_SCALE_STEP}
+						formatValue={formatZoomScaleLabel}
+						onChange={(value) => setAmount(nearestZoomDepth(value), value)}
+					/>
+					<Description className={HINT_CLASS}>
+						{tSettings(
+							"zoom.frameHint",
+							"Drag the preview frame to move it. Drag a corner to resize it.",
+						)}
+					</Description>
 				</InspectorGroup>
 
 				<InspectorGroup title={tSettings("zoom.whereToLook", "Where to look")}>

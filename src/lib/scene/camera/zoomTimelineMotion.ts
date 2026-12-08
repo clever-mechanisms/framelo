@@ -195,7 +195,13 @@ export function resolveZoomTimelineBlur({
 
 	if (sizeDeltaPx > movePx) {
 		if (sizeDeltaPx < MOTION_ACTIVATION_PX) return NO_BLUR;
-		const zoomMagnitude = Math.abs(diagonal(cur) - diagonal(prev)) / diagonal(prev);
+		// An optical move and its reverse sweep the same fraction of the viewport.
+		const currentDiagonal = diagonal(cur);
+		const previousDiagonal = diagonal(prev);
+		const zoomMagnitude =
+			Math.max(currentDiagonal, previousDiagonal) /
+				Math.min(currentDiagonal, previousDiagonal) -
+			1;
 		const strength = Math.min(zoomMagnitude * amount, MAX_ZOOM_BLUR_AMOUNT);
 		if (Number.isNaN(strength) || strength <= Number.EPSILON) return NO_BLUR;
 		const origin = contains(prev, cur)

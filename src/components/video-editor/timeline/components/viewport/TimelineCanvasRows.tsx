@@ -8,12 +8,13 @@ import { getRegionDisplaySpan } from "../../core/clipPresentation";
 import { useTimelinePresentation } from "../../core/TimelinePresentation";
 import type { TimelineSelectHandlers, TimelineSelection } from "../../core/timelineSelection";
 import type { TimelineRenderItem } from "../../core/timelineTypes";
+import type { ZoomLaneVisuals } from "../../core/zoomActivityTicks";
 import type { TimelineTrackActions } from "../tracks/TrackHeader";
 import { TrackLaneRow } from "../tracks/TrackLaneRow";
 import { buildTrackLanes, groupTimelineItems, type TrackLaneContext } from "../tracks/trackLanes";
 import type { GhostLane } from "./useGhostLane";
 
-interface TimelineCanvasRowsProps {
+interface TimelineCanvasRowsProps extends ZoomLaneVisuals {
 	videoPath?: string | null;
 	items: TimelineRenderItem[];
 	onSeek?: (time: number) => void;
@@ -35,6 +36,9 @@ interface TimelineCanvasRowsProps {
 /** Every timeline row, top to bottom. Memoized: it skips the playhead and hover-only renders. */
 export const TimelineCanvasRows = memo(function TimelineCanvasRows({
 	videoPath,
+	zoomActivityTicks,
+	zoomInDurationMs,
+	zoomOutDurationMs,
 	items,
 	onSeek,
 	selection,
@@ -83,6 +87,9 @@ export const TimelineCanvasRows = memo(function TimelineCanvasRows({
 	);
 
 	const context: TrackLaneContext = {
+		zoomActivityTicks,
+		zoomInDurationMs,
+		zoomOutDurationMs,
 		selection,
 		selectHandlers,
 		selectAllBlocksActive,

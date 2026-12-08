@@ -1,19 +1,12 @@
 import type { Translator } from "@/contexts/I18nContext";
+import { formatZoomScaleLabel, ZOOM_DEPTH_SCALES, type ZoomDepth } from "@/lib/scene/model/zoom";
 
 export type ItemVariant = "zoom" | "clip" | "annotation" | "audio" | "caption";
 
-// Map zoom depth to multiplier labels
-const ZOOM_LABELS: Record<number, string> = {
-	1: "1.25×",
-	2: "1.5×",
-	3: "1.8×",
-	4: "2.2×",
-	5: "3.5×",
-	6: "5×",
-};
-
-export function getZoomDepthLabel(zoomDepth: number) {
-	return ZOOM_LABELS[zoomDepth] || `${zoomDepth}×`;
+export function getZoomDepthLabel(zoomDepth: number, zoomScale?: number) {
+	return formatZoomScaleLabel(
+		zoomScale ?? ZOOM_DEPTH_SCALES[zoomDepth as ZoomDepth] ?? zoomDepth,
+	);
 }
 
 /** Same names as the selected-zoom panel ("Where to look"); the block shows a short form. */
@@ -43,9 +36,10 @@ export function getItemTitle(
 	zoomModeLabel: string,
 	children: React.ReactNode,
 	timeLabel: string,
+	zoomScale?: number,
 ) {
 	let subject = "Clip";
-	if (isZoom) subject = `${getZoomDepthLabel(zoomDepth)} · ${zoomModeLabel}`;
+	if (isZoom) subject = `${getZoomDepthLabel(zoomDepth, zoomScale)} · ${zoomModeLabel}`;
 	else if (typeof children === "string") subject = children;
 	return `${subject} · ${timeLabel}`;
 }

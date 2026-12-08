@@ -1,5 +1,5 @@
 import type { ZoomFocus, ZoomRegion } from "@/lib/scene/model/zoom";
-import { ZOOM_DEPTH_SCALES } from "@/lib/scene/model/zoom";
+import { resolveZoomScale } from "@/lib/scene/model/zoom";
 import {
 	TRANSITION_WINDOW_MS,
 	ZOOM_IN_TRANSITION_WINDOW_MS,
@@ -155,7 +155,7 @@ function getActiveRegion(
 	}
 
 	const activeRegion = activeRegions[0].region;
-	const activeScale = ZOOM_DEPTH_SCALES[activeRegion.depth];
+	const activeScale = resolveZoomScale(activeRegion);
 
 	return {
 		region: {
@@ -170,7 +170,7 @@ function getActiveRegion(
 function getConnectedRegionHold(timeMs: number, connectedPairs: ConnectedRegionPair[]) {
 	for (const pair of connectedPairs) {
 		if (timeMs >= pair.transitionEnd && timeMs < pair.nextRegion.startMs) {
-			const nextScale = ZOOM_DEPTH_SCALES[pair.nextRegion.depth];
+			const nextScale = resolveZoomScale(pair.nextRegion);
 			return {
 				region: {
 					...pair.nextRegion,

@@ -1,13 +1,28 @@
 import type React from "react";
 import { type RefObject, useCallback, useEffect, useMemo, useRef } from "react";
-import { clampFocusToStage } from "@/lib/scene/camera/focusUtils";
-import { clamp01 } from "@/lib/scene/camera/mathUtils";
-import type { ZoomFocus, ZoomRegion } from "@/lib/scene/model/zoom";
-import { updateOverlayIndicator } from "./overlayUtils";
+import { clampFocusToScale } from "@/lib/scene/camera/focusUtils";
+import { resolveZoomScale, type ZoomFocus, type ZoomRegion } from "@/lib/scene/model/zoom";
+import {
+	computeFramingBoxRect,
+	computeResizedZoomFrame,
+	type FrameCorner,
+	frameGrabOffset,
+	previewScaleHandler,
+	updateOverlayIndicator,
+} from "./overlayUtils";
 import type { PreviewSceneEngine } from "./PreviewSceneEngine";
 
-// The zoom focus handle on the preview: the selected manual zoom's focus box, dragged on
-// the overlay while paused to move the zoom's focus.
+const corners = {
+	nw: "-top-1 -left-1 cursor-nwse-resize",
+	ne: "-top-1 -right-1 cursor-nesw-resize",
+	sw: "-bottom-1 -left-1 cursor-nesw-resize",
+	se: "-bottom-1 -right-1 cursor-nwse-resize",
+};
+
+const pointAt = (event: React.PointerEvent<HTMLDivElement>) => {
+	const rect = event.currentTarget.getBoundingClientRect();
+	return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+};
 
 /** The focus box of the selected zoom region. */
 export function PreviewFocusIndicator({
@@ -19,8 +34,16 @@ export function PreviewFocusIndicator({
 		<div
 			ref={indicatorRef}
 			className="absolute rounded-md border border-accent/80 bg-accent/20 ring-1 ring-accent/35"
-			style={{ display: "none", pointerEvents: "none" }}
-		/>
+			style={{ display: "none", cursor: "move" }}
+		>
+			{Object.entries(corners).map(([corner, style]) => (
+				<span
+					key={corner}
+					data-zoom-resize-handle={corner}
+					className={`absolute size-2.5 rounded-sm border border-white bg-accent ${style}`}
+				/>
+			))}
+		</div>
 	);
 }
 
@@ -33,15 +56,25 @@ export function usePreviewFocusHandle(
 		selectedZoomId,
 		onSelectZoom,
 		onZoomFocusChange,
+		onZoomScaleChange,
 	}: {
 		zoomRegions: ZoomRegion[];
 		selectedZoomId: string | null;
 		onSelectZoom: (id: string | null) => void;
 		onZoomFocusChange: (id: string, focus: ZoomFocus) => void;
+		onZoomScaleChange?: (id: string, scale: number, focus?: ZoomFocus) => void;
 	},
 ) {
 	const focusIndicatorRef = useRef<HTMLDivElement | null>(null);
-	const isDraggingFocusRef = useRef(false);
+
+	const drag = useRef<{
+		id: number;
+		region: ZoomRegion;
+		box: ReturnType<typeof computeFramingBoxRect>;
+		corner?: FrameCorner;
+		offsetX: number;
+		offsetY: number;
+	} | null>(null);
 
 	const updateOverlayForRegion = useCallback(
 		(region: ZoomRegion | null, focusOverride?: ZoomFocus) => {
@@ -69,66 +102,78 @@ export function usePreviewFocusHandle(
 		return zoomRegions.find((region) => region.id === selectedZoomId) ?? null;
 	}, [zoomRegions, selectedZoomId]);
 
-	const updateFocusFromClientPoint = (clientX: number, clientY: number) => {
-		const overlayEl = overlayRef.current;
-		if (!overlayEl) return;
-
-		const region = engine.selectedZoomRegion();
-		if (!region) return;
-
-		const rect = overlayEl.getBoundingClientRect();
-		if (!rect.width || !rect.height) {
+	const updateDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+		const active = drag.current;
+		if (
+			!active ||
+			active.id !== event.pointerId ||
+			engine.isPlaying ||
+			active.region.id !== selectedZoomId
+		)
 			return;
+		event.preventDefault();
+		const { region, corner, box, offsetX, offsetY } = active;
+		const mask = engine.baseMask;
+		if (!(mask.width > 0 && mask.height > 0)) return;
+		const point = pointAt(event);
+		const x = point.x - offsetX;
+		const y = point.y - offsetY;
+		const scale = resolveZoomScale(region);
+		const frame = corner
+			? computeResizedZoomFrame(mask, box, corner, x, y)
+			: {
+					scale,
+					focus: clampFocusToScale(
+						{ cx: (x - mask.x) / mask.width, cy: (y - mask.y) / mask.height },
+						scale,
+					),
+				};
+		if (corner) {
+			previewScaleHandler(onZoomFocusChange, onZoomScaleChange)?.(
+				region.id,
+				frame.scale,
+				frame.focus,
+			);
 		}
-
-		const localX = clientX - rect.left;
-		const localY = clientY - rect.top;
-		const baseMask = engine.baseMask;
-
-		const unclampedFocus: ZoomFocus = {
-			cx: clamp01((localX - baseMask.x) / Math.max(1, baseMask.width)),
-			cy: clamp01((localY - baseMask.y) / Math.max(1, baseMask.height)),
-		};
-		const clampedFocus = clampFocusToStage(unclampedFocus, region.depth, engine.stageSize);
-
-		onZoomFocusChange(region.id, clampedFocus);
-		updateOverlayForRegion({ ...region, focus: clampedFocus }, clampedFocus);
+		onZoomFocusChange(region.id, frame.focus);
+		updateOverlayForRegion({ ...region, ...frame });
 	};
 
 	const endFocusDrag = (event: React.PointerEvent<HTMLDivElement>) => {
-		if (!isDraggingFocusRef.current) return;
-		isDraggingFocusRef.current = false;
-		try {
+		if (drag.current?.id !== event.pointerId) return;
+		drag.current = null;
+		if (event.currentTarget.hasPointerCapture(event.pointerId))
 			event.currentTarget.releasePointerCapture(event.pointerId);
-		} catch {
-			/* Pointer capture may already be released during drag cleanup. */
-		}
 	};
-
 	const pointerHandlers = {
 		onPointerDown: (event: React.PointerEvent<HTMLDivElement>) => {
-			if (engine.isPlaying) return;
 			const region = engine.selectedZoomRegion();
-			if (region?.mode !== "manual") return;
+			const mask = engine.baseMask;
+			if (!region || engine.isPlaying || drag.current || mask.width <= 0 || mask.height <= 0)
+				return;
+			const box = computeFramingBoxRect(mask, region.focus, resolveZoomScale(region));
+			const { x, y } = pointAt(event);
+			const handle = (event.target as HTMLElement | null)?.closest<HTMLElement>(
+				"[data-zoom-resize-handle]",
+			);
+			const corner = handle?.dataset.zoomResizeHandle as FrameCorner | undefined;
+			const grab = frameGrabOffset(box, x, y, corner);
+			drag.current = { id: event.pointerId, region, box, corner, ...grab };
 			onSelectZoom(region.id);
 			event.preventDefault();
-			isDraggingFocusRef.current = true;
 			event.currentTarget.setPointerCapture(event.pointerId);
-			updateFocusFromClientPoint(event.clientX, event.clientY);
+			if (grab.centerAtPointer) updateDrag(event);
 		},
-		onPointerMove: (event: React.PointerEvent<HTMLDivElement>) => {
-			if (!isDraggingFocusRef.current) return;
-			event.preventDefault();
-			updateFocusFromClientPoint(event.clientX, event.clientY);
-		},
+		onPointerMove: updateDrag,
 		onPointerUp: endFocusDrag,
-		onPointerLeave: endFocusDrag,
+		onPointerCancel: endFocusDrag,
+		onLostPointerCapture: endFocusDrag,
 	};
 
 	return { focusIndicatorRef, selectedZoom, updateOverlayForRegion, pointerHandlers };
 }
 
-/** Shows the selected zoom's focus box, and lets the overlay take drags for a manual zoom. */
+/** Shows the selected zoom's focus box, and lets the overlay take drags while paused. */
 export function usePreviewFocusOverlaySync(
 	overlayRef: RefObject<HTMLDivElement | null>,
 	{
@@ -146,18 +191,17 @@ export function usePreviewFocusOverlaySync(
 ) {
 	useEffect(() => {
 		if (!ready) return;
-		updateOverlayForRegion(selectedZoom);
-	}, [selectedZoom, ready, updateOverlayForRegion]);
+		updateOverlayForRegion(isPlaying ? null : selectedZoom);
+	}, [selectedZoom, ready, updateOverlayForRegion, isPlaying]);
 
 	useEffect(() => {
 		const overlayEl = overlayRef.current;
 		if (!overlayEl) return;
-		if (selectedZoom?.mode !== "manual") {
+		if (!selectedZoom) {
 			overlayEl.style.cursor = "default";
 			overlayEl.style.pointerEvents = "none";
 			return;
 		}
 		overlayEl.style.cursor = isPlaying ? "not-allowed" : "crosshair";
-		overlayEl.style.pointerEvents = isPlaying ? "none" : "auto";
 	}, [overlayRef, selectedZoom, isPlaying]);
 }

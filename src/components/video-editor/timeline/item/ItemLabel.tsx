@@ -17,6 +17,7 @@ interface LabelContent {
 	embedded: boolean;
 	clipSpeedLabel: string | null;
 	zoomDepth: number;
+	zoomScale?: number;
 	zoomModeShortLabel: string;
 	children: React.ReactNode;
 }
@@ -32,6 +33,7 @@ function renderLabelContent({
 	embedded,
 	clipSpeedLabel,
 	zoomDepth,
+	zoomScale,
 	zoomModeShortLabel,
 	children,
 }: LabelContent) {
@@ -47,7 +49,7 @@ function renderLabelContent({
 			<>
 				<ZoomIn aria-hidden="true" className="zoom-icon size-3 shrink-0" />
 				<span className="zoom-value whitespace-nowrap">
-					{getZoomDepthLabel(zoomDepth)}
+					{getZoomDepthLabel(zoomDepth, zoomScale)}
 					<span className="zoom-mode font-normal">{zoomModeShortLabel}</span>
 				</span>
 			</>
@@ -68,7 +70,14 @@ export function ItemLabel({ zoomModeLabel, timeLabel, ...content }: ItemLabelPro
 	const { variant, zoomDepth, children } = content;
 	return (
 		<div
-			title={getItemTitle(variant === "zoom", zoomDepth, zoomModeLabel, children, timeLabel)}
+			title={getItemTitle(
+				variant === "zoom",
+				zoomDepth,
+				zoomModeLabel,
+				children,
+				timeLabel,
+				content.zoomScale,
+			)}
 			className={cn(blockStyles.content, "text-2xs font-medium")}
 		>
 			{renderLabelContent(content)}

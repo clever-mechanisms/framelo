@@ -7,6 +7,7 @@ import type {
 import { useTimelinePresentation } from "../../core/TimelinePresentation";
 import type { TimelineSelectHandlers, TimelineSelection } from "../../core/timelineSelection";
 import type { TimelineRenderItem } from "../../core/timelineTypes";
+import type { ZoomLaneVisuals } from "../../core/zoomActivityTicks";
 import {
 	getTimelineContentMinHeightPx,
 	getTimelineRowsMinHeightPx,
@@ -19,7 +20,7 @@ import { TimelineCanvasRows } from "./TimelineCanvasRows";
 import { useTimelineHover } from "./useTimelineHover";
 import { useTimelineSeekInteractions } from "./useTimelineSeekInteractions";
 
-interface TimelineCanvasProps {
+interface TimelineCanvasProps extends ZoomLaneVisuals {
 	videoPath?: string | null;
 	items: TimelineRenderItem[];
 	videoDurationMs: number;
@@ -76,6 +77,9 @@ function GhostPlayhead({
 
 export default function TimelineCanvas({
 	videoPath,
+	zoomActivityTicks,
+	zoomInDurationMs,
+	zoomOutDurationMs,
 	items,
 	videoDurationMs,
 	onSeek,
@@ -184,6 +188,9 @@ export default function TimelineCanvas({
 				<TimelineCanvasRows
 					videoPath={videoPath}
 					items={items}
+					zoomActivityTicks={zoomActivityTicks}
+					zoomInDurationMs={zoomInDurationMs}
+					zoomOutDurationMs={zoomOutDurationMs}
 					onSeek={onSeek}
 					selection={selection}
 					selectHandlers={selectHandlers}

@@ -19,6 +19,7 @@ import {
 import { getClipAriaLabel, getZoomModeLabels, type ItemVariant } from "./itemLabels";
 import { getVisibleKeyframeMarkers, KeyframeDiamonds } from "./KeyframeDiamonds";
 import { useItemDnd } from "./useItemDnd";
+import { ZoomEnvelopeLayer } from "./ZoomEnvelopeLayer";
 
 interface ItemProps {
 	clipPresentation?: ClipPresentation[];
@@ -38,6 +39,9 @@ interface ItemProps {
 	onDoubleClick?: () => void;
 	onSelectId?: (id: string) => void;
 	zoomDepth?: number;
+	zoomScale?: number;
+	zoomInDurationMs?: number;
+	zoomOutDurationMs?: number;
 	zoomMode?: "auto" | "manual";
 	speedValue?: number;
 	waveformPeaks?: AudioPeaksData | null;
@@ -161,6 +165,16 @@ export default function Item(props: ItemProps) {
 					data-cut-end={cutEnd || undefined}
 					style={getBlockStyle(embedded, isClip, cutStyle)}
 				>
+					{variant === "zoom" && (
+						<ZoomEnvelopeLayer
+							durationMs={span.end - span.start}
+							displaySpan={displaySpan}
+							range={timeline.range}
+							rtl={timeline.direction === "rtl"}
+							zoomInDurationMs={props.zoomInDurationMs}
+							zoomOutDurationMs={props.zoomOutDurationMs}
+						/>
+					)}
 					{isClip && (
 						<ClipFilmstripLayer
 							fade={cutStyle.fade}
@@ -200,6 +214,7 @@ export default function Item(props: ItemProps) {
 							embedded={embedded}
 							clipSpeedLabel={clipSpeedLabel}
 							zoomDepth={zoomDepth}
+							zoomScale={props.zoomScale}
 							zoomModeLabel={zoomModeLabel}
 							zoomModeShortLabel={zoomModeShortLabel}
 							timeLabel={timeLabel}

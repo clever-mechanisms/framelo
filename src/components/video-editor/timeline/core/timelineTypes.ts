@@ -52,6 +52,7 @@ export interface TimelineRenderItem {
 	audioGain?: number;
 	audioNormalize?: boolean;
 	zoomDepth?: number;
+	zoomScale?: number;
 	zoomMode?: ZoomMode;
 	speedValue?: number;
 	showSourceAudio?: boolean;
@@ -93,6 +94,9 @@ export interface TimelineEditorProps {
 	videoDuration: number;
 	onSeek: (time: number) => void;
 	cursorTelemetry: CursorTelemetryPoint[];
+	keystrokeTimesMs?: number[];
+	zoomInDurationMs?: number;
+	zoomOutDurationMs?: number;
 	autoSuggestZoomsTrigger: number;
 	onAutoSuggestZoomsConsumed: () => void;
 	/** Skips the automatic suggestion run for a fresh recording; the manual button still works. */

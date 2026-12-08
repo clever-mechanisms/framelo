@@ -176,6 +176,24 @@ describe("TimelineEditor playhead isolation", () => {
 	});
 });
 
+it("passes zoom scale, ramp timings and mapped activity to the canvas without rebuilding ticks on a timing edit", () => {
+	const props = createProps();
+	props.zoomRegions = [
+		{ id: "z", depth: 3, scale: 2.75, focus: { cx: 0.5, cy: 0.5 }, startMs: 0, endMs: 1500 },
+	];
+	props.zoomInDurationMs = 200;
+	props.zoomOutDurationMs = 600;
+	props.keystrokeTimesMs = [1200];
+	props.clipRegions = [{ id: "clip", startMs: 0, endMs: 1500, sourceStartMs: 1000, speed: 2 }];
+	const ref = mount(props);
+	const ticks = probes.canvas?.zoomActivityTicks;
+	expect(probes.canvas).toMatchObject({ zoomInDurationMs: 200, zoomOutDurationMs: 600 });
+	expect(ticks).toEqual([{ timeMs: 100, kind: "typing" }]);
+	expect(probes.canvas?.items.find((i) => i.id === "z")?.zoomScale).toBe(2.75);
+	mount({ ...props, zoomOutDurationMs: 500 }, ref);
+	expect(probes.canvas?.zoomActivityTicks).toBe(ticks);
+});
+
 describe("TimelineEditor canvas selection", () => {
 	it("passes the selected block and routes selects by kind", () => {
 		const props: TimelineEditorProps = {

@@ -19,6 +19,7 @@ import {
 } from "../../core/rows";
 import type { TimelineSelectHandlers, TimelineSelection } from "../../core/timelineSelection";
 import type { TimelineRenderItem } from "../../core/timelineTypes";
+import type { ZoomLaneVisuals } from "../../core/zoomActivityTicks";
 import { getTimelineLaneCount } from "../../timelineLayout";
 import type { GhostLane, GhostLaneKind } from "../viewport/useGhostLane";
 import type { TimelineTrackActions } from "./TrackHeader";
@@ -48,7 +49,7 @@ export interface TrackLane {
 type ClipLaneItem = TimelineRenderItem & { displaySpan: Span };
 
 /** What the rows share: selection, clip layout, live drag previews and the add ghosts. */
-export interface TrackLaneContext {
+export interface TrackLaneContext extends ZoomLaneVisuals {
 	selection: TimelineSelection;
 	selectHandlers?: TimelineSelectHandlers;
 	selectAllBlocksActive: boolean;

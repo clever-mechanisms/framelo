@@ -4,7 +4,7 @@ import type { AudioRegion } from "@/lib/scene/model/audioTypes";
 import type { CaptionCue } from "@/lib/scene/model/captions";
 import type { ClipRegion } from "@/lib/scene/model/clips";
 import { getClipSourceEndMs, getClipSourceStartMs } from "@/lib/scene/model/clips";
-import type { ZoomRegion } from "@/lib/scene/model/zoom";
+import { resolveZoomScale, type ZoomRegion } from "@/lib/scene/model/zoom";
 import { formatClipSpeedLabel } from "../../clips/clipSpeedChange";
 import { CAPTION_ROW_ID, CLIP_ROW_ID, ZOOM_ROW_ID } from "../core/constants";
 import {
@@ -56,6 +56,7 @@ export function buildTimelineItems(params: {
 		span: { start: region.startMs, end: region.endMs },
 		label: `Zoom ${index + 1}`,
 		zoomDepth: region.depth,
+		zoomScale: resolveZoomScale(region),
 		zoomMode: region.mode ?? "auto",
 		variant: "zoom",
 	}));

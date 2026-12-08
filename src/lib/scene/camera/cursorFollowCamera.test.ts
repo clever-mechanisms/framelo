@@ -6,7 +6,7 @@ describe("computeCursorFollowFocus", () => {
 		const state = createCursorFollowCameraState();
 		const cursorSamples = [
 			{ timeMs: 0, cx: 0.5, cy: 0.5, interactionType: "move" as const },
-			{ timeMs: 100, cx: 0.6, cy: 0.58, interactionType: "move" as const },
+			{ timeMs: 100, cx: 0.505, cy: 0.498, interactionType: "move" as const },
 		];
 
 		const initialFocus = computeCursorFollowFocus(
@@ -32,7 +32,7 @@ describe("computeCursorFollowFocus", () => {
 		expect(heldFocus).toEqual(initialFocus);
 	});
 
-	it("recenters the cursor after it leaves the safe zone", () => {
+	it("shifts only by the overflow with a wider deadzone for slower motion", () => {
 		const state = createCursorFollowCameraState();
 		const cursorSamples = [
 			{ timeMs: 0, cx: 0.5, cy: 0.5, interactionType: "move" as const },
@@ -69,9 +69,9 @@ describe("computeCursorFollowFocus", () => {
 			{ snapToEdgesRatio: 0.25 },
 		);
 
-		expect(firstShift.cx).toBeCloseTo(0.7, 6);
+		expect(firstShift.cx).toBeCloseTo(0.7 - (0.09 / 2) * 0.45, 6);
 		expect(firstShift.cy).toBeCloseTo(0.5, 6);
-		expect(secondShift.cx).toBeCloseTo(0.7, 6);
+		expect(secondShift.cx).toBe(firstShift.cx);
 		expect(secondShift.cy).toBeCloseTo(0.5, 6);
 	});
 

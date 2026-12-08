@@ -2,6 +2,7 @@ import type { CursorTelemetryPoint } from "@/lib/scene/model/cursor";
 import type { ZoomFocus } from "@/lib/scene/model/zoom";
 import { interpolateCursorPosition } from "../model/cursorPosition";
 import { clampFocusToScale } from "./focusUtils";
+import { followOverflow, gimbalHalfSpan } from "./zoomGimbal";
 
 /**
  * Cursor-follow camera.
@@ -17,6 +18,7 @@ export const SNAP_TO_EDGES_RATIO_AUTO = 0.25;
 export interface CursorFollowCameraState {
 	/** Whether the state has been initialized with a starting position */
 	initialized: boolean;
+	previousCursor?: ZoomFocus;
 	/** Time of last update in ms (video time, not wall clock) */
 	lastTimeMs: number;
 	/** Current camera focus while zoomed */
@@ -57,51 +59,22 @@ export function createCursorFollowCameraState(): CursorFollowCameraState {
 	};
 }
 
-function clampSafeZoneRatio(ratio: number) {
-	if (!Number.isFinite(ratio)) {
-		return SNAP_TO_EDGES_RATIO_AUTO;
-	}
-
-	return Math.max(0, Math.min(0.49, ratio));
-}
-
-function getVisibleHalfSpan(zoomScale: number) {
-	return 1 / (2 * Math.max(1, zoomScale));
-}
-
-function recenterFocusWhenCursorLeavesSafeZone(
-	currentFocus: ZoomFocus,
-	cursorFocus: ZoomFocus,
+function legacyHalfSpan(
+	state: CursorFollowCameraState,
+	cursorPos: ZoomFocus,
+	timeMs: number,
 	zoomScale: number,
-	safeZoneRatio: number,
-): ZoomFocus {
-	const halfSpan = getVisibleHalfSpan(zoomScale);
-	const visibleSpan = halfSpan * 2;
-	const safeZoneInset = visibleSpan * clampSafeZoneRatio(safeZoneRatio);
-
-	const safeLeft = currentFocus.cx - halfSpan + safeZoneInset;
-	const safeRight = currentFocus.cx + halfSpan - safeZoneInset;
-	const safeTop = currentFocus.cy - halfSpan + safeZoneInset;
-	const safeBottom = currentFocus.cy + halfSpan - safeZoneInset;
-
-	let nextFocusX = currentFocus.cx;
-	let nextFocusY = currentFocus.cy;
-
-	if (cursorFocus.cx < safeLeft || cursorFocus.cx > safeRight) {
-		nextFocusX = cursorFocus.cx;
-	}
-
-	if (cursorFocus.cy < safeTop || cursorFocus.cy > safeBottom) {
-		nextFocusY = cursorFocus.cy;
-	}
-
-	return clampFocusToScale(
-		{
-			cx: nextFocusX,
-			cy: nextFocusY,
-		},
-		zoomScale,
-	);
+	configuredRatio: number,
+) {
+	const previous = state.previousCursor ?? cursorPos;
+	const dt = (timeMs - state.lastTimeMs) / 1000;
+	const speed =
+		dt > 0 ? Math.hypot(cursorPos.cx - previous.cx, cursorPos.cy - previous.cy) / dt : 0;
+	const ratio = Number.isFinite(configuredRatio) ? configuredRatio : SNAP_TO_EDGES_RATIO_AUTO;
+	// Preserve the legacy inset control relative to its default while using the new 18% deadzone.
+	const halfRatio =
+		(0.09 * (0.5 - Math.min(0.49, Math.max(0, ratio)))) / (0.5 - SNAP_TO_EDGES_RATIO_AUTO);
+	return gimbalHalfSpan(zoomScale, speed, halfRatio);
 }
 
 /**
@@ -157,6 +130,7 @@ export function computeCursorFollowFocus(
 
 	if (!state.initialized || !state.wasZoomed || timeWentBackwards) {
 		const initialFocus = clampedRegionFocus;
+		state.previousCursor = cursorPos;
 		state.lastTimeMs = timeMs;
 		state.initialized = true;
 		state.wasZoomed = true;
@@ -167,13 +141,12 @@ export function computeCursorFollowFocus(
 		return initialFocus;
 	}
 
+	const half = legacyHalfSpan(state, cursorPos, timeMs, zoomScale, config.snapToEdgesRatio);
+	state.previousCursor = cursorPos;
 	state.lastTimeMs = timeMs;
-
-	const targetFocus = recenterFocusWhenCursorLeavesSafeZone(
-		{ cx: state.focusX, cy: state.focusY },
-		{ cx: cursorPos.cx, cy: cursorPos.cy },
+	const targetFocus = clampFocusToScale(
+		followOverflow({ cx: state.focusX, cy: state.focusY }, cursorPos, half),
 		zoomScale,
-		config.snapToEdgesRatio,
 	);
 
 	state.focusX = targetFocus.cx;
