@@ -29,6 +29,7 @@ function getTargetConfigs() {
 
 // A source is one Swift file or a directory whose `.swift` files make up the helper.
 const helpers = [
+	{ source: "VisionAnalyzer", output: "framelo-vision-analyzer" },
 	{
 		source: "ScreenCaptureKitRecorder",
 		output: "framelo-screencapturekit-helper",

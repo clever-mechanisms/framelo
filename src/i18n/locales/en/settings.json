@@ -25,7 +25,15 @@
 		"regenerate": "Regenerate auto zooms (replace)",
 		"editorialAi": {
 			"button": "Editorial AI zoom",
-			"analyzing": "Analyzing recording…"
+			"description": "Time zooms to your narration and frame the controls you mention.",
+			"analyzing": "Analyzing recording…",
+			"samplingFrames": "Sampling video frames…",
+			"analyzingVision": "Finding text and controls…",
+			"buildingPlan": "Timing zooms to speech…",
+			"cancel": "Cancel",
+			"appliedSummary": "Applied zooms: {{count}}",
+			"visionUnavailableFallback": "Visual analysis is unavailable. Zooms use narration and cursor activity.",
+			"noCaptionsHint": "Generate or import captions to time zooms to your narration."
 		},
 		"level": "Zoom Level",
 		"deleteZoom": "Delete zoom",

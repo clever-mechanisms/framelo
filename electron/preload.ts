@@ -272,6 +272,8 @@ const electronAPI = {
 	onWhisperSmallModelDownloadProgress: (callback) =>
 		subscribe("whisper-small-model-download-progress", callback),
 	generateAutoCaptions: (options) => invoke("generate-auto-captions", options),
+	analyzeVisionFrames: (request) => invoke("analyze-vision-frames", request),
+	cancelVisionAnalysis: (requestId) => invoke("cancel-vision-analysis", requestId),
 	importCaptionsFile: () => invoke("import-captions-file"),
 	exportCaptionsFile: (options) => invoke("export-captions-file", options),
 	setCurrentVideoPath: (path, options) => invoke("set-current-video-path", path, options),
