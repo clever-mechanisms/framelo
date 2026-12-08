@@ -17,7 +17,10 @@
 		"modeShort": {
 			"auto": "Cursor",
 			"manual": "Fijo"
-		}
+		},
+		"clickActivity": "Clic",
+		"typingActivity": "Escritura",
+		"regenerated": "Zooms automáticos regenerados ({{count}})"
 	},
 	"caption": {
 		"cannotPlace": "No se puede añadir un subtítulo aquí",

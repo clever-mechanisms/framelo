@@ -172,6 +172,45 @@ export type CursorInteractionType =
 	| "middle-click"
 	| "mouseup";
 
+export type NormalizedTelemetryRect = {
+	x: number;
+	y: number;
+	width: number;
+	height: number;
+};
+
+export interface AXSemanticTarget {
+	role: string;
+	subrole?: string;
+	bounds?: NormalizedTelemetryRect;
+	containerRole?: string;
+	containerBounds?: NormalizedTelemetryRect;
+	caretBounds?: NormalizedTelemetryRect;
+	isNoise?: boolean;
+	pid?: number;
+}
+
+export interface DirtyRectEnvelope {
+	timeMs: number;
+	rects: NormalizedTelemetryRect[];
+	totalCoverage: number;
+	isFullScreenTransition?: boolean;
+}
+
+export interface ScrollTelemetryEvent {
+	timeMs: number;
+	deltaX: number;
+	deltaY: number;
+	velocity?: number;
+}
+
+export interface AppSwitchTelemetryEvent {
+	timeMs: number;
+	appName: string;
+	bundleId?: string;
+	windowTitle?: string;
+}
+
 export interface CursorTelemetryPoint {
 	timeMs: number;
 	cx: number;
@@ -179,6 +218,8 @@ export interface CursorTelemetryPoint {
 	pressure?: number;
 	interactionType?: CursorInteractionType;
 	cursorType?: CursorVisualType;
+	inBounds?: boolean;
+	semanticTarget?: AXSemanticTarget;
 }
 
 // ── Projects ──────────────────────────────────────────────────────────────────

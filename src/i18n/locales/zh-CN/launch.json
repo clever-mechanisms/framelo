@@ -78,7 +78,8 @@
 			"availableGenericTitle": "有可用更新。"
 		},
 		"preparing": "正在准备录制",
-		"preparingSubtitle": "编辑器即将打开"
+		"preparingSubtitle": "编辑器即将打开",
+		"lastArea": "上次区域"
 	},
 	"sourceSelector": {
 		"loadingSources": "正在加载源...",
@@ -157,6 +158,11 @@
 			"copyFailed": "无法复制录制。",
 			"revealFailed": "无法在文件夹中显示录制。",
 			"deleteFailed": "无法将录制移到废纸篓。"
-		}
+		},
+		"expand": "展开录制卡片",
+		"collapse": "收起到边缘",
+		"drag": "拖出分享",
+		"quickGif": "快速 GIF",
+		"copyGif": "复制 GIF"
 	}
 }

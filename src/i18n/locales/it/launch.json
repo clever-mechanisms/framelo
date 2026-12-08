@@ -78,7 +78,8 @@
 			"availableGenericTitle": "È disponibile un aggiornamento."
 		},
 		"preparing": "Preparazione della registrazione",
-		"preparingSubtitle": "L’editor si aprirà tra un momento"
+		"preparingSubtitle": "L’editor si aprirà tra un momento",
+		"lastArea": "Ultima area"
 	},
 	"sourceSelector": {
 		"loadingSources": "Caricamento sorgenti...",
@@ -157,6 +158,11 @@
 			"copyFailed": "Impossibile copiare la registrazione.",
 			"revealFailed": "Impossibile mostrare la registrazione nella sua cartella.",
 			"deleteFailed": "Impossibile spostare la registrazione nel cestino."
-		}
+		},
+		"expand": "Espandi scheda registrazione",
+		"collapse": "Riduci al bordo",
+		"drag": "Trascina per condividere",
+		"quickGif": "GIF rapida",
+		"copyGif": "Copia GIF"
 	}
 }

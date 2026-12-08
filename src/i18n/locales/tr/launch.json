@@ -78,7 +78,8 @@
 			"availableGenericTitle": "Bir güncelleme kullanılabilir."
 		},
 		"preparing": "Kayıt hazırlanıyor",
-		"preparingSubtitle": "Düzenleyici birazdan açılacak"
+		"preparingSubtitle": "Düzenleyici birazdan açılacak",
+		"lastArea": "Son alan"
 	},
 	"sourceSelector": {
 		"loadingSources": "Kaynaklar yükleniyor...",
@@ -157,6 +158,11 @@
 			"copyFailed": "Kayıt kopyalanamadı.",
 			"revealFailed": "Kayıt klasöründe gösterilemedi.",
 			"deleteFailed": "Kayıt Çöp Sepeti’ne taşınamadı."
-		}
+		},
+		"expand": "Kayıt kartını genişlet",
+		"collapse": "Kenara daralt",
+		"drag": "Paylaşmak için sürükle",
+		"quickGif": "Hızlı GIF",
+		"copyGif": "GIF Kopyala"
 	}
 }

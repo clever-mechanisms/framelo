@@ -26,7 +26,7 @@
 			}
 		},
 		"glide": "Yakın yakınlaştırmalar arasında kaydır",
-		"glideDescription": "Arada uzaklaşmak yerine doğrudan sonraki yakınlaştırmaya geçer.",
+		"glideDescription": "Çerçeveyi bir sonraki odağa taşır ve uzun geçişlerde hafifçe uzaklaşır.",
 		"motionBlur": "Hareket bulanıklığı",
 		"motionBlurDescription": "Hızlı yakınlaştırma hareketleri sırasında görüntüyü yumuşatır.",
 		"zoomInDuration": "Yakınlaştırma süresi",
@@ -41,12 +41,42 @@
 		"amount": "Miktar",
 		"whereToLook": "Odak noktası",
 		"followCursor": "İmleci izle",
-		"followCursorDescription": "İmleç yakınlaştırılmış alanın kenarına yaklaştığında yeniden ortalar.",
+		"followCursorDescription": "İmleci takip eder ve küçük hareketlerde çerçeveyi sabit tutar.",
 		"followCursorClassicDescription": "Klasik animasyon açık olduğu için bu yakınlaştırma sabit noktasında kalır. İmleci izlemek için Yakınlaştırma sekmesinden kapatın.",
 		"fixedSpot": "Sabit nokta",
 		"fixedSpotDescription": "Noktayı seçmek için önizlemedeki hedefi sürükleyin.",
 		"motionFollows": "Yakınlaştırma hareketi videonun ayarını izler",
-		"changeMotion": "Yakınlaştırma hareketini değiştir ({{motion}})"
+		"changeMotion": "Yakınlaştırma hareketini değiştir ({{motion}})",
+		"scale": "Yakınlaştırma ölçeği",
+		"frameHint": "Taşımak için önizleme çerçevesini, yeniden boyutlandırmak için bir köşeyi sürükleyin.",
+		"autoPreset": "Otomatik yakınlaştırma ön ayarı",
+		"presets": {
+			"subtle": {
+				"label": "Hafif",
+				"description": "Daha az anı yumuşak bir yakınlaştırmayla vurgular."
+			},
+			"balanced": {
+				"label": "Dengeli",
+				"description": "Ana etkileşimleri orta ölçekte kadrajlar."
+			},
+			"dynamic": {
+				"label": "Dinamik",
+				"description": "Daha fazla etkileşimi daha yakın kadrajla takip eder."
+			}
+		},
+		"regenerate": "Otomatik yakınlaştırmaları yeniden oluştur (değiştir)",
+		"editorialAi": {
+			"button": "Editoryal YZ yakınlaştırma",
+			"description": "Yakınlaştırmaları anlatımınıza göre zamanlar ve bahsettiğiniz öğeleri kadrajlar.",
+			"analyzing": "Kayıt analiz ediliyor…",
+			"samplingFrames": "Video kareleri örnekleniyor…",
+			"analyzingVision": "Metin ve denetimler bulunuyor…",
+			"buildingPlan": "Yakınlaştırmalar konuşmaya göre zamanlanıyor…",
+			"cancel": "İptal",
+			"appliedSummary": "Uygulanan yakınlaştırmalar: {{count}}",
+			"visionUnavailableFallback": "Görsel analiz kullanılamıyor. Yakınlaştırmalar anlatım ve imleç etkinliğini kullanır.",
+			"noCaptionsHint": "Yakınlaştırmaları anlatımınıza göre zamanlamak için altyazı oluşturun veya içe aktarın."
+		}
 	},
 	"trim": {
 		"deleteRegion": "Kırpma bölgesini sil"
@@ -709,7 +739,13 @@
 			"showOnboarding": "Başlangıç rehberini göster",
 			"whereProjectsGo": "Projelerin kaydedildiği yer",
 			"projectsFolder": "Projeler klasörü",
-			"projectsFolderDescription": "Adlandırılan projeler otomatik olarak buraya kaydedilir. Arşive döndüğünüzde önizlemeler yenilenir."
+			"projectsFolderDescription": "Adlandırılan projeler otomatik olarak buraya kaydedilir. Arşive döndüğünüzde önizlemeler yenilenir.",
+			"menuBarStartup": "Menü çubuğu ve başlangıç",
+			"menuBarIcon": "Menü çubuğu simgesini göster",
+			"hideDock": "Boştayken Dock simgesini gizle",
+			"hideDockDescription": "Düzenleyici, Kütüphane veya Tercihler açıkken Dock simgesi yeniden görünür.",
+			"hideDockDisabled": "Boştayken Dock simgesini gizlemek için menü çubuğu simgesini açın.",
+			"launchAtLogin": "Oturum açıldığında başlat"
 		},
 		"folder": {
 			"showInFinder": "Finder’da Göster",
@@ -752,7 +788,8 @@
 			"afterRecordingOpenEditor": "Düzenleyiciyi aç",
 			"afterRecordingShowCard": "Kart göster",
 			"autoGenerateCaptions": "Altyazıları otomatik oluştur",
-			"autoGenerateCaptionsDescription": "Bir konuşma modeli zaten yüklüyse yeni kayıt düzenleyicide açıldığında yerel olarak çalışır."
+			"autoGenerateCaptionsDescription": "Bir konuşma modeli zaten yüklüyse yeni kayıt düzenleyicide açıldığında yerel olarak çalışır.",
+			"rememberLastArea": "Son alanı hatırla"
 		},
 		"shortcuts": {
 			"description": "Kestirmeler, bir metin alanına yazmadığınız sürece düzenleyicide çalışır.",

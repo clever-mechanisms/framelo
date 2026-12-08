@@ -78,7 +78,8 @@
 			"availableGenericTitle": "업데이트를 사용할 수 있습니다."
 		},
 		"preparing": "녹화를 준비하는 중",
-		"preparingSubtitle": "잠시 후 편집기가 열립니다"
+		"preparingSubtitle": "잠시 후 편집기가 열립니다",
+		"lastArea": "마지막 영역"
 	},
 	"sourceSelector": {
 		"loadingSources": "소스를 불러오는 중...",
@@ -157,6 +158,11 @@
 			"copyFailed": "녹화를 복사하지 못했습니다.",
 			"revealFailed": "폴더에서 녹화를 표시하지 못했습니다.",
 			"deleteFailed": "녹화를 휴지통으로 옮기지 못했습니다."
-		}
+		},
+		"expand": "녹화 카드 펼치기",
+		"collapse": "가장자리로 접기",
+		"drag": "드래그하여 공유",
+		"quickGif": "빠른 GIF",
+		"copyGif": "GIF 복사"
 	}
 }

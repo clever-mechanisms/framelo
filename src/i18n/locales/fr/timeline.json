@@ -17,7 +17,10 @@
 		"modeShort": {
 			"auto": "Curseur",
 			"manual": "Fixe"
-		}
+		},
+		"clickActivity": "Clic",
+		"typingActivity": "Saisie",
+		"regenerated": "Zooms automatiques régénérés ({{count}})"
 	},
 	"caption": {
 		"cannotPlace": "Impossible d'ajouter un sous-titre ici",

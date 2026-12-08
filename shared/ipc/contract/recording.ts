@@ -5,11 +5,14 @@
 import type { TrayRecorderCommand } from "../../domain/appShell";
 import type { KeystrokeEvent } from "../../domain/keystrokes";
 import type {
+	AppSwitchTelemetryEvent,
 	CursorTelemetryPoint,
+	DirtyRectEnvelope,
 	MicrophoneSidecarOptions,
 	NativeCaptureDiagnostics,
 	NativeMacRecordingOptions,
 	RecordingSessionData,
+	ScrollTelemetryEvent,
 	SelectedSource,
 } from "../types";
 import type { Ok, OkOrError, OkWithMessage } from "./results";
@@ -96,6 +99,9 @@ export interface RecordingInvokeContract {
 		result: {
 			success: boolean;
 			samples: CursorTelemetryPoint[];
+			scrollEvents?: ScrollTelemetryEvent[];
+			appSwitches?: AppSwitchTelemetryEvent[];
+			dirtyRects?: DirtyRectEnvelope[];
 			message?: string;
 			error?: string;
 		};

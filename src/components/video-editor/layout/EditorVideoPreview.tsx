@@ -26,6 +26,7 @@ type Handlers = Pick<
 	PlaybackProps,
 	| "onSelectZoom"
 	| "onZoomFocusChange"
+	| "onZoomScaleChange"
 	| "onEditAutoCaption"
 	| "onSelectAnnotation"
 	| "onAnnotationPositionChange"

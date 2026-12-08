@@ -26,7 +26,7 @@
 			}
 		},
 		"glide": "Płynne przejście między bliskimi zbliżeniami",
-		"glideDescription": "Przechodzi prosto do kolejnego zbliżenia zamiast oddalać pomiędzy nimi.",
+		"glideDescription": "Przesuwa kadr do kolejnego punktu i lekko oddala przy dłuższych ruchach.",
 		"motionBlur": "Rozmycie ruchu",
 		"motionBlurDescription": "Zmiękcza obraz podczas szybkich ruchów zbliżenia.",
 		"zoomInDuration": "Czas przybliżenia",
@@ -41,12 +41,42 @@
 		"amount": "Siła",
 		"whereToLook": "Punkt skupienia",
 		"followCursor": "Podążaj za kursorem",
-		"followCursorDescription": "Centruje ponownie, gdy kursor zbliża się do krawędzi przybliżonego widoku.",
+		"followCursorDescription": "Śledzi kursor i utrzymuje stabilny kadr przy drobnych ruchach.",
 		"followCursorClassicDescription": "Włączona jest klasyczna animacja, więc to zbliżenie pozostaje w jednym miejscu. Wyłącz ją na karcie Zbliżenie, aby podążać za kursorem.",
 		"fixedSpot": "Stały punkt",
 		"fixedSpotDescription": "Przeciągnij cel na podglądzie, aby wskazać miejsce.",
 		"motionFollows": "Ruch zbliżenia korzysta z ustawienia wideo",
-		"changeMotion": "Zmień ruch zbliżenia ({{motion}})"
+		"changeMotion": "Zmień ruch zbliżenia ({{motion}})",
+		"scale": "Skala zbliżenia",
+		"frameHint": "Przeciągnij ramkę podglądu, aby ją przesunąć, lub róg, aby zmienić jej rozmiar.",
+		"autoPreset": "Preset automatycznego zbliżenia",
+		"presets": {
+			"subtle": {
+				"label": "Subtelny",
+				"description": "Podkreśla mniej momentów delikatnym zbliżeniem."
+			},
+			"balanced": {
+				"label": "Zrównoważony",
+				"description": "Kadruje główne interakcje w umiarkowanej skali."
+			},
+			"dynamic": {
+				"label": "Dynamiczny",
+				"description": "Śledzi więcej interakcji z bliższym kadrowaniem."
+			}
+		},
+		"regenerate": "Wygeneruj ponownie autozbliżenia (zastąp)",
+		"editorialAi": {
+			"button": "Redakcyjne zbliżenie AI",
+			"description": "Dopasowuje zbliżenia do narracji i kadruje omawiane elementy.",
+			"analyzing": "Analizowanie nagrania…",
+			"samplingFrames": "Próbkowanie klatek wideo…",
+			"analyzingVision": "Wyszukiwanie tekstu i kontrolek…",
+			"buildingPlan": "Dopasowywanie zbliżeń do mowy…",
+			"cancel": "Anuluj",
+			"appliedSummary": "Zastosowane zbliżenia: {{count}}",
+			"visionUnavailableFallback": "Analiza wizualna jest niedostępna. Zbliżenia korzystają z narracji i aktywności kursora.",
+			"noCaptionsHint": "Wygeneruj lub zaimportuj napisy, aby dopasować zbliżenia do narracji."
+		}
 	},
 	"trim": {
 		"deleteRegion": "Usuń obszar cięcia"
@@ -709,7 +739,13 @@
 			"showOnboarding": "Pokaż wprowadzenie",
 			"whereProjectsGo": "Gdzie zapisywane są projekty",
 			"projectsFolder": "Folder projektów",
-			"projectsFolderDescription": "Nazwane projekty zapisują się tu automatycznie. Podglądy odświeżają się po powrocie do Biblioteki."
+			"projectsFolderDescription": "Nazwane projekty zapisują się tu automatycznie. Podglądy odświeżają się po powrocie do Biblioteki.",
+			"menuBarStartup": "Pasek menu i uruchamianie",
+			"menuBarIcon": "Pokaż ikonę na pasku menu",
+			"hideDock": "Ukryj ikonę w Docku w spoczynku",
+			"hideDockDescription": "Ikona w Docku pojawia się ponownie, gdy otwarty jest Edytor, Biblioteka lub Preferencje.",
+			"hideDockDisabled": "Włącz ikonę na pasku menu, aby ukrywać ikonę w Docku w spoczynku.",
+			"launchAtLogin": "Uruchamiaj przy logowaniu"
 		},
 		"folder": {
 			"showInFinder": "Pokaż w Finderze",
@@ -752,7 +788,8 @@
 			"afterRecordingOpenEditor": "Otwórz edytor",
 			"afterRecordingShowCard": "Pokaż kartę",
 			"autoGenerateCaptions": "Automatycznie generuj napisy",
-			"autoGenerateCaptionsDescription": "Uruchamia się lokalnie po otwarciu nowego nagrania w edytorze, jeśli model mowy jest już zainstalowany."
+			"autoGenerateCaptionsDescription": "Uruchamia się lokalnie po otwarciu nowego nagrania w edytorze, jeśli model mowy jest już zainstalowany.",
+			"rememberLastArea": "Zapamiętaj ostatni obszar"
 		},
 		"shortcuts": {
 			"description": "Skróty działają w edytorze, gdy nie piszesz w polu tekstowym.",

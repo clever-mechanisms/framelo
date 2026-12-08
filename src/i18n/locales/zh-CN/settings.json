@@ -21,7 +21,7 @@
 			}
 		},
 		"glide": "在相邻缩放之间滑动",
-		"glideDescription": "直接移到下一个缩放，中间不再缩小。",
+		"glideDescription": "将画面平滑移向下一个焦点，并在长距离移动时适度拉远。",
 		"motionBlur": "动态模糊",
 		"motionBlurDescription": "缩放快速移动时让画面更柔和。",
 		"zoomInDuration": "放大时长",
@@ -36,12 +36,42 @@
 		"amount": "缩放程度",
 		"whereToLook": "查看位置",
 		"followCursor": "跟随光标",
-		"followCursorDescription": "光标接近放大视图边缘时重新居中。",
+		"followCursorDescription": "跟随光标移动，并在细微晃动时保持画面稳定。",
 		"followCursorClassicDescription": "经典动画已开启，此缩放会停在原处。在“缩放”标签页中关闭它即可跟随光标。",
 		"fixedSpot": "固定位置",
 		"fixedSpotDescription": "在预览中拖动目标来选择位置。",
 		"motionFollows": "缩放运动遵循视频设置",
-		"changeMotion": "更改缩放运动（{{motion}}）"
+		"changeMotion": "更改缩放运动（{{motion}}）",
+		"scale": "缩放倍率",
+		"frameHint": "拖动预览框可移动位置，拖动边角可调整大小。",
+		"autoPreset": "自动缩放预设",
+		"presets": {
+			"subtle": {
+				"label": "柔和",
+				"description": "用轻柔缩放突出少数关键瞬间。"
+			},
+			"balanced": {
+				"label": "均衡",
+				"description": "以适中倍率框选主要交互。"
+			},
+			"dynamic": {
+				"label": "动感",
+				"description": "以更近的构图跟随更多交互。"
+			}
+		},
+		"regenerate": "重新生成自动缩放（替换）",
+		"editorialAi": {
+			"button": "编辑级 AI 缩放",
+			"description": "按旁白节奏安排缩放，并自动框选提到的界面控件。",
+			"analyzing": "正在分析录制内容…",
+			"samplingFrames": "正在采样视频帧…",
+			"analyzingVision": "正在识别文字与控件…",
+			"buildingPlan": "正在按语音节奏编排缩放…",
+			"cancel": "取消",
+			"appliedSummary": "已应用缩放：{{count}} 个",
+			"visionUnavailableFallback": "视觉分析不可用，将结合旁白与光标活动生成缩放。",
+			"noCaptionsHint": "生成或导入字幕后即可按旁白节奏安排缩放。"
+		}
 	},
 	"trim": {
 		"deleteRegion": "删除修剪区域"
@@ -709,7 +739,13 @@
 			"showOnboarding": "显示新手引导",
 			"whereProjectsGo": "项目保存位置",
 			"projectsFolder": "项目文件夹",
-			"projectsFolderDescription": "已命名的项目会自动保存在这里。返回资料库时预览会刷新。"
+			"projectsFolderDescription": "已命名的项目会自动保存在这里。返回资料库时预览会刷新。",
+			"menuBarStartup": "菜单栏与启动",
+			"menuBarIcon": "显示菜单栏图标",
+			"hideDock": "空闲时隐藏程序坞图标",
+			"hideDockDescription": "打开编辑器、媒体库或偏好设置时，程序坞图标会自动重新显示。",
+			"hideDockDisabled": "请先开启菜单栏图标，再启用空闲时隐藏程序坞图标。",
+			"launchAtLogin": "登录时启动"
 		},
 		"folder": {
 			"showInFinder": "在访达中显示",
@@ -752,7 +788,8 @@
 			"afterRecordingOpenEditor": "打开编辑器",
 			"afterRecordingShowCard": "显示卡片",
 			"autoGenerateCaptions": "自动生成字幕",
-			"autoGenerateCaptionsDescription": "如果已安装语音模型，在编辑器中打开新录制内容时会在本地自动运行。"
+			"autoGenerateCaptionsDescription": "如果已安装语音模型，在编辑器中打开新录制内容时会在本地自动运行。",
+			"rememberLastArea": "记住上次录制区域"
 		},
 		"shortcuts": {
 			"description": "不在文本框中输入时，快捷键可在编辑器中使用。",

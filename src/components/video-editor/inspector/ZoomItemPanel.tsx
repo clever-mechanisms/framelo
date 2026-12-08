@@ -75,6 +75,7 @@ export function ZoomItemPanel({ item, onBack }: InspectorItemPanelProps<"zoom">)
 								...region,
 								depth,
 								scale: continuous,
+								source: "manual" as const,
 								focus: clampFocusToScale(
 									focus ?? region.focus,
 									continuous ?? ZOOM_DEPTH_SCALES[depth],

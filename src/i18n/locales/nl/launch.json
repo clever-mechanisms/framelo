@@ -78,7 +78,8 @@
 			"availableGenericTitle": "Er is een update beschikbaar."
 		},
 		"preparing": "Opname voorbereiden",
-		"preparingSubtitle": "De editor wordt zo geopend"
+		"preparingSubtitle": "De editor wordt zo geopend",
+		"lastArea": "Laatste gebied"
 	},
 	"sourceSelector": {
 		"loadingSources": "Bronnen laden...",
@@ -157,6 +158,11 @@
 			"copyFailed": "De opname kon niet worden gekopieerd.",
 			"revealFailed": "De opname kon niet in de map worden getoond.",
 			"deleteFailed": "De opname kon niet naar de prullenbak worden verplaatst."
-		}
+		},
+		"expand": "Opnamekaart uitvouwen",
+		"collapse": "Invouwen naar rand",
+		"drag": "Sleep om te delen",
+		"quickGif": "Snelle GIF",
+		"copyGif": "GIF kopiëren"
 	}
 }

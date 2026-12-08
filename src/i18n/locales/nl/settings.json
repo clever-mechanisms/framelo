@@ -21,7 +21,7 @@
 			}
 		},
 		"glide": "Glijden tussen nabije zooms",
-		"glideDescription": "Gaat direct naar de volgende zoom in plaats van tussendoor uit te zoomen.",
+		"glideDescription": "Beweegt het kader naar het volgende focuspunt en trekt iets uit bij langere bewegingen.",
 		"motionBlur": "Bewegingsonscherpte",
 		"motionBlurDescription": "Verzacht het beeld bij snelle zoombewegingen.",
 		"zoomInDuration": "Duur van inzoomen",
@@ -36,12 +36,42 @@
 		"amount": "Sterkte",
 		"whereToLook": "Waar kijken",
 		"followCursor": "De cursor volgen",
-		"followCursorDescription": "Centreert opnieuw als de cursor de rand van het ingezoomde beeld nadert.",
+		"followCursorDescription": "Volgt de cursor en houdt het beeld stil bij kleine bewegingen.",
 		"followCursorClassicDescription": "Klassieke animatie staat aan, dus deze zoom blijft op zijn plek. Zet die uit op het tabblad Zoom om de cursor te volgen.",
 		"fixedSpot": "Vast punt",
 		"fixedSpotDescription": "Sleep het doel in de voorvertoning om het punt te kiezen.",
 		"motionFollows": "De zoombeweging volgt de instelling van de video",
-		"changeMotion": "Zoombeweging wijzigen ({{motion}})"
+		"changeMotion": "Zoombeweging wijzigen ({{motion}})",
+		"scale": "Zoomschaal",
+		"frameHint": "Sleep het voorbeeldkader om het te verplaatsen. Sleep een hoek om het formaat te wijzigen.",
+		"autoPreset": "Voorinstelling voor automatisch zoomen",
+		"presets": {
+			"subtle": {
+				"label": "Subtiel",
+				"description": "Benadrukt minder momenten met een zachte zoom."
+			},
+			"balanced": {
+				"label": "Gebalanceerd",
+				"description": "Kadert de belangrijkste interacties op een gematigde schaal."
+			},
+			"dynamic": {
+				"label": "Dynamisch",
+				"description": "Volgt meer interacties met een strakkere kadrering."
+			}
+		},
+		"regenerate": "Automatische zooms opnieuw maken (vervangen)",
+		"editorialAi": {
+			"button": "Redactionele AI-zoom",
+			"description": "Stemt zooms af op je vertelling en kadert de genoemde bedieningselementen.",
+			"analyzing": "Opname analyseren…",
+			"samplingFrames": "Videoframes samplen…",
+			"analyzingVision": "Tekst en bedieningselementen zoeken…",
+			"buildingPlan": "Zooms op spraak afstemmen…",
+			"cancel": "Annuleren",
+			"appliedSummary": "Toegepaste zooms: {{count}}",
+			"visionUnavailableFallback": "Visuele analyse is niet beschikbaar. Zooms gebruiken vertelling en cursoractiviteit.",
+			"noCaptionsHint": "Genereer of importeer ondertitels om zooms op je vertelling af te stemmen."
+		}
 	},
 	"trim": {
 		"deleteRegion": "Trimgebied verwijderen"
@@ -709,7 +739,13 @@
 			"showOnboarding": "Introductie tonen",
 			"whereProjectsGo": "Waar projecten worden opgeslagen",
 			"projectsFolder": "Projectenmap",
-			"projectsFolderDescription": "Projecten met een naam worden hier automatisch opgeslagen. Voorbeelden worden vernieuwd als je terugkeert naar de Bibliotheek."
+			"projectsFolderDescription": "Projecten met een naam worden hier automatisch opgeslagen. Voorbeelden worden vernieuwd als je terugkeert naar de Bibliotheek.",
+			"menuBarStartup": "Menubalk en opstarten",
+			"menuBarIcon": "Menubalkicoon tonen",
+			"hideDock": "Dock-icoon verbergen bij inactiviteit",
+			"hideDockDescription": "Het Dock-icoon verschijnt weer zodra de Editor, Bibliotheek of Voorkeuren openstaat.",
+			"hideDockDisabled": "Schakel het menubalkicoon in om het Dock-icoon bij inactiviteit te verbergen.",
+			"launchAtLogin": "Starten bij inloggen"
 		},
 		"folder": {
 			"showInFinder": "Toon in Finder",
@@ -752,7 +788,8 @@
 			"afterRecordingOpenEditor": "Editor openen",
 			"afterRecordingShowCard": "Kaart tonen",
 			"autoGenerateCaptions": "Ondertitels automatisch maken",
-			"autoGenerateCaptionsDescription": "Draait lokaal wanneer een nieuwe opname in de editor opent als er al een spraakmodel is geïnstalleerd."
+			"autoGenerateCaptionsDescription": "Draait lokaal wanneer een nieuwe opname in de editor opent als er al een spraakmodel is geïnstalleerd.",
+			"rememberLastArea": "Laatste gebied onthouden"
 		},
 		"shortcuts": {
 			"description": "Sneltoetsen werken in de editor als je niet in een tekstveld typt.",

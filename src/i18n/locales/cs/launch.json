@@ -78,7 +78,8 @@
 			"availableGenericTitle": "Je k dispozici aktualizace."
 		},
 		"preparing": "Příprava záznamu",
-		"preparingSubtitle": "Editor se za okamžik otevře"
+		"preparingSubtitle": "Editor se za okamžik otevře",
+		"lastArea": "Poslední oblast"
 	},
 	"sourceSelector": {
 		"loadingSources": "Načítání zdrojů...",
@@ -157,6 +158,11 @@
 			"copyFailed": "Nepodařilo se zkopírovat záznam.",
 			"revealFailed": "Nepodařilo se zobrazit záznam v jeho složce.",
 			"deleteFailed": "Nepodařilo se přesunout záznam do Koše."
-		}
+		},
+		"expand": "Rozbalit kartu záznamu",
+		"collapse": "Sbalit k okraji",
+		"drag": "Přetáhněte pro sdílení",
+		"quickGif": "Rychlý GIF",
+		"copyGif": "Kopírovat GIF"
 	}
 }

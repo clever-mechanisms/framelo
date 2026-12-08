@@ -26,7 +26,7 @@
 			}
 		},
 		"glide": "Átúszás közeli nagyítások között",
-		"glideDescription": "Közvetlenül a következő nagyításra mozog ahelyett, hogy közben kicsinyítene.",
+		"glideDescription": "A következő fókusz felé mozgatja a keretet, hosszabb utaknál kissé eltávolodik.",
 		"motionBlur": "Mozgási elmosás",
 		"motionBlurDescription": "Lágyítja a képet gyors nagyítási mozgások közben.",
 		"zoomInDuration": "Ránagyítás időtartama",
@@ -41,12 +41,42 @@
 		"amount": "Mérték",
 		"whereToLook": "Fókuszpont",
 		"followCursor": "Kurzor követése",
-		"followCursorDescription": "Újraközpontosít, amikor a kurzor a nagyított nézet széléhez ér.",
+		"followCursorDescription": "Követi a kurzort, és kis mozdulatoknál stabilan tartja a keretet.",
 		"followCursorClassicDescription": "A klasszikus animáció aktív, így ez a nagyítás egy helyben marad. Kapcsold ki a Nagyítás lapon a kurzor követéséhez.",
 		"fixedSpot": "Rögzített pont",
 		"fixedSpotDescription": "Húzd a célpontot az előnézeten a hely kiválasztásához.",
 		"motionFollows": "A nagyítás mozgása a videó beállítását követi",
-		"changeMotion": "Nagyítás mozgásának módosítása ({{motion}})"
+		"changeMotion": "Nagyítás mozgásának módosítása ({{motion}})",
+		"scale": "Nagyítási arány",
+		"frameHint": "Húzd az előnézeti keretet a mozgatáshoz, vagy egy sarkát az átméretezéshez.",
+		"autoPreset": "Automatikus nagyítási előbeállítás",
+		"presets": {
+			"subtle": {
+				"label": "Finom",
+				"description": "Kevesebb pillanatot emel ki lágy nagyítással."
+			},
+			"balanced": {
+				"label": "Kiegyensúlyozott",
+				"description": "A fő interakciókat közepes aránnyal keretezi."
+			},
+			"dynamic": {
+				"label": "Dinamikus",
+				"description": "Több interakciót követ közelebbi keretezéssel."
+			}
+		},
+		"regenerate": "Automatikus nagyítások újragenerálása (csere)",
+		"editorialAi": {
+			"button": "Szerkesztői AI nagyítás",
+			"description": "A narrációdhoz időzíti a nagyításokat és bekeretezi az említett elemeket.",
+			"analyzing": "Felvétel elemzése…",
+			"samplingFrames": "Videókockák mintavételezése…",
+			"analyzingVision": "Szöveg és vezérlők keresése…",
+			"buildingPlan": "Nagyítások igazítása a beszédhez…",
+			"cancel": "Mégse",
+			"appliedSummary": "Alkalmazott nagyítások: {{count}}",
+			"visionUnavailableFallback": "A vizuális elemzés nem érhető el. A nagyítások a narrációt és a kurzoraktivitást használják.",
+			"noCaptionsHint": "Generálj vagy importálj feliratokat, hogy a nagyítások a narrációdhoz igazodjanak."
+		}
 	},
 	"trim": {
 		"deleteRegion": "Vágási szakasz törlése"
@@ -709,7 +739,13 @@
 			"showOnboarding": "Bevezetés megjelenítése",
 			"whereProjectsGo": "Projektek mentési helye",
 			"projectsFolder": "Projektek mappája",
-			"projectsFolderDescription": "Az elnevezett projektek automatikusan ide kerülnek. Az előnézetek frissülnek, amikor visszatérsz a Könyvtárba."
+			"projectsFolderDescription": "Az elnevezett projektek automatikusan ide kerülnek. Az előnézetek frissülnek, amikor visszatérsz a Könyvtárba.",
+			"menuBarStartup": "Menüsor és indítás",
+			"menuBarIcon": "Menüsor-ikon megjelenítése",
+			"hideDock": "Dock-ikon elrejtése tétlenségkor",
+			"hideDockDescription": "A Dock-ikon újra megjelenik, ha a Szerkesztő, a Könyvtár vagy a Beállítások nyitva van.",
+			"hideDockDisabled": "Kapcsold be a menüsor-ikont a Dock-ikon tétlen elrejtéséhez.",
+			"launchAtLogin": "Indítás bejelentkezéskor"
 		},
 		"folder": {
 			"showInFinder": "Megjelenítés a Finderben",
@@ -752,7 +788,8 @@
 			"afterRecordingOpenEditor": "Szerkesztő megnyitása",
 			"afterRecordingShowCard": "Kártya megjelenítése",
 			"autoGenerateCaptions": "Feliratok automatikus készítése",
-			"autoGenerateCaptionsDescription": "Helyben fut le, amikor új felvétel nyílik meg a szerkesztőben, ha már telepítve van beszédmodell."
+			"autoGenerateCaptionsDescription": "Helyben fut le, amikor új felvétel nyílik meg a szerkesztőben, ha már telepítve van beszédmodell.",
+			"rememberLastArea": "Utolsó terület megjegyzése"
 		},
 		"shortcuts": {
 			"description": "A billentyűparancsok akkor működnek a szerkesztőben, amikor nem szövegmezőbe írsz.",

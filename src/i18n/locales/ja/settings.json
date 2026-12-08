@@ -26,7 +26,7 @@
 			}
 		},
 		"glide": "近いズーム間を滑らかに移動",
-		"glideDescription": "途中でズームアウトせず、次のズーム位置へ直接移動します。",
+		"glideDescription": "次のフォーカスへ滑らかに移動し、長距離の移動では軽く引きながら切り替えます。",
 		"motionBlur": "モーションブラー",
 		"motionBlurDescription": "速いズーム移動中に画面を滑らかにぼかします。",
 		"zoomInDuration": "ズームインの時間",
@@ -41,12 +41,42 @@
 		"amount": "倍率",
 		"whereToLook": "ズーム位置",
 		"followCursor": "カーソルを追従",
-		"followCursorDescription": "カーソルが拡大画面の端に近づくと中央に戻します。",
+		"followCursorDescription": "カーソルを追従しつつ、細かな動きの間はフレームを安定させます。",
 		"followCursorClassicDescription": "クラシックアニメーションがオンのため、このズームは固定位置のままです。追従するには「ズーム」タブでオフにしてください。",
 		"fixedSpot": "固定位置",
 		"fixedSpotDescription": "プレビュー上のターゲットをドラッグして位置を指定します。",
 		"motionFollows": "ズームの動きは動画全体の設定に従います",
-		"changeMotion": "ズームの動きを変更 ({{motion}})"
+		"changeMotion": "ズームの動きを変更 ({{motion}})",
+		"scale": "ズーム倍率",
+		"frameHint": "プレビュー枠をドラッグして移動し、角をドラッグしてサイズ変更します。",
+		"autoPreset": "自動ズームプリセット",
+		"presets": {
+			"subtle": {
+				"label": "控えめ",
+				"description": "厳選した場面だけを穏やかなズームで強調します。"
+			},
+			"balanced": {
+				"label": "バランス",
+				"description": "主な操作を程よい倍率でフレーミングします。"
+			},
+			"dynamic": {
+				"label": "ダイナミック",
+				"description": "より多くの操作を近めのフレーミングで追従します。"
+			}
+		},
+		"regenerate": "自動ズームを再生成（置き換え）",
+		"editorialAi": {
+			"button": "エディトリアルAIズーム",
+			"description": "ナレーションに合わせてズームを調整し、言及したUI要素を捉えます。",
+			"analyzing": "録画を解析中…",
+			"samplingFrames": "動画フレームをサンプリング中…",
+			"analyzingVision": "テキストとUI要素を検出中…",
+			"buildingPlan": "音声に合わせてズームを調整中…",
+			"cancel": "キャンセル",
+			"appliedSummary": "適用したズーム: {{count}}件",
+			"visionUnavailableFallback": "映像解析を利用できないため、ナレーションとカーソル操作からズームを作成します。",
+			"noCaptionsHint": "ナレーションに合わせてズームするには字幕を生成または読み込んでください。"
+		}
 	},
 	"trim": {
 		"deleteRegion": "トリム区間を削除"
@@ -709,7 +739,13 @@
 			"showOnboarding": "オンボーディングを表示",
 			"whereProjectsGo": "プロジェクトの保存先",
 			"projectsFolder": "プロジェクトフォルダ",
-			"projectsFolderDescription": "名前を付けたプロジェクトはここに自動保存されます。ライブラリに戻るとプレビューが更新されます。"
+			"projectsFolderDescription": "名前を付けたプロジェクトはここに自動保存されます。ライブラリに戻るとプレビューが更新されます。",
+			"menuBarStartup": "メニューバーと起動",
+			"menuBarIcon": "メニューバーアイコンを表示",
+			"hideDock": "待機中にDockアイコンを隠す",
+			"hideDockDescription": "エディタ、ライブラリ、環境設定を開くとDockアイコンが再表示されます。",
+			"hideDockDisabled": "待機中にDockアイコンを隠すにはメニューバーアイコンを有効にしてください。",
+			"launchAtLogin": "ログイン時に起動"
 		},
 		"folder": {
 			"showInFinder": "Finder に表示",
@@ -752,7 +788,8 @@
 			"afterRecordingOpenEditor": "エディタを開く",
 			"afterRecordingShowCard": "カードを表示",
 			"autoGenerateCaptions": "字幕を自動生成",
-			"autoGenerateCaptionsDescription": "音声モデルがすでにインストールされている場合、新しい録画をエディターで開いたときにローカルで実行されます。"
+			"autoGenerateCaptionsDescription": "音声モデルがすでにインストールされている場合、新しい録画をエディターで開いたときにローカルで実行されます。",
+			"rememberLastArea": "前回の録画範囲を記憶"
 		},
 		"shortcuts": {
 			"description": "テキスト入力欄にフォーカスがないときにエディタでショートカットが使えます。",

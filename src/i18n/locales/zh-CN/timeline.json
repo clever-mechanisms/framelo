@@ -17,7 +17,10 @@
 		"modeShort": {
 			"auto": "光标",
 			"manual": "固定"
-		}
+		},
+		"clickActivity": "点击",
+		"typingActivity": "输入",
+		"regenerated": "已重新生成自动缩放（{{count}} 个）"
 	},
 	"caption": {
 		"cannotPlace": "无法在此处添加字幕",

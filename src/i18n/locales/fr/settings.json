@@ -21,7 +21,7 @@
 			}
 		},
 		"glide": "Glisser entre les zooms proches",
-		"glideDescription": "Passe directement au zoom suivant au lieu de dézoomer entre les deux.",
+		"glideDescription": "Déplace le cadre vers le focus suivant et recule légèrement sur les longs trajets.",
 		"motionBlur": "Flou de mouvement",
 		"motionBlurDescription": "Adoucit l'image pendant les mouvements de zoom rapides.",
 		"zoomInDuration": "Durée du zoom avant",
@@ -36,12 +36,42 @@
 		"amount": "Intensité",
 		"whereToLook": "Où regarder",
 		"followCursor": "Suivre le curseur",
-		"followCursorDescription": "Se recentre quand le curseur approche du bord de la vue zoomée.",
+		"followCursorDescription": "Suit le curseur et garde le cadre stable lors des petits mouvements.",
 		"followCursorClassicDescription": "L'animation classique est activée : ce zoom reste à sa place. Désactivez-la dans l'onglet Zoom pour suivre le curseur.",
 		"fixedSpot": "Point fixe",
 		"fixedSpotDescription": "Faites glisser la cible dans l'aperçu pour choisir le point.",
 		"motionFollows": "Le mouvement du zoom suit le réglage de la vidéo",
-		"changeMotion": "Changer le mouvement du zoom ({{motion}})"
+		"changeMotion": "Changer le mouvement du zoom ({{motion}})",
+		"scale": "Échelle du zoom",
+		"frameHint": "Faites glisser le cadre d’aperçu pour le déplacer et un coin pour le redimensionner.",
+		"autoPreset": "Préréglage du zoom automatique",
+		"presets": {
+			"subtle": {
+				"label": "Subtil",
+				"description": "Met en valeur moins de moments avec un zoom doux."
+			},
+			"balanced": {
+				"label": "Équilibré",
+				"description": "Cadre les interactions principales à une échelle modérée."
+			},
+			"dynamic": {
+				"label": "Dynamique",
+				"description": "Suit davantage d’interactions avec un cadrage plus serré."
+			}
+		},
+		"regenerate": "Régénérer les zooms auto (remplacer)",
+		"editorialAi": {
+			"button": "Zoom éditorial IA",
+			"description": "Cale les zooms sur votre narration et cadre les éléments mentionnés.",
+			"analyzing": "Analyse de l’enregistrement…",
+			"samplingFrames": "Échantillonnage des images vidéo…",
+			"analyzingVision": "Détection du texte et des contrôles…",
+			"buildingPlan": "Calage des zooms sur la voix…",
+			"cancel": "Annuler",
+			"appliedSummary": "Zooms appliqués : {{count}}",
+			"visionUnavailableFallback": "L’analyse visuelle est indisponible. Les zooms utilisent la narration et l’activité du curseur.",
+			"noCaptionsHint": "Générez ou importez des sous-titres pour caler les zooms sur votre narration."
+		}
 	},
 	"trim": {
 		"deleteRegion": "Supprimer la zone de découpe"
@@ -709,7 +739,13 @@
 			"showOnboarding": "Afficher la prise en main",
 			"whereProjectsGo": "Emplacement des projets",
 			"projectsFolder": "Dossier des projets",
-			"projectsFolderDescription": "Les projets nommés sont enregistrés ici automatiquement. Les aperçus se mettent à jour quand vous revenez à la bibliothèque."
+			"projectsFolderDescription": "Les projets nommés sont enregistrés ici automatiquement. Les aperçus se mettent à jour quand vous revenez à la bibliothèque.",
+			"menuBarStartup": "Barre des menus et démarrage",
+			"menuBarIcon": "Afficher l’icône dans la barre des menus",
+			"hideDock": "Masquer l’icône du Dock au repos",
+			"hideDockDescription": "L’icône du Dock réapparaît lorsque l’Éditeur, la Bibliothèque ou les Préférences sont ouverts.",
+			"hideDockDisabled": "Activez l’icône de la barre des menus pour masquer l’icône du Dock au repos.",
+			"launchAtLogin": "Ouvrir à la connexion"
 		},
 		"folder": {
 			"showInFinder": "Afficher dans le Finder",
@@ -752,7 +788,8 @@
 			"afterRecordingOpenEditor": "Ouvrir l’éditeur",
 			"afterRecordingShowCard": "Afficher une carte",
 			"autoGenerateCaptions": "Générer les sous-titres automatiquement",
-			"autoGenerateCaptionsDescription": "S'exécute localement à l'ouverture d'un nouvel enregistrement dans l'éditeur si un modèle vocal est déjà installé."
+			"autoGenerateCaptionsDescription": "S'exécute localement à l'ouverture d'un nouvel enregistrement dans l'éditeur si un modèle vocal est déjà installé.",
+			"rememberLastArea": "Mémoriser la dernière zone"
 		},
 		"shortcuts": {
 			"description": "Les raccourcis fonctionnent dans l’éditeur lorsque vous ne saisissez pas de texte.",

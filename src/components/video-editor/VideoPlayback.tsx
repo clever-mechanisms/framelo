@@ -61,6 +61,7 @@ interface VideoPlaybackProps extends PreviewAnnotationCallbacks {
 	selectedZoomId: string | null;
 	onSelectZoom: (id: string | null) => void;
 	onZoomFocusChange: (id: string, focus: ZoomFocus) => void;
+	onZoomScaleChange?: (id: string, scale: number, focus?: ZoomFocus) => void;
 	isPlaying: boolean;
 	webcamVideoPath?: string | null;
 	aspectRatio: AspectRatio;
@@ -126,6 +127,7 @@ const VideoPlayback = forwardRef<VideoPlaybackRef, VideoPlaybackProps>(
 			selectedZoomId,
 			onSelectZoom,
 			onZoomFocusChange,
+			onZoomScaleChange,
 			isPlaying,
 			webcamVideoPath,
 			aspectRatio,
@@ -159,6 +161,7 @@ const VideoPlayback = forwardRef<VideoPlaybackRef, VideoPlaybackProps>(
 			selectedZoomId,
 			onSelectZoom,
 			onZoomFocusChange,
+			onZoomScaleChange,
 		});
 		const captionEdit = useCaptionEditSession(onEditAutoCaption, elements.pausePlayback);
 		const layoutWebcamBubble = webcamLayout.applyWebcamBubbleLayout;

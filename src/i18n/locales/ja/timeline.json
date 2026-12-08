@@ -17,7 +17,10 @@
 		"modeShort": {
 			"auto": "カーソル",
 			"manual": "固定"
-		}
+		},
+		"clickActivity": "クリック",
+		"typingActivity": "入力",
+		"regenerated": "自動ズームを再生成しました（{{count}}件）"
 	},
 	"caption": {
 		"cannotPlace": "ここには字幕を追加できません",

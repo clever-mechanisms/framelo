@@ -21,7 +21,7 @@
 			}
 		},
 		"glide": "가까운 확대 사이를 이어서 이동",
-		"glideDescription": "중간에 축소하지 않고 다음 확대로 바로 이동합니다.",
+		"glideDescription": "다음 포커스로 부드럽게 이동하며 긴 이동에서는 살짝 줌아웃합니다.",
 		"motionBlur": "모션 블러",
 		"motionBlurDescription": "빠르게 확대·이동할 때 화면을 부드럽게 만듭니다.",
 		"zoomInDuration": "확대 시간",
@@ -36,12 +36,42 @@
 		"amount": "확대 정도",
 		"whereToLook": "보는 위치",
 		"followCursor": "커서 따라가기",
-		"followCursorDescription": "커서가 확대 화면 가장자리에 가까워지면 다시 가운데로 맞춥니다.",
+		"followCursorDescription": "커서를 따라가면서 작은 움직임 동안 프레임을 안정적으로 유지합니다.",
 		"followCursorClassicDescription": "클래식 애니메이션이 켜져 있어 이 확대는 제자리에 머뭅니다. 커서를 따라가려면 확대 탭에서 끄세요.",
 		"fixedSpot": "고정 지점",
 		"fixedSpotDescription": "미리보기에서 대상을 끌어 지점을 고르세요.",
 		"motionFollows": "확대 움직임은 동영상 설정을 따릅니다",
-		"changeMotion": "확대 움직임 변경 ({{motion}})"
+		"changeMotion": "확대 움직임 변경 ({{motion}})",
+		"scale": "줌 배율",
+		"frameHint": "미리보기 프레임을 드래그해 이동하고 모서리를 드래그해 크기를 조절하세요.",
+		"autoPreset": "자동 줌 프리셋",
+		"presets": {
+			"subtle": {
+				"label": "은은하게",
+				"description": "적은 순간만 부드러운 줌으로 강조합니다."
+			},
+			"balanced": {
+				"label": "균형",
+				"description": "주요 상호작용을 적당한 배율로 프레이밍합니다."
+			},
+			"dynamic": {
+				"label": "역동적",
+				"description": "더 많은 상호작용을 가까운 구도로 따라갑니다."
+			}
+		},
+		"regenerate": "자동 줌 다시 생성 (교체)",
+		"editorialAi": {
+			"button": "에디토리얼 AI 줌",
+			"description": "내레이션에 맞춰 줌 타이밍을 조절하고 언급한 UI 요소를 포착합니다.",
+			"analyzing": "녹화 분석 중…",
+			"samplingFrames": "비디오 프레임 샘플링 중…",
+			"analyzingVision": "텍스트 및 컨트롤 찾는 중…",
+			"buildingPlan": "음성에 맞춰 줌 타이밍 조정 중…",
+			"cancel": "취소",
+			"appliedSummary": "적용된 줌: {{count}}개",
+			"visionUnavailableFallback": "시각 분석을 사용할 수 없어 내레이션과 커서 활동으로 줌을 구성합니다.",
+			"noCaptionsHint": "내레이션에 맞춰 줌을 적용하려면 자막을 생성하거나 가져오세요."
+		}
 	},
 	"trim": {
 		"deleteRegion": "트림 구간 삭제"
@@ -709,7 +739,13 @@
 			"showOnboarding": "시작 안내 보기",
 			"whereProjectsGo": "프로젝트 저장 위치",
 			"projectsFolder": "프로젝트 폴더",
-			"projectsFolderDescription": "이름을 지정한 프로젝트는 여기에 자동 저장됩니다. 보관함으로 돌아가면 미리보기가 새로고침됩니다."
+			"projectsFolderDescription": "이름을 지정한 프로젝트는 여기에 자동 저장됩니다. 보관함으로 돌아가면 미리보기가 새로고침됩니다.",
+			"menuBarStartup": "메뉴 막대 및 시작",
+			"menuBarIcon": "메뉴 막대 아이콘 표시",
+			"hideDock": "대기 중 Dock 아이콘 숨기기",
+			"hideDockDescription": "편집기, 라이브러리 또는 설정 창이 열리면 Dock 아이콘이 다시 나타납니다.",
+			"hideDockDisabled": "대기 중 Dock 아이콘을 숨기려면 메뉴 막대 아이콘을 켜세요.",
+			"launchAtLogin": "로그인 시 자동 실행"
 		},
 		"folder": {
 			"showInFinder": "Finder에서 보기",
@@ -752,7 +788,8 @@
 			"afterRecordingOpenEditor": "편집기 열기",
 			"afterRecordingShowCard": "카드 표시",
 			"autoGenerateCaptions": "자막 자동 생성",
-			"autoGenerateCaptionsDescription": "음성 모델이 이미 설치되어 있으면 새 녹화가 편집기에서 열릴 때 로컬에서 실행됩니다."
+			"autoGenerateCaptionsDescription": "음성 모델이 이미 설치되어 있으면 새 녹화가 편집기에서 열릴 때 로컬에서 실행됩니다.",
+			"rememberLastArea": "마지막 영역 기억하기"
 		},
 		"shortcuts": {
 			"description": "텍스트 입력 중이 아닐 때 편집기에서 단축키를 사용할 수 있습니다.",

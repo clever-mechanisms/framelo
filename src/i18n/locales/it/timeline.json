@@ -17,7 +17,10 @@
 		"modeShort": {
 			"auto": "Cursore",
 			"manual": "Fisso"
-		}
+		},
+		"clickActivity": "Clic",
+		"typingActivity": "Digitazione",
+		"regenerated": "Zoom automatici rigenerati ({{count}})"
 	},
 	"caption": {
 		"cannotPlace": "Impossibile aggiungere un sottotitolo qui",

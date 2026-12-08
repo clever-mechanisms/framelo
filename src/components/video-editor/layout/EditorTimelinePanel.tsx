@@ -58,8 +58,7 @@ function nativeExtrasReader(path: string | null) {
 		try {
 			const result = await window.electronAPI.getCursorTelemetry(path);
 			if (result.success) {
-				const { dirtyRects, scrollEvents, appSwitches } = result as typeof result &
-					SmartZoomTelemetryExtras;
+				const { dirtyRects, scrollEvents, appSwitches } = result;
 				return { dirtyRects, scrollEvents, appSwitches };
 			}
 		} catch {
@@ -78,7 +77,9 @@ function EditorTimelinePanelView({ panelRef }: { panelRef?: RefObject<HTMLDivEle
 	const { videoPath, videoSourcePath } = useEditorProject();
 	const { timelineRef, freshZoom, videoPlaybackRef } = useEditorRefs();
 	const { autoSuggestZoomsTrigger } = useEditorSession();
-	const disableAutoSuggestedZooms = !useEditorAppearance().autoApplyFreshRecordingAutoZooms;
+	const appearance = useEditorAppearance();
+	const camera = appearance.settings?.camera;
+	const disableAutoSuggestedZooms = !appearance.autoApplyFreshRecordingAutoZooms;
 	const {
 		cursor,
 		keystrokes,
@@ -104,6 +105,7 @@ function EditorTimelinePanelView({ panelRef }: { panelRef?: RefObject<HTMLDivEle
 		() => mapCursorTelemetryToTimeline(normalizedCursorTelemetry, timeline.edit.clipRegions),
 		[normalizedCursorTelemetry, timeline.edit.clipRegions],
 	);
+	const keystrokeTimesMs = useMemo(() => keystrokes.map((event) => event.timeMs), [keystrokes]);
 	const loadTelemetryExtras = useMemo(
 		() => nativeExtrasReader(videoSourcePath),
 		[videoSourcePath],
@@ -194,6 +196,9 @@ function EditorTimelinePanelView({ panelRef }: { panelRef?: RefObject<HTMLDivEle
 					videoSourcePath={videoSourcePath}
 					cursorTelemetrySourcePath={cursorTelemetrySourcePath}
 					cursorTelemetry={timelineCursorTelemetry}
+					keystrokeTimesMs={keystrokeTimesMs}
+					zoomInDurationMs={camera?.zoomInDurationMs}
+					zoomOutDurationMs={camera?.zoomOutDurationMs}
 					autoSuggestZoomsTrigger={autoSuggestZoomsTrigger}
 					onAutoSuggestZoomsConsumed={handleAutoSuggestZoomsConsumed}
 					disableAutoSuggestedZooms={disableAutoSuggestedZooms}

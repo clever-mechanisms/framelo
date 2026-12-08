@@ -131,6 +131,7 @@ export function EditorPreviewPanel({
 									handlers={{
 										onSelectZoom: zoomCommands.handleSelectZoom,
 										onZoomFocusChange: zoomCommands.handleZoomFocusChange,
+										onZoomScaleChange: zoomCommands.handleZoomScaleForId,
 										onEditAutoCaption: handleSaveAutoCaptionEdit,
 										onSelectAnnotation: handleSelectAnnotation,
 										onAnnotationPositionChange:

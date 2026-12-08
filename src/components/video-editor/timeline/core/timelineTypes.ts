@@ -8,7 +8,7 @@ import type {
 import type { CaptionCue } from "@/lib/scene/model/captions";
 import type { ClipRegion } from "@/lib/scene/model/clips";
 import type { CursorTelemetryPoint } from "@/lib/scene/model/cursor";
-import type { ZoomFocus, ZoomMode, ZoomRegion } from "@/lib/scene/model/zoom";
+import type { AutoZoomPreset, ZoomFocus, ZoomMode, ZoomRegion } from "@/lib/scene/model/zoom";
 import type { ShortcutBinding } from "@/lib/shortcuts";
 import type { TimelineSelection } from "./timelineSelection";
 
@@ -145,7 +145,13 @@ export interface TimelineEditorProps {
 
 export interface TimelineEditorHandle {
 	addZoom: () => void;
-	suggestZooms: () => void;
+	suggestZooms: (
+		options?: boolean | { quiet?: boolean; replaceAuto?: boolean; preset?: AutoZoomPreset },
+	) => void | Promise<void>;
+	regenerateAutoZooms?: (options?: {
+		preset?: AutoZoomPreset;
+		quiet?: boolean;
+	}) => void | Promise<void>;
 	splitClip: () => void;
 	addAnnotation: (trackIndex?: number) => void;
 	addAudio: (trackIndex?: number) => Promise<void>;

@@ -21,7 +21,7 @@
 			}
 		},
 		"glide": "在相鄰縮放之間滑動",
-		"glideDescription": "直接移到下一個縮放，中間不再縮小。",
+		"glideDescription": "將畫面平滑移往下一個焦點，並在長距離移動時適度拉遠。",
 		"motionBlur": "動態模糊",
 		"motionBlurDescription": "縮放快速移動時讓畫面更柔和。",
 		"zoomInDuration": "放大時長",
@@ -36,12 +36,42 @@
 		"amount": "縮放程度",
 		"whereToLook": "查看位置",
 		"followCursor": "跟隨游標",
-		"followCursorDescription": "游標接近放大畫面邊緣時重新置中。",
+		"followCursorDescription": "跟隨游標移動，並在細微移動時保持畫面穩定。",
 		"followCursorClassicDescription": "經典動畫已開啟，此縮放會停在原處。在「縮放」分頁中關閉它即可跟隨游標。",
 		"fixedSpot": "固定位置",
 		"fixedSpotDescription": "在預覽中拖曳目標來選擇位置。",
 		"motionFollows": "縮放運動遵循影片設定",
-		"changeMotion": "變更縮放運動（{{motion}}）"
+		"changeMotion": "變更縮放運動（{{motion}}）",
+		"scale": "縮放倍率",
+		"frameHint": "拖曳預覽框可移動位置，拖曳邊角可調整大小。",
+		"autoPreset": "自動縮放預設",
+		"presets": {
+			"subtle": {
+				"label": "柔和",
+				"description": "以溫和縮放突顯少數關鍵時刻。"
+			},
+			"balanced": {
+				"label": "均衡",
+				"description": "以適中倍率框選主要互動。"
+			},
+			"dynamic": {
+				"label": "動感",
+				"description": "以更近的構圖跟隨更多互動。"
+			}
+		},
+		"regenerate": "重新產生自動縮放（取代）",
+		"editorialAi": {
+			"button": "剪輯級 AI 縮放",
+			"description": "依旁白節奏安排縮放，並自動框選提到的介面控制項。",
+			"analyzing": "正在分析錄製內容…",
+			"samplingFrames": "正在取樣影片影格…",
+			"analyzingVision": "正在辨識文字與控制項…",
+			"buildingPlan": "正在依語音節奏編排縮放…",
+			"cancel": "取消",
+			"appliedSummary": "已套用縮放：{{count}} 個",
+			"visionUnavailableFallback": "無法使用視覺分析，將改用旁白與游標活動產生縮放。",
+			"noCaptionsHint": "產生或匯入字幕後，即可依旁白節奏安排縮放。"
+		}
 	},
 	"trim": {
 		"deleteRegion": "刪除修剪區域"
@@ -709,7 +739,13 @@
 			"showOnboarding": "顯示新手導覽",
 			"whereProjectsGo": "專案儲存位置",
 			"projectsFolder": "專案資料夾",
-			"projectsFolderDescription": "已命名的專案會自動儲存在這裡。返回資料庫時預覽會重新整理。"
+			"projectsFolderDescription": "已命名的專案會自動儲存在這裡。返回資料庫時預覽會重新整理。",
+			"menuBarStartup": "選單列與啟動",
+			"menuBarIcon": "顯示選單列圖示",
+			"hideDock": "閒置時隱藏 Dock 圖示",
+			"hideDockDescription": "開啟編輯器、資料庫或偏好設定時，Dock 圖示會自動重新顯示。",
+			"hideDockDisabled": "請先開啟選單列圖示，再啟用閒置時隱藏 Dock 圖示。",
+			"launchAtLogin": "登入時啟動"
 		},
 		"folder": {
 			"showInFinder": "在 Finder 中顯示",
@@ -752,7 +788,8 @@
 			"afterRecordingOpenEditor": "開啟編輯器",
 			"afterRecordingShowCard": "顯示卡片",
 			"autoGenerateCaptions": "自動產生字幕",
-			"autoGenerateCaptionsDescription": "若已安裝語音模型，在編輯器中開啟新錄製內容時會於本機自動執行。"
+			"autoGenerateCaptionsDescription": "若已安裝語音模型，在編輯器中開啟新錄製內容時會於本機自動執行。",
+			"rememberLastArea": "記住上次錄製區域"
 		},
 		"shortcuts": {
 			"description": "不在文字欄位中輸入時，快速鍵可在編輯器中使用。",

@@ -78,7 +78,8 @@
 			"availableGenericTitle": "Ein Update ist verfügbar."
 		},
 		"preparing": "Aufnahme wird vorbereitet",
-		"preparingSubtitle": "Der Editor öffnet sich gleich"
+		"preparingSubtitle": "Der Editor öffnet sich gleich",
+		"lastArea": "Letzter Bereich"
 	},
 	"sourceSelector": {
 		"loadingSources": "Quellen werden geladen...",
@@ -157,6 +158,11 @@
 			"copyFailed": "Die Aufnahme konnte nicht kopiert werden.",
 			"revealFailed": "Die Aufnahme konnte nicht im Ordner gezeigt werden.",
 			"deleteFailed": "Die Aufnahme konnte nicht in den Papierkorb gelegt werden."
-		}
+		},
+		"expand": "Aufnahmekarte einblenden",
+		"collapse": "An den Rand einklappen",
+		"drag": "Zum Teilen ziehen",
+		"quickGif": "Schnell-GIF",
+		"copyGif": "GIF kopieren"
 	}
 }

@@ -17,7 +17,10 @@
 		"modeShort": {
 			"auto": "Курсор",
 			"manual": "Точка"
-		}
+		},
+		"clickActivity": "Клик",
+		"typingActivity": "Ввод",
+		"regenerated": "Автоматические приближения пересозданы ({{count}})"
 	},
 	"caption": {
 		"cannotPlace": "Здесь нельзя добавить субтитр",

@@ -78,7 +78,8 @@
 			"availableGenericTitle": "アップデートが利用可能です。"
 		},
 		"preparing": "録画を準備中",
-		"preparingSubtitle": "まもなくエディタが開きます"
+		"preparingSubtitle": "まもなくエディタが開きます",
+		"lastArea": "前回の範囲"
 	},
 	"sourceSelector": {
 		"loadingSources": "ソースを読み込み中...",
@@ -157,6 +158,11 @@
 			"copyFailed": "録画をコピーできませんでした。",
 			"revealFailed": "録画をフォルダに表示できませんでした。",
 			"deleteFailed": "録画をゴミ箱に入れられませんでした。"
-		}
+		},
+		"expand": "録画カードを展開",
+		"collapse": "画面端に折りたたむ",
+		"drag": "ドラッグして共有",
+		"quickGif": "クイックGIF",
+		"copyGif": "GIFをコピー"
 	}
 }

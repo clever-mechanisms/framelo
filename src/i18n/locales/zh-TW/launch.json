@@ -78,7 +78,8 @@
 			"availableGenericTitle": "有可用更新。"
 		},
 		"preparing": "正在準備錄製",
-		"preparingSubtitle": "編輯器即將開啟"
+		"preparingSubtitle": "編輯器即將開啟",
+		"lastArea": "上次區域"
 	},
 	"sourceSelector": {
 		"loadingSources": "正在載入來源...",
@@ -157,6 +158,11 @@
 			"copyFailed": "無法複製錄製。",
 			"revealFailed": "無法在資料夾中顯示錄製。",
 			"deleteFailed": "無法將錄製移到垃圾桶。"
-		}
+		},
+		"expand": "展開錄製卡片",
+		"collapse": "收合至邊緣",
+		"drag": "拖曳分享",
+		"quickGif": "快速 GIF",
+		"copyGif": "複製 GIF"
 	}
 }

@@ -17,7 +17,10 @@
 		"modeShort": {
 			"auto": "커서",
 			"manual": "고정"
-		}
+		},
+		"clickActivity": "클릭",
+		"typingActivity": "입력",
+		"regenerated": "자동 줌을 다시 생성했습니다 ({{count}}개)"
 	},
 	"caption": {
 		"cannotPlace": "여기에는 자막을 추가할 수 없습니다",

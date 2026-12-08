@@ -26,7 +26,7 @@
 			}
 		},
 		"glide": "Glid mellan närliggande zoomar",
-		"glideDescription": "Går direkt till nästa zoom i stället för att zooma ut emellan.",
+		"glideDescription": "Flyttar ramen mot nästa fokus och zoomar ut något vid längre förflyttningar.",
 		"motionBlur": "Rörelseoskärpa",
 		"motionBlurDescription": "Mjukar upp bilden under snabba zoomrörelser.",
 		"zoomInDuration": "Tid för inzoomning",
@@ -41,12 +41,42 @@
 		"amount": "Styrka",
 		"whereToLook": "Fokuspunkt",
 		"followCursor": "Följ pekaren",
-		"followCursorDescription": "Centrerar om när pekaren närmar sig kanten av det inzoomade området.",
+		"followCursorDescription": "Följer markören och håller bilden stadig vid små rörelser.",
 		"followCursorClassicDescription": "Klassisk animering är på, så den här zoomen stannar på sin punkt. Stäng av den på fliken Zoom för att följa pekaren.",
 		"fixedSpot": "Fast punkt",
 		"fixedSpotDescription": "Dra målet i förhandsvisningen för att välja punkt.",
 		"motionFollows": "Zoomrörelsen följer videons inställning",
-		"changeMotion": "Ändra zoomrörelse ({{motion}})"
+		"changeMotion": "Ändra zoomrörelse ({{motion}})",
+		"scale": "Zoomskala",
+		"frameHint": "Dra förhandsgranskningsramen för att flytta den. Dra i ett hörn för att ändra storlek.",
+		"autoPreset": "Förinställning för autozoom",
+		"presets": {
+			"subtle": {
+				"label": "Subtil",
+				"description": "Lyfter fram färre ögonblick med en mjuk zoom."
+			},
+			"balanced": {
+				"label": "Balanserad",
+				"description": "Ramar in de viktigaste interaktionerna i måttlig skala."
+			},
+			"dynamic": {
+				"label": "Dynamisk",
+				"description": "Följer fler interaktioner med närmare inramning."
+			}
+		},
+		"regenerate": "Återskapa autozoomningar (ersätt)",
+		"editorialAi": {
+			"button": "Redaktionell AI-zoom",
+			"description": "Anpassar zoomningar till din berättarröst och ramar in kontrollerna du nämner.",
+			"analyzing": "Analyserar inspelning…",
+			"samplingFrames": "Samplar videobilder…",
+			"analyzingVision": "Hittar text och kontroller…",
+			"buildingPlan": "Synkroniserar zoomningar med tal…",
+			"cancel": "Avbryt",
+			"appliedSummary": "Tillämpade zoomningar: {{count}}",
+			"visionUnavailableFallback": "Visuell analys är inte tillgänglig. Zoomningar använder tal och marköraktivitet.",
+			"noCaptionsHint": "Generera eller importera undertexter för att synkronisera zoomningar med din berättarröst."
+		}
 	},
 	"trim": {
 		"deleteRegion": "Radera trimområde"
@@ -709,7 +739,13 @@
 			"showOnboarding": "Visa introduktion",
 			"whereProjectsGo": "Var projekt sparas",
 			"projectsFolder": "Projektmapp",
-			"projectsFolderDescription": "Namngivna projekt sparas här automatiskt. Förhandsvisningar uppdateras när du återvänder till Biblioteket."
+			"projectsFolderDescription": "Namngivna projekt sparas här automatiskt. Förhandsvisningar uppdateras när du återvänder till Biblioteket.",
+			"menuBarStartup": "Menyrad och start",
+			"menuBarIcon": "Visa menyradssymbol",
+			"hideDock": "Dölj Dock-symbol vid inaktivitet",
+			"hideDockDescription": "Dock-symbolen visas igen när Redigeraren, Biblioteket eller Inställningar är öppet.",
+			"hideDockDisabled": "Aktivera menyradssymbolen för att kunna dölja Dock-symbolen vid inaktivitet.",
+			"launchAtLogin": "Starta vid inloggning"
 		},
 		"folder": {
 			"showInFinder": "Visa i Finder",
@@ -752,7 +788,8 @@
 			"afterRecordingOpenEditor": "Öppna redigeraren",
 			"afterRecordingShowCard": "Visa ett kort",
 			"autoGenerateCaptions": "Generera undertexter automatiskt",
-			"autoGenerateCaptionsDescription": "Körs lokalt när en ny inspelning öppnas i redigeraren om en talmodell redan är installerad."
+			"autoGenerateCaptionsDescription": "Körs lokalt när en ny inspelning öppnas i redigeraren om en talmodell redan är installerad.",
+			"rememberLastArea": "Kom ihåg senaste område"
 		},
 		"shortcuts": {
 			"description": "Kortkommandon fungerar i redigeraren när du inte skriver i ett textfält.",

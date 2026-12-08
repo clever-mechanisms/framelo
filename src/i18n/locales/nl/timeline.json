@@ -17,7 +17,10 @@
 		"modeShort": {
 			"auto": "Cursor",
 			"manual": "Vast"
-		}
+		},
+		"clickActivity": "Klik",
+		"typingActivity": "Typen",
+		"regenerated": "Automatische zooms opnieuw gemaakt ({{count}})"
 	},
 	"caption": {
 		"cannotPlace": "Kan hier geen ondertitel toevoegen",

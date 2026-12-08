@@ -17,7 +17,10 @@
 		"modeShort": {
 			"auto": "游標",
 			"manual": "固定"
-		}
+		},
+		"clickActivity": "點擊",
+		"typingActivity": "輸入",
+		"regenerated": "已重新產生自動縮放（{{count}} 個）"
 	},
 	"caption": {
 		"cannotPlace": "無法在此處新增字幕",

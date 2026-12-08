@@ -17,7 +17,10 @@
 		"modeShort": {
 			"auto": "Kursor",
 			"manual": "Stałe"
-		}
+		},
+		"clickActivity": "Kliknięcie",
+		"typingActivity": "Pisanie",
+		"regenerated": "Ponownie wygenerowano automatyczne zbliżenia ({{count}})"
 	},
 	"caption": {
 		"cannotPlace": "Nie można tutaj dodać napisu",

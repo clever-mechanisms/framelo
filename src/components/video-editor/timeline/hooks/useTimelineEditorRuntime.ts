@@ -66,7 +66,7 @@ export function useTimelineEditorRuntime(params: UseTimelineEditorRuntimeParams)
 		defaultRegionDurationMs: zoomActions.defaultRegionDurationMs,
 		onAnnotationAdded: params.onAnnotationAdded,
 	});
-	const { handleAddZoom, handleSuggestZooms } = zoomActions;
+	const { handleAddZoom, handleSuggestZooms, handleRegenerateAutoZooms } = zoomActions;
 
 	useTimelineKeyboardShortcuts({
 		...blockSelection,
@@ -85,6 +85,7 @@ export function useTimelineEditorRuntime(params: UseTimelineEditorRuntimeParams)
 		() => ({
 			addZoom: handleAddZoom,
 			suggestZooms: handleSuggestZooms,
+			regenerateAutoZooms: handleRegenerateAutoZooms,
 			splitClip: handleSplitClip,
 			addAnnotation: handleAddAnnotation,
 			addAudio: handleAddAudio,
@@ -94,6 +95,7 @@ export function useTimelineEditorRuntime(params: UseTimelineEditorRuntimeParams)
 			handleAddAnnotation,
 			handleAddAudio,
 			handleAddZoom,
+			handleRegenerateAutoZooms,
 			handleSuggestZooms,
 			handleSplitClip,
 			keyframes,

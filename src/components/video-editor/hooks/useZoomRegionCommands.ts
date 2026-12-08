@@ -111,18 +111,24 @@ export function useZoomRegionCommands({
 			edit(id, (r) => ({ focus: clampFocusToDepth(focus, r.depth) })),
 		[edit],
 	);
-	const handleZoomScaleChange = useCallback(
-		(value: number) => {
+	const handleZoomScaleForId = useCallback(
+		(id: string, value: number, focus?: ZoomFocus) => {
 			if (!Number.isFinite(value)) return;
-			const scale = Math.min(5, Math.max(1.1, value)),
-				depth = scaleToNearestZoomDepth(scale);
-			edit(selectedZoomId, (r) => ({
+			const scale = Math.min(5, Math.max(1.1, value));
+			const depth = scaleToNearestZoomDepth(scale);
+			edit(id, (r) => ({
 				scale,
 				depth,
-				focus: clampFocusToDepth(r.focus, depth),
+				focus: clampFocusToDepth(focus ?? r.focus, depth),
 			}));
 		},
-		[edit, selectedZoomId],
+		[edit],
+	);
+	const handleZoomScaleChange = useCallback(
+		(value: number) => {
+			if (selectedZoomId !== null) handleZoomScaleForId(selectedZoomId, value);
+		},
+		[handleZoomScaleForId, selectedZoomId],
 	);
 	const handleZoomDepthChange = useCallback(
 		(depth: ZoomDepth) => handleZoomScaleChange(ZOOM_DEPTH_SCALES[depth]),
@@ -170,6 +176,7 @@ export function useZoomRegionCommands({
 			handleZoomFocusChange,
 			handleZoomDepthChange,
 			handleZoomScaleChange,
+			handleZoomScaleForId,
 			handleZoomModeChange,
 			handleZoomDelete,
 			handleReplaceAutoZooms,
@@ -182,6 +189,7 @@ export function useZoomRegionCommands({
 			handleZoomFocusChange,
 			handleZoomDepthChange,
 			handleZoomScaleChange,
+			handleZoomScaleForId,
 			handleZoomModeChange,
 			handleZoomDelete,
 			handleReplaceAutoZooms,

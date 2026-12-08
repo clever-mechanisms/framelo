@@ -78,7 +78,8 @@
 			"availableGenericTitle": "En uppdatering finns tillgänglig."
 		},
 		"preparing": "Förbereder inspelning",
-		"preparingSubtitle": "Öppnar redigeraren om ett ögonblick"
+		"preparingSubtitle": "Öppnar redigeraren om ett ögonblick",
+		"lastArea": "Senaste område"
 	},
 	"sourceSelector": {
 		"loadingSources": "Läser in källor...",
@@ -157,6 +158,11 @@
 			"copyFailed": "Kunde inte kopiera inspelningen.",
 			"revealFailed": "Kunde inte visa inspelningen i dess mapp.",
 			"deleteFailed": "Kunde inte flytta inspelningen till Papperskorgen."
-		}
+		},
+		"expand": "Expandera inspelningskort",
+		"collapse": "Fäll in mot kanten",
+		"drag": "Dra för att dela",
+		"quickGif": "Snabb GIF",
+		"copyGif": "Kopiera GIF"
 	}
 }

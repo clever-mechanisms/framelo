@@ -17,7 +17,10 @@
 		"modeShort": {
 			"auto": "Pekare",
 			"manual": "Fast"
-		}
+		},
+		"clickActivity": "Klick",
+		"typingActivity": "Skrivning",
+		"regenerated": "Automatiska zoomningar återskapade ({{count}})"
 	},
 	"caption": {
 		"cannotPlace": "Det går inte att lägga till undertext här",

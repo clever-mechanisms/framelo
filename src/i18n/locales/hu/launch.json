@@ -78,7 +78,8 @@
 			"availableGenericTitle": "Frissítés érhető el."
 		},
 		"preparing": "Felvétel előkészítése",
-		"preparingSubtitle": "A szerkesztő egy pillanat múlva megnyílik"
+		"preparingSubtitle": "A szerkesztő egy pillanat múlva megnyílik",
+		"lastArea": "Utolsó terület"
 	},
 	"sourceSelector": {
 		"loadingSources": "Források betöltése...",
@@ -157,6 +158,11 @@
 			"copyFailed": "Nem sikerült másolni a felvételt.",
 			"revealFailed": "Nem sikerült megjeleníteni a felvételt a mappájában.",
 			"deleteFailed": "Nem sikerült áthelyezni a felvételt a Kukába."
-		}
+		},
+		"expand": "Felvételkártya kibontása",
+		"collapse": "Összecsukás a szélére",
+		"drag": "Húzd a megosztáshoz",
+		"quickGif": "Gyors GIF",
+		"copyGif": "GIF másolása"
 	}
 }

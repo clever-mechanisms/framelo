@@ -78,7 +78,8 @@
 			"availableGenericTitle": "Dostępna jest aktualizacja."
 		},
 		"preparing": "Przygotowywanie nagrania",
-		"preparingSubtitle": "Edytor otworzy się za chwilę"
+		"preparingSubtitle": "Edytor otworzy się za chwilę",
+		"lastArea": "Ostatni obszar"
 	},
 	"sourceSelector": {
 		"loadingSources": "Wczytywanie źródeł...",
@@ -157,6 +158,11 @@
 			"copyFailed": "Nie udało się skopiować nagrania.",
 			"revealFailed": "Nie udało się pokazać nagrania w jego folderze.",
 			"deleteFailed": "Nie udało się przenieść nagrania do Kosza."
-		}
+		},
+		"expand": "Rozwiń kartę nagrania",
+		"collapse": "Zwiń do krawędzi",
+		"drag": "Przeciągnij, aby udostępnić",
+		"quickGif": "Szybki GIF",
+		"copyGif": "Kopiuj GIF"
 	}
 }

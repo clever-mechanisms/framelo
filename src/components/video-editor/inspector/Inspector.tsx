@@ -6,12 +6,12 @@ import { CameraTab } from "./CameraTab";
 import { CaptionItemPanel } from "./CaptionItemPanel";
 import { CaptionsTab } from "./CaptionsTab";
 import { ClipItemPanel } from "./ClipItemPanel";
+import { ConnectedZoomTab } from "./ConnectedZoomTab";
 import { CursorTab } from "./CursorTab";
 import type { InspectorItem } from "./inspectorItem";
 import { KeysTab } from "./KeysTab";
 import { LookTab } from "./LookTab";
 import { ZoomItemPanel } from "./ZoomItemPanel";
-import { ZoomTab } from "./ZoomTab";
 
 /**
  * Routes to the selected timeline item's panel, or else to the active tab. Each panel reads the
@@ -44,7 +44,7 @@ export function Inspector({
 
 	switch (activeSection) {
 		case "zoom":
-			return <ZoomTab />;
+			return <ConnectedZoomTab />;
 		case "cursor":
 			return <CursorTab />;
 		case "camera":

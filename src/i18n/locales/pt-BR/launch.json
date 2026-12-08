@@ -78,7 +78,8 @@
 			"availableGenericTitle": "Há uma atualização disponível."
 		},
 		"preparing": "Preparando a gravação",
-		"preparingSubtitle": "O editor vai abrir em instantes"
+		"preparingSubtitle": "O editor vai abrir em instantes",
+		"lastArea": "Última área"
 	},
 	"sourceSelector": {
 		"loadingSources": "Carregando fontes...",
@@ -157,6 +158,11 @@
 			"copyFailed": "Não foi possível copiar a gravação.",
 			"revealFailed": "Não foi possível mostrar a gravação na pasta.",
 			"deleteFailed": "Não foi possível mover a gravação para a Lixeira."
-		}
+		},
+		"expand": "Expandir cartão de gravação",
+		"collapse": "Recolher para a borda",
+		"drag": "Arraste para compartilhar",
+		"quickGif": "GIF rápido",
+		"copyGif": "Copiar GIF"
 	}
 }

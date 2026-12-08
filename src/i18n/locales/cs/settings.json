@@ -26,7 +26,7 @@
 			}
 		},
 		"glide": "Plynule přejíždět mezi blízkými přiblíženími",
-		"glideDescription": "Přejde přímo k dalšímu přiblížení, aniž by se mezitím oddálilo.",
+		"glideDescription": "Posune záběr k dalšímu ohnisku a při delších přesunech oddálí.",
 		"motionBlur": "Pohybové rozmazání",
 		"motionBlurDescription": "Zjemňuje obraz při rychlých pohybech přiblížení.",
 		"zoomInDuration": "Délka přiblížení",
@@ -41,12 +41,42 @@
 		"amount": "Míra",
 		"whereToLook": "Kam zaměřit",
 		"followCursor": "Sledovat kurzor",
-		"followCursorDescription": "Vycentruje pohled, když se kurzor přiblíží k okraji přiblížené oblasti.",
+		"followCursorDescription": "Sleduje kurzor a při drobných pohybech drží záběr v klidu.",
 		"followCursorClassicDescription": "Je zapnutá klasická animace, takže toto přiblížení zůstává na místě. Vypněte ji na kartě Přiblížení pro sledování kurzoru.",
 		"fixedSpot": "Pevný bod",
 		"fixedSpotDescription": "Přetažením cíle v náhledu vyberte bod.",
 		"motionFollows": "Pohyb přiblížení se řídí nastavením videa",
-		"changeMotion": "Změnit pohyb přiblížení ({{motion}})"
+		"changeMotion": "Změnit pohyb přiblížení ({{motion}})",
+		"scale": "Měřítko přiblížení",
+		"frameHint": "Přetažením rámečku náhledu jej přesunete. Přetažením rohu změníte velikost.",
+		"autoPreset": "Předvolba automatického přiblížení",
+		"presets": {
+			"subtle": {
+				"label": "Jemné",
+				"description": "Zvýrazní méně okamžiků jemným přiblížením."
+			},
+			"balanced": {
+				"label": "Vyvážené",
+				"description": "Zabírá hlavní interakce ve středním měřítku."
+			},
+			"dynamic": {
+				"label": "Dynamické",
+				"description": "Sleduje více interakcí s bližším záběrem."
+			}
+		},
+		"regenerate": "Znovu vygenerovat automatická přiblížení (nahradit)",
+		"editorialAi": {
+			"button": "Redakční AI přiblížení",
+			"description": "Načasuje přiblížení podle vyprávění a zabere zmiňované prvky.",
+			"analyzing": "Analyzuji záznam…",
+			"samplingFrames": "Vzorkuji snímky videa…",
+			"analyzingVision": "Hledám text a ovládací prvky…",
+			"buildingPlan": "Časování přiblížení podle řeči…",
+			"cancel": "Zrušit",
+			"appliedSummary": "Použitá přiblížení: {{count}}",
+			"visionUnavailableFallback": "Vizuální analýza není dostupná. Přiblížení používají vyprávění a aktivitu kurzoru.",
+			"noCaptionsHint": "Vygenerujte nebo importujte titulky pro načasování přiblížení podle vyprávění."
+		}
 	},
 	"trim": {
 		"deleteRegion": "Smazat úsek střihu"
@@ -709,7 +739,13 @@
 			"showOnboarding": "Zobrazit průvodce",
 			"whereProjectsGo": "Kam se ukládají projekty",
 			"projectsFolder": "Složka projektů",
-			"projectsFolderDescription": "Pojmenované projekty se sem ukládají automaticky. Náhledy se obnoví po návratu do Knihovny."
+			"projectsFolderDescription": "Pojmenované projekty se sem ukládají automaticky. Náhledy se obnoví po návratu do Knihovny.",
+			"menuBarStartup": "Řádek nabídek a spuštění",
+			"menuBarIcon": "Zobrazit ikonu v řádku nabídek",
+			"hideDock": "Skrýt ikonu v Docku při nečinnosti",
+			"hideDockDescription": "Ikona v Docku se znovu objeví, když je otevřen Editor, Knihovna nebo Nastavení.",
+			"hideDockDisabled": "Zapněte ikonu v řádku nabídek, abyste mohli skrýt ikonu v Docku při nečinnosti.",
+			"launchAtLogin": "Spustit při přihlášení"
 		},
 		"folder": {
 			"showInFinder": "Zobrazit ve Finderu",
@@ -752,7 +788,8 @@
 			"afterRecordingOpenEditor": "Otevřít editor",
 			"afterRecordingShowCard": "Zobrazit kartu",
 			"autoGenerateCaptions": "Automaticky generovat titulky",
-			"autoGenerateCaptionsDescription": "Spustí se lokálně po otevření nového záznamu v editoru, pokud už je nainstalován řečový model."
+			"autoGenerateCaptionsDescription": "Spustí se lokálně po otevření nového záznamu v editoru, pokud už je nainstalován řečový model.",
+			"rememberLastArea": "Pamatovat si poslední oblast"
 		},
 		"shortcuts": {
 			"description": "Zkratky fungují v editoru, když zrovna nepíšete do textového pole.",

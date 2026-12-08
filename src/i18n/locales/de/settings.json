@@ -21,7 +21,7 @@
 			}
 		},
 		"glide": "Zwischen nahen Zooms gleiten",
-		"glideDescription": "Fährt direkt zum nächsten Zoom, statt dazwischen herauszuzoomen.",
+		"glideDescription": "Bewegt den Ausschnitt zum nächsten Fokus und zieht bei längeren Wegen leicht auf.",
 		"motionBlur": "Bewegungsunschärfe",
 		"motionBlurDescription": "Macht das Bild bei schnellen Zoombewegungen weicher.",
 		"zoomInDuration": "Dauer beim Hineinzoomen",
@@ -36,12 +36,42 @@
 		"amount": "Stärke",
 		"whereToLook": "Wohin schauen",
 		"followCursor": "Dem Cursor folgen",
-		"followCursorDescription": "Zentriert neu, wenn sich der Cursor dem Rand des Zoombereichs nähert.",
+		"followCursorDescription": "Folgt dem Cursor und hält das Bild bei kleinen Bewegungen ruhig.",
 		"followCursorClassicDescription": "Die klassische Animation ist an, daher bleibt dieser Zoom an seiner Stelle. Schalte sie im Zoom-Tab aus, damit er dem Cursor folgt.",
 		"fixedSpot": "Fester Punkt",
 		"fixedSpotDescription": "Ziehe das Ziel in der Vorschau auf die gewünschte Stelle.",
 		"motionFollows": "Die Zoombewegung folgt der Einstellung des Videos",
-		"changeMotion": "Zoombewegung ändern ({{motion}})"
+		"changeMotion": "Zoombewegung ändern ({{motion}})",
+		"scale": "Zoomfaktor",
+		"frameHint": "Ziehen Sie den Vorschaurahmen zum Verschieben und eine Ecke zum Skalieren.",
+		"autoPreset": "Auto-Zoom-Voreinstellung",
+		"presets": {
+			"subtle": {
+				"label": "Dezent",
+				"description": "Hebt weniger Momente mit sanftem Zoom hervor."
+			},
+			"balanced": {
+				"label": "Ausgewogen",
+				"description": "Rahmt die wichtigsten Interaktionen moderat ein."
+			},
+			"dynamic": {
+				"label": "Dynamisch",
+				"description": "Folgt mehr Interaktionen mit näherem Bildausschnitt."
+			}
+		},
+		"regenerate": "Auto-Zooms neu erstellen (ersetzen)",
+		"editorialAi": {
+			"button": "Redaktioneller KI-Zoom",
+			"description": "Stimmt Zooms auf Ihren Kommentar ab und rahmt erwähnte Elemente ein.",
+			"analyzing": "Aufnahme wird analysiert…",
+			"samplingFrames": "Videobilder werden gesampelt…",
+			"analyzingVision": "Text und Steuerelemente werden gesucht…",
+			"buildingPlan": "Zooms werden auf Sprache abgestimmt…",
+			"cancel": "Abbrechen",
+			"appliedSummary": "Angewendete Zooms: {{count}}",
+			"visionUnavailableFallback": "Visuelle Analyse nicht verfügbar. Zooms nutzen Kommentar und Cursoraktivität.",
+			"noCaptionsHint": "Erstellen oder importieren Sie Untertitel, um Zooms auf Ihren Kommentar abzustimmen."
+		}
 	},
 	"trim": {
 		"deleteRegion": "Trimmbereich löschen"
@@ -709,7 +739,13 @@
 			"showOnboarding": "Einführung anzeigen",
 			"whereProjectsGo": "Speicherort für Projekte",
 			"projectsFolder": "Projektordner",
-			"projectsFolderDescription": "Benannte Projekte werden hier automatisch gespeichert. Vorschauen werden aktualisiert, wenn du zur Bibliothek zurückkehrst."
+			"projectsFolderDescription": "Benannte Projekte werden hier automatisch gespeichert. Vorschauen werden aktualisiert, wenn du zur Bibliothek zurückkehrst.",
+			"menuBarStartup": "Menüleiste & Start",
+			"menuBarIcon": "Menüleisten-Symbol anzeigen",
+			"hideDock": "Dock-Symbol im Leerlauf ausblenden",
+			"hideDockDescription": "Das Dock-Symbol erscheint wieder, sobald Editor, Mediathek oder Einstellungen geöffnet sind.",
+			"hideDockDisabled": "Aktivieren Sie das Menüleisten-Symbol, um das Dock-Symbol im Leerlauf auszublenden.",
+			"launchAtLogin": "Bei der Anmeldung starten"
 		},
 		"folder": {
 			"showInFinder": "Im Finder zeigen",
@@ -752,7 +788,8 @@
 			"afterRecordingOpenEditor": "Editor öffnen",
 			"afterRecordingShowCard": "Karte anzeigen",
 			"autoGenerateCaptions": "Untertitel automatisch erstellen",
-			"autoGenerateCaptionsDescription": "Läuft lokal beim Öffnen einer neuen Aufnahme im Editor, wenn bereits ein Sprachmodell installiert ist."
+			"autoGenerateCaptionsDescription": "Läuft lokal beim Öffnen einer neuen Aufnahme im Editor, wenn bereits ein Sprachmodell installiert ist.",
+			"rememberLastArea": "Letzten Bereich merken"
 		},
 		"shortcuts": {
 			"description": "Kurzbefehle funktionieren im Editor, solange du nicht in ein Textfeld tippst.",

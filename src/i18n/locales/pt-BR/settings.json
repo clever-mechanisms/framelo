@@ -21,7 +21,7 @@
 			}
 		},
 		"glide": "Deslizar entre zooms próximos",
-		"glideDescription": "Vai direto para o próximo zoom em vez de afastar no meio.",
+		"glideDescription": "Move o quadro para o próximo foco e afasta levemente em deslocamentos mais longos.",
 		"motionBlur": "Desfoque de movimento",
 		"motionBlurDescription": "Suaviza a imagem nos movimentos rápidos do zoom.",
 		"zoomInDuration": "Duração da aproximação",
@@ -36,12 +36,42 @@
 		"amount": "Intensidade",
 		"whereToLook": "Para onde olhar",
 		"followCursor": "Seguir o cursor",
-		"followCursorDescription": "Recentraliza quando o cursor chega perto da borda da visão ampliada.",
+		"followCursorDescription": "Acompanha o cursor e mantém o quadro estável em pequenos movimentos.",
 		"followCursorClassicDescription": "A animação clássica está ativada, então este zoom fica no lugar. Desative-a na aba Zoom para seguir o cursor.",
 		"fixedSpot": "Ponto fixo",
 		"fixedSpotDescription": "Arraste o alvo na prévia para escolher o ponto.",
 		"motionFollows": "O movimento do zoom segue a configuração do vídeo",
-		"changeMotion": "Alterar movimento do zoom ({{motion}})"
+		"changeMotion": "Alterar movimento do zoom ({{motion}})",
+		"scale": "Escala de zoom",
+		"frameHint": "Arraste o quadro de pré-visualização para movê-lo. Arraste um canto para redimensioná-lo.",
+		"autoPreset": "Predefinição de zoom automático",
+		"presets": {
+			"subtle": {
+				"label": "Sutil",
+				"description": "Destaca menos momentos com um zoom suave."
+			},
+			"balanced": {
+				"label": "Equilibrado",
+				"description": "Enquadra as principais interações em uma escala moderada."
+			},
+			"dynamic": {
+				"label": "Dinâmico",
+				"description": "Acompanha mais interações com um enquadramento mais próximo."
+			}
+		},
+		"regenerate": "Regenerar zooms automáticos (substituir)",
+		"editorialAi": {
+			"button": "Zoom editorial com IA",
+			"description": "Sincroniza os zooms com a narração e enquadra os controles mencionados.",
+			"analyzing": "Analisando gravação…",
+			"samplingFrames": "Amostrando quadros do vídeo…",
+			"analyzingVision": "Encontrando texto e controles…",
+			"buildingPlan": "Sincronizando zooms com a fala…",
+			"cancel": "Cancelar",
+			"appliedSummary": "Zooms aplicados: {{count}}",
+			"visionUnavailableFallback": "Análise visual indisponível. Os zooms usam a narração e a atividade do cursor.",
+			"noCaptionsHint": "Gere ou importe legendas para sincronizar os zooms com sua narração."
+		}
 	},
 	"trim": {
 		"deleteRegion": "Excluir região de corte"
@@ -709,7 +739,13 @@
 			"showOnboarding": "Mostrar introdução",
 			"whereProjectsGo": "Onde os projetos são salvos",
 			"projectsFolder": "Pasta de projetos",
-			"projectsFolderDescription": "Projetos com nome são salvos aqui automaticamente. As prévias são atualizadas quando você volta à Biblioteca."
+			"projectsFolderDescription": "Projetos com nome são salvos aqui automaticamente. As prévias são atualizadas quando você volta à Biblioteca.",
+			"menuBarStartup": "Barra de menus e inicialização",
+			"menuBarIcon": "Mostrar ícone na barra de menus",
+			"hideDock": "Ocultar ícone do Dock quando ocioso",
+			"hideDockDescription": "O ícone do Dock reaparece quando o Editor, a Biblioteca ou as Preferências estão abertos.",
+			"hideDockDisabled": "Ative o ícone da barra de menus para ocultar o ícone do Dock quando ocioso.",
+			"launchAtLogin": "Iniciar ao fazer login"
 		},
 		"folder": {
 			"showInFinder": "Mostrar no Finder",
@@ -752,7 +788,8 @@
 			"afterRecordingOpenEditor": "Abrir o editor",
 			"afterRecordingShowCard": "Mostrar um cartão",
 			"autoGenerateCaptions": "Gerar legendas automaticamente",
-			"autoGenerateCaptionsDescription": "Executa localmente quando uma nova gravação abre no editor se um modelo de fala já estiver instalado."
+			"autoGenerateCaptionsDescription": "Executa localmente quando uma nova gravação abre no editor se um modelo de fala já estiver instalado.",
+			"rememberLastArea": "Lembrar última área"
 		},
 		"shortcuts": {
 			"description": "Os atalhos funcionam no editor quando você não está digitando em um campo de texto.",
