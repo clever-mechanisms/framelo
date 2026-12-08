@@ -1,0 +1,820 @@
+{
+	"zoom": {
+		"level": "缩放级别",
+		"deleteZoom": "删除缩放",
+		"suggest": "根据光标建议缩放",
+		"autoApply": "自动为新录制添加缩放",
+		"autoApplyDescription": "打开新录制时，会在你点击或停顿的位置添加缩放。",
+		"cameraMotion": "缩放运动",
+		"motion": {
+			"focused": {
+				"label": "专注",
+				"description": "快速利落的运动，适合演示和讲解。"
+			},
+			"smooth": {
+				"label": "平滑",
+				"description": "更慢更柔和的运动，适合演讲和精致的视频。"
+			},
+			"custom": {
+				"label": "自定义",
+				"description": "你自己的时间设置。可在“微调时间”中修改。"
+			}
+		},
+		"glide": "在相邻缩放之间滑动",
+		"glideDescription": "直接移到下一个缩放，中间不再缩小。",
+		"motionBlur": "动态模糊",
+		"motionBlurDescription": "缩放快速移动时让画面更柔和。",
+		"zoomInDuration": "放大时长",
+		"zoomOutDuration": "缩小时长",
+		"classic": "经典动画",
+		"classicDescription": "简单的缩放曲线，停在固定位置。缩放不再跟随光标。",
+		"springCamera": "弹簧镜头",
+		"springCameraDescription": "拖动、播放和导出时的缩放完全一致。关闭后使用旧版缩放动画。",
+		"listTitle": "此视频中的缩放 · {{count}}",
+		"listEmpty": "还没有缩放。可在时间轴上添加，或根据光标建议缩放。",
+		"listLabel": "此视频中的缩放",
+		"amount": "缩放程度",
+		"whereToLook": "查看位置",
+		"followCursor": "跟随光标",
+		"followCursorDescription": "光标接近放大视图边缘时重新居中。",
+		"followCursorClassicDescription": "经典动画已开启，此缩放会停在原处。在“缩放”标签页中关闭它即可跟随光标。",
+		"fixedSpot": "固定位置",
+		"fixedSpotDescription": "在预览中拖动目标来选择位置。",
+		"motionFollows": "缩放运动遵循视频设置",
+		"changeMotion": "更改缩放运动（{{motion}}）"
+	},
+	"trim": {
+		"deleteRegion": "删除修剪区域"
+	},
+	"speed": {
+		"playbackSpeed": "播放速度",
+		"selectRegion": "选择变速区域以调整",
+		"deleteRegion": "删除变速区域",
+		"label": "速度",
+		"unsupported": "此设备的预览不支持该速度",
+		"normalHint": "以正常速度播放。",
+		"fasterHint": "比录制速度快（{{speed}}）。",
+		"slowerHint": "比录制速度慢（{{speed}}）。"
+	},
+	"clip": {
+		"title": "片段",
+		"mute": "将片段静音",
+		"resetAudioSettings": "重置音频设置",
+		"mutedState": "音频已静音",
+		"unmutedState": "音频正在播放",
+		"separateClipFromAudio": "将剪辑与音频分离",
+		"delete": "删除片段",
+		"sound": "声音"
+	},
+	"effects": {
+		"title": "视频效果",
+		"cursorStyleOptions": {
+			"macos": "macOS",
+			"tahoe": "Golden Gate",
+			"tahoe-inverted": "Golden Gate 反相",
+			"windows11": "Windows 11",
+			"dot": "圆点",
+			"figma": "Minimal",
+			"lavender": "Lavender",
+			"parched": "Parched",
+			"chooper": "Chooper",
+			"amongus": "Among Us",
+			"turtle": "Turtle"
+		},
+		"backgroundBlur": "模糊",
+		"auto": "Auto",
+		"animationPresets": "动画预设",
+		"off": "关",
+		"uploadWebcamFootage": "上传素材",
+		"replaceWebcamFootage": "替换素材",
+		"removeWebcamFootage": "移除素材",
+		"webcamFootageAdded": "已关联摄像头素材",
+		"webcamFootageRemoved": "已移除摄像头素材",
+		"shadow": "阴影",
+		"shadowFineTune": "微调阴影",
+		"shadowSize": "阴影大小",
+		"shadowOpacity": "阴影不透明度",
+		"shadowBlur": "阴影模糊",
+		"border": "描边",
+		"borderDescription": "沿录制画面圆角绘制的线条。",
+		"borderWidth": "描边宽度",
+		"borderColor": "描边颜色",
+		"customBorderColor": "自定义描边颜色",
+		"borderOpacity": "描边不透明度",
+		"roundness": "圆角",
+		"padding": "内边距",
+		"paddingLinked": "联动（统一）",
+		"paddingUnlinked": "独立（非对称）",
+		"paddingTop": "上",
+		"paddingBottom": "下",
+		"paddingLeft": "左",
+		"paddingRight": "右",
+		"corners": "圆角",
+		"samePaddingAllSides": "四边边距相同"
+	},
+	"sections": {
+		"captions": "字幕",
+		"keys": "按键",
+		"zoom": "缩放",
+		"cursor": "光标",
+		"frame": "边框",
+		"look": "外观",
+		"camera": "摄像头",
+		"audio": "音频",
+		"movement": "移动",
+		"shapeAndSize": "形状和大小",
+		"canvas": "画布",
+		"title": "编辑器工具"
+	},
+	"captions": {
+		"timelineQuickAdd": "悬停以在时间轴上添加",
+		"timelineQuickAddDescription": "将指针移到字幕轨道上并点击，即可手动添加字幕。",
+		"language": "语言",
+		"downloading": "下载中...",
+		"generating": "生成中...",
+		"defaultFont": "默认",
+		"animation": "动画",
+		"animationFade": "淡入淡出",
+		"animationRise": "上移",
+		"animationPop": "弹出",
+		"textColor": "文字颜色",
+		"editor": {
+			"text": "Text",
+			"start": "Start",
+			"end": "End",
+			"splitAtPlayhead": "在播放头处拆分",
+			"mergeWithNext": "与下一条合并",
+			"deleteCaption": "删除字幕"
+		},
+		"show": "显示字幕",
+		"languageAuto": "自动检测",
+		"generate": "生成字幕",
+		"regenerate": "重新生成字幕",
+		"clear": "清除字幕",
+		"countNone": "字幕会在这台电脑上根据视频中的语音生成。",
+		"countOne": "时间轴上有 1 条字幕。点击即可编辑文字。",
+		"countMany": "时间轴上有 {{count}} 条字幕。点击任意一条即可编辑文字。",
+		"downloadModelAction": "下载语音模型",
+		"downloadingModel": "正在下载语音模型… {{percent}}%",
+		"downloadingModelStatus": "正在下载语音模型",
+		"generatingStatus": "正在生成字幕",
+		"modelMissing": "字幕在这台电脑上生成。首次使用前请下载一次语音模型。",
+		"modelError": "无法下载语音模型。请检查网络连接后重试。",
+		"modelReady": "语音模型已下载",
+		"remove": "移除",
+		"removeModel": "移除语音模型",
+		"customModelDescription": "使用你已有的 Whisper 模型文件，而不是下载的模型。",
+		"useCustomModelFile": "选择模型文件…",
+		"textGroup": "文字",
+		"font": "字体",
+		"size": "大小",
+		"color": "颜色",
+		"boxAndAnimation": "背景和动画",
+		"backdrop": "背景",
+		"animationLabel": "字幕动画",
+		"animationNone": "无",
+		"lines": "行数",
+		"maxWidthLabel": "最大宽度",
+		"distanceFromBottom": "距底部距离",
+		"cornerRadius": "圆角半径",
+		"editSaved": "字幕已更新",
+		"customVocabulary": "自定义词库",
+		"customVocabularyPlaceholder": "产品名、缩写、专业术语…",
+		"importSubtitles": "导入 .srt/.vtt",
+		"exportSubtitles": "导出字幕",
+		"importSuccess": "已导入 {{count}} 条字幕",
+		"importFailed": "无法从该文件导入字幕。",
+		"exportSuccess": "字幕已导出",
+		"exportFailed": "无法导出字幕。",
+		"exportEmpty": "没有可导出的字幕。",
+		"downloadFailed": "下载语音模型失败",
+		"modelDeleted": "已移除语音模型",
+		"modelPickerLabel": "语音模型质量",
+		"modelTierReady": "已下载",
+		"downloadingPercent": "正在下载… {{percent}}%",
+		"download": "下载",
+		"cancel": "取消",
+		"cancelDownload": "取消下载",
+		"downloadModelTier": "下载{{model}}模型",
+		"removeModelTier": "移除{{model}}模型",
+		"legacySmallLabel": "旧版 Small 模型",
+		"removeLegacyModel": "移除旧版语音模型",
+		"customModelActive": "自定义模型：{{file}}",
+		"modelTiers": {
+			"fast": {
+				"label": "快速",
+				"description": "小巧且迅速"
+			},
+			"recommended": {
+				"label": "推荐",
+				"description": "最佳平衡"
+			},
+			"best": {
+				"label": "最佳",
+				"description": "最高准确度"
+			}
+		},
+		"presetsGroup": "样式预设",
+		"applyPreset": "应用预设：{{name}}",
+		"presets": {
+			"cleanBox": "简约底框",
+			"boldSocial": "醒目社媒",
+			"minimalShadow": "极简阴影",
+			"glassPill": "磨砂胶囊",
+			"cinema": "电影字幕",
+			"karaoke": "卡拉 OK"
+		},
+		"weight": "字重",
+		"weightRegular": "常规",
+		"weightSemibold": "半粗",
+		"weightBold": "粗体",
+		"weightHeavy": "特粗",
+		"uppercase": "全大写",
+		"boxColor": "底框颜色",
+		"position": "位置",
+		"positionBottom": "底部",
+		"positionMiddle": "居中",
+		"positionTop": "顶部",
+		"wordHighlight": "逐词高亮",
+		"highlightNone": "关闭",
+		"highlightColorMode": "变色",
+		"highlightPill": "胶囊",
+		"highlightScale": "放大",
+		"highlightColor": "高亮颜色",
+		"activeTextColor": "当前文字",
+		"outline": "描边",
+		"outlineColor": "描边颜色",
+		"textShadow": "投影",
+		"edgeOffset": "边缘距离"
+	},
+	"keystrokes": {
+		"show": "显示按键",
+		"none": "此视频没有记录按键。请在偏好设置 > 录制中打开“记录按键”，然后重新录制。",
+		"count": "已记录 {{count}} 次按键。偏好设置中设定的录制快捷键不会显示。",
+		"textGroup": "文字",
+		"font": "字体",
+		"defaultFont": "默认",
+		"size": "大小",
+		"weight": "字重",
+		"weightRegular": "常规",
+		"weightMedium": "中等",
+		"weightBold": "粗体",
+		"color": "颜色",
+		"textColor": "文字颜色",
+		"boxGroup": "方框",
+		"background": "背景",
+		"backgroundColor": "背景颜色",
+		"opacity": "不透明度",
+		"position": "位置",
+		"positionTopLeft": "左上",
+		"positionTop": "上方",
+		"positionTopRight": "右上",
+		"positionBottomLeft": "左下",
+		"positionBottom": "下方",
+		"positionBottomRight": "右下",
+		"keysGroup": "显示的按键",
+		"shortcuts": "快捷键",
+		"shortcutsDescription": "如 ⌘K 的组合键。",
+		"specialKeys": "特殊按键",
+		"specialKeysDescription": "以符号显示回车、Tab、Esc 和方向键。",
+		"uppercase": "大写",
+		"timing": "微调时间",
+		"fade": "淡入淡出",
+		"linger": "停留时间",
+		"grouping": "合并间隔"
+	},
+	"crop": {
+		"instruction": "拖动各边以调整裁剪区域",
+		"top": "上",
+		"bottom": "下",
+		"left": "左",
+		"right": "右",
+		"openEditor": "打开裁剪编辑器",
+		"dialogTitle": "裁剪录制内容"
+	},
+	"deviceFrame": {
+		"title": "窗口边框",
+		"reset": "重置窗口边框",
+		"stylesLabel": "边框样式",
+		"styles": {
+			"none": {
+				"label": "无",
+				"description": "按原样显示录制内容。"
+			},
+			"macOS": {
+				"label": "macOS",
+				"description": "带红绿灯按钮的 macOS 窗口标题栏。"
+			},
+			"windows": {
+				"label": "Windows",
+				"description": "带窗口控制按钮的 Windows 标题栏。"
+			},
+			"browser": {
+				"label": "浏览器",
+				"description": "带地址栏的浏览器工具栏。"
+			},
+			"macbook": {
+				"label": "MacBook",
+				"description": "包围录制内容的笔记本电脑。它自带阴影，因此阴影和描边设置不适用。"
+			}
+		},
+		"theme": "主题",
+		"themes": {
+			"dark": "深色",
+			"light": "浅色"
+		},
+		"windowTitle": "窗口标题",
+		"windowTitlePlaceholder": "无标题",
+		"url": "地址"
+	},
+	"color": {
+		"title": "颜色",
+		"reset": "重置颜色",
+		"presetsLabel": "颜色预设",
+		"strength": "强度",
+		"grain": "颗粒",
+		"fineTune": "微调颜色",
+		"customDescription": "自定义调色。可在“微调颜色”中修改。",
+		"exposure": "曝光",
+		"contrast": "对比度",
+		"saturation": "饱和度",
+		"temperature": "色温",
+		"tint": "色调",
+		"fade": "褪色",
+		"splitTone": "分离色调",
+		"vignette": "暗角",
+		"presets": {
+			"none": {
+				"label": "无",
+				"description": "原始颜色，不调色。"
+			},
+			"cinematic": {
+				"label": "电影感",
+				"description": "青色阴影与橙色高光，带轻微颗粒。"
+			},
+			"golden": {
+				"label": "暖色",
+				"description": "温暖的黄金时刻光线。"
+			},
+			"frost": {
+				"label": "冷色",
+				"description": "清冷通透的色调，色彩柔和。"
+			},
+			"vivid": {
+				"label": "鲜艳",
+				"description": "增强饱和度与对比度。"
+			},
+			"noir": {
+				"label": "黑色电影",
+				"description": "高对比黑白，颗粒明显。"
+			},
+			"vintage": {
+				"label": "复古",
+				"description": "褪色的暖调胶片感，对比柔和。"
+			},
+			"midnight": {
+				"label": "午夜",
+				"description": "深沉的青色调，色彩收敛。"
+			},
+			"dreamy": {
+				"label": "梦幻",
+				"description": "柔和轻盈的粉彩色，黑位提亮。"
+			}
+		}
+	},
+	"background": {
+		"title": "背景",
+		"color": "颜色",
+		"gradient": "渐变",
+		"wallpaperPreview": "壁纸预览",
+		"uploadCustom": "上传自定义",
+		"uploadSuccess": "自定义图片上传成功！",
+		"uploadError": "请上传 JPG、PNG 或 WebP 图片文件。",
+		"uploadErrorDescription": "仅支持 JPG、PNG 和 WebP 图片。",
+		"wallpaper": "壁纸",
+		"video": "视频",
+		"addWallpaper": "添加壁纸",
+		"addVideoWallpaper": "添加视频壁纸",
+		"customWallpaper": "自定义壁纸",
+		"customVideoWallpaper": "自定义视频壁纸",
+		"customColor": "自定义颜色",
+		"gradientItem": "渐变 {{index}}",
+		"videoUnsupported": "不支持的格式",
+		"videoUnsupportedDescription": "请选择视频文件（mp4、webm、mov 等）。",
+		"videoAdded": "已添加视频背景",
+		"videoAddFailed": "无法导入视频背景"
+	},
+	"export": {
+		"codecTitle": "编码",
+		"codec": {
+			"h264Description": "随处可播放。推荐。",
+			"hevcDescription": "体积约小 30%。无法在 Firefox 和部分较旧的 Windows 电脑上播放。"
+		},
+		"loadProject": "加载项目",
+		"saveProject": "保存项目",
+		"reportBug": "报告问题",
+		"starOnGithub": "在 GitHub 上点赞",
+		"destination": {
+			"title": "这个视频要发到哪里？",
+			"web": {
+				"label": "YouTube 或网站",
+				"description": "宽屏，最高 1080p，60 fps"
+			},
+			"social": {
+				"label": "X 或 LinkedIn",
+				"description": "宽屏，最高 1080p，30 fps，文件更小"
+			},
+			"vertical": {
+				"label": "Reels, Shorts, TikTok",
+				"description": "竖屏 9:16 画布，最高 1080p"
+			},
+			"best": {
+				"label": "最佳画质",
+				"description": "原始尺寸和形状，保留最多细节"
+			},
+			"custom": {
+				"label": "自定义",
+				"description": "自己选择每项设置"
+			}
+		},
+		"resolutionTitle": "分辨率",
+		"resolutionOriginal": "原始",
+		"resolutionAboveSource": "不提供大于原始尺寸（{{width}} × {{height}}）的选项。",
+		"outputSize": "输出 {{width}} × {{height}}",
+		"smoothnessTitle": "流畅度",
+		"frameRate": "{{fps}} 帧/秒",
+		"qualityTitle": "画质",
+		"encodingLevel": {
+			"fast": "更小",
+			"balanced": "均衡",
+			"quality": "最佳"
+		},
+		"encodingHint": {
+			"fast": "文件最小，导出最快。细节可能略显柔和。",
+			"balanced": "文字清晰，文件大小适中。",
+			"quality": "保留最多细节，文件最大。"
+		},
+		"moreOptions": "更多选项",
+		"captionSidecar": {
+			"title": "导出字幕文件",
+			"hint": "在导出的视频旁保存 .srt 和 .vtt 文件。",
+			"formatLabel": "字幕文件格式",
+			"format": {
+				"srt": "SRT",
+				"vtt": "VTT",
+				"both": "两者都要"
+			}
+		},
+		"saveLocation": {
+			"title": "由你选择保存位置",
+			"hint": "导出完成后会打开保存窗口，默认位于“下载”文件夹。"
+		},
+		"summaryFormat": "MP4 视频",
+		"estimate": "最多约 {{size}}",
+		"exportButton": "导出视频",
+		"exportGifButton": "导出 GIF",
+		"summaryFormatGif": "循环 GIF",
+		"format": {
+			"title": "格式",
+			"mp4": "MP4 视频",
+			"gif": "GIF"
+		},
+		"gif": {
+			"sizeTitle": "尺寸",
+			"hint": "GIF 会无限循环且没有声音。15 fps 的短片段文件足够小，便于分享。"
+		}
+	},
+	"audio": {
+		"title": "音频",
+		"volume": "音量",
+		"deleteRegion": "删除音频",
+		"recorded": "录制的音频",
+		"microphone": "麦克风",
+		"systemAudio": "系统音频",
+		"recordingTrack": "录制内容",
+		"evenOutLoudness": "均衡响度",
+		"fadeIn": "淡入",
+		"fadeOut": "淡出",
+		"voiceCleanup": {
+			"label": "清理人声",
+			"description": "去除麦克风中风扇声、嗡嗡声等持续的背景噪音。原始录音会保留。",
+			"processing": "正在清理麦克风…",
+			"skipped": "没有可用于学习背景噪音的停顿，麦克风保持原样。",
+			"unsupported": "不可用：此 FFmpeg 无法清理音频。麦克风保持原样。",
+			"error": "无法清理麦克风，将使用原始声音。",
+			"muted": "麦克风音量过低，无法清理。",
+			"noMic": "需要单独的麦克风音轨。此录制没有麦克风音轨，或麦克风已与其他声音混合。",
+			"levels": {
+				"off": "关",
+				"light": "轻度",
+				"balanced": "均衡",
+				"strong": "强力"
+			}
+		},
+		"noRecordedAudio": "此视频没有录制的声音。",
+		"music": "音乐和音效",
+		"noMusic": "还没有音乐或音效。添加的文件会从播放头位置开始。",
+		"addFile": "添加音频文件",
+		"untitled": "音频文件",
+		"sound": "声音"
+	},
+	"updates": {
+		"experimentalDescription": "在 Framelo 新版本广泛发布前抢先获取。新版本可能不够稳定。",
+		"experimental": "实验性更新",
+		"saveFailed": "无法更改更新频道。"
+	},
+	"inspector": {
+		"breadcrumb": "检查器路径",
+		"backTo": "返回{{tab}}",
+		"showSwitch": "显示",
+		"itemZoom": "缩放 {{index}}",
+		"itemClip": "片段 {{index}}",
+		"itemCaption": "字幕 {{index}}",
+		"itemAudio": "音频 {{index}}",
+		"itemText": "文本 {{index}}",
+		"itemImage": "图片 {{index}}",
+		"itemArrow": "箭头 {{index}}",
+		"itemBlur": "模糊 {{index}}"
+	},
+	"fineTune": {
+		"paddingPerSide": "分别设置各边边距",
+		"zoomTiming": "微调时间",
+		"cursorClicks": "微调点击",
+		"cameraPosition": "微调位置",
+		"speechModel": "语音模型",
+		"captionLayout": "微调布局",
+		"cameraSize": "裁剪和自定义大小",
+		"cursorPhysics": "微调物理效果"
+	},
+	"camera": {
+		"show": "显示摄像头",
+		"footage": "素材",
+		"noFootageTitle": "没有摄像头素材",
+		"noFootageDescription": "添加摄像头录像，即可显示在视频上方。",
+		"cropNoFootage": "添加摄像头录像后即可裁剪。",
+		"footageShown": "已在此视频中显示",
+		"footageHidden": "已关联，但已隐藏",
+		"shape": "形状",
+		"shapes": {
+			"circle": "圆形",
+			"rounded": "圆角",
+			"square": "方形"
+		},
+		"size": "大小",
+		"shadow": "阴影",
+		"roundness": "圆角程度",
+		"width": "宽度",
+		"height": "高度",
+		"crop": "裁剪",
+		"position": "位置",
+		"corner": "摄像头位置",
+		"positions": {
+			"topLeft": "左上",
+			"top": "顶部",
+			"topRight": "右上",
+			"left": "左侧",
+			"center": "居中",
+			"right": "右侧",
+			"bottomLeft": "左下",
+			"bottom": "底部",
+			"bottomRight": "右下"
+		},
+		"margin": "边距",
+		"mirror": "镜像",
+		"shrinkWhileZoomed": "放大时缩小",
+		"customPosition": "自定义位置",
+		"horizontal": "水平",
+		"vertical": "垂直"
+	},
+	"looks": {
+		"title": "已保存的外观",
+		"hint": "一键设置背景、边框、光标和动效。",
+		"clean": "简洁",
+		"dusk": "暮色",
+		"sand": "沙色",
+		"moss": "苔绿",
+		"midnight": "午夜",
+		"noBackground": "无背景",
+		"noBackgroundHint": "开启“透明背景”。光标和缩放设置保持不变。",
+		"saveCurrent": "保存当前",
+		"saveTitle": "保存当前外观",
+		"saveDescription": "保存此视频的当前设置，以便一键重复使用。",
+		"nameLabel": "外观名称",
+		"newRecordings": "新录制",
+		"newRecordingsLastUsed": "上次使用的设置",
+		"usedForNewRecordings": "用于新录制",
+		"renameAction": "重命名…",
+		"renameTitle": "重命名外观",
+		"updateAction": "用当前设置更新",
+		"exportAction": "导出 JSON",
+		"import": "导入",
+		"importAriaLabel": "从 JSON 导入外观"
+	},
+	"canvas": {
+		"aspectRatio": "宽高比",
+		"ratios": {
+			"native": "与录制相同",
+			"widescreen": "16:9 · 宽屏",
+			"vertical": "9:16 · 竖屏",
+			"square": "1:1 · 方形",
+			"standard": "4:3 · 标准",
+			"portrait": "4:5 · 纵向",
+			"laptop": "16:10 · 笔记本",
+			"laptopVertical": "10:16 · 笔记本竖屏",
+			"custom": "自定义 {{ratio}}"
+		},
+		"crop": "裁剪",
+		"cropNone": "未裁剪",
+		"cropSummary": "录制画面的 {{width}}% × {{height}}%",
+		"cropRecording": "裁剪录制内容…",
+		"resetCrop": "重置裁剪",
+		"transparentBackground": "透明背景",
+		"transparentBackgroundHint": "让画布与录制内容一致并去除边距，使背景不再显示。"
+	},
+	"cursor": {
+		"style": "样式",
+		"moreStyles": "更多样式",
+		"fewerStyles": "收起样式",
+		"size": "大小",
+		"smoothing": "平滑",
+		"clicks": "点击",
+		"clickEffect": "点击效果",
+		"effects": {
+			"none": {
+				"label": "无效果",
+				"description": "没有点击动画。"
+			},
+			"ripple": {
+				"label": "波纹",
+				"description": "每次点击都会扩散出圆环。"
+			},
+			"spotlight": {
+				"label": "聚光",
+				"description": "指针周围闪现柔和光晕。"
+			},
+			"echo": {
+				"label": "回声",
+				"description": "两个柔和圆环向外扩散。"
+			}
+		},
+		"bounce": "点击时弹跳",
+		"bounceDescription": "每次点击时光标会轻微下沉。",
+		"effectColor": "效果颜色",
+		"customEffectColor": "自定义效果颜色",
+		"effectSize": "效果大小",
+		"effectOpacity": "效果不透明度",
+		"effectDuration": "效果时长",
+		"effectStyleHint": "在上方选择一种点击效果，即可调整其颜色、大小、不透明度和时长。",
+		"bounceStrength": "弹跳强度",
+		"bounceSpeed": "弹跳速度",
+		"motionBlur": "动态模糊",
+		"motionBlurDescription": "光标快速移动时变模糊。",
+		"sway": "移动时摆动",
+		"loop": "结束时回到起始位置",
+		"loopDescription": "适用于循环播放的视频。",
+		"pressShrink": "点击时按下",
+		"pressShrinkDescription": "光标在每次点击前缩小，松开后恢复。",
+		"hideWhenIdle": "静止时隐藏",
+		"hideWhenIdleDescription": "光标静止时淡出。",
+		"hideWhenIdleDelay": "隐藏前等待",
+		"freezeAtEnd": "结尾时静止",
+		"physicsHint": "“缩放”标签页中的缩放运动也会设置这些值，以及大小、平滑和弹跳。",
+		"stiffness": "刚度",
+		"damping": "阻尼",
+		"mass": "质量",
+		"show": "显示光标",
+		"styleGrid": "光标样式"
+	},
+	"preferences": {
+		"title": "偏好设置",
+		"sectionsLabel": "偏好设置分区",
+		"menuItem": "偏好设置…",
+		"saveFailed": "无法保存此设置。",
+		"sections": {
+			"general": "通用",
+			"recording": "录制",
+			"shortcuts": "键盘快捷键",
+			"permissions": "权限",
+			"updates": "更新",
+			"about": "关于 Framelo",
+			"developer": "开发者"
+		},
+		"general": {
+			"appearance": "外观",
+			"light": "浅色",
+			"dark": "深色",
+			"system": "跟随系统",
+			"onboarding": "新手引导",
+			"onboardingDescription": "重新查看欢迎页和权限设置。",
+			"showOnboarding": "显示新手引导",
+			"whereProjectsGo": "项目保存位置",
+			"projectsFolder": "项目文件夹",
+			"projectsFolderDescription": "已命名的项目会自动保存在这里。返回资料库时预览会刷新。"
+		},
+		"folder": {
+			"showInFinder": "在访达中显示",
+			"change": "更改…",
+			"loading": "正在加载…",
+			"openFailed": "无法打开文件夹。"
+		},
+		"recording": {
+			"whereRecordingsGo": "录制内容保存位置",
+			"recordingsFolder": "录制文件夹",
+			"changeFailed": "无法更改录制文件夹。",
+			"recordKeystrokes": "记录按键",
+			"recordKeystrokesDescription": "将你按下的按键（含修饰键和时间）保存在每段新录制旁边。",
+			"recordKeystrokesMacNote": "在密码栏中输入的按键不会被保存。macOS 可能会请求“输入监控”权限。",
+			"whileRecording": "录制时",
+			"countdown": "录制前倒计时",
+			"countdownOff": "关闭",
+			"countdownSeconds": "{{seconds}} 秒",
+			"hideRecorderBar": "在录制内容中隐藏录制栏",
+			"hideRecorderBarDescription": "仅在录制时生效。空闲时录制栏仍会出现在截图中。",
+			"floatingCamera": "录制时显示浮动摄像头预览",
+			"floatingCameraDescription": "仅在摄像头开启时显示。你仍可在录制栏的摄像头菜单中隐藏它。",
+			"videoQuality": "视频质量",
+			"frameRate": "帧率",
+			"frameRateDescription": "适用于新录制。120 fps 需要刷新率达到 120 Hz 的显示器。",
+			"frameRateOption": "{{fps}} fps",
+			"quality": "质量",
+			"qualityCompatibility": "较小文件",
+			"qualityBalanced": "均衡",
+			"qualityHigh": "高细节",
+			"qualityCompatibilityDescription": "占用更少磁盘空间。细小文字和快速运动会损失一些细节。",
+			"qualityBalancedDescription": "文字清晰，文件大小适中。适合大多数录制。",
+			"qualityHighDescription": "为近距离缩放保留最多细节。文件会更大。",
+			"inTheEditor": "在编辑器中",
+			"newRecordingLook": "外观",
+			"newRecordingLookDescription": "新录制将使用此已保存的外观打开。可在编辑器的“外观”标签中保存外观。",
+			"afterRecordingGroup": "录制之后",
+			"afterRecording": "录制停止时",
+			"afterRecordingDescription": "通过卡片，无需打开编辑器即可编辑、打开、复制、在文件夹中显示或删除录制内容。",
+			"afterRecordingOpenEditor": "打开编辑器",
+			"afterRecordingShowCard": "显示卡片",
+			"autoGenerateCaptions": "自动生成字幕",
+			"autoGenerateCaptionsDescription": "如果已安装语音模型，在编辑器中打开新录制内容时会在本地自动运行。"
+		},
+		"shortcuts": {
+			"description": "不在文本框中输入时，快捷键可在编辑器中使用。",
+			"customizeTitle": "编辑器快捷键",
+			"customizeDescription": "为添加缩放、拆分、播放等操作自定义按键。",
+			"customize": "自定义…",
+			"editor": "编辑器",
+			"app": "应用",
+			"openProjects": "打开项目",
+			"saveProject": "保存项目",
+			"saveProjectAs": "项目另存为",
+			"global": {
+				"title": "录制（在任何应用中）",
+				"description": "即使 Framelo 不是当前应用也能使用。点击一个快捷键，然后按下按键；按 Esc 取消。如果某个快捷键没有反应，可能已被其他应用占用。",
+				"actions": {
+					"toggleRecording": "开始 / 停止录制",
+					"togglePause": "暂停 / 继续录制",
+					"restartRecording": "重新开始录制",
+					"discardRecording": "丢弃录制"
+				},
+				"notSet": "未设置",
+				"pressKeys": "请按下按键…",
+				"change": "更改“{{action}}”的快捷键",
+				"clear": "清除“{{action}}”的快捷键",
+				"inUse": "其他应用正在使用此快捷键，因此目前无法使用。",
+				"problems": {
+					"unsupportedKey": "此按键不能用作快捷键。",
+					"needsModifier": "请将 ⌘ 或 Ctrl 与另一个修饰键组合使用，或使用功能键。",
+					"reserved": "系统已在使用此快捷键。",
+					"duplicate": "已用于“{{action}}”。",
+					"unavailable": "其他应用正在使用此快捷键。请选择其他快捷键。"
+				}
+			}
+		},
+		"permissions": {
+			"descriptionMac": "Framelo 需要这些权限才能录制。在“系统设置”中允许后回到这里；macOS 可能会要求重新启动 Framelo。",
+			"checkFailed": "无法检查权限。请重试。",
+			"openFailed": "无法打开系统设置。",
+			"screen": "屏幕录制",
+			"screenDescription": "捕获屏幕、窗口和所选区域。",
+			"accessibility": "辅助功能（光标）",
+			"accessibilityDescription": "跟踪光标并突出显示点击。",
+			"microphone": "麦克风",
+			"microphoneDescription": "用麦克风录制你的声音。",
+			"camera": "摄像头",
+			"cameraDescription": "用摄像头录制你自己。",
+			"checkAgain": "重新检查",
+			"openSetup": "打开权限设置向导…",
+			"checking": "正在检查…",
+			"allowed": "已允许",
+			"onDemand": "首次使用时询问",
+			"blocked": "已阻止",
+			"allow": "允许…",
+			"allowNamed": "允许{{name}}",
+			"opening": "正在打开…"
+		},
+		"about": {
+			"version": "版本 {{version}}"
+		},
+		"developer": {
+			"previewUpdate": "预览更新界面",
+			"preview": "预览"
+		}
+	}
+}

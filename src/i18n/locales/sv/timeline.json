@@ -1,0 +1,85 @@
+{
+	"zoom": {
+		"cannotPlace": "Det går inte att lägga till zoom här",
+		"existsOrNoSpace": "Det finns redan en zoom här, eller inte tillräckligt med utrymme före nästa zoom eller klippets slut.",
+		"suggestHandlerUnavailable": "Zoomförslag är inte tillgängliga just nu.",
+		"noTelemetry": "Inga pekarrörelser i den här videon",
+		"recordFirst": "Förslag använder pekarrörelserna som Framelo sparar med varje skärminspelning. Spela in din skärm för att använda dem.",
+		"noUsableTelemetry": "För lite pekarrörelse",
+		"notEnoughMovement": "Pekaren rör sig knappt i den här inspelningen, så det finns inget att zooma in på.",
+		"noInteractionMoments": "Inga tydliga ögonblick att zooma in på",
+		"tryRecording": "Förslag letar efter klick och platser där pekaren stannar till. Pausa kort vid viktiga moment under inspelningen.",
+		"noAutoZoomSlots": "Inget utrymme för fler zoomar",
+		"dwellPointsOverlap": "Varje funnet ögonblick har redan en zoom.",
+		"addedSuggestionsOne": "Lade till 1 föreslagen zoom",
+		"addedSuggestionsMany": "Lade till {{count}} föreslagna zoomar",
+		"label": "Zoom {{index}}",
+		"modeShort": {
+			"auto": "Pekare",
+			"manual": "Fast"
+		}
+	},
+	"caption": {
+		"cannotPlace": "Det går inte att lägga till undertext här",
+		"alreadyExists": "Det finns redan en undertext på den här platsen."
+	},
+	"trim": {
+		"cannotPlace": "Det går inte att placera ett klipp här",
+		"existsOrNoSpace": "Det finns redan ett klipp på den här platsen eller inte tillräckligt med utrymme.",
+		"label": "Klipp {{index}}",
+		"addTrim": "Lägg till klipp (T)"
+	},
+	"speed": {
+		"cannotPlace": "Det går inte att placera hastighet här",
+		"existsOrNoSpace": "Det finns redan ett hastighetsområde på den här platsen eller inte tillräckligt med utrymme.",
+		"label": "Hastighet"
+	},
+	"annotation": {
+		"image": "Bild",
+		"addAnnotation": "Lägg till anteckning (A)"
+	},
+	"addSpeed": "Lägg till hastighet (S)",
+	"resizeLeft": "Ändra storlek till vänster",
+	"resizeRight": "Ändra storlek till höger",
+	"tracks": {
+		"video": "Video",
+		"zoom": "Zoom",
+		"annotations": "Text och former",
+		"audio": "Ljud",
+		"captions": "Undertexter",
+		"audioFile": "Ljudfil",
+		"addZoom": "Lägg till zoom vid spelhuvudet",
+		"addAnnotation": "Lägg till text, pil, bild eller oskärpa",
+		"addAudio": "Lägg till ljudfil",
+		"addCaption": "Lägg till undertext vid spelhuvudet",
+		"cuttingHelp": "Så fungerar klippning",
+		"annotationHint": "Tryck på {{key}} eller + för att lägga till text och former",
+		"zoomHint": "Klicka eller tryck på {{key}} för att lägga till en zoom",
+		"audioHint": "Klicka på + för att lägga till en ljudfil"
+	},
+	"toolbar": {
+		"splitAtPlayhead": "Dela vid spelhuvudet",
+		"navigationHint": "{{panKey}} + rulla för att panorera · {{zoomKey}} + rulla för att zooma",
+		"timelineZoom": "Tidslinjezoom",
+		"zoomIn": "Zooma in på tidslinjen",
+		"zoomOut": "Zooma ut på tidslinjen"
+	},
+	"cuttingHelp": {
+		"title": "Så fungerar klippning",
+		"description": "Klipp bort delar av inspelningen du inte vill ha. Din originalfil ändras aldrig.",
+		"splitTitle": "Dela",
+		"splitBody": "Flytta spelhuvudet dit klippet ska börja eller sluta, och tryck på {{key}} eller klicka på Dela vid spelhuvudet.",
+		"removeTitle": "Ta bort en del",
+		"removeBody": "Klicka på delen du inte vill ha och tryck på Delete. Allt efteråt flyttas ihop för att stänga glappet.",
+		"trimTitle": "Korta av ändarna",
+		"trimBody": "Dra vänster eller höger kant på en del för att börja den senare eller avsluta den tidigare.",
+		"speedTitle": "Ändra hastighet",
+		"speedBody": "Markera en del för att snabba upp, sakta ner eller stänga av ljudet i panelen till vänster.",
+		"removed": "Borttaget",
+		"result": "Exporterad video"
+	},
+	"empty": {
+		"title": "Ingen video inläst",
+		"description": "Dra och släpp en video för att börja redigera"
+	}
+}

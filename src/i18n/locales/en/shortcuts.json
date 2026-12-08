@@ -1,0 +1,24 @@
+{
+	"actions": {
+		"addZoom": "Add zoom",
+		"addTrim": "Add cut",
+		"addSpeed": "Add speed",
+		"addAnnotation": "Add annotation",
+		"addKeyframe": "Add keyframe",
+		"deleteSelected": "Delete selected",
+		"playPause": "Play / Pause",
+		"cycleForward": "Cycle annotations forward",
+		"cycleBackward": "Cycle annotations backward",
+		"panTimeline": "Pan timeline",
+		"zoomTimeline": "Zoom timeline",
+		"dragWithoutSnapping": "Drag without snapping",
+		"openPreferences": "Open preferences",
+		"splitClip": "Split at playhead"
+	},
+	"keys": {
+		"space": "Space",
+		"delete": "Del",
+		"scroll": "Scroll",
+		"drag": "Drag"
+	}
+}

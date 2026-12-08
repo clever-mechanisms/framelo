@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Orbit demo screen</title>
+		<!--
+			A made-up web app that plays the "recording" for the README animations.
+			renderAt(ms) draws any moment of the 10-second take, so frames are exact;
+			DEMO describes the cursor path and keystrokes that Framelo would have recorded.
+			The real cursor is never drawn here: Framelo renders its own from the telemetry.
+		-->
+		<style>
+			:root {
+				--bg: #f7f7f8;
+				--panel: #ffffff;
+				--line: #e7e7ea;
+				--text: #18181b;
+				--muted: #71717a;
+				--accent: #5b5bd6;
+				--accent-soft: #ededfc;
+				--green: #16a34a;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			html,
+			body {
+				margin: 0;
+				width: 1600px;
+				height: 1000px;
+				overflow: hidden;
+				background: var(--bg);
+				color: var(--text);
+				font: 15px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+				-webkit-font-smoothing: antialiased;
+			}
+			.app {
+				display: grid;
+				grid-template-columns: 248px 1fr;
+				height: 100%;
+			}
+			.sidebar {
+				background: #fbfbfc;
+				border-right: 1px solid var(--line);
+				padding: 22px 14px;
+				display: flex;
+				flex-direction: column;
+				gap: 4px;
+			}
+			.brand {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				font-weight: 650;
+				font-size: 17px;
+				padding: 0 10px 18px;
+			}
+			.brand-mark {
+				width: 26px;
+				height: 26px;
+				border-radius: 8px;
+				background: conic-gradient(from 200deg, #5b5bd6, #a78bfa, #f472b6, #5b5bd6);
+			}
+			.nav {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				padding: 8px 10px;
+				border-radius: 8px;
+				color: #3f3f46;
+			}
+			.nav.active {
+				background: var(--accent-soft);
+				color: var(--accent);
+				font-weight: 600;
+			}
+			.nav i {
+				width: 16px;
+				height: 16px;
+				border-radius: 5px;
+				border: 1.75px solid currentColor;
+				opacity: 0.8;
+			}
+			.nav .count {
+				margin-left: auto;
+				font-size: 12px;
+				color: var(--muted);
+			}
+			.section {
+				margin: 22px 10px 6px;
+				font-size: 12px;
+				font-weight: 600;
+				color: var(--muted);
+				text-transform: uppercase;
+				letter-spacing: 0.06em;
+			}
+			.dot {
+				width: 9px;
+				height: 9px;
+				border-radius: 50%;
+			}
+			.main {
+				display: flex;
+				flex-direction: column;
+				min-width: 0;
+			}
+			.topbar {
+				height: 68px;
+				display: flex;
+				align-items: center;
+				gap: 14px;
+				padding: 0 28px;
+				border-bottom: 1px solid var(--line);
+				background: var(--panel);
+			}
+			.crumbs {
+				color: var(--muted);
+			}
+			.crumbs b {
+				color: var(--text);
+				font-weight: 600;
+			}
+			.search {
+				margin-left: auto;
+				width: 280px;
+				height: 36px;
+				border-radius: 9px;
+				background: var(--bg);
+				border: 1px solid var(--line);
+				color: #a1a1aa;
+				display: flex;
+				align-items: center;
+				padding: 0 12px;
+				font-size: 14px;
+			}
+			.avatars {
+				display: flex;
+			}
+			.avatar {
+				width: 30px;
+				height: 30px;
+				border-radius: 50%;
+				border: 2px solid #fff;
+				margin-left: -8px;
+				font-size: 12px;
+				font-weight: 600;
+				color: #fff;
+				display: grid;
+				place-items: center;
+			}
+			.button {
+				height: 38px;
+				padding: 0 16px;
+				border-radius: 9px;
+				background: var(--accent);
+				color: #fff;
+				font-weight: 600;
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				box-shadow: 0 1px 2px rgb(24 24 27 / 0.12);
+				transition: none;
+			}
+			.button.hover {
+				background: #4f4fc9;
+			}
+			.button.pressed {
+				background: #4545b8;
+				transform: scale(0.97);
+			}
+			.board-head {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				padding: 26px 32px 18px;
+			}
+			.board-head h1 {
+				margin: 0;
+				font-size: 24px;
+				font-weight: 680;
+				letter-spacing: -0.01em;
+			}
+			.chip {
+				font-size: 13px;
+				padding: 4px 10px;
+				border-radius: 999px;
+				background: #fff;
+				border: 1px solid var(--line);
+				color: #52525b;
+			}
+			.columns {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 20px;
+				padding: 0 32px;
+				flex: 1;
+				min-height: 0;
+			}
+			.column {
+				background: #f0f0f2;
+				border-radius: 14px;
+				padding: 14px;
+				display: flex;
+				flex-direction: column;
+				gap: 12px;
+				min-height: 0;
+			}
+			.column.target {
+				background: #e6f4ea;
+				box-shadow: inset 0 0 0 2px rgb(22 163 74 / 0.35);
+			}
+			.col-head {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				font-weight: 600;
+				padding: 2px 4px 2px;
+			}
+			.col-head .n {
+				color: var(--muted);
+				font-weight: 500;
+			}
+			.card {
+				background: var(--panel);
+				border-radius: 11px;
+				padding: 14px 16px;
+				box-shadow:
+					0 1px 2px rgb(24 24 27 / 0.06),
+					0 0 0 1px rgb(24 24 27 / 0.05);
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+				flex-shrink: 0;
+			}
+			.card .title {
+				font-weight: 560;
+			}
+			.card .meta {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				font-size: 13px;
+				color: var(--muted);
+			}
+			.card .meta .avatar {
+				margin: 0 0 0 auto;
+				width: 24px;
+				height: 24px;
+				font-size: 11px;
+				border: 0;
+			}
+			.tag {
+				font-size: 12px;
+				font-weight: 600;
+				padding: 2px 8px;
+				border-radius: 6px;
+			}
+			.card.hover {
+				box-shadow:
+					0 4px 14px rgb(24 24 27 / 0.08),
+					0 0 0 1px rgb(91 91 214 / 0.35);
+			}
+			.card.fresh {
+				box-shadow:
+					0 0 0 2px rgb(91 91 214 / var(--glow, 0)),
+					0 1px 2px rgb(24 24 27 / 0.06);
+			}
+			.card .done-check {
+				width: 18px;
+				height: 18px;
+				border-radius: 50%;
+				background: var(--green);
+				display: none;
+				place-items: center;
+				color: #fff;
+				font-size: 11px;
+			}
+			.card.is-done .done-check {
+				display: grid;
+			}
+			.card.is-done .title {
+				color: #52525b;
+			}
+			.slot {
+				flex-shrink: 0;
+				border-radius: 11px;
+				border: 2px dashed rgb(24 24 27 / 0.14);
+			}
+			.ghost {
+				position: absolute;
+				z-index: 5;
+				box-shadow:
+					0 18px 40px rgb(24 24 27 / 0.18),
+					0 0 0 1px rgb(91 91 214 / 0.4);
+			}
+			.scrim {
+				position: absolute;
+				inset: 0;
+				background: rgb(24 24 27 / 0.28);
+				z-index: 10;
+			}
+			.modal {
+				position: absolute;
+				z-index: 11;
+				left: 50%;
+				top: 300px;
+				width: 600px;
+				margin-left: -300px;
+				background: var(--panel);
+				border-radius: 16px;
+				box-shadow: 0 30px 80px rgb(24 24 27 / 0.28);
+				padding: 24px 26px 22px;
+				display: flex;
+				flex-direction: column;
+				gap: 16px;
+			}
+			.modal h2 {
+				margin: 0;
+				font-size: 19px;
+				font-weight: 650;
+			}
+			.field {
+				height: 48px;
+				border-radius: 10px;
+				border: 1.5px solid var(--accent);
+				box-shadow: 0 0 0 4px rgb(91 91 214 / 0.14);
+				display: flex;
+				align-items: center;
+				padding: 0 14px;
+				font-size: 17px;
+			}
+			.field .placeholder {
+				color: #a1a1aa;
+			}
+			.caret {
+				display: inline-block;
+				width: 1.5px;
+				height: 22px;
+				background: var(--accent);
+				margin-left: 1px;
+			}
+			.modal-row {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+			}
+			.modal-row .chip.on {
+				background: var(--accent-soft);
+				border-color: transparent;
+				color: var(--accent);
+				font-weight: 600;
+			}
+			.kbd {
+				font-size: 12px;
+				opacity: 0.8;
+				font-weight: 500;
+			}
+			.toast {
+				position: absolute;
+				z-index: 12;
+				right: 32px;
+				bottom: 32px;
+				background: #18181b;
+				color: #fff;
+				border-radius: 12px;
+				padding: 12px 16px;
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				font-weight: 500;
+				box-shadow: 0 12px 30px rgb(24 24 27 / 0.25);
+			}
+			.toast .check {
+				width: 20px;
+				height: 20px;
+				border-radius: 50%;
+				background: var(--green);
+				display: grid;
+				place-items: center;
+				font-size: 12px;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="app">
+			<aside class="sidebar">
+				<div class="brand"><span class="brand-mark"></span>Orbit</div>
+				<div class="nav"><i></i>Inbox<span class="count">4</span></div>
+				<div class="nav"><i></i>My tasks</div>
+				<div class="nav active"><i></i>Board</div>
+				<div class="nav"><i></i>Calendar</div>
+				<div class="nav"><i></i>Reports</div>
+				<div class="section">Projects</div>
+				<div class="nav"><span class="dot" style="background: #5b5bd6"></span>Launch</div>
+				<div class="nav"><span class="dot" style="background: #f59e0b"></span>Website</div>
+				<div class="nav"><span class="dot" style="background: #10b981"></span>Mobile app</div>
+				<div class="nav"><span class="dot" style="background: #ec4899"></span>Brand refresh</div>
+			</aside>
+			<main class="main">
+				<header class="topbar">
+					<div class="crumbs">Launch&nbsp;&nbsp;/&nbsp;&nbsp;<b>Board</b></div>
+					<div class="search">Search tasks…</div>
+					<div class="avatars">
+						<span class="avatar" style="background: #f59e0b">MA</span>
+						<span class="avatar" style="background: #10b981">JL</span>
+						<span class="avatar" style="background: #ec4899">SK</span>
+					</div>
+					<div class="button" id="new-task">+&nbsp;New task</div>
+				</header>
+				<div class="board-head">
+					<h1>Launch board</h1>
+					<span class="chip">Sprint 14</span>
+					<span class="chip">Due Nov 3</span>
+				</div>
+				<div class="columns">
+					<section class="column" id="todo">
+						<div class="col-head">To do <span class="n">5</span></div>
+					</section>
+					<section class="column" id="doing">
+						<div class="col-head">In progress <span class="n" id="doing-n">3</span></div>
+					</section>
+					<section class="column" id="done">
+						<div class="col-head">Done <span class="n" id="done-n">4</span></div>
+					</section>
+				</div>
+			</main>
+		</div>
+		<script>
+			const W = 1600;
+			const H = 1000;
+			const DURATION = 10000;
+			const TYPED = "Record the launch walkthrough";
+			const TYPE_START = 2800;
+			const TYPE_STEP = 72;
+			const TYPE_END = TYPE_START + TYPED.length * TYPE_STEP;
+			const SUBMIT = 5150; // ⌘↵
+			const GRAB = 6750;
+			const DROP = 8150;
+
+			const tags = {
+				design: ["Design", "#fdf2f8", "#be185d"],
+				eng: ["Engineering", "#eef2ff", "#4338ca"],
+				ops: ["Marketing", "#fffbeb", "#b45309"],
+				video: ["Video", "#ecfdf5", "#047857"],
+			};
+			const people = {
+				MA: "#f59e0b",
+				JL: "#10b981",
+				SK: "#ec4899",
+				YOU: "#5b5bd6",
+			};
+			const seed = {
+				todo: [
+					["Write the release notes", "ops", "Nov 1", "MA"],
+					["Final pass on onboarding copy", "design", "Nov 2", "SK"],
+					["Plan the launch-day stream", "video", "Nov 3", "JL"],
+					["Draft the press kit", "ops", "Nov 4", "MA"],
+					["Social cut-downs for the teaser", "video", "Nov 5", "SK"],
+				],
+				doing: [
+					["Pricing page layout", "design", "Oct 30", "SK"],
+					["Fix the export progress bar", "eng", "Oct 29", "JL"],
+					["Localize the landing page", "ops", "Oct 31", "MA"],
+				],
+				done: [
+					["Record customer interviews", "video", "Oct 24", "MA"],
+					["Ship the new settings page", "eng", "Oct 22", "JL"],
+					["New app icon", "design", "Oct 21", "SK"],
+					["Beta feedback round", "ops", "Oct 20", "MA"],
+				],
+			};
+			const NEW_CARD = [TYPED, "video", "Today", "YOU"];
+
+			function cardEl([title, tag, due, who]) {
+				const el = document.createElement("div");
+				el.className = "card";
+				const [label, bg, fg] = tags[tag];
+				el.innerHTML = `<div class="title"></div><div class="meta"><span class="tag" style="background:${bg};color:${fg}">${label}</span><span>${due}</span><span class="done-check">✓</span><span class="avatar" style="background:${people[who]}">${who === "YOU" ? "Y" : who}</span></div>`;
+				el.querySelector(".title").textContent = title;
+				return el;
+			}
+
+			for (const [column, cards] of Object.entries(seed)) {
+				const host = document.getElementById(column);
+				for (const card of cards) {
+					const el = cardEl(card);
+					if (column === "done") el.classList.add("is-done");
+					host.append(el);
+				}
+			}
+
+			const doing = document.getElementById("doing");
+			const done = document.getElementById("done");
+			const doingHead = doing.querySelector(".col-head");
+			const doneHead = done.querySelector(".col-head");
+			const freshCard = cardEl(NEW_CARD);
+			const ghost = cardEl(NEW_CARD);
+			ghost.classList.add("ghost");
+			const sourceSlot = document.createElement("div");
+			sourceSlot.className = "slot";
+			const targetSlot = document.createElement("div");
+			targetSlot.className = "slot";
+			const scrim = document.createElement("div");
+			scrim.className = "scrim";
+			const modal = document.createElement("div");
+			modal.className = "modal";
+			modal.innerHTML = `<h2>New task</h2><div class="field"><span class="typed"></span><span class="caret"></span><span class="placeholder">Task name</span></div><div class="modal-row"><span class="chip">Launch</span><span class="chip on">In progress</span><span class="chip">Video</span><div style="margin-left:auto" class="button">Create task <span class="kbd">⌘↵</span></div></div>`;
+			const toast = document.createElement("div");
+			toast.className = "toast";
+			toast.innerHTML = `<span class="check">✓</span>Task moved to Done`;
+			const newTask = document.getElementById("new-task");
+
+			const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+			const ease = (v) => {
+				const t = clamp(v);
+				return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+			};
+			const progress = (t, start, end) => clamp((t - start) / (end - start));
+			const center = (el) => {
+				const r = el.getBoundingClientRect();
+				return { x: r.left + r.width / 2, y: r.top + r.height / 2, r };
+			};
+
+			// Layout points, measured once with the board in its resting state.
+			function measure() {
+				const button = center(newTask);
+				doingHead.after(freshCard);
+				const fresh = center(freshCard);
+				freshCard.remove();
+				doneHead.after(targetSlot);
+				targetSlot.style.height = `${fresh.r.height}px`;
+				const target = center(targetSlot);
+				targetSlot.remove();
+				return { button, fresh, target };
+			}
+			const P = measure();
+			const field = { x: 760, y: 392 };
+
+			// Cursor keyframes: [timeMs, x, y]; eased between neighbours.
+			const PATH = [
+				[0, 1020, 640],
+				[500, 1030, 630],
+				[1650, P.button.x + 6, P.button.y + 4],
+				[2300, P.button.x + 2, P.button.y + 6],
+				[2650, field.x + 220, field.y + 8],
+				[5150, field.x + 226, field.y + 10],
+				[5600, field.x + 240, field.y + 120],
+				[6550, P.fresh.x - 40, P.fresh.y - 6],
+				[GRAB, P.fresh.x - 40, P.fresh.y - 6],
+				[DROP - 100, P.target.x - 40, P.target.y - 6],
+				[DROP + 250, P.target.x - 38, P.target.y - 4],
+				[9300, P.target.x - 260, P.target.y + 300],
+				[DURATION, P.target.x - 270, P.target.y + 310],
+			];
+
+			function cursorAt(t) {
+				let i = 0;
+				while (i < PATH.length - 2 && t >= PATH[i + 1][0]) i++;
+				const [t0, x0, y0] = PATH[i];
+				const [t1, x1, y1] = PATH[i + 1];
+				const k = ease(progress(t, t0, t1));
+				return { x: x0 + (x1 - x0) * k, y: y0 + (y1 - y0) * k };
+			}
+
+			const within = (point, el, pad = 0) => {
+				const r = el.getBoundingClientRect();
+				return (
+					point.x >= r.left - pad &&
+					point.x <= r.right + pad &&
+					point.y >= r.top - pad &&
+					point.y <= r.bottom + pad
+				);
+			};
+
+			function cursorTypeAt(t, point) {
+				if (t >= GRAB && t < DROP) return "closed-hand";
+				if (t < 2150 && within(point, newTask)) return "pointer";
+				if (t >= 2300 && t < SUBMIT + 120) return "text";
+				if (t >= 6300 && t < GRAB && within(point, freshCard)) return "pointer";
+				return "arrow";
+			}
+
+			function renderModal(t) {
+				const modalIn = ease(progress(t, 2120, 2320));
+				const modalOut = ease(progress(t, SUBMIT + 120, SUBMIT + 300));
+				const modalOpacity = modalIn * (1 - modalOut);
+				if (modalOpacity <= 0) {
+					scrim.remove();
+					modal.remove();
+					return;
+				}
+
+				document.body.append(scrim, modal);
+				scrim.style.opacity = String(modalOpacity);
+				modal.style.opacity = String(modalOpacity);
+				modal.style.transform = `translateY(${(1 - modalIn) * 14}px) scale(${0.97 + 0.03 * modalIn})`;
+				const chars = clamp(Math.floor((t - TYPE_START) / TYPE_STEP) + 1, 0, TYPED.length);
+				modal.querySelector(".typed").textContent = TYPED.slice(0, t < TYPE_START ? 0 : chars);
+				modal.querySelector(".placeholder").style.display = t < TYPE_START ? "" : "none";
+				const typing = t >= TYPE_START && t < TYPE_END + 200;
+				modal.querySelector(".caret").style.opacity = typing || Math.floor(t / 530) % 2 === 0 ? "1" : "0";
+				modal.querySelector(".modal-row .button").classList.toggle("pressed", t >= SUBMIT && t < SUBMIT + 120);
+			}
+
+			function renderCreatedCard(t, point) {
+				doingHead.after(freshCard);
+				const grow = ease(progress(t, SUBMIT + 260, SUBMIT + 560));
+				freshCard.style.opacity = String(grow);
+				freshCard.style.transform = `translateY(${(1 - grow) * -10}px)`;
+				freshCard.classList.add("fresh");
+				freshCard.style.setProperty("--glow", String(0.9 * (1 - progress(t, SUBMIT + 900, SUBMIT + 1900))));
+				freshCard.classList.toggle("hover", t >= 6300 && within(point, freshCard));
+			}
+
+			function setSlotHeight(slot, height) {
+				slot.style.height = `${height}px`;
+				slot.style.display = slot.style.height === "0px" ? "none" : "";
+			}
+
+			function renderDraggedCard(t, point) {
+				const lift = ease(progress(t, GRAB, GRAB + 160));
+				doingHead.after(sourceSlot);
+				setSlotHeight(sourceSlot, P.fresh.r.height * (1 - ease(progress(t, GRAB + 300, GRAB + 700))));
+				doneHead.after(targetSlot);
+				setSlotHeight(targetSlot, P.fresh.r.height * ease(progress(t, GRAB + 500, DROP - 300)));
+				document.body.append(ghost);
+				ghost.style.width = `${P.fresh.r.width}px`;
+				ghost.style.left = `${point.x - (P.fresh.x - 40 - P.fresh.r.left)}px`;
+				ghost.style.top = `${point.y - (P.fresh.y - 6 - P.fresh.r.top)}px`;
+				ghost.style.transform = `rotate(${2.2 * lift}deg) scale(${1 + 0.03 * lift})`;
+			}
+
+			function renderDroppedCard(t) {
+				doneHead.after(freshCard);
+				freshCard.classList.remove("fresh", "hover");
+				freshCard.classList.add("is-done");
+				freshCard.style.opacity = "1";
+				const settle = ease(progress(t, DROP, DROP + 220));
+				freshCard.style.transform = `scale(${1.03 - 0.03 * settle})`;
+				freshCard.style.setProperty("--glow", "0");
+			}
+
+			// The new card: in progress after submit, dragged to Done, then done.
+			function renderFreshCard(t, point) {
+				const created = t >= SUBMIT + 260;
+				const dragging = t >= GRAB && t < DROP;
+				const dropped = t >= DROP;
+				freshCard.remove();
+				sourceSlot.remove();
+				targetSlot.remove();
+				ghost.remove();
+				document.getElementById("doing-n").textContent = String(created && !dropped ? 4 : 3);
+				document.getElementById("done-n").textContent = String(dropped ? 5 : 4);
+				done.classList.toggle("target", dragging && t > GRAB + 500);
+
+				if (dragging) renderDraggedCard(t, point);
+				else if (dropped) renderDroppedCard(t);
+				else if (created) renderCreatedCard(t, point);
+			}
+
+			function renderToast(t) {
+				const toastIn = ease(progress(t, DROP + 150, DROP + 400));
+				if (toastIn > 0) {
+					document.body.append(toast);
+					toast.style.opacity = String(toastIn);
+					toast.style.transform = `translateY(${(1 - toastIn) * 16}px)`;
+				} else {
+					toast.remove();
+				}
+			}
+
+			function renderAt(t) {
+				const point = cursorAt(t);
+				newTask.classList.toggle("hover", t < 2150 && within(point, newTask));
+				newTask.classList.toggle("pressed", t >= 2000 && t < 2110);
+				renderModal(t);
+				renderFreshCard(t, point);
+				renderToast(t);
+			}
+
+			// Keystrokes as the recorder would log them: KeyboardEvent.code/key plus held modifiers.
+			function keystrokes() {
+				const events = [];
+				const press = (timeMs, code, key, modifiers = [], hold = 55) => {
+					events.push(
+						{ timeMs, type: "down", code, key, modifiers },
+						{ timeMs: timeMs + hold, type: "up", code, key, modifiers },
+					);
+				};
+				[...TYPED].forEach((char, index) => {
+					const time = TYPE_START + index * TYPE_STEP;
+					if (char === " ") return press(time, "Space", " ");
+					const upper = char !== char.toLowerCase();
+					if (upper) {
+						events.push(
+							{ timeMs: time - 30, type: "down", code: "ShiftLeft", key: "Shift", modifiers: ["shift"] },
+							{ timeMs: time + 60, type: "up", code: "ShiftLeft", key: "Shift", modifiers: [] },
+						);
+					}
+					press(time, `Key${char.toUpperCase()}`, char, upper ? ["shift"] : []);
+				});
+				events.push({ timeMs: SUBMIT - 120, type: "down", code: "MetaLeft", key: "Meta", modifiers: ["meta"] });
+				press(SUBMIT, "Enter", "Enter", ["meta"], 90);
+				events.push({ timeMs: SUBMIT + 200, type: "up", code: "MetaLeft", key: "Meta", modifiers: [] });
+				return events.sort((a, b) => a.timeMs - b.timeMs);
+			}
+
+			// Cursor samples in the recorder's format: normalized position, clicks, cursor type.
+			function cursorSamples(stepMs = 1000 / 60) {
+				const samples = [];
+				const clicks = [
+					[2000, "click"],
+					[2110, "mouseup"],
+					[2720, "click"],
+					[2790, "mouseup"],
+					[GRAB, "click"],
+					[DROP, "mouseup"],
+				];
+				for (let t = 0; t <= DURATION; t += stepMs) {
+					const time = Math.round(t);
+					const p = cursorAt(time);
+					samples.push({ timeMs: time, cx: p.x / W, cy: p.y / H, interactionType: "move", cursorType: cursorTypeAt(time, p) });
+				}
+				for (const [time, interactionType] of clicks) {
+					const p = cursorAt(time);
+					samples.push({ timeMs: time, cx: p.x / W, cy: p.y / H, interactionType, cursorType: cursorTypeAt(time, p) });
+				}
+				return samples.sort((a, b) => a.timeMs - b.timeMs);
+			}
+
+			window.DEMO = { width: W, height: H, durationMs: DURATION, renderAt, cursorSamples, keystrokes };
+			renderAt(0);
+		</script>
+	</body>
+</html>

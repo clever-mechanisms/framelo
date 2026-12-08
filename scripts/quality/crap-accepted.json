@@ -1,0 +1,165 @@
+{
+	"$comment": "CRAP < 25 exceptions accepted on 2026-10-23 (THERMOS-FINDINGS.md, 'Quality gates'): complex code the e2e safety rules keep out of tests. Keyed by file and function name; each entry accepts one function, so same-named functions need an entry each. Move an entry when its function moves; never add one. Entries that stop violating are reported as stale; delete them.",
+	"functions": [
+		{
+			"file": "electron/hudOverlayLayout.ts",
+			"name": "handleHudOverlayDrag",
+			"reason": "HUD window drag and placement"
+		},
+		{
+			"file": "electron/updater.ts",
+			"name": "downloadAvailableUpdate",
+			"reason": "network updater"
+		},
+		{
+			"file": "src/lib/exporter/frameRenderer/videoWallpaperSource.ts",
+			"name": "VideoWallpaperSource.restartForwardFrameSource",
+			"reason": "WebCodecs/audio fallbacks (only when the native encoder fails)"
+		},
+		{
+			"file": "src/lib/exporter/videoTimelineSegments.ts",
+			"name": "splitVideoSegmentsBySpeed",
+			"reason": "WebCodecs/audio fallbacks (only when the native encoder fails)"
+		},
+		{
+			"file": "electron/hudOverlayLayout.ts",
+			"name": "setHudOverlayWindowBounds",
+			"reason": "HUD window drag and placement"
+		},
+		{
+			"file": "electron/hudOverlayLayout.ts",
+			"name": "reportHudOverlayBarOffset",
+			"reason": "HUD window drag and placement"
+		},
+		{
+			"file": "electron/updateToastWindow.ts",
+			"name": "showUpdateToastWindow",
+			"reason": "HUD window drag and placement"
+		},
+		{
+			"file": "electron/ipc/cursor/bounds.ts",
+			"name": "getNativeMacWindowsFrontToBack",
+			"reason": "native capture (tests never record)"
+		},
+		{
+			"file": "electron/ipc/export/native-video.ts",
+			"name": "waitForNativeVideoExportDrain",
+			"reason": "native export and file error paths"
+		},
+		{
+			"file": "electron/main.ts",
+			"name": "handleGlobalHotkey",
+			"reason": "global shortcuts (off under FRAMELO_E2E)"
+		},
+		{
+			"file": "electron/updater.ts",
+			"name": "dismissUpdateToast",
+			"reason": "network updater"
+		},
+		{
+			"file": "electron/updater.ts",
+			"name": "checkForAppUpdates",
+			"reason": "network updater"
+		},
+		{
+			"file": "src/lib/exporter/audio/audioDecodeSource.ts",
+			"name": "rawToFloat32",
+			"reason": "WebCodecs/audio fallbacks (only when the native encoder fails)"
+		},
+		{
+			"file": "electron/ipc/export/exportFiles.ts",
+			"name": "publishPartialExport",
+			"reason": "native export and file error paths"
+		},
+		{
+			"file": "electron/ipc/register/recordingLibrary.ts",
+			"name": "registerRecordingLibraryHandlers › ipc.handle(…) callback",
+			"reason": "native export and file error paths"
+		},
+		{
+			"file": "electron/ipc/export/native-video.ts",
+			"name": "writeNativeVideoExportFrame",
+			"reason": "native export and file error paths"
+		},
+		{
+			"file": "electron/hudOverlayLayout.ts",
+			"name": "publishHudOverlayBarLayout",
+			"reason": "HUD window drag and placement"
+		},
+		{
+			"file": "electron/ipc/export/native-video.ts",
+			"name": "getNativeVideoExportSessionError",
+			"reason": "native export and file error paths"
+		},
+		{
+			"file": "electron/ipc/recording/nativeCaptureStop.ts",
+			"name": "finalizeFallbackCapture",
+			"reason": "native capture (tests never record)"
+		},
+		{
+			"file": "electron/ipc/register/exportSave.ts",
+			"name": "discardExportedTemp",
+			"reason": "native export and file error paths"
+		},
+		{
+			"file": "electron/ipc/recording/nativeCaptureSession.ts",
+			"name": "NativeCaptureSession.setPaused",
+			"reason": "native capture (tests never record)"
+		},
+		{
+			"file": "src/lib/exporter/videoExporter/nativeAudioPlan.ts",
+			"name": "buildNativeTrimSegments",
+			"reason": "WebCodecs/audio fallbacks (only when the native encoder fails)"
+		},
+		{
+			"file": "electron/ipc/recording/mac.ts",
+			"name": "repairNativeMacCaptureFiles",
+			"reason": "native capture (tests never record)"
+		},
+		{
+			"file": "electron/ipc/recording/nativeCaptureStop.ts",
+			"name": "recoverFailedNativeCaptureStop",
+			"reason": "native capture (tests never record)"
+		},
+		{
+			"file": "electron/preload.ts",
+			"name": "nativeVideoExportFinish › ….then(…) callback",
+			"reason": "native export and file error paths"
+		},
+		{
+			"file": "electron/updater.ts",
+			"name": "showDeferredReminder",
+			"reason": "network updater"
+		},
+		{
+			"file": "src/lib/exporter/frameRenderer/videoFrameStaging.ts",
+			"name": "VideoFrameStager.retain",
+			"reason": "WebCodecs/audio fallbacks (only when the native encoder fails)"
+		},
+		{
+			"file": "src/lib/exporter/frameRenderer/videoWallpaperSource.ts",
+			"name": "VideoWallpaperSource.wrapAtDecodedEnd",
+			"reason": "WebCodecs/audio fallbacks (only when the native encoder fails)"
+		},
+		{
+			"file": "electron/ipc/recording/mac.ts",
+			"name": "recoverNativeMacCaptureOutput",
+			"reason": "native capture (tests never record)"
+		},
+		{
+			"file": "src/lib/exporter/videoExporter/nativeAudioPlan.ts",
+			"name": "buildEditedTrackAudioPlan",
+			"reason": "WebCodecs/audio fallbacks (only when the native encoder fails)"
+		},
+		{
+			"file": "electron/applicationMenu.ts",
+			"name": "sendEditorMenuAction",
+			"reason": "native application menu"
+		},
+		{
+			"file": "electron/ipc/project/projectSave.ts",
+			"name": "ensureNamedProjectSaveDoesNotOverwriteDifferentProject",
+			"reason": "native export and file error paths"
+		}
+	]
+}

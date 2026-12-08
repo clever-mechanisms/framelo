@@ -1,0 +1,85 @@
+{
+	"zoom": {
+		"cannotPlace": "Can't add a zoom here",
+		"existsOrNoSpace": "There's already a zoom here, or not enough room before the next zoom or the end of the clip.",
+		"suggestHandlerUnavailable": "Zoom suggestions aren't available right now.",
+		"noTelemetry": "No cursor movement in this video",
+		"recordFirst": "Suggestions use the cursor movement Framelo saves with each screen recording. Record your screen to use them.",
+		"noUsableTelemetry": "Not enough cursor movement",
+		"notEnoughMovement": "The cursor barely moves in this recording, so there's nothing to zoom in on.",
+		"noInteractionMoments": "No clear moments to zoom in on",
+		"tryRecording": "Suggestions look for clicks and places where the cursor rests. Pause on important actions while recording.",
+		"noAutoZoomSlots": "No room for more zooms",
+		"dwellPointsOverlap": "Every moment found already has a zoom.",
+		"addedSuggestionsOne": "Added 1 suggested zoom",
+		"addedSuggestionsMany": "Added {{count}} suggested zooms",
+		"label": "Zoom {{index}}",
+		"modeShort": {
+			"auto": "Cursor",
+			"manual": "Fixed"
+		}
+	},
+	"caption": {
+		"cannotPlace": "Can't add a caption here",
+		"alreadyExists": "There's already a caption at this point."
+	},
+	"trim": {
+		"cannotPlace": "Cannot place trim here",
+		"existsOrNoSpace": "Trim already exists at this location or not enough space available.",
+		"label": "Trim {{index}}",
+		"addTrim": "Add Trim (T)"
+	},
+	"speed": {
+		"cannotPlace": "Cannot place speed here",
+		"existsOrNoSpace": "Speed region already exists at this location or not enough space available.",
+		"label": "Speed"
+	},
+	"annotation": {
+		"image": "Image",
+		"addAnnotation": "Add Annotation (A)"
+	},
+	"addSpeed": "Add Speed (S)",
+	"resizeLeft": "Resize left",
+	"resizeRight": "Resize right",
+	"tracks": {
+		"video": "Video",
+		"zoom": "Zoom",
+		"annotations": "Text and shapes",
+		"audio": "Audio",
+		"captions": "Captions",
+		"audioFile": "Audio file",
+		"addZoom": "Add zoom at playhead",
+		"addAnnotation": "Add text, arrow, image or blur",
+		"addAudio": "Add audio file",
+		"addCaption": "Add caption at playhead",
+		"cuttingHelp": "How cutting works",
+		"annotationHint": "Press {{key}} or + to add text and shapes",
+		"zoomHint": "Click or press {{key}} to add a zoom",
+		"audioHint": "Click + to add an audio file"
+	},
+	"toolbar": {
+		"splitAtPlayhead": "Split at playhead",
+		"navigationHint": "{{panKey}} + scroll to pan · {{zoomKey}} + scroll to zoom",
+		"timelineZoom": "Timeline zoom",
+		"zoomIn": "Zoom in on the timeline",
+		"zoomOut": "Zoom out on the timeline"
+	},
+	"cuttingHelp": {
+		"title": "How cutting works",
+		"description": "Cut out the parts of the recording you don't want. Your original file is never changed.",
+		"splitTitle": "Split",
+		"splitBody": "Move the playhead to where a cut should start or end, then press {{key}} or click Split at playhead.",
+		"removeTitle": "Remove a part",
+		"removeBody": "Click the part you don't want and press Delete. Everything after it moves up to close the gap.",
+		"trimTitle": "Shorten the ends",
+		"trimBody": "Drag the left or right edge of a part to start it later or end it sooner.",
+		"speedTitle": "Change speed",
+		"speedBody": "Select a part to speed it up, slow it down or mute it in the panel on the left.",
+		"removed": "Removed",
+		"result": "Exported video"
+	},
+	"empty": {
+		"title": "No video loaded",
+		"description": "Drag and drop a video to start editing"
+	}
+}

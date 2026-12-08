@@ -1,0 +1,24 @@
+{
+	"actions": {
+		"addZoom": "Dodaj zbliżenie",
+		"addTrim": "Dodaj cięcie",
+		"addSpeed": "Dodaj prędkość",
+		"addAnnotation": "Dodaj adnotację",
+		"addKeyframe": "Dodaj klatkę kluczową",
+		"deleteSelected": "Usuń zaznaczone",
+		"playPause": "Odtwórz / Wstrzymaj",
+		"cycleForward": "Następna adnotacja",
+		"cycleBackward": "Poprzednia adnotacja",
+		"panTimeline": "Przesuń oś czasu",
+		"zoomTimeline": "Powiększ oś czasu",
+		"dragWithoutSnapping": "Przeciągnij bez przyciągania",
+		"openPreferences": "Otwórz ustawienia",
+		"splitClip": "Podziel w miejscu głowicy"
+	},
+	"keys": {
+		"space": "Spacja",
+		"delete": "Del",
+		"scroll": "Przewiń",
+		"drag": "Przeciągnij"
+	}
+}

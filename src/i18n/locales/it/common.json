@@ -1,0 +1,139 @@
+{
+	"app": {
+		"name": "Framelo",
+		"editorTitle": "Editor Framelo",
+		"subtitle": "Registrazione e modifica dello schermo",
+		"language": "Lingua",
+		"manageRecordings": "Apri cartella registrazioni",
+		"forkNotice": "Framelo — un fork di Recordly di webadderall (AGPL-3.0)"
+	},
+	"actions": {
+		"cancel": "Annulla",
+		"close": "Chiudi",
+		"export": "Esporta",
+		"load": "Carica",
+		"redo": "Ripeti",
+		"reset": "Ripristina",
+		"save": "Salva",
+		"undo": "Annulla",
+		"delete": "Elimina",
+		"done": "Fatto"
+	},
+	"errors": {
+		"invalidFileType": "Tipo di file non valido",
+		"failedToUploadImage": "Caricamento immagine non riuscito",
+		"fileReadError": "Si è verificato un errore durante la lettura del file."
+	},
+	"dashboard": {
+		"unedited": {
+			"nav": "Registrazioni non modificate",
+			"list": "Registrazioni non modificate",
+			"search": "Cerca registrazioni non modificate",
+			"searchPlaceholder": "Cerca registrazioni non modificate…",
+			"loading": "Caricamento delle registrazioni…",
+			"noMatches": "Nessuna registrazione corrispondente",
+			"empty": "Ancora nessuna registrazione non modificata",
+			"loadFailed": "Impossibile caricare le registrazioni",
+			"selectToRemove": "Seleziona le registrazioni da rimuovere",
+			"sort": "Ordina registrazioni",
+			"nameLabel": "Nome della registrazione",
+			"preview": "Anteprima della registrazione"
+		},
+		"projects": {
+			"search": "Cerca progetti",
+			"searchPlaceholder": "Cerca progetti…",
+			"sort": "Ordina progetti",
+			"selectToDelete": "Seleziona i progetti da eliminare",
+			"list": "I tuoi progetti",
+			"nameLabel": "Nome del progetto",
+			"noMatches": "Nessun progetto corrispondente",
+			"empty": "Qui è ancora tutto vuoto..."
+		},
+		"label": "Pannello dei progetti",
+		"nav": {
+			"label": "Navigazione della libreria",
+			"home": "Libreria",
+			"recordNew": "Nuova registrazione",
+			"recordFirst": "Registra il tuo primo video"
+		},
+		"folders": {
+			"title": "Cartelle",
+			"new": "Nuova cartella",
+			"untitled": "Cartella senza titolo",
+			"untitledNumbered": "Cartella senza titolo {{index}}",
+			"nameLabel": "Nome della cartella",
+			"options": "Opzioni della cartella",
+			"optionsFor": "Opzioni di {{name}}",
+			"rename": "Rinomina",
+			"remove": "Rimuovi cartella",
+			"changeColor": "Cambia il colore di {{name}}",
+			"color": "Colore della cartella",
+			"colors": "Colori delle cartelle",
+			"hexColor": "Colore esadecimale",
+			"saveCustomColor": "Salva colore personalizzato",
+			"removeCustomColor": "Rimuovi colore personalizzato",
+			"saveFailed": "Impossibile salvare le cartelle",
+			"forItem": "Cartelle di {{name}}",
+			"removeItem": "Rimuovi {{name}} da {{folder}}",
+			"more": "Altre {{count}} cartelle: {{names}}",
+			"emptyTitle": "Questa cartella è vuota",
+			"emptyHint": "Tutto ciò che aggiungi a questa cartella apparirà qui."
+		},
+		"filters": {
+			"label": "Filtri temporali",
+			"all": "Tutti",
+			"week": "Ultimi 7 giorni",
+			"month": "Ultimi 30 giorni"
+		},
+		"sort": {
+			"lastEdited": "Ultima modifica",
+			"lastCreated": "Creazione più recente",
+			"name": "Nome"
+		},
+		"selection": {
+			"selectAll": "Seleziona tutto",
+			"count": "{{count}} selezionati",
+			"remove": "Rimuovi",
+			"select": "Seleziona"
+		},
+		"import": "Importa",
+		"retry": "Riprova",
+		"clearSearch": "Cancella ricerca",
+		"card": {
+			"addFolder": "Aggiungi cartella",
+			"addFolderTo": "Aggiungi {{name}} a una cartella",
+			"assignFolder": "Assegna cartella al progetto",
+			"removeFromAllFolders": "Rimuovi da tutte le cartelle",
+			"createFolderFirst": "Crea una cartella nella barra laterale",
+			"optionsFor": "Opzioni di {{name}}",
+			"options": "Opzioni del progetto",
+			"previewFile": "Anteprima del file",
+			"openProject": "Apri progetto",
+			"rename": "Rinomina",
+			"showInFolder": "Mostra nella cartella",
+			"showNameInFolder": "Mostra {{name}} nella cartella",
+			"removeFromLibrary": "Rimuovi dalla libreria",
+			"deleteProject": "Elimina progetto"
+		},
+		"announcements": {
+			"label": "Annunci",
+			"sidebarLabel": "Annunci della barra laterale",
+			"previous": "Annuncio precedente",
+			"next": "Annuncio successivo",
+			"choose": "Scegli annuncio",
+			"item": "Annuncio {{index}}",
+			"openFailed": "Impossibile aprire l'annuncio",
+			"linkFailed": "Impossibile aprire il link",
+			"learnMore": "Scopri di più"
+		},
+		"errors": {
+			"actionFailed": "Impossibile completare l'azione",
+			"preferencesSaveFailed": "Impossibile salvare le preferenze della libreria"
+		}
+	},
+	"toast": {
+		"copy": "Copia",
+		"errorCopied": "Errore copiato",
+		"copyFailed": "Impossibile copiare l'errore"
+	}
+}

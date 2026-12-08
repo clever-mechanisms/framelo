@@ -1,0 +1,139 @@
+{
+	"app": {
+		"name": "Framelo",
+		"editorTitle": "Framelo Editor",
+		"subtitle": "Nagrywanie i edycja ekranu",
+		"language": "Język",
+		"manageRecordings": "Otwórz folder nagrań",
+		"forkNotice": "Framelo — fork projektu Recordly autorstwa webadderall (AGPL-3.0)"
+	},
+	"actions": {
+		"cancel": "Anuluj",
+		"close": "Zamknij",
+		"export": "Eksportuj",
+		"load": "Wczytaj",
+		"redo": "Ponów",
+		"reset": "Resetuj",
+		"save": "Zapisz",
+		"undo": "Cofnij",
+		"delete": "Usuń",
+		"done": "Gotowe"
+	},
+	"errors": {
+		"invalidFileType": "Nieprawidłowy typ pliku",
+		"failedToUploadImage": "Nie udało się przesłać obrazu",
+		"fileReadError": "Wystąpił błąd podczas odczytu pliku."
+	},
+	"dashboard": {
+		"unedited": {
+			"nav": "Nieedytowane nagrania",
+			"list": "Nieedytowane nagrania",
+			"search": "Szukaj nieedytowanych nagrań",
+			"searchPlaceholder": "Szukaj nieedytowanych nagrań…",
+			"loading": "Wczytywanie nagrań…",
+			"noMatches": "Brak pasujących nagrań",
+			"empty": "Brak nieedytowanych nagrań",
+			"loadFailed": "Nie udało się wczytać nagrań",
+			"selectToRemove": "Wybierz nagrania do usunięcia",
+			"sort": "Sortuj nagrania",
+			"nameLabel": "Nazwa nagrania",
+			"preview": "Podgląd nagrania"
+		},
+		"projects": {
+			"search": "Szukaj projektów",
+			"searchPlaceholder": "Szukaj projektów…",
+			"sort": "Sortuj projekty",
+			"selectToDelete": "Wybierz projekty do usunięcia",
+			"list": "Twoje projekty",
+			"nameLabel": "Nazwa projektu",
+			"noMatches": "Brak pasujących projektów",
+			"empty": "Wygląda na to, że jest tu pusto..."
+		},
+		"label": "Panel projektów",
+		"nav": {
+			"label": "Nawigacja biblioteki",
+			"home": "Biblioteka",
+			"recordNew": "Nowe nagranie",
+			"recordFirst": "Nagraj pierwsze wideo"
+		},
+		"folders": {
+			"title": "Foldery",
+			"new": "Nowy folder",
+			"untitled": "Folder bez nazwy",
+			"untitledNumbered": "Folder bez nazwy {{index}}",
+			"nameLabel": "Nazwa folderu",
+			"options": "Opcje folderu",
+			"optionsFor": "Opcje dla {{name}}",
+			"rename": "Zmień nazwę",
+			"remove": "Usuń folder",
+			"changeColor": "Zmień kolor dla {{name}}",
+			"color": "Kolor folderu",
+			"colors": "Kolory folderów",
+			"hexColor": "Kolor Hex",
+			"saveCustomColor": "Zapisz własny kolor",
+			"removeCustomColor": "Usuń własny kolor",
+			"saveFailed": "Nie udało się zapisać folderów",
+			"forItem": "Foldery dla {{name}}",
+			"removeItem": "Usuń {{name}} z folderu {{folder}}",
+			"more": "Więcej folderów ({{count}}): {{names}}",
+			"emptyTitle": "Ten folder jest pusty",
+			"emptyHint": "Wszystko, co dodasz do tego folderu, pojawi się tutaj."
+		},
+		"filters": {
+			"label": "Filtry czasu",
+			"all": "Wszystkie",
+			"week": "Ostatnie 7 dni",
+			"month": "Ostatnie 30 dni"
+		},
+		"sort": {
+			"lastEdited": "Ostatnio edytowane",
+			"lastCreated": "Ostatnio utworzone",
+			"name": "Nazwa"
+		},
+		"selection": {
+			"selectAll": "Zaznacz wszystko",
+			"count": "Zaznaczono: {{count}}",
+			"remove": "Usuń",
+			"select": "Zaznacz"
+		},
+		"import": "Importuj",
+		"retry": "Spróbuj ponownie",
+		"clearSearch": "Wyczyść wyszukiwanie",
+		"card": {
+			"addFolder": "Dodaj folder",
+			"addFolderTo": "Dodaj folder do {{name}}",
+			"assignFolder": "Przypisz folder projektu",
+			"removeFromAllFolders": "Usuń ze wszystkich folderów",
+			"createFolderFirst": "Utwórz folder na pasku bocznym",
+			"optionsFor": "Opcje dla {{name}}",
+			"options": "Opcje projektu",
+			"previewFile": "Podgląd pliku",
+			"openProject": "Otwórz projekt",
+			"rename": "Zmień nazwę",
+			"showInFolder": "Pokaż w folderze",
+			"showNameInFolder": "Pokaż {{name}} w folderze",
+			"removeFromLibrary": "Usuń z biblioteki",
+			"deleteProject": "Usuń projekt"
+		},
+		"announcements": {
+			"label": "Ogłoszenia",
+			"sidebarLabel": "Ogłoszenia paska bocznego",
+			"previous": "Poprzednie ogłoszenie",
+			"next": "Następne ogłoszenie",
+			"choose": "Wybierz ogłoszenie",
+			"item": "Ogłoszenie {{index}}",
+			"openFailed": "Nie udało się otworzyć ogłoszenia",
+			"linkFailed": "Nie udało się otworzyć linku",
+			"learnMore": "Dowiedz się więcej"
+		},
+		"errors": {
+			"actionFailed": "Nie udało się wykonać czynności",
+			"preferencesSaveFailed": "Nie udało się zapisać ustawień biblioteki"
+		}
+	},
+	"toast": {
+		"copy": "Kopiuj",
+		"errorCopied": "Błąd skopiowany",
+		"copyFailed": "Nie udało się skopiować błędu"
+	}
+}

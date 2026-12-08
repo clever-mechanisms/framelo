@@ -1,0 +1,85 @@
+{
+	"zoom": {
+		"cannotPlace": "여기에는 확대를 추가할 수 없습니다",
+		"existsOrNoSpace": "이미 여기에 확대가 있거나, 다음 확대 또는 클립 끝까지 공간이 부족합니다.",
+		"suggestHandlerUnavailable": "지금은 확대 추천을 사용할 수 없습니다.",
+		"noTelemetry": "이 비디오에는 커서 움직임이 없습니다",
+		"recordFirst": "추천은 Framelo가 화면 녹화마다 저장하는 커서 움직임을 사용합니다. 추천을 받으려면 화면을 녹화하세요.",
+		"noUsableTelemetry": "커서 움직임이 부족합니다",
+		"notEnoughMovement": "이 녹화에서는 커서가 거의 움직이지 않아 확대할 부분이 없습니다.",
+		"noInteractionMoments": "확대할 만한 뚜렷한 순간이 없습니다",
+		"tryRecording": "추천은 클릭과 커서가 머무는 곳을 찾습니다. 녹화할 때 중요한 동작에서 잠시 멈춰 보세요.",
+		"noAutoZoomSlots": "확대를 더 추가할 공간이 없습니다",
+		"dwellPointsOverlap": "찾은 순간에 이미 모두 확대가 있습니다.",
+		"addedSuggestionsOne": "추천 확대 1개를 추가했습니다",
+		"addedSuggestionsMany": "추천 확대 {{count}}개를 추가했습니다",
+		"label": "확대 {{index}}",
+		"modeShort": {
+			"auto": "커서",
+			"manual": "고정"
+		}
+	},
+	"caption": {
+		"cannotPlace": "여기에는 자막을 추가할 수 없습니다",
+		"alreadyExists": "이 위치에 이미 자막이 있습니다."
+	},
+	"trim": {
+		"cannotPlace": "여기에는 트림을 배치할 수 없습니다",
+		"existsOrNoSpace": "이 위치에는 이미 트림이 있거나 사용할 수 있는 공간이 부족합니다.",
+		"label": "트림 {{index}}",
+		"addTrim": "트림 추가 (T)"
+	},
+	"speed": {
+		"cannotPlace": "여기에는 속도 구간을 배치할 수 없습니다",
+		"existsOrNoSpace": "이 위치에는 이미 속도 구간이 있거나 사용할 수 있는 공간이 부족합니다.",
+		"label": "속도"
+	},
+	"annotation": {
+		"image": "이미지",
+		"addAnnotation": "주석 추가 (A)"
+	},
+	"addSpeed": "속도 추가 (S)",
+	"resizeLeft": "왼쪽 크기 조절",
+	"resizeRight": "오른쪽 크기 조절",
+	"tracks": {
+		"video": "비디오",
+		"zoom": "확대",
+		"annotations": "텍스트 및 도형",
+		"audio": "오디오",
+		"captions": "자막",
+		"audioFile": "오디오 파일",
+		"addZoom": "재생 위치에 확대 추가",
+		"addAnnotation": "텍스트, 화살표, 이미지 또는 흐림 추가",
+		"addAudio": "오디오 파일 추가",
+		"addCaption": "재생 위치에 자막 추가",
+		"cuttingHelp": "자르기 방법",
+		"annotationHint": "{{key}} 또는 +를 눌러 텍스트와 도형 추가",
+		"zoomHint": "클릭하거나 {{key}}를 눌러 확대 추가",
+		"audioHint": "+를 클릭해 오디오 파일 추가"
+	},
+	"toolbar": {
+		"splitAtPlayhead": "재생 위치에서 분할",
+		"navigationHint": "{{panKey}} + 스크롤로 이동 · {{zoomKey}} + 스크롤로 확대/축소",
+		"timelineZoom": "타임라인 확대/축소",
+		"zoomIn": "타임라인 확대",
+		"zoomOut": "타임라인 축소"
+	},
+	"cuttingHelp": {
+		"title": "자르기 방법",
+		"description": "녹화에서 필요 없는 부분을 잘라 내세요. 원본 파일은 절대 바뀌지 않습니다.",
+		"splitTitle": "분할",
+		"splitBody": "자르기를 시작하거나 끝낼 위치로 재생 헤드를 옮긴 다음 {{key}} 키를 누르거나 재생 위치에서 분할을 클릭하세요.",
+		"removeTitle": "부분 삭제",
+		"removeBody": "필요 없는 부분을 클릭하고 Delete 키를 누르세요. 뒤에 있는 내용이 앞으로 당겨져 빈 곳이 채워집니다.",
+		"trimTitle": "양 끝 줄이기",
+		"trimBody": "부분의 왼쪽 또는 오른쪽 가장자리를 끌어 더 늦게 시작하거나 더 일찍 끝나게 하세요.",
+		"speedTitle": "속도 변경",
+		"speedBody": "부분을 선택한 다음 왼쪽 패널에서 빠르게, 느리게 하거나 음소거하세요.",
+		"removed": "삭제됨",
+		"result": "내보낸 비디오"
+	},
+	"empty": {
+		"title": "불러온 동영상 없음",
+		"description": "동영상을 끌어다 놓으면 편집을 시작할 수 있습니다"
+	}
+}

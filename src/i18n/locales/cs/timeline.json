@@ -1,0 +1,85 @@
+{
+	"zoom": {
+		"cannotPlace": "Sem nelze přidat přiblížení",
+		"existsOrNoSpace": "Na tomto místě již přiblížení je nebo není dostatek místa před dalším přiblížením či koncem klipu.",
+		"suggestHandlerUnavailable": "Návrhy přiblížení nejsou momentálně dostupné.",
+		"noTelemetry": "V tomto videu není žádný pohyb kurzoru",
+		"recordFirst": "Návrhy využívají pohyb kurzoru, který Framelo ukládá ke každému záznamu obrazovky. Nahrajte obrazovku, abyste je mohli použít.",
+		"noUsableTelemetry": "Nedostatečný pohyb kurzoru",
+		"notEnoughMovement": "Kurzor se v tomto záznamu téměř nepohybuje, takže není na co přiblížit.",
+		"noInteractionMoments": "Žádné zřetelné okamžiky k přiblížení",
+		"tryRecording": "Návrhy hledají kliknutí a místa, kde se kurzor zastaví. Při nahrávání se u důležitých akcí krátce zastavte.",
+		"noAutoZoomSlots": "Není místo pro další přiblížení",
+		"dwellPointsOverlap": "Každý nalezený okamžik již má přiblížení.",
+		"addedSuggestionsOne": "Přidáno 1 navržené přiblížení",
+		"addedSuggestionsMany": "Přidáno navržených přiblížení: {{count}}",
+		"label": "Přiblížení {{index}}",
+		"modeShort": {
+			"auto": "Kurzor",
+			"manual": "Pevné"
+		}
+	},
+	"caption": {
+		"cannotPlace": "Sem nelze přidat titulek",
+		"alreadyExists": "V tomto místě již titulek existuje."
+	},
+	"trim": {
+		"cannotPlace": "Sem nelze umístit střih",
+		"existsOrNoSpace": "Na tomto místě již střih existuje nebo není dostatek místa.",
+		"label": "Střih {{index}}",
+		"addTrim": "Přidat střih (T)"
+	},
+	"speed": {
+		"cannotPlace": "Sem nelze umístit změnu rychlosti",
+		"existsOrNoSpace": "Na tomto místě již úsek rychlosti existuje nebo není dostatek místa.",
+		"label": "Rychlost"
+	},
+	"annotation": {
+		"image": "Obrázek",
+		"addAnnotation": "Přidat poznámku (A)"
+	},
+	"addSpeed": "Přidat rychlost (S)",
+	"resizeLeft": "Změnit velikost vlevo",
+	"resizeRight": "Změnit velikost vpravo",
+	"tracks": {
+		"video": "Video",
+		"zoom": "Přiblížení",
+		"annotations": "Text a tvary",
+		"audio": "Zvuk",
+		"captions": "Titulky",
+		"audioFile": "Zvukový soubor",
+		"addZoom": "Přidat přiblížení u přehrávací hlavy",
+		"addAnnotation": "Přidat text, šipku, obrázek nebo rozmazání",
+		"addAudio": "Přidat zvukový soubor",
+		"addCaption": "Přidat titulek u přehrávací hlavy",
+		"cuttingHelp": "Jak funguje stříhání",
+		"annotationHint": "Stisknutím {{key}} nebo + přidáte text a tvary",
+		"zoomHint": "Kliknutím nebo stisknutím {{key}} přidáte přiblížení",
+		"audioHint": "Kliknutím na + přidáte zvukový soubor"
+	},
+	"toolbar": {
+		"splitAtPlayhead": "Rozdělit u přehrávací hlavy",
+		"navigationHint": "{{panKey}} + posun pro posunutí · {{zoomKey}} + posun pro přiblížení",
+		"timelineZoom": "Přiblížení časové osy",
+		"zoomIn": "Přiblížit časovou osu",
+		"zoomOut": "Oddálit časovou osu"
+	},
+	"cuttingHelp": {
+		"title": "Jak funguje stříhání",
+		"description": "Vystřihněte části záznamu, které nechcete. Původní soubor zůstane beze změny.",
+		"splitTitle": "Rozdělení",
+		"splitBody": "Přesuňte přehrávací hlavu na místo začátku nebo konce střihu a stiskněte {{key}} nebo klikněte na Rozdělit u přehrávací hlavy.",
+		"removeTitle": "Odebrání části",
+		"removeBody": "Klikněte na část, kterou nechcete, a stiskněte Delete. Vše za ní se posune a mezera se uzavře.",
+		"trimTitle": "Zkrácení okrajů",
+		"trimBody": "Přetažením levého nebo pravého okraje části nastavíte pozdější začátek nebo dřívější konec.",
+		"speedTitle": "Změna rychlosti",
+		"speedBody": "Vyberte část a v levém panelu ji zrychlete, zpomalte nebo ztlumte.",
+		"removed": "Odstraněno",
+		"result": "Exportované video"
+	},
+	"empty": {
+		"title": "Není načteno žádné video",
+		"description": "Přetáhněte sem video a začněte upravovat"
+	}
+}

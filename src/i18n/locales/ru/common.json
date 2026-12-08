@@ -1,0 +1,139 @@
+{
+	"app": {
+		"name": "Framelo",
+		"editorTitle": "Framelo Editor",
+		"subtitle": "Запись экрана и редактирование видео",
+		"language": "Язык",
+		"manageRecordings": "Открыть папку с записями",
+		"forkNotice": "Framelo — форк Recordly от webadderall (AGPL-3.0)"
+	},
+	"actions": {
+		"cancel": "Отмена",
+		"close": "Закрыть",
+		"export": "Экспорт",
+		"load": "Загрузить",
+		"redo": "Повторить",
+		"reset": "Сброс",
+		"save": "Сохранить",
+		"undo": "Отменить",
+		"delete": "Удалить",
+		"done": "Готово"
+	},
+	"errors": {
+		"invalidFileType": "Неверный формат файла",
+		"failedToUploadImage": "Не удалось загрузить изображение",
+		"fileReadError": "Произошла ошибка при чтении файла."
+	},
+	"dashboard": {
+		"unedited": {
+			"nav": "Необработанные записи",
+			"list": "Необработанные записи",
+			"search": "Поиск необработанных записей",
+			"searchPlaceholder": "Поиск необработанных записей…",
+			"loading": "Загрузка записей…",
+			"noMatches": "Нет подходящих записей",
+			"empty": "Необработанных записей пока нет",
+			"loadFailed": "Не удалось загрузить записи",
+			"selectToRemove": "Выбрать записи для удаления",
+			"sort": "Сортировка записей",
+			"nameLabel": "Название записи",
+			"preview": "Предпросмотр записи"
+		},
+		"projects": {
+			"search": "Поиск проектов",
+			"searchPlaceholder": "Поиск проектов…",
+			"sort": "Сортировка проектов",
+			"selectToDelete": "Выбрать проекты для удаления",
+			"list": "Ваши проекты",
+			"nameLabel": "Название проекта",
+			"noMatches": "Нет подходящих проектов",
+			"empty": "Здесь пока пусто..."
+		},
+		"label": "Панель проектов",
+		"nav": {
+			"label": "Навигация по библиотеке",
+			"home": "Библиотека",
+			"recordNew": "Новая запись",
+			"recordFirst": "Запишите первое видео"
+		},
+		"folders": {
+			"title": "Папки",
+			"new": "Новая папка",
+			"untitled": "Папка без названия",
+			"untitledNumbered": "Папка без названия {{index}}",
+			"nameLabel": "Название папки",
+			"options": "Параметры папки",
+			"optionsFor": "Параметры: {{name}}",
+			"rename": "Переименовать",
+			"remove": "Удалить папку",
+			"changeColor": "Изменить цвет: {{name}}",
+			"color": "Цвет папки",
+			"colors": "Цвета папок",
+			"hexColor": "HEX-цвет",
+			"saveCustomColor": "Сохранить свой цвет",
+			"removeCustomColor": "Удалить свой цвет",
+			"saveFailed": "Не удалось сохранить папки",
+			"forItem": "Папки: {{name}}",
+			"removeItem": "Убрать {{name}} из папки {{folder}}",
+			"more": "Ещё папок: {{count}} ({{names}})",
+			"emptyTitle": "Эта папка пуста",
+			"emptyHint": "Всё, что вы добавите в эту папку, появится здесь."
+		},
+		"filters": {
+			"label": "Фильтры по времени",
+			"all": "Все",
+			"week": "Последние 7 дней",
+			"month": "Последние 30 дней"
+		},
+		"sort": {
+			"lastEdited": "По изменению",
+			"lastCreated": "По созданию",
+			"name": "По названию"
+		},
+		"selection": {
+			"selectAll": "Выбрать все",
+			"count": "Выбрано: {{count}}",
+			"remove": "Убрать",
+			"select": "Выбрать"
+		},
+		"import": "Импорт",
+		"retry": "Повторить",
+		"clearSearch": "Очистить поиск",
+		"card": {
+			"addFolder": "Добавить в папку",
+			"addFolderTo": "Добавить {{name}} в папку",
+			"assignFolder": "Выбрать папку проекта",
+			"removeFromAllFolders": "Убрать из всех папок",
+			"createFolderFirst": "Создайте папку на боковой панели",
+			"optionsFor": "Параметры: {{name}}",
+			"options": "Параметры проекта",
+			"previewFile": "Просмотреть файл",
+			"openProject": "Открыть проект",
+			"rename": "Переименовать",
+			"showInFolder": "Показать в папке",
+			"showNameInFolder": "Показать {{name}} в папке",
+			"removeFromLibrary": "Убрать из библиотеки",
+			"deleteProject": "Удалить проект"
+		},
+		"announcements": {
+			"label": "Объявления",
+			"sidebarLabel": "Объявления на боковой панели",
+			"previous": "Предыдущее объявление",
+			"next": "Следующее объявление",
+			"choose": "Выбрать объявление",
+			"item": "Объявление {{index}}",
+			"openFailed": "Не удалось открыть объявление",
+			"linkFailed": "Не удалось открыть ссылку",
+			"learnMore": "Подробнее"
+		},
+		"errors": {
+			"actionFailed": "Не удалось выполнить действие",
+			"preferencesSaveFailed": "Не удалось сохранить настройки библиотеки"
+		}
+	},
+	"toast": {
+		"copy": "Копировать",
+		"errorCopied": "Ошибка скопирована",
+		"copyFailed": "Не удалось скопировать ошибку"
+	}
+}

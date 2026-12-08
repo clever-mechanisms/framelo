@@ -1,0 +1,139 @@
+{
+	"app": {
+		"name": "Framelo",
+		"editorTitle": "Framelo Editor",
+		"subtitle": "Skärminspelning och redigering",
+		"language": "Språk",
+		"manageRecordings": "Öppna inspelningsmappen",
+		"forkNotice": "Framelo — en fork av Recordly av webadderall (AGPL-3.0)"
+	},
+	"actions": {
+		"cancel": "Avbryt",
+		"close": "Stäng",
+		"export": "Exportera",
+		"load": "Läs in",
+		"redo": "Gör om",
+		"reset": "Återställ",
+		"save": "Spara",
+		"undo": "Ångra",
+		"delete": "Radera",
+		"done": "Klar"
+	},
+	"errors": {
+		"invalidFileType": "Ogiltig filtyp",
+		"failedToUploadImage": "Kunde inte ladda upp bilden",
+		"fileReadError": "Ett fel uppstod vid läsning av filen."
+	},
+	"dashboard": {
+		"unedited": {
+			"nav": "Oredigerade inspelningar",
+			"list": "Oredigerade inspelningar",
+			"search": "Sök bland oredigerade inspelningar",
+			"searchPlaceholder": "Sök bland oredigerade inspelningar…",
+			"loading": "Läser in inspelningar…",
+			"noMatches": "Inga matchande inspelningar",
+			"empty": "Inga oredigerade inspelningar ännu",
+			"loadFailed": "Kunde inte läsa in inspelningar",
+			"selectToRemove": "Välj inspelningar att ta bort",
+			"sort": "Sortera inspelningar",
+			"nameLabel": "Inspelningsnamn",
+			"preview": "Förhandsvisning av inspelning"
+		},
+		"projects": {
+			"search": "Sök bland projekt",
+			"searchPlaceholder": "Sök bland projekt…",
+			"sort": "Sortera projekt",
+			"selectToDelete": "Välj projekt att radera",
+			"list": "Dina projekt",
+			"nameLabel": "Projektnamn",
+			"noMatches": "Inga matchande projekt",
+			"empty": "Här ser det tomt ut..."
+		},
+		"label": "Projektöversikt",
+		"nav": {
+			"label": "Biblioteksnavigering",
+			"home": "Bibliotek",
+			"recordNew": "Spela in ny",
+			"recordFirst": "Spela in din första video"
+		},
+		"folders": {
+			"title": "Mappar",
+			"new": "Ny mapp",
+			"untitled": "Namnlös mapp",
+			"untitledNumbered": "Namnlös mapp {{index}}",
+			"nameLabel": "Mappnamn",
+			"options": "Mappalternativ",
+			"optionsFor": "Alternativ för {{name}}",
+			"rename": "Byt namn",
+			"remove": "Ta bort mapp",
+			"changeColor": "Ändra färg för {{name}}",
+			"color": "Mappfärg",
+			"colors": "Mappfärger",
+			"hexColor": "Hex-färg",
+			"saveCustomColor": "Spara anpassad färg",
+			"removeCustomColor": "Ta bort anpassad färg",
+			"saveFailed": "Kunde inte spara mappar",
+			"forItem": "Mappar för {{name}}",
+			"removeItem": "Ta bort {{name}} från {{folder}}",
+			"more": "{{count}} fler mappar: {{names}}",
+			"emptyTitle": "Den här mappen är tom",
+			"emptyHint": "Allt du lägger till i den här mappen visas här."
+		},
+		"filters": {
+			"label": "Tidsfilter",
+			"all": "Alla",
+			"week": "Senaste 7 dagarna",
+			"month": "Senaste 30 dagarna"
+		},
+		"sort": {
+			"lastEdited": "Senast redigerad",
+			"lastCreated": "Senast skapad",
+			"name": "Namn"
+		},
+		"selection": {
+			"selectAll": "Markera alla",
+			"count": "{{count}} markerade",
+			"remove": "Ta bort",
+			"select": "Välj"
+		},
+		"import": "Importera",
+		"retry": "Försök igen",
+		"clearSearch": "Rensa sökning",
+		"card": {
+			"addFolder": "Lägg till mapp",
+			"addFolderTo": "Lägg till mapp för {{name}}",
+			"assignFolder": "Tilldela projektmapp",
+			"removeFromAllFolders": "Ta bort från alla mappar",
+			"createFolderFirst": "Skapa en mapp i sidofältet",
+			"optionsFor": "Alternativ för {{name}}",
+			"options": "Projektalternativ",
+			"previewFile": "Förhandsvisa fil",
+			"openProject": "Öppna projekt",
+			"rename": "Byt namn",
+			"showInFolder": "Visa i mapp",
+			"showNameInFolder": "Visa {{name}} i mapp",
+			"removeFromLibrary": "Ta bort från biblioteket",
+			"deleteProject": "Radera projekt"
+		},
+		"announcements": {
+			"label": "Meddelanden",
+			"sidebarLabel": "Meddelanden i sidofältet",
+			"previous": "Föregående meddelande",
+			"next": "Nästa meddelande",
+			"choose": "Välj meddelande",
+			"item": "Meddelande {{index}}",
+			"openFailed": "Kunde inte öppna meddelandet",
+			"linkFailed": "Kunde inte öppna länken",
+			"learnMore": "Läs mer"
+		},
+		"errors": {
+			"actionFailed": "Kunde inte slutföra åtgärden",
+			"preferencesSaveFailed": "Kunde inte spara biblioteksinställningarna"
+		}
+	},
+	"toast": {
+		"copy": "Kopiera",
+		"errorCopied": "Felet kopierades",
+		"copyFailed": "Kunde inte kopiera felet"
+	}
+}

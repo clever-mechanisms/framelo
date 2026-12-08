@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs the local checks (`npm run verify`, scripts/verify.mjs) before every push.
+# Enable once per clone with `npm run hooks:install`; `git push --no-verify` skips it.
+exec npm run -s verify

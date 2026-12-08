@@ -1,0 +1,139 @@
+{
+	"app": {
+		"name": "Framelo",
+		"editorTitle": "Framelo Editor",
+		"subtitle": "Screen recording and editing",
+		"language": "Language",
+		"manageRecordings": "Open recordings folder",
+		"forkNotice": "Framelo — a fork of Recordly by webadderall (AGPL-3.0)"
+	},
+	"actions": {
+		"cancel": "Cancel",
+		"close": "Close",
+		"export": "Export",
+		"load": "Load",
+		"redo": "Redo",
+		"reset": "Reset",
+		"save": "Save",
+		"undo": "Undo",
+		"delete": "Delete",
+		"done": "Done"
+	},
+	"errors": {
+		"invalidFileType": "Invalid file type",
+		"failedToUploadImage": "Failed to upload image",
+		"fileReadError": "There was an error reading the file."
+	},
+	"dashboard": {
+		"unedited": {
+			"nav": "Unedited recordings",
+			"list": "Unedited recordings",
+			"search": "Search unedited recordings",
+			"searchPlaceholder": "Search unedited recordings…",
+			"loading": "Loading recordings…",
+			"noMatches": "No matching recordings",
+			"empty": "No unedited recordings yet",
+			"loadFailed": "Couldn't load recordings",
+			"selectToRemove": "Select recordings to remove",
+			"sort": "Sort recordings",
+			"nameLabel": "Recording name",
+			"preview": "Recording preview"
+		},
+		"projects": {
+			"search": "Search projects",
+			"searchPlaceholder": "Search projects…",
+			"sort": "Sort projects",
+			"selectToDelete": "Select projects to delete",
+			"list": "Your projects",
+			"nameLabel": "Project name",
+			"noMatches": "No matching projects",
+			"empty": "It's looking empty in here..."
+		},
+		"label": "Projects dashboard",
+		"nav": {
+			"label": "Library navigation",
+			"home": "Library",
+			"recordNew": "Record new",
+			"recordFirst": "Record your first video"
+		},
+		"folders": {
+			"title": "Folders",
+			"new": "New folder",
+			"untitled": "Untitled folder",
+			"untitledNumbered": "Untitled folder {{index}}",
+			"nameLabel": "Folder name",
+			"options": "Folder options",
+			"optionsFor": "Options for {{name}}",
+			"rename": "Rename",
+			"remove": "Remove folder",
+			"changeColor": "Change color for {{name}}",
+			"color": "Folder color",
+			"colors": "Folder colors",
+			"hexColor": "Hex color",
+			"saveCustomColor": "Save custom color",
+			"removeCustomColor": "Remove custom color",
+			"saveFailed": "Could not save folders",
+			"forItem": "Folders for {{name}}",
+			"removeItem": "Remove {{name}} from {{folder}}",
+			"more": "{{count}} more folders: {{names}}",
+			"emptyTitle": "This folder is empty",
+			"emptyHint": "Anything you add to this folder appears here."
+		},
+		"filters": {
+			"label": "Time filters",
+			"all": "All",
+			"week": "Last 7 days",
+			"month": "Last 30 days"
+		},
+		"sort": {
+			"lastEdited": "Last edited",
+			"lastCreated": "Last created",
+			"name": "Name"
+		},
+		"selection": {
+			"selectAll": "Select all",
+			"count": "{{count}} selected",
+			"remove": "Remove",
+			"select": "Select"
+		},
+		"import": "Import",
+		"retry": "Retry",
+		"clearSearch": "Clear search",
+		"card": {
+			"addFolder": "Add folder",
+			"addFolderTo": "Add folder to {{name}}",
+			"assignFolder": "Assign project folder",
+			"removeFromAllFolders": "Remove from all folders",
+			"createFolderFirst": "Create a folder in the sidebar",
+			"optionsFor": "Options for {{name}}",
+			"options": "Project options",
+			"previewFile": "Preview file",
+			"openProject": "Open project",
+			"rename": "Rename",
+			"showInFolder": "Show in folder",
+			"showNameInFolder": "Show {{name}} in folder",
+			"removeFromLibrary": "Remove from library",
+			"deleteProject": "Delete project"
+		},
+		"announcements": {
+			"label": "Announcements",
+			"sidebarLabel": "Sidebar announcements",
+			"previous": "Previous announcement",
+			"next": "Next announcement",
+			"choose": "Choose announcement",
+			"item": "Announcement {{index}}",
+			"openFailed": "Could not open announcement",
+			"linkFailed": "Could not open link",
+			"learnMore": "Learn more"
+		},
+		"errors": {
+			"actionFailed": "Could not complete action",
+			"preferencesSaveFailed": "Could not save library preferences"
+		}
+	},
+	"toast": {
+		"copy": "Copy",
+		"errorCopied": "Error copied",
+		"copyFailed": "Couldn't copy the error"
+	}
+}

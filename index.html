@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/app-icons/framelo-32.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Framelo</title>
+    <script>
+      // Paint the destination shell before the renderer bundle is downloaded or evaluated.
+      // Keep recording overlays transparent during their own startup.
+      document.documentElement.dataset.windowType =
+        new URLSearchParams(location.search).get("windowType") || "";
+      if (document.documentElement.dataset.windowType === "editor") {
+        let startupView = new URLSearchParams(location.search).get("startupView");
+        try { startupView = window.electronAPI?.getEditorStartupView?.() || startupView; }
+        catch { /* Fall back to the explicit destination if the bridge is unavailable. */ }
+        try { if (localStorage.getItem("framelo.open-dashboard")) startupView = "home"; }
+        catch { /* Home metadata can still be resolved through the desktop bridge. */ }
+        document.documentElement.dataset.startupView = startupView === "home" ? "home" : "editor";
+        let preference = "system";
+        try {
+          preference = window.electronAPI?.getAppSetting("framelo.theme") ||
+            localStorage.getItem("framelo.theme") || "system";
+        } catch { /* Use the system theme when persisted settings are unavailable. */ }
+        document.documentElement.dataset.theme =
+          preference === "dark" ||
+          (preference !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)
+            ? "dark" : "light";
+      }
+    </script>
+    <style>
+      .boot-shell { display: none; }
+      .boot-shell i { display: block; background: var(--boot-block); border-radius: 8px; }
+      /* Token values (src/index.css): light --background #f5f5f5; dark --background #0f0f12,
+         --surface #18181b, --default #2d2d31. Home's shell is the background mixed with 8% foreground. */
+      html[data-window-type="editor"] { background: #f5f5f5; }
+      html[data-window-type="editor"][data-theme="dark"] { background: #0f0f12; }
+      html[data-window-type="editor"] .boot-shell {
+        --boot-block: #e5e5e9;
+        position: fixed; inset: 0; flex-direction: column;
+        padding: 0 20px 20px; gap: 16px; box-sizing: border-box;
+        background: #f5f5f5; overflow: hidden;
+      }
+      html[data-theme="dark"] .boot-shell { --boot-block: #2d2d31; background: #0f0f12; }
+      html[data-window-type="editor"] .boot-editor { display: flex; }
+      html[data-window-type="editor"][data-startup-view="home"] .boot-editor { display: none; }
+      /* Home mirrors HomeLoadingSkeleton and the real dashboard geometry, so nothing moves on handoff. */
+      html[data-window-type="editor"][data-startup-view="home"] .boot-home { display: flex; flex-direction: row; padding: 0; gap: 0; }
+      html[data-window-type="editor"] .boot-shell.boot-home { --boot-block: #ebebec; --boot-card-block: #ebebec; background: #e3e3e4; }
+      html[data-window-type="editor"][data-theme="dark"] .boot-shell.boot-home { --boot-block: #2d2d31; --boot-card-block: #252528; background: #0f0f12; }
+      .boot-home b { display: flex; align-items: center; flex-shrink: 0; }
+      .boot-home-sidebar { width: 192px; flex-shrink: 0; display: flex; flex-direction: column; padding: 48px 16px 20px; box-sizing: border-box; }
+      .boot-home-sidebar .bh-logo { height: 40px; gap: 10px; padding: 0 8px; margin-bottom: 16px; }
+      .boot-home-sidebar .bh-logo i:first-child { width: 28px; height: 28px; border-radius: 8px; }
+      .boot-home-sidebar .bh-logo i:last-child { width: 64px; height: 12px; border-radius: 999px; }
+      .boot-home-sidebar .bh-record { height: 40px; border-radius: 999px; margin-bottom: 16px; flex-shrink: 0; }
+      .boot-home-sidebar .bh-row { height: 36px; gap: 10px; padding: 0 10px; margin-bottom: 2px; }
+      .boot-home-sidebar .bh-row i:first-child { width: 18px; height: 18px; border-radius: 6px; }
+      .boot-home-sidebar .bh-row i:last-child { width: 72px; height: 10px; border-radius: 999px; }
+      .boot-home-sidebar .bh-row.bh-wide i:last-child { width: 96px; }
+      .boot-home-sidebar .bh-caption { height: 24px; padding-left: 10px; margin: 22px 0 4px; }
+      .boot-home-sidebar .bh-caption i { width: 48px; height: 8px; border-radius: 999px; }
+      .boot-home-sidebar .bh-bottom { margin-top: auto; }
+      .boot-home-panel { flex: 1; min-width: 0; margin: 12px 12px 12px 0; padding: 0 32px; border-radius: 16px; overflow: hidden; background: #f5f5f5; box-shadow: 0 2px 4px #0000000a, 0 1px 2px #0000000f, 0 0 1px #0000000f; }
+      html[data-theme="dark"] .boot-home-panel { background: #18181b; box-shadow: none; }
+      .boot-home-panel i { background: var(--boot-card-block); }
+      .boot-home-toolbar { display: flex; gap: 12px; height: 64px; align-items: center; padding-top: 16px; box-sizing: border-box; }
+      .boot-home-toolbar i { height: 36px; border-radius: 999px; }
+      .boot-home-toolbar i:first-child { flex: 1; }
+      .boot-home-toolbar i:last-child { width: 96px; }
+      .boot-home-filters { display: flex; gap: 12px; height: 56px; padding: 8px 0 20px; box-sizing: border-box; }
+      .boot-home-filters i { width: 208px; height: 28px; }
+      .boot-home-filters i:last-child { width: 96px; margin-left: auto; border-radius: 999px; }
+      .boot-home-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,280px),1fr)); gap: 32px 24px; padding-top: 7px; }
+      .boot-home-grid > div { display: flex; flex-direction: column; }
+      .boot-home-grid i { border-radius: 999px; }
+      .boot-home-grid i:first-child { aspect-ratio: 4/3; border-radius: 8px; margin-bottom: 14px; }
+      .boot-home-grid i:nth-child(2) { width: 66%; height: 12px; margin-bottom: 13px; }
+      .boot-home-grid i:nth-child(3) { width: 25%; height: 10px; margin-bottom: 7px; }
+      @media (min-width: 1024px) { .boot-home-sidebar { width: 224px; } .boot-home-panel { padding: 0 40px; } .boot-home-grid { column-gap: 32px; } }
+      .boot-header { height: 56px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; }
+      .boot-header i { width: 96px; height: 28px; }
+      .boot-header i:nth-child(2) { width: 144px; height: 16px; }
+      .boot-body { display: flex; flex: 1; min-height: 0; gap: 20px; }
+      .boot-rail { width: 28px; display: flex; flex-direction: column; gap: 16px; }
+      .boot-rail i { height: 32px; flex-shrink: 0; }
+      .boot-settings { width: min(28vw, 320px); padding: 20px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box; }
+      .boot-settings i { height: 20px; }
+      .boot-settings i:nth-child(3) { height: 140px; }
+      .boot-preview { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+      .boot-preview i:first-child { flex: 1; }
+      .boot-preview i:last-child { width: 160px; height: 32px; margin: auto; border-radius: 20px; }
+      .boot-timeline { height: 22vh; min-height: 140px; max-height: 240px; display: flex; flex-direction: column; gap: 14px; }
+      .boot-timeline i { height: 24px; width: 240px; }
+      .boot-timeline i:nth-child(2) { height: 12px; width: 100%; }
+      .boot-timeline i:nth-child(3) { height: 54px; width: 80%; }
+      .boot-timeline i:nth-child(4) { width: 33%; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <output class="boot-shell boot-editor" aria-label="Loading editor" aria-busy="true">
+        <div class="boot-header" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="boot-body" aria-hidden="true">
+          <div class="boot-rail"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="boot-settings"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="boot-preview"><i></i><i></i></div>
+        </div>
+        <div class="boot-timeline" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </output>
+      <output class="boot-shell boot-home" aria-label="Loading home" aria-busy="true">
+        <div class="boot-home-sidebar" aria-hidden="true">
+          <b class="bh-logo"><i></i><i></i></b><i class="bh-record"></i>
+          <b class="bh-row"><i></i><i></i></b><b class="bh-row bh-wide"><i></i><i></i></b>
+          <b class="bh-caption"><i></i></b>
+          <b class="bh-row"><i></i><i></i></b><b class="bh-row"><i></i><i></i></b>
+          <b class="bh-row bh-bottom"><i></i><i></i></b>
+        </div>
+        <div class="boot-home-panel" aria-hidden="true">
+          <div class="boot-home-toolbar"><i></i><i></i></div>
+          <div class="boot-home-filters"><i></i><i></i></div>
+          <div class="boot-home-grid"><div><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div></div>
+        </div>
+      </output>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

@@ -1,0 +1,24 @@
+{
+	"actions": {
+		"addZoom": "新增縮放",
+		"addTrim": "新增修剪",
+		"addSpeed": "新增速度",
+		"addAnnotation": "新增註解",
+		"addKeyframe": "新增關鍵影格",
+		"deleteSelected": "刪除所選項目",
+		"playPause": "播放或暫停",
+		"cycleForward": "往前切換註解",
+		"cycleBackward": "往後切換註解",
+		"panTimeline": "平移時間軸",
+		"zoomTimeline": "縮放時間軸",
+		"dragWithoutSnapping": "拖曳時不吸附",
+		"openPreferences": "開啟偏好設定",
+		"splitClip": "在播放頭處分割"
+	},
+	"keys": {
+		"space": "空白鍵",
+		"delete": "Del",
+		"scroll": "捲動",
+		"drag": "拖曳"
+	}
+}

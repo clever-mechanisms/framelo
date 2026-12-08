@@ -1,0 +1,139 @@
+{
+	"app": {
+		"name": "Framelo",
+		"editorTitle": "Framelo 편집기",
+		"subtitle": "화면 녹화 및 편집",
+		"language": "언어",
+		"manageRecordings": "녹화 폴더 열기",
+		"forkNotice": "Framelo — webadderall의 Recordly를 포크한 프로젝트 (AGPL-3.0)"
+	},
+	"actions": {
+		"cancel": "취소",
+		"close": "닫기",
+		"export": "내보내기",
+		"load": "불러오기",
+		"redo": "다시 실행",
+		"reset": "초기화",
+		"save": "저장",
+		"undo": "실행 취소",
+		"delete": "삭제",
+		"done": "완료"
+	},
+	"errors": {
+		"invalidFileType": "잘못된 파일 형식입니다",
+		"failedToUploadImage": "이미지 업로드에 실패했습니다",
+		"fileReadError": "파일을 읽는 중 오류가 발생했습니다."
+	},
+	"dashboard": {
+		"unedited": {
+			"nav": "편집 전 녹화",
+			"list": "편집 전 녹화",
+			"search": "편집 전 녹화 검색",
+			"searchPlaceholder": "편집 전 녹화 검색…",
+			"loading": "녹화를 불러오는 중…",
+			"noMatches": "일치하는 녹화 없음",
+			"empty": "아직 편집 전 녹화가 없습니다",
+			"loadFailed": "녹화를 불러올 수 없습니다",
+			"selectToRemove": "제거할 녹화 선택",
+			"sort": "녹화 정렬",
+			"nameLabel": "녹화 이름",
+			"preview": "녹화 미리보기"
+		},
+		"projects": {
+			"search": "프로젝트 검색",
+			"searchPlaceholder": "프로젝트 검색…",
+			"sort": "프로젝트 정렬",
+			"selectToDelete": "삭제할 프로젝트 선택",
+			"list": "내 프로젝트",
+			"nameLabel": "프로젝트 이름",
+			"noMatches": "일치하는 프로젝트 없음",
+			"empty": "아직 아무것도 없네요..."
+		},
+		"label": "프로젝트 대시보드",
+		"nav": {
+			"label": "보관함 탐색",
+			"home": "보관함",
+			"recordNew": "새로 녹화",
+			"recordFirst": "첫 영상 녹화하기"
+		},
+		"folders": {
+			"title": "폴더",
+			"new": "새 폴더",
+			"untitled": "제목 없는 폴더",
+			"untitledNumbered": "제목 없는 폴더 {{index}}",
+			"nameLabel": "폴더 이름",
+			"options": "폴더 옵션",
+			"optionsFor": "{{name}} 옵션",
+			"rename": "이름 변경",
+			"remove": "폴더 제거",
+			"changeColor": "{{name}} 색상 변경",
+			"color": "폴더 색상",
+			"colors": "폴더 색상 목록",
+			"hexColor": "16진수 색상",
+			"saveCustomColor": "사용자 지정 색상 저장",
+			"removeCustomColor": "사용자 지정 색상 제거",
+			"saveFailed": "폴더를 저장할 수 없습니다",
+			"forItem": "{{name}}의 폴더",
+			"removeItem": "{{folder}}에서 {{name}} 제거",
+			"more": "폴더 {{count}}개 더: {{names}}",
+			"emptyTitle": "이 폴더는 비어 있습니다",
+			"emptyHint": "이 폴더에 추가한 항목이 여기에 표시됩니다."
+		},
+		"filters": {
+			"label": "기간 필터",
+			"all": "전체",
+			"week": "최근 7일",
+			"month": "최근 30일"
+		},
+		"sort": {
+			"lastEdited": "최근 편집순",
+			"lastCreated": "최근 생성순",
+			"name": "이름순"
+		},
+		"selection": {
+			"selectAll": "모두 선택",
+			"count": "{{count}}개 선택됨",
+			"remove": "제거",
+			"select": "선택"
+		},
+		"import": "가져오기",
+		"retry": "다시 시도",
+		"clearSearch": "검색 지우기",
+		"card": {
+			"addFolder": "폴더 추가",
+			"addFolderTo": "{{name}}을(를) 폴더에 추가",
+			"assignFolder": "프로젝트 폴더 지정",
+			"removeFromAllFolders": "모든 폴더에서 제거",
+			"createFolderFirst": "사이드바에서 폴더를 만드세요",
+			"optionsFor": "{{name}} 옵션",
+			"options": "프로젝트 옵션",
+			"previewFile": "파일 미리 보기",
+			"openProject": "프로젝트 열기",
+			"rename": "이름 변경",
+			"showInFolder": "폴더에서 보기",
+			"showNameInFolder": "폴더에서 {{name}} 보기",
+			"removeFromLibrary": "보관함에서 제거",
+			"deleteProject": "프로젝트 삭제"
+		},
+		"announcements": {
+			"label": "공지",
+			"sidebarLabel": "사이드바 공지",
+			"previous": "이전 공지",
+			"next": "다음 공지",
+			"choose": "공지 선택",
+			"item": "공지 {{index}}",
+			"openFailed": "공지를 열 수 없습니다",
+			"linkFailed": "링크를 열 수 없습니다",
+			"learnMore": "자세히 알아보기"
+		},
+		"errors": {
+			"actionFailed": "작업을 완료할 수 없습니다",
+			"preferencesSaveFailed": "보관함 설정을 저장할 수 없습니다"
+		}
+	},
+	"toast": {
+		"copy": "복사",
+		"errorCopied": "오류를 복사했습니다",
+		"copyFailed": "오류를 복사할 수 없습니다"
+	}
+}

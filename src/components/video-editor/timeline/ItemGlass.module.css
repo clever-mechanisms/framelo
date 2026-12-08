@@ -1,0 +1,214 @@
+/*
+ * Timeline blocks (RULES.md "Surfaces" and "Interaction states").
+ * Every variant is one hue run through the same formula per theme: a quiet tint of the hue over
+ * the timeline, a stronger hairline of it, and a label in a deep shade of it (white in dark).
+ * Hover deepens the tint one step, and selection is the same double ring on every variant.
+ */
+.block {
+	--hue: var(--accent);
+	--block-fill: color-mix(in oklab, var(--hue) 16%, var(--background));
+	--block-fill-hover: color-mix(in oklab, var(--hue) 22%, var(--background));
+	--block-fill-selected: color-mix(in oklab, var(--hue) 24%, var(--background));
+	--block-border: color-mix(in oklab, var(--hue) 42%, var(--background));
+	--block-label: color-mix(in oklab, var(--hue) 45%, black);
+	--block-grip: color-mix(in oklab, var(--block-label) 60%, transparent);
+	position: relative;
+	border-radius: 8px;
+	border: 1px solid var(--block-border);
+	background-color: var(--block-fill);
+	color: var(--block-label);
+	transition:
+		background-color 150ms ease-out,
+		border-color 150ms ease-out,
+		box-shadow 150ms ease-out;
+}
+
+:global(.dark) .block {
+	--block-fill: color-mix(in oklab, var(--hue) 26%, var(--background));
+	--block-fill-hover: color-mix(in oklab, var(--hue) 32%, var(--background));
+	--block-fill-selected: color-mix(in oklab, var(--hue) 34%, var(--background));
+	--block-border: color-mix(in oklab, var(--hue) 50%, var(--background));
+	--block-label: rgb(255 255 255 / 0.9);
+	--block-grip: rgb(255 255 255 / 0.7);
+}
+
+.block:hover {
+	background-color: var(--block-fill-hover);
+}
+
+/* One selection signal for every variant: a 2px ring in the text color with a hairline gap. */
+.block.selected,
+.block.selected:hover {
+	z-index: 10;
+	border-color: var(--foreground);
+	background-color: var(--block-fill-selected);
+	box-shadow:
+		inset 0 0 0 1px var(--foreground),
+		inset 0 0 0 2px var(--background);
+}
+
+/* Hues. Content defaults stay as they were; only the formula changed. */
+.annotation {
+	--hue: #eab308;
+}
+.audio {
+	--hue: #22c55e;
+}
+.clip {
+	--hue: var(--accent);
+}
+.caption {
+	--hue: #ec4899;
+}
+
+.zoom {
+	--hue: var(--accent);
+}
+
+/*
+ * Captions sit on the filmstrip, so their fill is opaque enough for white text over any footage,
+ * in a hue (pink) no other block uses.
+ */
+.block.caption.embedded {
+	--block-fill: color-mix(in oklab, var(--hue) 72%, black);
+	--block-fill-hover: color-mix(in oklab, var(--hue) 80%, black);
+	--block-fill-selected: color-mix(in oklab, var(--hue) 80%, black);
+	--block-border: color-mix(in oklab, var(--hue) 70%, white);
+	--block-label: white;
+	--block-grip: rgb(255 255 255 / 0.75);
+	border-radius: 4px;
+}
+
+/* Drawn above the filmstrip, which hides the clip's own background and border. */
+.clipSelectionRing {
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	pointer-events: none;
+	box-shadow:
+		inset 0 0 0 2px var(--foreground),
+		inset 0 0 0 3px var(--background);
+}
+
+/*
+ * Keyboard focus. The selection ring already marks a clicked block, so only a focused block
+ * that is not selected (reached with Tab) gets a ring: inset, rounded with the block, in the
+ * focus color, above the filmstrip.
+ */
+:global([data-timeline-item]:focus-visible) .block:not(.selected)::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 11;
+	border-radius: inherit;
+	pointer-events: none;
+	box-shadow: inset 0 0 0 2px var(--focus);
+}
+
+/*
+ * Label row: start-aligned like an NLE, 12px in from the start so a grip never covers it.
+ * Blocks too narrow for a readable label centre what fits.
+ */
+.content {
+	position: relative;
+	z-index: 10;
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 4px;
+	min-width: 0;
+	max-width: 100%;
+	padding-inline: 12px 8px;
+	overflow: hidden;
+	user-select: none;
+}
+@container (max-width: 80px) {
+	.content {
+		justify-content: center;
+		padding-inline: 4px;
+	}
+}
+
+/* Resize grips: thin pills inset 3px from each end, shown on hover and on the selected block. */
+.grip {
+	position: absolute;
+	top: 50%;
+	z-index: 2;
+	width: 4px;
+	height: 60%;
+	transform: translateY(-50%);
+	border-radius: 9999px;
+	background-color: var(--block-grip);
+	opacity: 0;
+	cursor: col-resize;
+	pointer-events: auto;
+	transition:
+		opacity 150ms ease-out,
+		background-color 100ms ease-out;
+}
+.grip:hover {
+	background-color: var(--block-label);
+}
+.block:hover .grip,
+.block.selected .grip {
+	opacity: 1;
+}
+.grip.left {
+	left: 3px;
+}
+.grip.right {
+	right: 3px;
+}
+
+/* Clip grips stay visible and sit outside the filmstrip; the clip boundary is the trim target. */
+.grip.clipHandle {
+	height: 70%;
+	opacity: 1;
+	background-color: rgb(255 255 255 / 0.88);
+}
+.grip.clipHandle:hover {
+	background-color: white;
+}
+:global(:root:not(.dark)) .grip.clipHandle {
+	background-color: rgb(0 0 0 / 0.5);
+}
+:global(:root:not(.dark)) .grip.clipHandle:hover {
+	background-color: rgb(0 0 0 / 0.7);
+}
+.grip.clipHandle.left {
+	left: -9px;
+}
+.grip.clipHandle.right {
+	right: -9px;
+}
+
+/*
+ * Keyframe diamonds along the bottom of the block, below the label line. They use the grip's
+ * colors (quiet at rest, the label color on hover) and keep a 14px hit area. The 6px edge inset
+ * keeps a keyframe on the block's start or end fully visible.
+ */
+.keyframe {
+	position: absolute;
+	bottom: -1px;
+	z-index: 11;
+	width: 14px;
+	height: 14px;
+	margin-inline-start: -7px;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+.keyframe::before {
+	content: "";
+	position: absolute;
+	inset: 4px;
+	border-radius: 1px;
+	transform: rotate(45deg);
+	background-color: var(--block-grip);
+	transition: background-color 100ms ease-out;
+}
+.keyframe:hover::before {
+	background-color: var(--block-label);
+}

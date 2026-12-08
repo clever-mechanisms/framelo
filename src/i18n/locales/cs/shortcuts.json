@@ -1,0 +1,24 @@
+{
+	"actions": {
+		"addZoom": "Přidat přiblížení",
+		"addTrim": "Přidat střih",
+		"addSpeed": "Přidat rychlost",
+		"addAnnotation": "Přidat poznámku",
+		"addKeyframe": "Přidat klíčový snímek",
+		"deleteSelected": "Smazat vybrané",
+		"playPause": "Přehrát / Pozastavit",
+		"cycleForward": "Přepnout poznámky vpřed",
+		"cycleBackward": "Přepnout poznámky vzad",
+		"panTimeline": "Posunout časovou osu",
+		"zoomTimeline": "Přiblížit časovou osu",
+		"dragWithoutSnapping": "Přetáhnout bez přichytávání",
+		"openPreferences": "Otevřít nastavení",
+		"splitClip": "Rozdělit u přehrávací hlavy"
+	},
+	"keys": {
+		"space": "Mezerník",
+		"delete": "Smazat",
+		"scroll": "Posun",
+		"drag": "Tažení"
+	}
+}

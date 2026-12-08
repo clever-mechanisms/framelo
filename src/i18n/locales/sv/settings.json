@@ -1,0 +1,820 @@
+{
+	"updates": {
+		"experimental": "Experimentella uppdateringar",
+		"experimentalDescription": "Få nya versioner av Framelo innan de släpps brett. De kan vara mindre stabila.",
+		"saveFailed": "Kunde inte ändra uppdateringskanalen."
+	},
+	"zoom": {
+		"level": "Zoomnivå",
+		"deleteZoom": "Radera zoom",
+		"suggest": "Föreslå zoomar från pekaren",
+		"autoApply": "Lägg till zoomar automatiskt för nya inspelningar",
+		"autoApplyDescription": "När du öppnar en ny inspelning läggs zoomar till där du klickar eller stannar till.",
+		"cameraMotion": "Zoomrörelse",
+		"motion": {
+			"focused": {
+				"label": "Fokuserad",
+				"description": "Snabba, distinkta rörelser för demos och genomgångar."
+			},
+			"smooth": {
+				"label": "Mjuk",
+				"description": "Långsammare, mjukare rörelser för presentationer och polerade videor."
+			},
+			"custom": {
+				"label": "Anpassad",
+				"description": "Din egen tajming. Ändra den under Finjustera tajming."
+			}
+		},
+		"glide": "Glid mellan närliggande zoomar",
+		"glideDescription": "Går direkt till nästa zoom i stället för att zooma ut emellan.",
+		"motionBlur": "Rörelseoskärpa",
+		"motionBlurDescription": "Mjukar upp bilden under snabba zoomrörelser.",
+		"zoomInDuration": "Tid för inzoomning",
+		"zoomOutDuration": "Tid för utzoomning",
+		"classic": "Klassisk animering",
+		"classicDescription": "Enkla zoomkurvor mot en fast punkt. Zoomar slutar följa pekaren.",
+		"springCamera": "Fjädrande kamera",
+		"springCameraDescription": "Spolning, uppspelning och export visar exakt samma zoom. Stäng av för att använda den äldre zoomanimeringen.",
+		"listTitle": "Zoomar i den här videon · {{count}}",
+		"listEmpty": "Inga zoomar ännu. Lägg till en på tidslinjen eller föreslå zoomar från pekaren.",
+		"listLabel": "Zoomar i den här videon",
+		"amount": "Styrka",
+		"whereToLook": "Fokuspunkt",
+		"followCursor": "Följ pekaren",
+		"followCursorDescription": "Centrerar om när pekaren närmar sig kanten av det inzoomade området.",
+		"followCursorClassicDescription": "Klassisk animering är på, så den här zoomen stannar på sin punkt. Stäng av den på fliken Zoom för att följa pekaren.",
+		"fixedSpot": "Fast punkt",
+		"fixedSpotDescription": "Dra målet i förhandsvisningen för att välja punkt.",
+		"motionFollows": "Zoomrörelsen följer videons inställning",
+		"changeMotion": "Ändra zoomrörelse ({{motion}})"
+	},
+	"trim": {
+		"deleteRegion": "Radera trimområde"
+	},
+	"speed": {
+		"playbackSpeed": "Uppspelningshastighet",
+		"selectRegion": "Markera ett hastighetsområde att justera",
+		"deleteRegion": "Radera hastighetsområde",
+		"label": "Hastighet",
+		"unsupported": "Stöds inte för förhandsvisning på den här enheten",
+		"normalHint": "Spelas upp i normal hastighet.",
+		"fasterHint": "Spelas upp {{speed}} snabbare än inspelat.",
+		"slowerHint": "Spelas upp långsammare än inspelat ({{speed}})."
+	},
+	"clip": {
+		"title": "Klipp",
+		"mute": "Stäng av ljud på klipp",
+		"resetAudioSettings": "Återställ ljudinställningar",
+		"mutedState": "Ljudet är avstängt",
+		"unmutedState": "Ljudet spelas upp",
+		"separateClipFromAudio": "Separera klipp från ljud",
+		"delete": "Radera klipp",
+		"sound": "Ljud"
+	},
+	"effects": {
+		"title": "Videoeffekter",
+		"cursorStyleOptions": {
+			"macos": "macOS",
+			"tahoe": "Golden Gate",
+			"tahoe-inverted": "Golden Gate inverterad",
+			"windows11": "Windows 11",
+			"dot": "Punkt",
+			"figma": "Minimal",
+			"lavender": "Lavendel",
+			"parched": "Torr",
+			"chooper": "Chooper",
+			"amongus": "Among Us",
+			"turtle": "Sköldpadda"
+		},
+		"backgroundBlur": "Oskärpa",
+		"auto": "Auto",
+		"animationPresets": "Animeringsförval",
+		"off": "Av",
+		"uploadWebcamFootage": "Ladda upp klipp",
+		"replaceWebcamFootage": "Ersätt klipp",
+		"removeWebcamFootage": "Ta bort klipp",
+		"webcamFootageAdded": "Kameraklipp länkat",
+		"webcamFootageRemoved": "Kameraklipp borttaget",
+		"shadow": "Skugga",
+		"shadowFineTune": "Finjustera skugga",
+		"shadowSize": "Skuggstorlek",
+		"shadowOpacity": "Skuggopacitet",
+		"shadowBlur": "Skuggoskärpa",
+		"border": "Kantlinje",
+		"borderDescription": "En linje runt inspelningen som följer dess hörn.",
+		"borderWidth": "Kantbredd",
+		"borderColor": "Kantfärg",
+		"customBorderColor": "Anpassad kantfärg",
+		"borderOpacity": "Kantopacitet",
+		"roundness": "Rundning",
+		"padding": "Utfyllnad",
+		"paddingLinked": "Länkad (likformig)",
+		"paddingUnlinked": "Olänkad (asymmetrisk)",
+		"paddingTop": "Överkant",
+		"paddingBottom": "Nederkant",
+		"paddingLeft": "Vänster",
+		"paddingRight": "Höger",
+		"corners": "Hörn",
+		"samePaddingAllSides": "Samma utfyllnad på alla sidor"
+	},
+	"sections": {
+		"captions": "Undertexter",
+		"keys": "Tangenter",
+		"zoom": "Zoom",
+		"cursor": "Pekare",
+		"frame": "Ram",
+		"look": "Stil",
+		"camera": "Kamera",
+		"audio": "Ljud",
+		"movement": "Rörelse",
+		"shapeAndSize": "Form och storlek",
+		"canvas": "Arbetsyta",
+		"title": "Redigeringsverktyg"
+	},
+	"captions": {
+		"timelineQuickAdd": "Hovra för att lägga till på tidslinjen",
+		"timelineQuickAddDescription": "Peka på undertextspåret och klicka för att lägga till en undertext manuellt.",
+		"language": "Språk",
+		"downloading": "Hämtar...",
+		"generating": "Genererar...",
+		"defaultFont": "Standard",
+		"animation": "Animering",
+		"animationFade": "Tona",
+		"animationRise": "Stig",
+		"animationPop": "Pop",
+		"textColor": "Textfärg",
+		"editor": {
+			"text": "Text",
+			"start": "Start",
+			"end": "Slut",
+			"splitAtPlayhead": "Dela vid spelhuvudet",
+			"mergeWithNext": "Slå ihop med nästa",
+			"deleteCaption": "Radera undertext"
+		},
+		"show": "Visa undertexter",
+		"languageAuto": "Identifiera automatiskt",
+		"generate": "Generera undertexter",
+		"regenerate": "Generera om undertexter",
+		"clear": "Rensa undertexter",
+		"countNone": "Undertexter skapas lokalt på den här datorn från det som sägs i videon.",
+		"countOne": "1 undertext på tidslinjen. Klicka på den för att redigera texten.",
+		"countMany": "{{count}} undertexter på tidslinjen. Klicka på en för att redigera texten.",
+		"downloadModelAction": "Hämta talmodell",
+		"downloadingModel": "Hämtar talmodell… {{percent}} %",
+		"downloadingModelStatus": "Hämtar talmodell",
+		"generatingStatus": "Genererar undertexter",
+		"modelMissing": "Undertexter skapas på den här datorn. Hämta talmodellen en gång för att börja.",
+		"modelError": "Kunde inte hämta talmodellen. Kontrollera anslutningen och försök igen.",
+		"modelReady": "Talmodell hämtad",
+		"remove": "Ta bort",
+		"removeModel": "Ta bort talmodell",
+		"customModelDescription": "Använd en Whisper-modellfil du redan har i stället för den hämtade.",
+		"useCustomModelFile": "Välj modellfil…",
+		"textGroup": "Text",
+		"font": "Typsnitt",
+		"size": "Storlek",
+		"color": "Färg",
+		"boxAndAnimation": "Ruta och animering",
+		"backdrop": "Bakgrundsruta",
+		"animationLabel": "Undertextanimering",
+		"animationNone": "Ingen",
+		"lines": "Rader",
+		"maxWidthLabel": "Maxbredd",
+		"distanceFromBottom": "Avstånd från nederkant",
+		"cornerRadius": "Hörnradie",
+		"editSaved": "Undertext uppdaterad",
+		"customVocabulary": "Egen ordlista",
+		"customVocabularyPlaceholder": "Namn, förkortningar, termer…",
+		"importSubtitles": "Importera .srt/.vtt",
+		"exportSubtitles": "Exportera undertexter",
+		"importSuccess": "Importerade {{count}} undertexter",
+		"importFailed": "Det gick inte att importera undertexter från den filen.",
+		"exportSuccess": "Undertexter exporterade",
+		"exportFailed": "Det gick inte att exportera undertexter.",
+		"exportEmpty": "Det finns inga undertexter att exportera.",
+		"downloadFailed": "Det gick inte att ladda ned talmodellen",
+		"modelDeleted": "Talmodell borttagen",
+		"modelPickerLabel": "Talmodellens kvalitet",
+		"modelTierReady": "Nedladdad",
+		"downloadingPercent": "Laddar ned… {{percent}} %",
+		"download": "Ladda ned",
+		"cancel": "Avbryt",
+		"cancelDownload": "Avbryt nedladdning",
+		"downloadModelTier": "Ladda ned modellen {{model}}",
+		"removeModelTier": "Ta bort modellen {{model}}",
+		"legacySmallLabel": "Äldre Small-modell",
+		"removeLegacyModel": "Ta bort äldre talmodell",
+		"customModelActive": "Egen modell: {{file}}",
+		"modelTiers": {
+			"fast": {
+				"label": "Snabb",
+				"description": "Kompakt och snabb"
+			},
+			"recommended": {
+				"label": "Rekommenderad",
+				"description": "Bästa balans"
+			},
+			"best": {
+				"label": "Bäst",
+				"description": "Högsta precision"
+			}
+		},
+		"presetsGroup": "Stilförval",
+		"applyPreset": "Använd förval: {{name}}",
+		"presets": {
+			"cleanBox": "Ren ruta",
+			"boldSocial": "Fet social",
+			"minimalShadow": "Mjuk skugga",
+			"glassPill": "Glaspiller",
+			"cinema": "Bio",
+			"karaoke": "Karaoke"
+		},
+		"weight": "Vikt",
+		"weightRegular": "Normal",
+		"weightSemibold": "Halvfet",
+		"weightBold": "Fet",
+		"weightHeavy": "Extrafet",
+		"uppercase": "Versaler",
+		"boxColor": "Rutans färg",
+		"position": "Position",
+		"positionBottom": "Nederst",
+		"positionMiddle": "Mitten",
+		"positionTop": "Överst",
+		"wordHighlight": "Ordmarkering",
+		"highlightNone": "Av",
+		"highlightColorMode": "Färg",
+		"highlightPill": "Piller",
+		"highlightScale": "Skala",
+		"highlightColor": "Markeringsfärg",
+		"activeTextColor": "Aktiv text",
+		"outline": "Kontur",
+		"outlineColor": "Konturfärg",
+		"textShadow": "Skugga",
+		"edgeOffset": "Kantavstånd"
+	},
+	"keystrokes": {
+		"show": "Visa tangenttryckningar",
+		"none": "Inga tangenttryckningar spelades in med den här videon. Slå på Spela in tangenttryckningar under Inställningar > Inspelning och spela in igen.",
+		"count": "Inspelade tangenttryckningar: {{count}}. Inspelningskommandon från Inställningar visas aldrig.",
+		"textGroup": "Text",
+		"font": "Typsnitt",
+		"defaultFont": "Standard",
+		"size": "Storlek",
+		"weight": "Vikt",
+		"weightRegular": "Normal",
+		"weightMedium": "Medium",
+		"weightBold": "Fet",
+		"color": "Färg",
+		"textColor": "Textfärg",
+		"boxGroup": "Ruta",
+		"background": "Bakgrund",
+		"backgroundColor": "Bakgrundsfärg",
+		"opacity": "Opacitet",
+		"position": "Position",
+		"positionTopLeft": "Uppe till vänster",
+		"positionTop": "Uppe",
+		"positionTopRight": "Uppe till höger",
+		"positionBottomLeft": "Nere till vänster",
+		"positionBottom": "Nere",
+		"positionBottomRight": "Nere till höger",
+		"keysGroup": "Visade tangenter",
+		"shortcuts": "Kortkommandon",
+		"shortcutsDescription": "Tangentkombinationer som ⌘K.",
+		"specialKeys": "Specialtangenter",
+		"specialKeysDescription": "Retur, Tab, Escape och piltangenter som symboler.",
+		"uppercase": "Versaler",
+		"timing": "Finjustera tajming",
+		"fade": "Tona",
+		"linger": "Stanna kvar på skärmen",
+		"grouping": "Slå ihop tangenter inom"
+	},
+	"crop": {
+		"instruction": "Dra på varje sida för att justera beskärningsområdet",
+		"top": "Överkant",
+		"bottom": "Nederkant",
+		"left": "Vänster",
+		"right": "Höger",
+		"openEditor": "Öppna beskärningsredigerare",
+		"dialogTitle": "Beskär inspelning"
+	},
+	"deviceFrame": {
+		"title": "Fönsterram",
+		"reset": "Återställ fönsterram",
+		"stylesLabel": "Ramstil",
+		"styles": {
+			"none": {
+				"label": "Ingen",
+				"description": "Visar inspelningen som den är."
+			},
+			"macOS": {
+				"label": "macOS",
+				"description": "En macOS-fönsterrad med trafikljusknappar."
+			},
+			"windows": {
+				"label": "Windows",
+				"description": "En Windows-namnlist med fönsterkontroller."
+			},
+			"browser": {
+				"label": "Webbläsare",
+				"description": "Ett webbläsarverktygsfält med adressfält."
+			},
+			"macbook": {
+				"label": "MacBook",
+				"description": "En bärbar dator runt inspelningen. Den har en egen skugga, så Skugga och Kantlinje används inte."
+			}
+		},
+		"theme": "Tema",
+		"themes": {
+			"dark": "Mörkt",
+			"light": "Ljust"
+		},
+		"windowTitle": "Fönstertitel",
+		"windowTitlePlaceholder": "Ingen titel",
+		"url": "Adress"
+	},
+	"color": {
+		"title": "Färg",
+		"reset": "Återställ färg",
+		"presetsLabel": "Färgförval",
+		"strength": "Styrka",
+		"grain": "Kornighet",
+		"fineTune": "Finjustera färger",
+		"customDescription": "Din egen färggradering. Ändra den under Finjustera färger.",
+		"exposure": "Exponering",
+		"contrast": "Kontrast",
+		"saturation": "Mättnad",
+		"temperature": "Temperatur",
+		"tint": "Färgton",
+		"fade": "Blekning",
+		"splitTone": "Delad ton",
+		"vignette": "Vinjett",
+		"presets": {
+			"none": {
+				"label": "Ingen",
+				"description": "Originalfärger utan färggradering."
+			},
+			"cinematic": {
+				"label": "Filmisk",
+				"description": "Blågröna skuggor och orangea högdagrar med lätt kornighet."
+			},
+			"golden": {
+				"label": "Varm",
+				"description": "Varmt sken som under gyllene timmen."
+			},
+			"frost": {
+				"label": "Sval",
+				"description": "Svala, klara toner med dämpade färger."
+			},
+			"vivid": {
+				"label": "Livfull",
+				"description": "Kraftfullare mättnad och kontrast."
+			},
+			"noir": {
+				"label": "Noir",
+				"description": "Svartvitt med hög kontrast och kraftig kornighet."
+			},
+			"vintage": {
+				"label": "Vintage",
+				"description": "Urblekt varm filmkänsla med mjuk kontrast."
+			},
+			"midnight": {
+				"label": "Midnatt",
+				"description": "Mörk, stämningsfull blågrön ton med dämpade färger."
+			},
+			"dreamy": {
+				"label": "Drömsk",
+				"description": "Mjuka, luftiga pasteller med upplyft svärta."
+			}
+		}
+	},
+	"background": {
+		"title": "Bakgrund",
+		"color": "Färg",
+		"gradient": "Övergång",
+		"wallpaperPreview": "Förhandsvisning av bakgrundsbild",
+		"uploadCustom": "Ladda upp egen",
+		"uploadSuccess": "Egen bild uppladdad!",
+		"uploadError": "Ladda upp en JPG-, PNG- eller WebP-bildfil.",
+		"uploadErrorDescription": "Endast JPG-, PNG- och WebP-bilder stöds.",
+		"wallpaper": "Bakgrundsbild",
+		"video": "Video",
+		"addWallpaper": "Lägg till bakgrundsbild",
+		"addVideoWallpaper": "Lägg till videobakgrund",
+		"customWallpaper": "Egen bakgrundsbild",
+		"customVideoWallpaper": "Egen videobakgrund",
+		"customColor": "Egen färg",
+		"gradientItem": "Övergång {{index}}",
+		"videoUnsupported": "Formatet stöds inte",
+		"videoUnsupportedDescription": "Välj en videofil (mp4, webm, mov osv.)",
+		"videoAdded": "Videobakgrund tillagd",
+		"videoAddFailed": "Kunde inte importera videobakgrund"
+	},
+	"export": {
+		"codecTitle": "Kodek",
+		"codec": {
+			"h264Description": "Spelas upp överallt. Rekommenderas.",
+			"hevcDescription": "Cirka 30 % mindre. Spelas inte i Firefox eller på vissa äldre Windows-datorer."
+		},
+		"loadProject": "Läs in projekt",
+		"saveProject": "Spara projekt",
+		"reportBug": "Rapportera bugg",
+		"starOnGithub": "Stjärnmarkera på GitHub",
+		"destination": {
+			"title": "Var ska videon publiceras?",
+			"web": {
+				"label": "YouTube eller en webbplats",
+				"description": "Bredbild, upp till 1080p i 60 fps"
+			},
+			"social": {
+				"label": "X eller LinkedIn",
+				"description": "Bredbild, upp till 1080p i 30 fps, mindre fil"
+			},
+			"vertical": {
+				"label": "Reels, Shorts, TikTok",
+				"description": "Vertikal 9:16-arbetsyta, upp till 1080p"
+			},
+			"best": {
+				"label": "Bästa kvalitet",
+				"description": "Originalstorlek och proportioner, mest detaljer"
+			},
+			"custom": {
+				"label": "Anpassad",
+				"description": "Välj alla inställningar själv"
+			}
+		},
+		"resolutionTitle": "Upplösning",
+		"resolutionOriginal": "Original",
+		"resolutionAboveSource": "Storlekar större än originalet ({{width}} × {{height}}) erbjuds inte.",
+		"outputSize": "Utdata {{width}} × {{height}}",
+		"smoothnessTitle": "Följsamhet",
+		"frameRate": "{{fps}} fps",
+		"qualityTitle": "Kvalitet",
+		"encodingLevel": {
+			"fast": "Mindre",
+			"balanced": "Balanserad",
+			"quality": "Bäst"
+		},
+		"encodingHint": {
+			"fast": "Minsta filen och snabbaste exporten. Fina detaljer kan bli mjukare.",
+			"balanced": "Skarp text med rimlig filstorlek.",
+			"quality": "Bevarar mest detaljer. Största filen."
+		},
+		"moreOptions": "Fler alternativ",
+		"captionSidecar": {
+			"title": "Exportera undertextfil",
+			"hint": "Sparar .srt- och .vtt-filer bredvid din exporterade video.",
+			"formatLabel": "Filformat för undertexter",
+			"format": {
+				"srt": "SRT",
+				"vtt": "VTT",
+				"both": "Båda"
+			}
+		},
+		"saveLocation": {
+			"title": "Du väljer var filen sparas",
+			"hint": "Ett sparfönster öppnas när exporten är klar. Det startar i Hämtade filer."
+		},
+		"summaryFormat": "MP4-video",
+		"estimate": "Upp till cirka {{size}}",
+		"exportButton": "Exportera video",
+		"exportGifButton": "Exportera GIF",
+		"summaryFormatGif": "Loopande GIF",
+		"format": {
+			"title": "Format",
+			"mp4": "MP4-video",
+			"gif": "GIF"
+		},
+		"gif": {
+			"sizeTitle": "Storlek",
+			"hint": "GIF:ar loopar i oändlighet och har inget ljud. Korta klipp i 15 fps förblir tillräckligt små för att dela."
+		}
+	},
+	"audio": {
+		"title": "Ljud",
+		"volume": "Volym",
+		"deleteRegion": "Radera ljud",
+		"recorded": "Inspelat ljud",
+		"microphone": "Mikrofon",
+		"systemAudio": "Systemljud",
+		"recordingTrack": "Inspelning",
+		"evenOutLoudness": "Jämna ut ljudstyrka",
+		"fadeIn": "Tona in",
+		"fadeOut": "Tona ut",
+		"voiceCleanup": {
+			"label": "Rensa röst",
+			"description": "Tar bort jämnt bakgrundsbrus som fläktar och brum från mikrofonen. Originalinspelningen behålls.",
+			"processing": "Rensar mikrofonljudet…",
+			"skipped": "Ingen paus för att mäta bakgrundsbrus, så mikrofonen lämnas som den spelades in.",
+			"unsupported": "Inte tillgängligt: den här versionen av FFmpeg kan inte rensa ljud. Mikrofonen lämnas som den spelades in.",
+			"error": "Kunde inte rensa mikrofonljudet. Originalljudet används.",
+			"muted": "Mikrofonen är för lågt inställd för att kunna rensas.",
+			"noMic": "Kräver ett eget mikrofonspår. Den här inspelningen saknar ett, eller så är mikrofonen mixad med annat ljud.",
+			"levels": {
+				"off": "Av",
+				"light": "Lätt",
+				"balanced": "Balanserad",
+				"strong": "Stark"
+			}
+		},
+		"noRecordedAudio": "Den här videon har inget inspelat ljud.",
+		"music": "Musik och ljud",
+		"noMusic": "Ingen musik eller några ljud ännu. Tillagda filer börjar vid spelhuvudet.",
+		"addFile": "Lägg till ljudfil",
+		"untitled": "Ljudfil",
+		"sound": "Ljud"
+	},
+	"inspector": {
+		"breadcrumb": "Inspektörsnavigering",
+		"backTo": "Tillbaka till {{tab}}",
+		"showSwitch": "Visa",
+		"itemZoom": "Zoom {{index}}",
+		"itemClip": "Klipp {{index}}",
+		"itemCaption": "Undertext {{index}}",
+		"itemAudio": "Ljud {{index}}",
+		"itemText": "Text {{index}}",
+		"itemImage": "Bild {{index}}",
+		"itemArrow": "Pil {{index}}",
+		"itemBlur": "Oskärpa {{index}}"
+	},
+	"fineTune": {
+		"paddingPerSide": "Utfyllnad per sida",
+		"zoomTiming": "Finjustera tajming",
+		"cursorClicks": "Finjustera klick",
+		"cameraPosition": "Finjustera position",
+		"speechModel": "Talmodell",
+		"captionLayout": "Finjustera layout",
+		"cameraSize": "Beskärning och anpassad storlek",
+		"cursorPhysics": "Finjustera fysik"
+	},
+	"camera": {
+		"show": "Visa kamera",
+		"footage": "Klipp",
+		"noFootageTitle": "Inget kameraklipp",
+		"noFootageDescription": "Lägg till en kamerainspelning för att visa den över videon.",
+		"cropNoFootage": "Lägg till en kamerainspelning för att beskära den.",
+		"footageShown": "Visas i den här videon",
+		"footageHidden": "Länkad, men dold",
+		"shape": "Form",
+		"shapes": {
+			"circle": "Cirkel",
+			"rounded": "Rundad",
+			"square": "Kvadrat"
+		},
+		"size": "Storlek",
+		"shadow": "Skugga",
+		"roundness": "Rundning",
+		"width": "Bredd",
+		"height": "Höjd",
+		"crop": "Beskär",
+		"position": "Position",
+		"corner": "Kameraposition",
+		"positions": {
+			"topLeft": "Uppe till vänster",
+			"top": "Uppe",
+			"topRight": "Uppe till höger",
+			"left": "Vänster",
+			"center": "Mitten",
+			"right": "Höger",
+			"bottomLeft": "Nere till vänster",
+			"bottom": "Nere",
+			"bottomRight": "Nere till höger"
+		},
+		"margin": "Marginal",
+		"mirror": "Spegelvänd",
+		"shrinkWhileZoomed": "Förminska vid inzoomning",
+		"customPosition": "Anpassad position",
+		"horizontal": "Horisontell",
+		"vertical": "Vertikal"
+	},
+	"looks": {
+		"title": "Sparade stilar",
+		"hint": "Ställer in bakgrund, ram, pekare och rörelse med ett klick.",
+		"clean": "Ren",
+		"dusk": "Skymning",
+		"sand": "Sand",
+		"moss": "Mossa",
+		"midnight": "Midnatt",
+		"noBackground": "Ingen bakgrund",
+		"noBackgroundHint": "Slår på Genomskinlig bakgrund. Inställningar för pekare och zoom behålls.",
+		"saveCurrent": "Spara nuvarande",
+		"saveTitle": "Spara nuvarande stil",
+		"saveDescription": "Sparar den här videons nuvarande inställningar så att du kan återanvända dem med ett klick.",
+		"nameLabel": "Stilnamn",
+		"newRecordings": "Nya inspelningar",
+		"newRecordingsLastUsed": "Senast använda inställningar",
+		"usedForNewRecordings": "Används för nya inspelningar",
+		"renameAction": "Byt namn…",
+		"renameTitle": "Byt namn på stil",
+		"updateAction": "Uppdatera med aktuella inställningar",
+		"exportAction": "Exportera JSON",
+		"import": "Importera",
+		"importAriaLabel": "Importera stil från JSON"
+	},
+	"canvas": {
+		"aspectRatio": "Bildförhållande",
+		"ratios": {
+			"native": "Matcha inspelningen",
+			"widescreen": "16:9 · Bredbild",
+			"vertical": "9:16 · Vertikal",
+			"square": "1:1 · Kvadrat",
+			"standard": "4:3 · Standard",
+			"portrait": "4:5 · Porträtt",
+			"laptop": "16:10 · Bärbar",
+			"laptopVertical": "10:16 · Bärbar, vertikal",
+			"custom": "Anpassad {{ratio}}"
+		},
+		"crop": "Beskär",
+		"cropNone": "Inte beskuren",
+		"cropSummary": "{{width}} % × {{height}} % av inspelningen",
+		"cropRecording": "Beskär inspelning…",
+		"resetCrop": "Återställ beskärning",
+		"transparentBackground": "Genomskinlig bakgrund",
+		"transparentBackgroundHint": "Matchar arbetsytan med inspelningen och tar bort utfyllnad så att ingen bakgrund syns."
+	},
+	"cursor": {
+		"style": "Stil",
+		"moreStyles": "Fler stilar",
+		"fewerStyles": "Färre stilar",
+		"size": "Storlek",
+		"smoothing": "Utjämning",
+		"clicks": "Klick",
+		"clickEffect": "Klickeffekt",
+		"effects": {
+			"none": {
+				"label": "Ingen effekt",
+				"description": "Ingen klickanimering."
+			},
+			"ripple": {
+				"label": "Ringar",
+				"description": "Ringar sprider sig från varje klick."
+			},
+			"spotlight": {
+				"label": "Strålkastare",
+				"description": "Ett mjukt sken lyser upp runt pekaren."
+			},
+			"echo": {
+				"label": "Eko",
+				"description": "Två mjuka ringar pulserar utåt."
+			}
+		},
+		"bounce": "Studs vid klick",
+		"bounceDescription": "Pekaren sjunker tillfälligt vid varje klick.",
+		"effectColor": "Effektfärg",
+		"customEffectColor": "Anpassad effektfärg",
+		"effectSize": "Effektstorlek",
+		"effectOpacity": "Effektopacitet",
+		"effectDuration": "Effektlängd",
+		"effectStyleHint": "Välj en klickeffekt ovan för att ändra färg, storlek, opacitet och längd.",
+		"bounceStrength": "Studsstyrka",
+		"bounceSpeed": "Studshastighet",
+		"motionBlur": "Rörelseoskärpa",
+		"motionBlurDescription": "Gör pekaren suddig när den rör sig snabbt.",
+		"sway": "Luta vid rörelse",
+		"loop": "Återgå till startpositionen i slutet",
+		"loopDescription": "För videor som loopar.",
+		"pressShrink": "Krymp vid klick",
+		"pressShrinkDescription": "Pekaren krymper strax före varje klick och återgår när du släpper.",
+		"hideWhenIdle": "Dölj vid inaktivitet",
+		"hideWhenIdleDescription": "Tonar bort pekaren när den står stilla.",
+		"hideWhenIdleDelay": "Dölj efter",
+		"freezeAtEnd": "Stanna stilla i slutet",
+		"physicsHint": "Zoomrörelse på fliken Zoom styr även dessa, tillsammans med storlek, utjämning och studs.",
+		"stiffness": "Styvhet",
+		"damping": "Dämpning",
+		"mass": "Massa",
+		"show": "Visa pekare",
+		"styleGrid": "Pekarstil"
+	},
+	"preferences": {
+		"title": "Inställningar",
+		"sectionsLabel": "Inställningsavsnitt",
+		"menuItem": "Inställningar…",
+		"saveFailed": "Kunde inte spara den här inställningen.",
+		"sections": {
+			"general": "Allmänt",
+			"recording": "Inspelning",
+			"shortcuts": "Kortkommandon",
+			"permissions": "Behörigheter",
+			"updates": "Uppdateringar",
+			"about": "Om Framelo",
+			"developer": "Utvecklare"
+		},
+		"general": {
+			"appearance": "Utseende",
+			"light": "Ljust",
+			"dark": "Mörkt",
+			"system": "System",
+			"onboarding": "Introduktion",
+			"onboardingDescription": "Gå igenom välkomst- och behörighetsguiden igen.",
+			"showOnboarding": "Visa introduktion",
+			"whereProjectsGo": "Var projekt sparas",
+			"projectsFolder": "Projektmapp",
+			"projectsFolderDescription": "Namngivna projekt sparas här automatiskt. Förhandsvisningar uppdateras när du återvänder till Biblioteket."
+		},
+		"folder": {
+			"showInFinder": "Visa i Finder",
+			"change": "Ändra…",
+			"loading": "Läser in…",
+			"openFailed": "Kunde inte öppna mappen."
+		},
+		"recording": {
+			"whereRecordingsGo": "Var inspelningar sparas",
+			"recordingsFolder": "Inspelningsmapp",
+			"changeFailed": "Kunde inte ändra inspelningsmappen.",
+			"recordKeystrokes": "Spela in tangenttryckningar",
+			"recordKeystrokesDescription": "Sparar tangenterna du trycker på, med specialtangenter och tajming, bredvid varje ny inspelning.",
+			"recordKeystrokesMacNote": "Tangenter i lösenordsfält hoppas över. macOS kan fråga om åtkomst för Inmatningsövervakning.",
+			"whileRecording": "Under inspelning",
+			"countdown": "Nedräkning före inspelning",
+			"countdownOff": "Av",
+			"countdownSeconds": "{{seconds}} s",
+			"hideRecorderBar": "Dölj inspelningsfältet i inspelningar",
+			"hideRecorderBarDescription": "Gäller bara under inspelning. Det inaktiva inspelningsfältet syns fortfarande på skärmbilder.",
+			"floatingCamera": "Visa en flytande kameraförhandsvisning under inspelning",
+			"floatingCameraDescription": "Endast när kameran är på. Du kan fortfarande dölja den via kameramenyn i inspelningsfältet.",
+			"videoQuality": "Videokvalitet",
+			"frameRate": "Bildfrekvens",
+			"frameRateDescription": "För nya inspelningar. 120 fps kräver en skärm som uppdateras i 120 Hz.",
+			"frameRateOption": "{{fps}} fps",
+			"quality": "Kvalitet",
+			"qualityCompatibility": "Mindre filer",
+			"qualityBalanced": "Balanserad",
+			"qualityHigh": "Hög detaljrikedom",
+			"qualityCompatibilityDescription": "Tar mindre diskutrymme. Fin text och snabba rörelser bevarar färre detaljer.",
+			"qualityBalancedDescription": "Skarp text med praktisk filstorlek. Bäst för de flesta inspelningar.",
+			"qualityHighDescription": "Bevarar mest detaljer vid kraftiga zoomar. Ger större filer.",
+			"inTheEditor": "I redigeraren",
+			"newRecordingLook": "Stil",
+			"newRecordingLookDescription": "Nya inspelningar öppnas med den här sparade stilen. Spara stilar på fliken Stil i redigeraren.",
+			"afterRecordingGroup": "Efter inspelning",
+			"afterRecording": "När en inspelning stoppas",
+			"afterRecordingDescription": "Kortet låter dig redigera, öppna, kopiera, visa eller radera inspelningen utan att öppna redigeraren.",
+			"afterRecordingOpenEditor": "Öppna redigeraren",
+			"afterRecordingShowCard": "Visa ett kort",
+			"autoGenerateCaptions": "Generera undertexter automatiskt",
+			"autoGenerateCaptionsDescription": "Körs lokalt när en ny inspelning öppnas i redigeraren om en talmodell redan är installerad."
+		},
+		"shortcuts": {
+			"description": "Kortkommandon fungerar i redigeraren när du inte skriver i ett textfält.",
+			"customizeTitle": "Redigerarkommandon",
+			"customizeDescription": "Välj dina egna tangenter för att lägga till zoomar, dela, spela upp med mera.",
+			"customize": "Anpassa…",
+			"editor": "Redigerare",
+			"app": "App",
+			"openProjects": "Öppna projekt",
+			"saveProject": "Spara projekt",
+			"saveProjectAs": "Spara projekt som",
+			"global": {
+				"title": "Inspelning från valfri app",
+				"description": "Dessa fungerar även när Framelo inte är aktiv app. Klicka på ett kortkommando och tryck på tangenterna; Esc avbryter. Om ett inte svarar kan en annan app redan använda det.",
+				"actions": {
+					"toggleRecording": "Starta / stoppa inspelning",
+					"togglePause": "Pausa / återuppta inspelning",
+					"restartRecording": "Börja om inspelning",
+					"discardRecording": "Släng inspelning"
+				},
+				"notSet": "Ej angivet",
+				"pressKeys": "Tryck på tangenter…",
+				"change": "Ändra kortkommando för {{action}}",
+				"clear": "Rensa kortkommando för {{action}}",
+				"inUse": "En annan app använder det här kortkommandot, så det fungerar inte just nu.",
+				"problems": {
+					"unsupportedKey": "Den här tangenten kan inte användas för ett kortkommando.",
+					"needsModifier": "Använd ⌘ eller Ctrl tillsammans med en annan modifieringstangent, eller en funktionstangent.",
+					"reserved": "Systemet använder redan det här kortkommandot.",
+					"duplicate": "Används redan för {{action}}.",
+					"unavailable": "En annan app använder det här kortkommandot. Välj ett annat."
+				}
+			}
+		},
+		"permissions": {
+			"descriptionMac": "Framelo behöver dessa för att spela in. När du har tillåtit en i Systeminställningar kommer du tillbaka hit; macOS kan be dig starta om Framelo.",
+			"checkFailed": "Kunde inte kontrollera behörigheter. Försök igen.",
+			"openFailed": "Kunde inte öppna Systeminställningar.",
+			"screen": "Skärminspelning",
+			"screenDescription": "Fånga din skärm, fönster och valda områden.",
+			"accessibility": "Hjälpmedel (pekare)",
+			"accessibilityDescription": "Spåra pekaren och framhäv klick.",
+			"microphone": "Mikrofon",
+			"microphoneDescription": "Spela in din röst med en mikrofon.",
+			"camera": "Kamera",
+			"cameraDescription": "Spela in dig själv med en kamera.",
+			"checkAgain": "Kontrollera igen",
+			"openSetup": "Öppna behörighetsguide…",
+			"checking": "Kontrollerar…",
+			"allowed": "Tillåten",
+			"onDemand": "Frågas vid första användning",
+			"blocked": "Blockerad",
+			"allow": "Tillåt…",
+			"allowNamed": "Tillåt {{name}}",
+			"opening": "Öppnar…"
+		},
+		"about": {
+			"version": "Version {{version}}"
+		},
+		"developer": {
+			"previewUpdate": "Förhandsvisa uppdaterings-UI",
+			"preview": "Förhandsvisning"
+		}
+	}
+}

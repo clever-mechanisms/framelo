@@ -1,0 +1,139 @@
+{
+	"app": {
+		"name": "Framelo",
+		"editorTitle": "Framelo Editor",
+		"subtitle": "Bildschirmaufzeichnung und -bearbeitung",
+		"language": "Sprache",
+		"manageRecordings": "Aufzeichnungsordner öffnen",
+		"forkNotice": "Framelo – ein Fork von Recordly von webadderall (AGPL-3.0)"
+	},
+	"actions": {
+		"cancel": "Abbrechen",
+		"close": "Schließen",
+		"export": "Exportieren",
+		"load": "Laden",
+		"redo": "Wiederherstellen",
+		"reset": "Zurücksetzen",
+		"save": "Speichern",
+		"undo": "Rückgängig",
+		"delete": "Löschen",
+		"done": "Fertig"
+	},
+	"errors": {
+		"invalidFileType": "Ungültiger Dateityp",
+		"failedToUploadImage": "Bild konnte nicht hochgeladen werden",
+		"fileReadError": "Beim Lesen der Datei ist ein Fehler aufgetreten."
+	},
+	"dashboard": {
+		"unedited": {
+			"nav": "Unbearbeitete Aufnahmen",
+			"list": "Unbearbeitete Aufnahmen",
+			"search": "Unbearbeitete Aufnahmen durchsuchen",
+			"searchPlaceholder": "Unbearbeitete Aufnahmen durchsuchen…",
+			"loading": "Aufnahmen werden geladen…",
+			"noMatches": "Keine passenden Aufnahmen",
+			"empty": "Noch keine unbearbeiteten Aufnahmen",
+			"loadFailed": "Aufnahmen konnten nicht geladen werden",
+			"selectToRemove": "Aufnahmen zum Entfernen auswählen",
+			"sort": "Aufnahmen sortieren",
+			"nameLabel": "Name der Aufnahme",
+			"preview": "Aufnahmevorschau"
+		},
+		"projects": {
+			"search": "Projekte durchsuchen",
+			"searchPlaceholder": "Projekte durchsuchen…",
+			"sort": "Projekte sortieren",
+			"selectToDelete": "Projekte zum Löschen auswählen",
+			"list": "Deine Projekte",
+			"nameLabel": "Projektname",
+			"noMatches": "Keine passenden Projekte",
+			"empty": "Hier ist es noch ziemlich leer …"
+		},
+		"label": "Projektübersicht",
+		"nav": {
+			"label": "Bibliotheksnavigation",
+			"home": "Bibliothek",
+			"recordNew": "Neue Aufnahme",
+			"recordFirst": "Nimm dein erstes Video auf"
+		},
+		"folders": {
+			"title": "Ordner",
+			"new": "Neuer Ordner",
+			"untitled": "Unbenannter Ordner",
+			"untitledNumbered": "Unbenannter Ordner {{index}}",
+			"nameLabel": "Ordnername",
+			"options": "Ordneroptionen",
+			"optionsFor": "Optionen für {{name}}",
+			"rename": "Umbenennen",
+			"remove": "Ordner entfernen",
+			"changeColor": "Farbe für {{name}} ändern",
+			"color": "Ordnerfarbe",
+			"colors": "Ordnerfarben",
+			"hexColor": "Hex-Farbe",
+			"saveCustomColor": "Eigene Farbe speichern",
+			"removeCustomColor": "Eigene Farbe entfernen",
+			"saveFailed": "Ordner konnten nicht gespeichert werden",
+			"forItem": "Ordner von {{name}}",
+			"removeItem": "{{name}} aus {{folder}} entfernen",
+			"more": "{{count}} weitere Ordner: {{names}}",
+			"emptyTitle": "Dieser Ordner ist leer",
+			"emptyHint": "Alles, was du diesem Ordner hinzufügst, erscheint hier."
+		},
+		"filters": {
+			"label": "Zeitfilter",
+			"all": "Alle",
+			"week": "Letzte 7 Tage",
+			"month": "Letzte 30 Tage"
+		},
+		"sort": {
+			"lastEdited": "Zuletzt bearbeitet",
+			"lastCreated": "Zuletzt erstellt",
+			"name": "Name"
+		},
+		"selection": {
+			"selectAll": "Alle auswählen",
+			"count": "{{count}} ausgewählt",
+			"remove": "Entfernen",
+			"select": "Auswählen"
+		},
+		"import": "Importieren",
+		"retry": "Erneut versuchen",
+		"clearSearch": "Suche löschen",
+		"card": {
+			"addFolder": "Ordner hinzufügen",
+			"addFolderTo": "{{name}} einem Ordner hinzufügen",
+			"assignFolder": "Projektordner zuweisen",
+			"removeFromAllFolders": "Aus allen Ordnern entfernen",
+			"createFolderFirst": "Lege in der Seitenleiste einen Ordner an",
+			"optionsFor": "Optionen für {{name}}",
+			"options": "Projektoptionen",
+			"previewFile": "Datei ansehen",
+			"openProject": "Projekt öffnen",
+			"rename": "Umbenennen",
+			"showInFolder": "Im Ordner anzeigen",
+			"showNameInFolder": "{{name}} im Ordner anzeigen",
+			"removeFromLibrary": "Aus der Bibliothek entfernen",
+			"deleteProject": "Projekt löschen"
+		},
+		"announcements": {
+			"label": "Neuigkeiten",
+			"sidebarLabel": "Neuigkeiten in der Seitenleiste",
+			"previous": "Vorherige Neuigkeit",
+			"next": "Nächste Neuigkeit",
+			"choose": "Neuigkeit auswählen",
+			"item": "Neuigkeit {{index}}",
+			"openFailed": "Neuigkeit konnte nicht geöffnet werden",
+			"linkFailed": "Link konnte nicht geöffnet werden",
+			"learnMore": "Mehr erfahren"
+		},
+		"errors": {
+			"actionFailed": "Aktion konnte nicht abgeschlossen werden",
+			"preferencesSaveFailed": "Bibliothekseinstellungen konnten nicht gespeichert werden"
+		}
+	},
+	"toast": {
+		"copy": "Kopieren",
+		"errorCopied": "Fehler kopiert",
+		"copyFailed": "Fehler konnte nicht kopiert werden"
+	}
+}

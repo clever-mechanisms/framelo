@@ -1,0 +1,24 @@
+{
+	"actions": {
+		"addZoom": "Додати наближення",
+		"addTrim": "Додати вирізку",
+		"addSpeed": "Додати швидкість",
+		"addAnnotation": "Додати анотацію",
+		"addKeyframe": "Додати ключовий кадр",
+		"deleteSelected": "Видалити вибране",
+		"playPause": "Відтворити / Пауза",
+		"cycleForward": "Наступна анотація",
+		"cycleBackward": "Попередня анотація",
+		"panTimeline": "Прокрутити шкалу часу",
+		"zoomTimeline": "Масштаб шкали часу",
+		"dragWithoutSnapping": "Перетягнути без прилипання",
+		"openPreferences": "Відкрити параметри",
+		"splitClip": "Розділити за повзунком"
+	},
+	"keys": {
+		"space": "Пробіл",
+		"delete": "Del",
+		"scroll": "Прокрутка",
+		"drag": "Перетягування"
+	}
+}

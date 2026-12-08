@@ -1,0 +1,820 @@
+{
+	"updates": {
+		"experimental": "Експериментальні оновлення",
+		"experimentalDescription": "Отримуйте нові версії Framelo до загального випуску. Вони можуть бути менш стабільними.",
+		"saveFailed": "Не вдалося змінити канал оновлень."
+	},
+	"zoom": {
+		"level": "Рівень наближення",
+		"deleteZoom": "Видалити наближення",
+		"suggest": "Запропонувати наближення за курсором",
+		"autoApply": "Автоматично додавати наближення до нових записів",
+		"autoApplyDescription": "Коли ви відкриваєте новий запис, наближення додаються в місцях кліків або пауз.",
+		"cameraMotion": "Рух наближення",
+		"motion": {
+			"focused": {
+				"label": "Чіткий",
+				"description": "Швидкі, енергійні рухи для демо та покрокових інструкцій."
+			},
+			"smooth": {
+				"label": "Плавний",
+				"description": "Повільніші, м’якші рухи для презентацій та охайних відео."
+			},
+			"custom": {
+				"label": "Власний",
+				"description": "Ваші власні інтервали. Змінюйте їх у розділі «Точне налаштування часу»."
+			}
+		},
+		"glide": "Плавно переходити між сусідніми наближеннями",
+		"glideDescription": "Переходить одразу до наступного наближення без віддалення між ними.",
+		"motionBlur": "Розмиття в русі",
+		"motionBlurDescription": "Пом’якшує зображення під час швидких рухів наближення.",
+		"zoomInDuration": "Тривалість наближення",
+		"zoomOutDuration": "Тривалість віддалення",
+		"classic": "Класична анімація",
+		"classicDescription": "Прості криві наближення у фіксовану точку. Наближення перестають стежити за курсором.",
+		"springCamera": "Пружна камера",
+		"springCameraDescription": "Перемотування, відтворення та експорт показують однакове наближення. Вимкніть для старішої анімації.",
+		"listTitle": "Наближення в цьому відео · {{count}}",
+		"listEmpty": "Наближень ще немає. Додайте одне на шкалі часу або запропонуйте їх за курсором.",
+		"listLabel": "Наближення в цьому відео",
+		"amount": "Сила",
+		"whereToLook": "Точка фокусу",
+		"followCursor": "Стежити за курсором",
+		"followCursorDescription": "Повторно центрує кадр, коли курсор наближається до краю збільшеної області.",
+		"followCursorClassicDescription": "Увімкнено класичну анімацію, тому це наближення залишається на місці. Вимкніть її на вкладці «Наближення», щоб стежити за курсором.",
+		"fixedSpot": "Фіксована точка",
+		"fixedSpotDescription": "Перетягніть ціль на попередньому перегляді, щоб вибрати точку.",
+		"motionFollows": "Рух наближення відповідає параметрам відео",
+		"changeMotion": "Змінити рух наближення ({{motion}})"
+	},
+	"trim": {
+		"deleteRegion": "Видалити ділянку обрізання"
+	},
+	"speed": {
+		"playbackSpeed": "Швидкість відтворення",
+		"selectRegion": "Виберіть ділянку швидкості для налаштування",
+		"deleteRegion": "Видалити ділянку швидкості",
+		"label": "Швидкість",
+		"unsupported": "Не підтримується для перегляду на цьому пристрої",
+		"normalHint": "Відтворюється зі звичайною швидкістю.",
+		"fasterHint": "Відтворюється у {{speed}} швидше за оригінал.",
+		"slowerHint": "Відтворюється повільніше за оригінал ({{speed}})."
+	},
+	"clip": {
+		"title": "Кліп",
+		"mute": "Вимкнути звук кліпу",
+		"resetAudioSettings": "Скинути параметри звуку",
+		"mutedState": "Звук вимкнено",
+		"unmutedState": "Звук відтворюється",
+		"separateClipFromAudio": "Відокремити звук від кліпу",
+		"delete": "Видалити кліп",
+		"sound": "Звук"
+	},
+	"effects": {
+		"title": "Відеоефекти",
+		"cursorStyleOptions": {
+			"macos": "macOS",
+			"tahoe": "Golden Gate",
+			"tahoe-inverted": "Golden Gate (інверсія)",
+			"windows11": "Windows 11",
+			"dot": "Крапка",
+			"figma": "Мінімал",
+			"lavender": "Лаванда",
+			"parched": "Випалений",
+			"chooper": "Чоппер",
+			"amongus": "Among Us",
+			"turtle": "Черепаха"
+		},
+		"backgroundBlur": "Розмиття",
+		"auto": "Авто",
+		"animationPresets": "Шаблони анімації",
+		"off": "Вимк.",
+		"uploadWebcamFootage": "Завантажити відео",
+		"replaceWebcamFootage": "Замінити відео",
+		"removeWebcamFootage": "Видалити відео",
+		"webcamFootageAdded": "Відео з камери під’єднано",
+		"webcamFootageRemoved": "Відео з камери видалено",
+		"shadow": "Тінь",
+		"shadowFineTune": "Налаштувати тінь",
+		"shadowSize": "Розмір тіні",
+		"shadowOpacity": "Непрозорість тіні",
+		"shadowBlur": "Розмиття тіні",
+		"border": "Рамка",
+		"borderDescription": "Лінія навколо запису, що повторює його кути.",
+		"borderWidth": "Товщина рамки",
+		"borderColor": "Колір рамки",
+		"customBorderColor": "Власний колір рамки",
+		"borderOpacity": "Непрозорість рамки",
+		"roundness": "Заокруглення",
+		"padding": "Відступ",
+		"paddingLinked": "Пов’язаний (рівномірний)",
+		"paddingUnlinked": "Окремий (асиметричний)",
+		"paddingTop": "Зверху",
+		"paddingBottom": "Знизу",
+		"paddingLeft": "Зліва",
+		"paddingRight": "Справа",
+		"corners": "Кути",
+		"samePaddingAllSides": "Однаковий відступ з усіх боків"
+	},
+	"sections": {
+		"captions": "Субтитри",
+		"keys": "Клавіші",
+		"zoom": "Наближення",
+		"cursor": "Курсор",
+		"frame": "Рамка",
+		"look": "Стиль",
+		"camera": "Камера",
+		"audio": "Аудіо",
+		"movement": "Рух",
+		"shapeAndSize": "Форма і розмір",
+		"canvas": "Полотно",
+		"title": "Інструменти редактора"
+	},
+	"captions": {
+		"timelineQuickAdd": "Додавати наведенням на шкалі часу",
+		"timelineQuickAddDescription": "Наведіть на доріжку субтитрів і клацніть, щоб додати субтитр вручну.",
+		"language": "Мова",
+		"downloading": "Завантаження...",
+		"generating": "Створення...",
+		"defaultFont": "Типовий",
+		"animation": "Анімація",
+		"animationFade": "Згасання",
+		"animationRise": "Підйом",
+		"animationPop": "Спливання",
+		"textColor": "Колір тексту",
+		"editor": {
+			"text": "Текст",
+			"start": "Початок",
+			"end": "Кінець",
+			"splitAtPlayhead": "Розділити за повзунком",
+			"mergeWithNext": "Об’єднати з наступним",
+			"deleteCaption": "Видалити субтитр"
+		},
+		"show": "Показувати субтитри",
+		"languageAuto": "Визначати автоматично",
+		"generate": "Згенерувати субтитри",
+		"regenerate": "Згенерувати знову",
+		"clear": "Очистити субтитри",
+		"countNone": "Субтитри створюються на цьому комп’ютері з того, що сказано у відео.",
+		"countOne": "1 субтитр на шкалі часу. Клацніть його, щоб змінити текст.",
+		"countMany": "Субтитрів на шкалі часу: {{count}}. Клацніть будь-який, щоб змінити текст.",
+		"downloadModelAction": "Завантажити модель мовлення",
+		"downloadingModel": "Завантаження моделі мовлення… {{percent}}%",
+		"downloadingModelStatus": "Завантаження моделі мовлення",
+		"generatingStatus": "Створення субтитрів",
+		"modelMissing": "Субтитри створюються на цьому комп’ютері. Завантажте модель мовлення один раз, щоб почати.",
+		"modelError": "Не вдалося завантажити модель мовлення. Перевірте з’єднання та спробуйте ще раз.",
+		"modelReady": "Модель мовлення завантажено",
+		"remove": "Видалити",
+		"removeModel": "Видалити модель мовлення",
+		"customModelDescription": "Використовуйте власний файл моделі Whisper замість завантаженого.",
+		"useCustomModelFile": "Вибрати файл моделі…",
+		"textGroup": "Текст",
+		"font": "Шрифт",
+		"size": "Розмір",
+		"color": "Колір",
+		"boxAndAnimation": "Блок і анімація",
+		"backdrop": "Підкладка",
+		"animationLabel": "Анімація субтитрів",
+		"animationNone": "Немає",
+		"lines": "Рядки",
+		"maxWidthLabel": "Макс. ширина",
+		"distanceFromBottom": "Відступ знизу",
+		"cornerRadius": "Радіус кутів",
+		"editSaved": "Субтитр оновлено",
+		"customVocabulary": "Власний словник",
+		"customVocabularyPlaceholder": "Назви, абревіатури, терміни…",
+		"importSubtitles": "Імпорт .srt/.vtt",
+		"exportSubtitles": "Експорт субтитрів",
+		"importSuccess": "Імпортовано субтитрів: {{count}}",
+		"importFailed": "Не вдалося імпортувати субтитри з цього файлу.",
+		"exportSuccess": "Субтитри експортовано",
+		"exportFailed": "Не вдалося експортувати субтитри.",
+		"exportEmpty": "Немає субтитрів для експорту.",
+		"downloadFailed": "Не вдалося завантажити мовленнєву модель",
+		"modelDeleted": "Мовленнєву модель видалено",
+		"modelPickerLabel": "Якість мовленнєвої моделі",
+		"modelTierReady": "Завантажено",
+		"downloadingPercent": "Завантаження… {{percent}}%",
+		"download": "Завантажити",
+		"cancel": "Скасувати",
+		"cancelDownload": "Скасувати завантаження",
+		"downloadModelTier": "Завантажити модель «{{model}}»",
+		"removeModelTier": "Видалити модель «{{model}}»",
+		"legacySmallLabel": "Попередня Small",
+		"removeLegacyModel": "Видалити попередню мовленнєву модель",
+		"customModelActive": "Власна модель: {{file}}",
+		"modelTiers": {
+			"fast": {
+				"label": "Швидка",
+				"description": "Компактна й швидка"
+			},
+			"recommended": {
+				"label": "Рекомендована",
+				"description": "Найкращий баланс"
+			},
+			"best": {
+				"label": "Найкраща",
+				"description": "Найвища точність"
+			}
+		},
+		"presetsGroup": "Пресети стилю",
+		"applyPreset": "Застосувати стиль: {{name}}",
+		"presets": {
+			"cleanBox": "Чистий блок",
+			"boldSocial": "Жирний",
+			"minimalShadow": "Мʼяка тінь",
+			"glassPill": "Скляна пігулка",
+			"cinema": "Кіно",
+			"karaoke": "Караоке"
+		},
+		"weight": "Товщина",
+		"weightRegular": "Звичайний",
+		"weightSemibold": "Напівжирний",
+		"weightBold": "Жирний",
+		"weightHeavy": "Наджирний",
+		"uppercase": "Великі літери",
+		"boxColor": "Колір фону",
+		"position": "Позиція",
+		"positionBottom": "Знизу",
+		"positionMiddle": "По центру",
+		"positionTop": "Зверху",
+		"wordHighlight": "Підсвітка слів",
+		"highlightNone": "Вимк.",
+		"highlightColorMode": "Колір",
+		"highlightPill": "Пігулка",
+		"highlightScale": "Масштаб",
+		"highlightColor": "Колір підсвітки",
+		"activeTextColor": "Активний текст",
+		"outline": "Обведення",
+		"outlineColor": "Колір обведення",
+		"textShadow": "Тінь тексту",
+		"edgeOffset": "Відступ від краю"
+	},
+	"keystrokes": {
+		"show": "Показувати натискання клавіш",
+		"none": "Для цього відео натискання клавіш не записувалися. Увімкніть «Записувати натискання клавіш» у «Параметри > Запис» і запишіть знову.",
+		"count": "Записано натискань клавіш: {{count}}. Скорочення запису з Параметрів ніколи не показуються.",
+		"textGroup": "Текст",
+		"font": "Шрифт",
+		"defaultFont": "Типовий",
+		"size": "Розмір",
+		"weight": "Насиченість",
+		"weightRegular": "Звичайний",
+		"weightMedium": "Середній",
+		"weightBold": "Жирний",
+		"color": "Колір",
+		"textColor": "Колір тексту",
+		"boxGroup": "Блок",
+		"background": "Тло",
+		"backgroundColor": "Колір тла",
+		"opacity": "Непрозорість",
+		"position": "Позиція",
+		"positionTopLeft": "Зверху зліва",
+		"positionTop": "Зверху",
+		"positionTopRight": "Зверху справа",
+		"positionBottomLeft": "Знизу зліва",
+		"positionBottom": "Знизу",
+		"positionBottomRight": "Знизу справа",
+		"keysGroup": "Показані клавіші",
+		"shortcuts": "Скорочення",
+		"shortcutsDescription": "Комбінації клавіш, наприклад ⌘K.",
+		"specialKeys": "Спеціальні клавіші",
+		"specialKeysDescription": "Enter, Tab, Escape та клавіші зі стрілками як символи.",
+		"uppercase": "Великі літери",
+		"timing": "Точне налаштування часу",
+		"fade": "Згасання",
+		"linger": "Час показу на екрані",
+		"grouping": "Об’єднувати клавіші протягом"
+	},
+	"crop": {
+		"instruction": "Перетягніть кожну сторону, щоб налаштувати область кадрування",
+		"top": "Зверху",
+		"bottom": "Знизу",
+		"left": "Зліва",
+		"right": "Справа",
+		"openEditor": "Відкрити редактор кадрування",
+		"dialogTitle": "Кадрувати запис"
+	},
+	"deviceFrame": {
+		"title": "Рамка вікна",
+		"reset": "Скинути рамку вікна",
+		"stylesLabel": "Стиль рамки",
+		"styles": {
+			"none": {
+				"label": "Немає",
+				"description": "Показує запис без змін."
+			},
+			"macOS": {
+				"label": "macOS",
+				"description": "Рядок заголовка вікна macOS із кнопками керування."
+			},
+			"windows": {
+				"label": "Windows",
+				"description": "Рядок заголовка Windows із кнопками вікна."
+			},
+			"browser": {
+				"label": "Браузер",
+				"description": "Панель інструментів браузера з адресним рядком."
+			},
+			"macbook": {
+				"label": "MacBook",
+				"description": "Ноутбук навколо запису. Він має власну тінь, тому «Тінь» і «Рамка» не застосовуються."
+			}
+		},
+		"theme": "Тема",
+		"themes": {
+			"dark": "Темна",
+			"light": "Світла"
+		},
+		"windowTitle": "Заголовок вікна",
+		"windowTitlePlaceholder": "Без назви",
+		"url": "Адреса"
+	},
+	"color": {
+		"title": "Колір",
+		"reset": "Скинути кольори",
+		"presetsLabel": "Колірні шаблони",
+		"strength": "Сила",
+		"grain": "Зернистість",
+		"fineTune": "Точне налаштування кольорів",
+		"customDescription": "Ваша власна корекція. Змініть її в розділі «Точне налаштування кольорів».",
+		"exposure": "Експозиція",
+		"contrast": "Контрастність",
+		"saturation": "Насиченість",
+		"temperature": "Температура",
+		"tint": "Відтінок",
+		"fade": "Вицвітання",
+		"splitTone": "Розділене тонування",
+		"vignette": "Віньєтка",
+		"presets": {
+			"none": {
+				"label": "Немає",
+				"description": "Оригінальні кольори без корекції."
+			},
+			"cinematic": {
+				"label": "Кіно",
+				"description": "Бірюзові тіні й помаранчеві світла з легкою зернистістю."
+			},
+			"golden": {
+				"label": "Теплий",
+				"description": "Тепле сяйво золотої години."
+			},
+			"frost": {
+				"label": "Холодний",
+				"description": "Прохолодні чіткі тони зі стриманими кольорами."
+			},
+			"vivid": {
+				"label": "Яскравий",
+				"description": "Виразне підсилення насиченості та контрасту."
+			},
+			"noir": {
+				"label": "Нуар",
+				"description": "Висококонтрастне чорно-біле зображення з вираженою зернистістю."
+			},
+			"vintage": {
+				"label": "Вінтаж",
+				"description": "Приглушений теплий плівковий вигляд із м’яким контрастом."
+			},
+			"midnight": {
+				"label": "Північ",
+				"description": "Темний атмосферний бірюзовий зі стриманими барвами."
+			},
+			"dreamy": {
+				"label": "Мрійливий",
+				"description": "М’які повітряні пастелі з висвітленим чорним."
+			}
+		}
+	},
+	"background": {
+		"title": "Тло",
+		"color": "Колір",
+		"gradient": "Градієнт",
+		"wallpaperPreview": "Перегляд шпалер",
+		"uploadCustom": "Завантажити власне",
+		"uploadSuccess": "Власне зображення успішно завантажено!",
+		"uploadError": "Завантажте файл зображення JPG, PNG або WebP.",
+		"uploadErrorDescription": "Підтримуються лише зображення JPG, PNG і WebP.",
+		"wallpaper": "Шпалери",
+		"video": "Відео",
+		"addWallpaper": "Додати шпалери",
+		"addVideoWallpaper": "Додати відеошпалери",
+		"customWallpaper": "Власні шпалери",
+		"customVideoWallpaper": "Власні відеошпалери",
+		"customColor": "Власний колір",
+		"gradientItem": "Градієнт {{index}}",
+		"videoUnsupported": "Непідтримуваний формат",
+		"videoUnsupportedDescription": "Виберіть відеофайл (mp4, webm, mov тощо)",
+		"videoAdded": "Відеотло додано",
+		"videoAddFailed": "Не вдалося імпортувати відеотло"
+	},
+	"export": {
+		"codecTitle": "Кодек",
+		"codec": {
+			"h264Description": "Відтворюється всюди. Рекомендовано.",
+			"hevcDescription": "Приблизно на 30% менше. Не відтворюється у Firefox та на деяких старіших ПК з Windows."
+		},
+		"loadProject": "Завантажити проєкт",
+		"saveProject": "Зберегти проєкт",
+		"reportBug": "Повідомити про помилку",
+		"starOnGithub": "Поставити зірку на GitHub",
+		"destination": {
+			"title": "Де буде опубліковано це відео?",
+			"web": {
+				"label": "YouTube або вебсайт",
+				"description": "Широкоекранне, до 1080p за 60 fps"
+			},
+			"social": {
+				"label": "X або LinkedIn",
+				"description": "Широкоекранне, до 1080p за 30 fps, менший файл"
+			},
+			"vertical": {
+				"label": "Reels, Shorts, TikTok",
+				"description": "Вертикальне полотно 9:16, до 1080p"
+			},
+			"best": {
+				"label": "Найкраща якість",
+				"description": "Оригінальний розмір і пропорції, максимум деталей"
+			},
+			"custom": {
+				"label": "Власні",
+				"description": "Оберіть кожен параметр самостійно"
+			}
+		},
+		"resolutionTitle": "Роздільна здатність",
+		"resolutionOriginal": "Оригінал",
+		"resolutionAboveSource": "Розміри, більші за оригінал ({{width}} × {{height}}), не пропонуються.",
+		"outputSize": "Вихід {{width}} × {{height}}",
+		"smoothnessTitle": "Плавність",
+		"frameRate": "{{fps}} fps",
+		"qualityTitle": "Якість",
+		"encodingLevel": {
+			"fast": "Менший",
+			"balanced": "Збалансована",
+			"quality": "Найкраща"
+		},
+		"encodingHint": {
+			"fast": "Найменший файл і найшвидший експорт. Дрібні деталі можуть бути м’якшими.",
+			"balanced": "Чіткий текст за розумного розміру файлу.",
+			"quality": "Зберігає максимум деталей. Найбільший файл."
+		},
+		"moreOptions": "Додаткові параметри",
+		"captionSidecar": {
+			"title": "Експортувати файл субтитрів",
+			"hint": "Зберігає файли .srt і .vtt поруч із експортованим відео.",
+			"formatLabel": "Формат файлу субтитрів",
+			"format": {
+				"srt": "SRT",
+				"vtt": "VTT",
+				"both": "Обидва"
+			}
+		},
+		"saveLocation": {
+			"title": "Ви самі обираєте місце збереження",
+			"hint": "Після завершення експорту відкриється вікно збереження у папці «Завантаження»."
+		},
+		"summaryFormat": "MP4-відео",
+		"estimate": "До приблизно {{size}}",
+		"exportButton": "Експортувати відео",
+		"exportGifButton": "Експортувати GIF",
+		"summaryFormatGif": "Зациклений GIF",
+		"format": {
+			"title": "Формат",
+			"mp4": "MP4-відео",
+			"gif": "GIF"
+		},
+		"gif": {
+			"sizeTitle": "Розмір",
+			"hint": "GIF-файли відтворюються безкінечно і без звуку. Короткі кліпи за 15 fps залишаються компактними для обміну."
+		}
+	},
+	"audio": {
+		"title": "Аудіо",
+		"volume": "Гучність",
+		"deleteRegion": "Видалити аудіо",
+		"recorded": "Записаний звук",
+		"microphone": "Мікрофон",
+		"systemAudio": "Системний звук",
+		"recordingTrack": "Запис",
+		"evenOutLoudness": "Вирівняти гучність",
+		"fadeIn": "Плавне наростання",
+		"fadeOut": "Плавне згасання",
+		"voiceCleanup": {
+			"label": "Очистити голос",
+			"description": "Прибирає з мікрофона постійний фоновий шум, як-от вентилятори чи гудіння. Оригінальний запис зберігається.",
+			"processing": "Очищення звуку мікрофона…",
+			"skipped": "Не знайдено паузи для аналізу фонового шуму, тому звук мікрофона залишено без змін.",
+			"unsupported": "Недоступно: ця копія FFmpeg не вміє очищати звук. Звук мікрофона залишено без змін.",
+			"error": "Не вдалося очистити звук мікрофона. Використовується оригінальний звук.",
+			"muted": "Гучність мікрофона занадто низька для очищення.",
+			"noMic": "Потрібна окрема доріжка мікрофона. У цьому записі її немає або мікрофон змішано з іншим звуком.",
+			"levels": {
+				"off": "Вимк.",
+				"light": "Легке",
+				"balanced": "Збалансоване",
+				"strong": "Сильне"
+			}
+		},
+		"noRecordedAudio": "У цьому відео немає записаного звуку.",
+		"music": "Музика та звуки",
+		"noMusic": "Музики й звуків ще немає. Додані файли починаються з повзунка відтворення.",
+		"addFile": "Додати аудіофайл",
+		"untitled": "Аудіофайл",
+		"sound": "Звук"
+	},
+	"inspector": {
+		"breadcrumb": "Навігація інспектора",
+		"backTo": "Назад до «{{tab}}»",
+		"showSwitch": "Показати",
+		"itemZoom": "Наближення {{index}}",
+		"itemClip": "Кліп {{index}}",
+		"itemCaption": "Субтитр {{index}}",
+		"itemAudio": "Аудіо {{index}}",
+		"itemText": "Текст {{index}}",
+		"itemImage": "Зображення {{index}}",
+		"itemArrow": "Стрілка {{index}}",
+		"itemBlur": "Розмиття {{index}}"
+	},
+	"fineTune": {
+		"paddingPerSide": "Відступ з кожного боку",
+		"zoomTiming": "Точне налаштування часу",
+		"cursorClicks": "Точне налаштування кліків",
+		"cameraPosition": "Точне налаштування позиції",
+		"speechModel": "Модель мовлення",
+		"captionLayout": "Точне налаштування макета",
+		"cameraSize": "Кадрування та власний розмір",
+		"cursorPhysics": "Точне налаштування фізики"
+	},
+	"camera": {
+		"show": "Показувати камеру",
+		"footage": "Відео",
+		"noFootageTitle": "Немає відео з камери",
+		"noFootageDescription": "Додайте запис із камери, щоб показувати його поверх відео.",
+		"cropNoFootage": "Додайте запис із камери, щоб обрізати його.",
+		"footageShown": "Показується в цьому відео",
+		"footageHidden": "Під’єднано, але приховано",
+		"shape": "Форма",
+		"shapes": {
+			"circle": "Коло",
+			"rounded": "Заокруглене",
+			"square": "Квадрат"
+		},
+		"size": "Розмір",
+		"shadow": "Тінь",
+		"roundness": "Заокруглення",
+		"width": "Ширина",
+		"height": "Висота",
+		"crop": "Кадрування",
+		"position": "Позиція",
+		"corner": "Позиція камери",
+		"positions": {
+			"topLeft": "Зверху зліва",
+			"top": "Зверху",
+			"topRight": "Зверху справа",
+			"left": "Зліва",
+			"center": "По центру",
+			"right": "Справа",
+			"bottomLeft": "Знизу зліва",
+			"bottom": "Знизу",
+			"bottomRight": "Знизу справа"
+		},
+		"margin": "Відступ",
+		"mirror": "Віддзеркалити",
+		"shrinkWhileZoomed": "Зменшувати під час наближення",
+		"customPosition": "Власна позиція",
+		"horizontal": "Горизонтально",
+		"vertical": "Вертикально"
+	},
+	"looks": {
+		"title": "Збережені стилі",
+		"hint": "Задає тло, рамку, курсор і рух в один клік.",
+		"clean": "Чистий",
+		"dusk": "Сутінки",
+		"sand": "Пісок",
+		"moss": "Мох",
+		"midnight": "Північ",
+		"noBackground": "Без тла",
+		"noBackgroundHint": "Вмикає «Прозоре тло». Параметри курсора й наближення залишаються без змін.",
+		"saveCurrent": "Зберегти поточний",
+		"saveTitle": "Зберегти поточний стиль",
+		"saveDescription": "Зберігає поточні параметри цього відео, щоб застосовувати їх повторно в один клік.",
+		"nameLabel": "Назва стилю",
+		"newRecordings": "Нові записи",
+		"newRecordingsLastUsed": "Останні використані параметри",
+		"usedForNewRecordings": "Використовується для нових записів",
+		"renameAction": "Перейменувати…",
+		"renameTitle": "Перейменувати стиль",
+		"updateAction": "Оновити поточними налаштуваннями",
+		"exportAction": "Експортувати JSON",
+		"import": "Імпорт",
+		"importAriaLabel": "Імпортувати стиль із JSON"
+	},
+	"canvas": {
+		"aspectRatio": "Співвідношення сторін",
+		"ratios": {
+			"native": "Як у записі",
+			"widescreen": "16:9 · Широкоекранний",
+			"vertical": "9:16 · Вертикальний",
+			"square": "1:1 · Квадрат",
+			"standard": "4:3 · Стандарт",
+			"portrait": "4:5 · Портретний",
+			"laptop": "16:10 · Ноутбук",
+			"laptopVertical": "10:16 · Ноутбук, вертикальний",
+			"custom": "Власне {{ratio}}"
+		},
+		"crop": "Кадрування",
+		"cropNone": "Без кадрування",
+		"cropSummary": "{{width}}% × {{height}}% запису",
+		"cropRecording": "Кадрувати запис…",
+		"resetCrop": "Скинути кадрування",
+		"transparentBackground": "Прозоре тло",
+		"transparentBackgroundHint": "Підганяє полотно під запис і прибирає відступ, тож тло не відображається."
+	},
+	"cursor": {
+		"style": "Стиль",
+		"moreStyles": "Більше стилів",
+		"fewerStyles": "Менше стилів",
+		"size": "Розмір",
+		"smoothing": "Згладжування",
+		"clicks": "Кліки",
+		"clickEffect": "Ефект кліку",
+		"effects": {
+			"none": {
+				"label": "Без ефекту",
+				"description": "Без анімації кліку."
+			},
+			"ripple": {
+				"label": "Хвиля",
+				"description": "Від кожного кліку розходяться кільця."
+			},
+			"spotlight": {
+				"label": "Прожектор",
+				"description": "Навколо вказівника спалахує м’яке світіння."
+			},
+			"echo": {
+				"label": "Відлуння",
+				"description": "Два м’які кільця пульсують назовні."
+			}
+		},
+		"bounce": "Відскок при кліку",
+		"bounceDescription": "Курсор коротко просідає при кожному кліку.",
+		"effectColor": "Колір ефекту",
+		"customEffectColor": "Власний колір ефекту",
+		"effectSize": "Розмір ефекту",
+		"effectOpacity": "Непрозорість ефекту",
+		"effectDuration": "Тривалість ефекту",
+		"effectStyleHint": "Виберіть ефект кліку вище, щоб налаштувати його колір, розмір, непрозорість і тривалість.",
+		"bounceStrength": "Сила відскоку",
+		"bounceSpeed": "Швидкість відскоку",
+		"motionBlur": "Розмиття в русі",
+		"motionBlurDescription": "Розмиває курсор під час швидкого руху.",
+		"sway": "Нахил у русі",
+		"loop": "Повертатися на початок у кінці",
+		"loopDescription": "Для зациклених відео.",
+		"pressShrink": "Стискання при натисканні",
+		"pressShrinkDescription": "Курсор трохи стискається перед кліком і повертається після відпускання.",
+		"hideWhenIdle": "Приховувати під час простою",
+		"hideWhenIdleDescription": "Курсор плавно зникає, коли не рухається.",
+		"hideWhenIdleDelay": "Приховувати через",
+		"freezeAtEnd": "Зупинятися наприкінці",
+		"physicsHint": "«Рух наближення» на вкладці «Наближення» також змінює ці параметри разом із розміром, згладжуванням і відскоком.",
+		"stiffness": "Жорсткість",
+		"damping": "Демпфірування",
+		"mass": "Маса",
+		"show": "Показувати курсор",
+		"styleGrid": "Стиль курсора"
+	},
+	"preferences": {
+		"title": "Параметри",
+		"sectionsLabel": "Розділи параметрів",
+		"menuItem": "Параметри…",
+		"saveFailed": "Не вдалося зберегти цей параметр.",
+		"sections": {
+			"general": "Загальні",
+			"recording": "Запис",
+			"shortcuts": "Клавіатурні скорочення",
+			"permissions": "Дозволи",
+			"updates": "Оновлення",
+			"about": "Про Framelo",
+			"developer": "Розробник"
+		},
+		"general": {
+			"appearance": "Вигляд",
+			"light": "Світлий",
+			"dark": "Темний",
+			"system": "Системний",
+			"onboarding": "Ознайомлення",
+			"onboardingDescription": "Пройдіть привітання й налаштування дозволів ще раз.",
+			"showOnboarding": "Показати ознайомлення",
+			"whereProjectsGo": "Де зберігаються проєкти",
+			"projectsFolder": "Папка проєктів",
+			"projectsFolderDescription": "Названі проєкти автоматично зберігаються тут. Попередній перегляд оновлюється після повернення до Бібліотеки."
+		},
+		"folder": {
+			"showInFinder": "Показати у Finder",
+			"change": "Змінити…",
+			"loading": "Завантаження…",
+			"openFailed": "Не вдалося відкрити папку."
+		},
+		"recording": {
+			"whereRecordingsGo": "Де зберігаються записи",
+			"recordingsFolder": "Папка записів",
+			"changeFailed": "Не вдалося змінити папку записів.",
+			"recordKeystrokes": "Записувати натискання клавіш",
+			"recordKeystrokesDescription": "Зберігає натиснуті клавіші разом із модифікаторами й часом поруч із кожним новим записом.",
+			"recordKeystrokesMacNote": "Клавіші, введені в поля паролів, пропускаються. macOS може попросити доступ до Моніторингу вводу.",
+			"whileRecording": "Під час запису",
+			"countdown": "Відлік перед записом",
+			"countdownOff": "Вимк.",
+			"countdownSeconds": "{{seconds}} с",
+			"hideRecorderBar": "Приховувати панель запису на відео",
+			"hideRecorderBarDescription": "Діє лише під час запису. Неактивна панель запису все одно потрапляє на знімки екрана.",
+			"floatingCamera": "Показувати плавучий перегляд камери під час запису",
+			"floatingCameraDescription": "Лише коли камера увімкнена. Ви все одно можете приховати його з меню камери на панелі запису.",
+			"videoQuality": "Якість відео",
+			"frameRate": "Частота кадрів",
+			"frameRateDescription": "Для нових записів. 120 fps потребує дисплея з частотою оновлення 120 Гц.",
+			"frameRateOption": "{{fps}} fps",
+			"quality": "Якість",
+			"qualityCompatibility": "Менші файли",
+			"qualityBalanced": "Збалансована",
+			"qualityHigh": "Висока деталізація",
+			"qualityCompatibilityDescription": "Займає менше місця на диску. Дрібний текст і швидкий рух мають менше деталей.",
+			"qualityBalancedDescription": "Чіткий текст за зручного розміру файлу. Найкраще для більшості записів.",
+			"qualityHighDescription": "Зберігає найбільше деталей для сильного наближення. Створює більші файли.",
+			"inTheEditor": "У редакторі",
+			"newRecordingLook": "Стиль",
+			"newRecordingLookDescription": "Нові записи відкриваються з цим збереженим стилем. Зберігайте стилі на вкладці «Стиль» у редакторі.",
+			"afterRecordingGroup": "Після запису",
+			"afterRecording": "Коли запис зупинено",
+			"afterRecordingDescription": "Картка дає змогу редагувати, відкрити, скопіювати, показати або видалити запис без відкриття редактора.",
+			"afterRecordingOpenEditor": "Відкрити редактор",
+			"afterRecordingShowCard": "Показати картку",
+			"autoGenerateCaptions": "Автоматично створювати субтитри",
+			"autoGenerateCaptionsDescription": "Запускається локально під час відкриття нового запису в редакторі, якщо мовна модель уже встановлена."
+		},
+		"shortcuts": {
+			"description": "Скорочення працюють у редакторі, коли ви не вводите текст у текстовому полі.",
+			"customizeTitle": "Скорочення редактора",
+			"customizeDescription": "Виберіть власні клавіші для додавання наближень, розділення, відтворення тощо.",
+			"customize": "Налаштувати…",
+			"editor": "Редактор",
+			"app": "Програма",
+			"openProjects": "Відкрити проєкти",
+			"saveProject": "Зберегти проєкт",
+			"saveProjectAs": "Зберегти проєкт як",
+			"global": {
+				"title": "Запис із будь-якої програми",
+				"description": "Працюють навіть тоді, коли Framelo не є активною програмою. Клацніть скорочення і натисніть клавіші; Esc скасовує. Якщо скорочення не реагує, можливо, його вже використовує інша програма.",
+				"actions": {
+					"toggleRecording": "Почати / зупинити запис",
+					"togglePause": "Призупинити / продовжити запис",
+					"restartRecording": "Почати запис знову",
+					"discardRecording": "Видалити запис"
+				},
+				"notSet": "Не задано",
+				"pressKeys": "Натисніть клавіші…",
+				"change": "Змінити скорочення для «{{action}}»",
+				"clear": "Очистити скорочення для «{{action}}»",
+				"inUse": "Це скорочення використовує інша програма, тому зараз воно не працює.",
+				"problems": {
+					"unsupportedKey": "Цю клавішу не можна використати для скорочення.",
+					"needsModifier": "Використовуйте ⌘ або Ctrl разом з іншою клавішею-модифікатором, або функціональну клавішу.",
+					"reserved": "Це скорочення вже використовує система.",
+					"duplicate": "Уже використовується для «{{action}}».",
+					"unavailable": "Це скорочення використовує інша програма. Виберіть інше."
+				}
+			}
+		},
+		"permissions": {
+			"descriptionMac": "Ці дозволи потрібні Framelo для запису. Після надання дозволу в Системних параметрах поверніться сюди; macOS може попросити перезапустити Framelo.",
+			"checkFailed": "Не вдалося перевірити дозволи. Спробуйте ще раз.",
+			"openFailed": "Не вдалося відкрити Системні параметри.",
+			"screen": "Запис екрана",
+			"screenDescription": "Захоплюйте екран, вікна та вибрані області.",
+			"accessibility": "Доступність (курсор)",
+			"accessibilityDescription": "Відстежуйте курсор і підсвічуйте кліки.",
+			"microphone": "Мікрофон",
+			"microphoneDescription": "Записуйте свій голос за допомогою мікрофона.",
+			"camera": "Камера",
+			"cameraDescription": "Записуйте себе за допомогою камери.",
+			"checkAgain": "Перевірити знову",
+			"openSetup": "Відкрити налаштування дозволів…",
+			"checking": "Перевірка…",
+			"allowed": "Дозволено",
+			"onDemand": "Запит при першому використанні",
+			"blocked": "Заблоковано",
+			"allow": "Дозволити…",
+			"allowNamed": "Дозволити {{name}}",
+			"opening": "Відкриття…"
+		},
+		"about": {
+			"version": "Версія {{version}}"
+		},
+		"developer": {
+			"previewUpdate": "Попередній перегляд інтерфейсу оновлення",
+			"preview": "Перегляд"
+		}
+	}
+}

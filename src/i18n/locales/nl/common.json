@@ -1,0 +1,139 @@
+{
+	"app": {
+		"name": "Framelo",
+		"editorTitle": "Framelo Editor",
+		"subtitle": "Schermopname en bewerking",
+		"language": "Taal",
+		"manageRecordings": "Opnamemap openen",
+		"forkNotice": "Framelo — een fork van Recordly door webadderall (AGPL-3.0)"
+	},
+	"actions": {
+		"cancel": "Annuleren",
+		"close": "Sluiten",
+		"export": "Exporteren",
+		"load": "Laden",
+		"redo": "Opnieuw",
+		"reset": "Herstellen",
+		"save": "Opslaan",
+		"undo": "Ongedaan maken",
+		"delete": "Verwijderen",
+		"done": "Klaar"
+	},
+	"errors": {
+		"invalidFileType": "Ongeldig bestandstype",
+		"failedToUploadImage": "Afbeelding uploaden mislukt",
+		"fileReadError": "Er is een fout opgetreden bij het lezen van het bestand."
+	},
+	"dashboard": {
+		"unedited": {
+			"nav": "Onbewerkte opnamen",
+			"list": "Onbewerkte opnamen",
+			"search": "Onbewerkte opnamen zoeken",
+			"searchPlaceholder": "Onbewerkte opnamen zoeken…",
+			"loading": "Opnamen laden…",
+			"noMatches": "Geen overeenkomende opnamen",
+			"empty": "Nog geen onbewerkte opnamen",
+			"loadFailed": "Opnamen konden niet worden geladen",
+			"selectToRemove": "Opnamen selecteren om te verwijderen",
+			"sort": "Opnamen sorteren",
+			"nameLabel": "Naam van opname",
+			"preview": "Voorbeeld van opname"
+		},
+		"projects": {
+			"search": "Projecten zoeken",
+			"searchPlaceholder": "Projecten zoeken…",
+			"sort": "Projecten sorteren",
+			"selectToDelete": "Projecten selecteren om te verwijderen",
+			"list": "Je projecten",
+			"nameLabel": "Projectnaam",
+			"noMatches": "Geen overeenkomende projecten",
+			"empty": "Het is hier nog behoorlijk leeg..."
+		},
+		"label": "Projectoverzicht",
+		"nav": {
+			"label": "Bibliotheeknavigatie",
+			"home": "Bibliotheek",
+			"recordNew": "Nieuwe opname",
+			"recordFirst": "Neem je eerste video op"
+		},
+		"folders": {
+			"title": "Mappen",
+			"new": "Nieuwe map",
+			"untitled": "Naamloze map",
+			"untitledNumbered": "Naamloze map {{index}}",
+			"nameLabel": "Mapnaam",
+			"options": "Mapopties",
+			"optionsFor": "Opties voor {{name}}",
+			"rename": "Naam wijzigen",
+			"remove": "Map verwijderen",
+			"changeColor": "Kleur van {{name}} wijzigen",
+			"color": "Mapkleur",
+			"colors": "Mapkleuren",
+			"hexColor": "Hexkleur",
+			"saveCustomColor": "Eigen kleur opslaan",
+			"removeCustomColor": "Eigen kleur verwijderen",
+			"saveFailed": "Mappen konden niet worden opgeslagen",
+			"forItem": "Mappen van {{name}}",
+			"removeItem": "{{name}} uit {{folder}} verwijderen",
+			"more": "Nog {{count}} mappen: {{names}}",
+			"emptyTitle": "Deze map is leeg",
+			"emptyHint": "Alles wat je aan deze map toevoegt, verschijnt hier."
+		},
+		"filters": {
+			"label": "Tijdfilters",
+			"all": "Alles",
+			"week": "Afgelopen 7 dagen",
+			"month": "Afgelopen 30 dagen"
+		},
+		"sort": {
+			"lastEdited": "Laatst bewerkt",
+			"lastCreated": "Laatst gemaakt",
+			"name": "Naam"
+		},
+		"selection": {
+			"selectAll": "Alles selecteren",
+			"count": "{{count}} geselecteerd",
+			"remove": "Verwijderen",
+			"select": "Selecteren"
+		},
+		"import": "Importeren",
+		"retry": "Opnieuw proberen",
+		"clearSearch": "Zoekopdracht wissen",
+		"card": {
+			"addFolder": "Map toevoegen",
+			"addFolderTo": "{{name}} aan een map toevoegen",
+			"assignFolder": "Projectmap toewijzen",
+			"removeFromAllFolders": "Uit alle mappen verwijderen",
+			"createFolderFirst": "Maak een map aan in de zijbalk",
+			"optionsFor": "Opties voor {{name}}",
+			"options": "Projectopties",
+			"previewFile": "Bestand bekijken",
+			"openProject": "Project openen",
+			"rename": "Naam wijzigen",
+			"showInFolder": "Toon in map",
+			"showNameInFolder": "{{name}} in map tonen",
+			"removeFromLibrary": "Uit bibliotheek verwijderen",
+			"deleteProject": "Project verwijderen"
+		},
+		"announcements": {
+			"label": "Aankondigingen",
+			"sidebarLabel": "Aankondigingen in de zijbalk",
+			"previous": "Vorige aankondiging",
+			"next": "Volgende aankondiging",
+			"choose": "Aankondiging kiezen",
+			"item": "Aankondiging {{index}}",
+			"openFailed": "Aankondiging kon niet worden geopend",
+			"linkFailed": "Link kon niet worden geopend",
+			"learnMore": "Meer informatie"
+		},
+		"errors": {
+			"actionFailed": "Actie kon niet worden voltooid",
+			"preferencesSaveFailed": "Bibliotheekvoorkeuren konden niet worden opgeslagen"
+		}
+	},
+	"toast": {
+		"copy": "Kopiëren",
+		"errorCopied": "Fout gekopieerd",
+		"copyFailed": "Kan de fout niet kopiëren"
+	}
+}

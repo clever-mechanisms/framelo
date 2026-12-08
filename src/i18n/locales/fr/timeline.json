@@ -1,0 +1,85 @@
+{
+	"zoom": {
+		"cannotPlace": "Impossible d'ajouter un zoom ici",
+		"existsOrNoSpace": "Il y a déjà un zoom ici, ou pas assez de place avant le zoom suivant ou la fin du clip.",
+		"suggestHandlerUnavailable": "Les suggestions de zoom ne sont pas disponibles pour le moment.",
+		"noTelemetry": "Aucun mouvement du curseur dans cette vidéo",
+		"recordFirst": "Les suggestions utilisent le mouvement du curseur que Framelo enregistre avec chaque enregistrement d'écran. Enregistrez votre écran pour les utiliser.",
+		"noUsableTelemetry": "Pas assez de mouvement du curseur",
+		"notEnoughMovement": "Le curseur bouge à peine dans cet enregistrement : il n'y a rien sur quoi zoomer.",
+		"noInteractionMoments": "Aucun moment clair sur lequel zoomer",
+		"tryRecording": "Les suggestions repèrent les clics et les endroits où le curseur s'arrête. Marquez une pause sur les actions importantes pendant l'enregistrement.",
+		"noAutoZoomSlots": "Plus de place pour d'autres zooms",
+		"dwellPointsOverlap": "Chaque moment trouvé a déjà un zoom.",
+		"addedSuggestionsOne": "1 zoom suggéré ajouté",
+		"addedSuggestionsMany": "{{count}} zooms suggérés ajoutés",
+		"label": "Zoom {{index}}",
+		"modeShort": {
+			"auto": "Curseur",
+			"manual": "Fixe"
+		}
+	},
+	"caption": {
+		"cannotPlace": "Impossible d'ajouter un sous-titre ici",
+		"alreadyExists": "Il y a déjà un sous-titre à cet endroit."
+	},
+	"trim": {
+		"cannotPlace": "Impossible de placer le découpage ici",
+		"existsOrNoSpace": "Un découpage existe déjà à cet emplacement ou il n’y a pas assez d’espace disponible.",
+		"label": "Découpage {{index}}",
+		"addTrim": "Ajouter un découpage (T)"
+	},
+	"speed": {
+		"cannotPlace": "Impossible de placer la vitesse ici",
+		"existsOrNoSpace": "Une zone de vitesse existe déjà à cet emplacement ou il n’y a pas assez d’espace disponible.",
+		"label": "Vitesse"
+	},
+	"annotation": {
+		"image": "Image",
+		"addAnnotation": "Ajouter une annotation (A)"
+	},
+	"addSpeed": "Ajouter une vitesse (S)",
+	"resizeLeft": "Redimensionner vers la gauche",
+	"resizeRight": "Redimensionner vers la droite",
+	"tracks": {
+		"video": "Vidéo",
+		"zoom": "Zoom",
+		"annotations": "Texte et formes",
+		"audio": "Audio",
+		"captions": "Sous-titres",
+		"audioFile": "Fichier audio",
+		"addZoom": "Ajouter un zoom à la tête de lecture",
+		"addAnnotation": "Ajouter un texte, une flèche, une image ou un flou",
+		"addAudio": "Ajouter un fichier audio",
+		"addCaption": "Ajouter un sous-titre à la tête de lecture",
+		"cuttingHelp": "Comment fonctionne le découpage",
+		"annotationHint": "Appuyez sur {{key}} ou + pour ajouter du texte et des formes",
+		"zoomHint": "Cliquez ou appuyez sur {{key}} pour ajouter un zoom",
+		"audioHint": "Cliquez sur + pour ajouter un fichier audio"
+	},
+	"toolbar": {
+		"splitAtPlayhead": "Couper à la tête de lecture",
+		"navigationHint": "{{panKey}} + défilement pour se déplacer · {{zoomKey}} + défilement pour zoomer",
+		"timelineZoom": "Zoom de la timeline",
+		"zoomIn": "Agrandir la timeline",
+		"zoomOut": "Réduire la timeline"
+	},
+	"cuttingHelp": {
+		"title": "Comment fonctionne le découpage",
+		"description": "Retirez les passages de l'enregistrement dont vous ne voulez pas. Votre fichier d'origine n'est jamais modifié.",
+		"splitTitle": "Couper",
+		"splitBody": "Placez la tête de lecture là où une coupe doit commencer ou finir, puis appuyez sur {{key}} ou cliquez sur Couper à la tête de lecture.",
+		"removeTitle": "Retirer un passage",
+		"removeBody": "Cliquez sur le passage à retirer et appuyez sur Supprimer. Tout ce qui suit avance pour combler le vide.",
+		"trimTitle": "Raccourcir les bords",
+		"trimBody": "Faites glisser le bord gauche ou droit d'un passage pour le faire commencer plus tard ou finir plus tôt.",
+		"speedTitle": "Changer la vitesse",
+		"speedBody": "Sélectionnez un passage pour l'accélérer, le ralentir ou le couper dans le panneau de gauche.",
+		"removed": "Retiré",
+		"result": "Vidéo exportée"
+	},
+	"empty": {
+		"title": "Aucune vidéo chargée",
+		"description": "Glissez-déposez une vidéo pour commencer le montage"
+	}
+}

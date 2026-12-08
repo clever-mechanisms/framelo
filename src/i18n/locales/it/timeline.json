@@ -1,0 +1,85 @@
+{
+	"zoom": {
+		"cannotPlace": "Impossibile aggiungere uno zoom qui",
+		"existsOrNoSpace": "C'è già uno zoom qui, oppure non c'è abbastanza spazio prima dello zoom successivo o della fine della clip.",
+		"suggestHandlerUnavailable": "I suggerimenti di zoom non sono disponibili al momento.",
+		"noTelemetry": "Nessun movimento del cursore in questo video",
+		"recordFirst": "I suggerimenti usano il movimento del cursore che Framelo salva con ogni registrazione dello schermo. Registra lo schermo per usarli.",
+		"noUsableTelemetry": "Movimento del cursore insufficiente",
+		"notEnoughMovement": "Il cursore si muove appena in questa registrazione, quindi non c'è nulla da ingrandire.",
+		"noInteractionMoments": "Nessun momento chiaro su cui zoomare",
+		"tryRecording": "I suggerimenti cercano i clic e i punti in cui il cursore si ferma. Durante la registrazione, fermati un attimo sulle azioni importanti.",
+		"noAutoZoomSlots": "Non c'è spazio per altri zoom",
+		"dwellPointsOverlap": "Ogni momento trovato ha già uno zoom.",
+		"addedSuggestionsOne": "Aggiunto 1 zoom suggerito",
+		"addedSuggestionsMany": "Aggiunti {{count}} zoom suggeriti",
+		"label": "Zoom {{index}}",
+		"modeShort": {
+			"auto": "Cursore",
+			"manual": "Fisso"
+		}
+	},
+	"caption": {
+		"cannotPlace": "Impossibile aggiungere un sottotitolo qui",
+		"alreadyExists": "C'è già un sottotitolo in questo punto."
+	},
+	"trim": {
+		"cannotPlace": "Impossibile posizionare il taglio qui",
+		"existsOrNoSpace": "Un taglio esiste già in questa posizione o non c'è abbastanza spazio disponibile.",
+		"label": "Taglio {{index}}",
+		"addTrim": "Aggiungi taglio (T)"
+	},
+	"speed": {
+		"cannotPlace": "Impossibile posizionare la velocità qui",
+		"existsOrNoSpace": "Una regione di velocità esiste già in questa posizione o non c'è abbastanza spazio disponibile.",
+		"label": "Velocità"
+	},
+	"annotation": {
+		"image": "Immagine",
+		"addAnnotation": "Aggiungi annotazione (A)"
+	},
+	"addSpeed": "Aggiungi velocità (S)",
+	"resizeLeft": "Ridimensiona a sinistra",
+	"resizeRight": "Ridimensiona a destra",
+	"tracks": {
+		"video": "Video",
+		"zoom": "Zoom",
+		"annotations": "Testo e forme",
+		"audio": "Audio",
+		"captions": "Sottotitoli",
+		"audioFile": "File audio",
+		"addZoom": "Aggiungi zoom alla testina",
+		"addAnnotation": "Aggiungi testo, freccia, immagine o sfocatura",
+		"addAudio": "Aggiungi file audio",
+		"addCaption": "Aggiungi sottotitolo alla testina",
+		"cuttingHelp": "Come funzionano i tagli",
+		"annotationHint": "Premi {{key}} o + per aggiungere testo e forme",
+		"zoomHint": "Fai clic o premi {{key}} per aggiungere uno zoom",
+		"audioHint": "Fai clic su + per aggiungere un file audio"
+	},
+	"toolbar": {
+		"splitAtPlayhead": "Dividi alla testina",
+		"navigationHint": "{{panKey}} + scorri per spostarti · {{zoomKey}} + scorri per ingrandire",
+		"timelineZoom": "Zoom della timeline",
+		"zoomIn": "Ingrandisci la timeline",
+		"zoomOut": "Riduci la timeline"
+	},
+	"cuttingHelp": {
+		"title": "Come funzionano i tagli",
+		"description": "Elimina le parti della registrazione che non ti servono. Il file originale non viene mai modificato.",
+		"splitTitle": "Dividi",
+		"splitBody": "Sposta la testina dove deve iniziare o finire un taglio, poi premi {{key}} o fai clic su Dividi alla testina.",
+		"removeTitle": "Rimuovi una parte",
+		"removeBody": "Fai clic sulla parte che non vuoi e premi Canc. Tutto ciò che segue si sposta per chiudere il vuoto.",
+		"trimTitle": "Accorcia le estremità",
+		"trimBody": "Trascina il bordo sinistro o destro di una parte per farla iniziare più tardi o finire prima.",
+		"speedTitle": "Cambia velocità",
+		"speedBody": "Seleziona una parte per accelerarla, rallentarla o silenziarla nel pannello a sinistra.",
+		"removed": "Rimosso",
+		"result": "Video esportato"
+	},
+	"empty": {
+		"title": "Nessun video caricato",
+		"description": "Trascina qui un video per iniziare a modificarlo"
+	}
+}

@@ -1,0 +1,820 @@
+{
+	"zoom": {
+		"level": "Zoomniveau",
+		"deleteZoom": "Zoom verwijderen",
+		"suggest": "Zooms voorstellen op basis van de cursor",
+		"autoApply": "Zooms automatisch toevoegen aan nieuwe opnamen",
+		"autoApplyDescription": "Als je een nieuwe opname opent, worden zooms toegevoegd waar je klikt of pauzeert.",
+		"cameraMotion": "Zoombeweging",
+		"motion": {
+			"focused": {
+				"label": "Gericht",
+				"description": "Snelle, vlotte bewegingen voor demo's en uitleg."
+			},
+			"smooth": {
+				"label": "Zacht",
+				"description": "Tragere, zachtere bewegingen voor presentaties en verzorgde video's."
+			},
+			"custom": {
+				"label": "Aangepast",
+				"description": "Je eigen timing. Wijzig die onder 'Timing verfijnen'."
+			}
+		},
+		"glide": "Glijden tussen nabije zooms",
+		"glideDescription": "Gaat direct naar de volgende zoom in plaats van tussendoor uit te zoomen.",
+		"motionBlur": "Bewegingsonscherpte",
+		"motionBlurDescription": "Verzacht het beeld bij snelle zoombewegingen.",
+		"zoomInDuration": "Duur van inzoomen",
+		"zoomOutDuration": "Duur van uitzoomen",
+		"classic": "Klassieke animatie",
+		"classicDescription": "Eenvoudige zoomcurves op een vast punt. Zooms volgen de cursor niet meer.",
+		"springCamera": "Verende camera",
+		"springCameraDescription": "Scrubben, afspelen en exporteren tonen precies dezelfde zoom. Zet uit om de oudere zoomanimatie te gebruiken.",
+		"listTitle": "Zooms in deze video · {{count}}",
+		"listEmpty": "Nog geen zooms. Voeg er een toe in de tijdlijn of laat zooms voorstellen op basis van de cursor.",
+		"listLabel": "Zooms in deze video",
+		"amount": "Sterkte",
+		"whereToLook": "Waar kijken",
+		"followCursor": "De cursor volgen",
+		"followCursorDescription": "Centreert opnieuw als de cursor de rand van het ingezoomde beeld nadert.",
+		"followCursorClassicDescription": "Klassieke animatie staat aan, dus deze zoom blijft op zijn plek. Zet die uit op het tabblad Zoom om de cursor te volgen.",
+		"fixedSpot": "Vast punt",
+		"fixedSpotDescription": "Sleep het doel in de voorvertoning om het punt te kiezen.",
+		"motionFollows": "De zoombeweging volgt de instelling van de video",
+		"changeMotion": "Zoombeweging wijzigen ({{motion}})"
+	},
+	"trim": {
+		"deleteRegion": "Trimgebied verwijderen"
+	},
+	"speed": {
+		"playbackSpeed": "Afspeelsnelheid",
+		"selectRegion": "Selecteer een snelheidsgebied om aan te passen",
+		"deleteRegion": "Snelheidsgebied verwijderen",
+		"label": "Snelheid",
+		"unsupported": "Niet ondersteund voor voorvertoning op dit apparaat",
+		"normalHint": "Speelt af op normale snelheid.",
+		"fasterHint": "Speelt {{speed}} sneller af dan opgenomen.",
+		"slowerHint": "Speelt langzamer af dan opgenomen ({{speed}})."
+	},
+	"clip": {
+		"title": "Clip",
+		"mute": "Clip dempen",
+		"resetAudioSettings": "Audio-instellingen resetten",
+		"mutedState": "Audio is gedempt",
+		"unmutedState": "Audio wordt afgespeeld",
+		"separateClipFromAudio": "Clip van audio scheiden",
+		"delete": "Clip verwijderen",
+		"sound": "Geluid"
+	},
+	"effects": {
+		"title": "Video-effecten",
+		"cursorStyleOptions": {
+			"macos": "macOS",
+			"tahoe": "Golden Gate",
+			"tahoe-inverted": "Golden Gate omgekeerd",
+			"windows11": "Windows 11",
+			"dot": "Punt",
+			"figma": "Minimaal",
+			"lavender": "Lavendel",
+			"parched": "Parched",
+			"chooper": "Chooper",
+			"amongus": "Among Us",
+			"turtle": "Schildpad"
+		},
+		"backgroundBlur": "Vervaging",
+		"auto": "Auto",
+		"animationPresets": "Animation Presets",
+		"off": "Uit",
+		"uploadWebcamFootage": "Beelden uploaden",
+		"replaceWebcamFootage": "Beelden vervangen",
+		"removeWebcamFootage": "Beelden verwijderen",
+		"webcamFootageAdded": "Camerabeelden gekoppeld",
+		"webcamFootageRemoved": "Camerabeelden verwijderd",
+		"shadow": "Schaduw",
+		"shadowFineTune": "Schaduw verfijnen",
+		"shadowSize": "Schaduwgrootte",
+		"shadowOpacity": "Schaduwdekking",
+		"shadowBlur": "Schaduwvervaging",
+		"border": "Rand",
+		"borderDescription": "Een lijn rond de opname die de hoeken volgt.",
+		"borderWidth": "Randdikte",
+		"borderColor": "Randkleur",
+		"customBorderColor": "Aangepaste randkleur",
+		"borderOpacity": "Randdekking",
+		"roundness": "Afronding",
+		"padding": "Opvulling",
+		"paddingLinked": "Gekoppeld (uniform)",
+		"paddingUnlinked": "Ontkoppeld (asymmetrisch)",
+		"paddingTop": "Boven",
+		"paddingBottom": "Onder",
+		"paddingLeft": "Links",
+		"paddingRight": "Rechts",
+		"corners": "Hoeken",
+		"samePaddingAllSides": "Zelfde marge aan alle zijden"
+	},
+	"sections": {
+		"captions": "Ondertitels",
+		"keys": "Toetsen",
+		"zoom": "Zoom",
+		"cursor": "Cursor",
+		"frame": "Kader",
+		"look": "Stijl",
+		"camera": "Camera",
+		"audio": "Audio",
+		"movement": "Beweging",
+		"shapeAndSize": "Vorm en grootte",
+		"canvas": "Canvas",
+		"title": "Editorgereedschap"
+	},
+	"captions": {
+		"timelineQuickAdd": "Aanwijzen om toe te voegen op tijdlijn",
+		"timelineQuickAddDescription": "Wijs het ondertitelspoor aan en klik om zelf een ondertitel toe te voegen.",
+		"language": "Taal",
+		"downloading": "Downloaden...",
+		"generating": "Genereren...",
+		"defaultFont": "Standaard",
+		"animation": "Animatie",
+		"animationFade": "Vervagen",
+		"animationRise": "Opstijgen",
+		"animationPop": "Pop",
+		"textColor": "Tekstkleur",
+		"editor": {
+			"text": "Text",
+			"start": "Start",
+			"end": "End",
+			"splitAtPlayhead": "Splitsen bij afspeelkop",
+			"mergeWithNext": "Samenvoegen met volgende",
+			"deleteCaption": "Ondertitel verwijderen"
+		},
+		"show": "Ondertitels tonen",
+		"languageAuto": "Automatisch",
+		"generate": "Ondertitels maken",
+		"regenerate": "Ondertitels opnieuw maken",
+		"clear": "Ondertitels wissen",
+		"countNone": "Ondertitels worden op deze computer gemaakt van wat er in de video wordt gezegd.",
+		"countOne": "1 ondertitel op de tijdlijn. Klik erop om de tekst te bewerken.",
+		"countMany": "{{count}} ondertitels op de tijdlijn. Klik op een ondertitel om de tekst te bewerken.",
+		"downloadModelAction": "Spraakmodel downloaden",
+		"downloadingModel": "Spraakmodel downloaden… {{percent}}%",
+		"downloadingModelStatus": "Spraakmodel downloaden",
+		"generatingStatus": "Ondertitels worden gemaakt",
+		"modelMissing": "Ondertitels worden op deze computer gemaakt. Download het spraakmodel één keer om te beginnen.",
+		"modelError": "Het spraakmodel kon niet worden gedownload. Controleer je verbinding en probeer het opnieuw.",
+		"modelReady": "Spraakmodel gedownload",
+		"remove": "Verwijderen",
+		"removeModel": "Spraakmodel verwijderen",
+		"customModelDescription": "Gebruik een Whisper-modelbestand dat je al hebt in plaats van het gedownloade.",
+		"useCustomModelFile": "Modelbestand kiezen…",
+		"textGroup": "Tekst",
+		"font": "Lettertype",
+		"size": "Grootte",
+		"color": "Kleur",
+		"boxAndAnimation": "Achtergrond en animatie",
+		"backdrop": "Achtergrond",
+		"animationLabel": "Ondertitelanimatie",
+		"animationNone": "Geen",
+		"lines": "Regels",
+		"maxWidthLabel": "Maximale breedte",
+		"distanceFromBottom": "Afstand tot onderkant",
+		"cornerRadius": "Hoekradius",
+		"editSaved": "Ondertitel bijgewerkt",
+		"customVocabulary": "Eigen woordenlijst",
+		"customVocabularyPlaceholder": "Namen, afkortingen, vaktermen…",
+		"importSubtitles": ".srt/.vtt importeren",
+		"exportSubtitles": "Ondertitels exporteren",
+		"importSuccess": "{{count}} ondertitels geïmporteerd",
+		"importFailed": "Kan geen ondertitels uit dat bestand importeren.",
+		"exportSuccess": "Ondertitels geëxporteerd",
+		"exportFailed": "Kan ondertitels niet exporteren.",
+		"exportEmpty": "Er zijn geen ondertitels om te exporteren.",
+		"downloadFailed": "Downloaden van spraakmodel mislukt",
+		"modelDeleted": "Spraakmodel verwijderd",
+		"modelPickerLabel": "Kwaliteit van spraakmodel",
+		"modelTierReady": "Gedownload",
+		"downloadingPercent": "Downloaden… {{percent}}%",
+		"download": "Downloaden",
+		"cancel": "Annuleren",
+		"cancelDownload": "Download annuleren",
+		"downloadModelTier": "Model {{model}} downloaden",
+		"removeModelTier": "Model {{model}} verwijderen",
+		"legacySmallLabel": "Oud Small-model",
+		"removeLegacyModel": "Oud spraakmodel verwijderen",
+		"customModelActive": "Aangepast model: {{file}}",
+		"modelTiers": {
+			"fast": {
+				"label": "Snel",
+				"description": "Compact en snel"
+			},
+			"recommended": {
+				"label": "Aanbevolen",
+				"description": "Beste balans"
+			},
+			"best": {
+				"label": "Beste",
+				"description": "Hoogste nauwkeurigheid"
+			}
+		},
+		"presetsGroup": "Stijlvoorinstellingen",
+		"applyPreset": "Stijl toepassen: {{name}}",
+		"presets": {
+			"cleanBox": "Strak vak",
+			"boldSocial": "Vet sociaal",
+			"minimalShadow": "Subtiele schaduw",
+			"glassPill": "Glaspil",
+			"cinema": "Bioscoop",
+			"karaoke": "Karaoke"
+		},
+		"weight": "Gewicht",
+		"weightRegular": "Normaal",
+		"weightSemibold": "Halfvet",
+		"weightBold": "Vet",
+		"weightHeavy": "Extra vet",
+		"uppercase": "Hoofdletters",
+		"boxColor": "Vakkleur",
+		"position": "Positie",
+		"positionBottom": "Onder",
+		"positionMiddle": "Midden",
+		"positionTop": "Boven",
+		"wordHighlight": "Woordmarkering",
+		"highlightNone": "Uit",
+		"highlightColorMode": "Kleur",
+		"highlightPill": "Pil",
+		"highlightScale": "Schaal",
+		"highlightColor": "Markeringskleur",
+		"activeTextColor": "Actieve tekst",
+		"outline": "Omlijning",
+		"outlineColor": "Omlijningskleur",
+		"textShadow": "Slagschaduw",
+		"edgeOffset": "Randafstand"
+	},
+	"keystrokes": {
+		"show": "Toetsaanslagen tonen",
+		"none": "Bij deze video zijn geen toetsaanslagen opgenomen. Zet Toetsaanslagen opnemen aan in Voorkeuren > Opnemen en neem opnieuw op.",
+		"count": "Opgenomen toetsaanslagen: {{count}}. Opnamesneltoetsen uit Voorkeuren worden nooit getoond.",
+		"textGroup": "Tekst",
+		"font": "Lettertype",
+		"defaultFont": "Standaard",
+		"size": "Grootte",
+		"weight": "Dikte",
+		"weightRegular": "Normaal",
+		"weightMedium": "Medium",
+		"weightBold": "Vet",
+		"color": "Kleur",
+		"textColor": "Tekstkleur",
+		"boxGroup": "Kader",
+		"background": "Achtergrond",
+		"backgroundColor": "Achtergrondkleur",
+		"opacity": "Dekking",
+		"position": "Positie",
+		"positionTopLeft": "Linksboven",
+		"positionTop": "Boven",
+		"positionTopRight": "Rechtsboven",
+		"positionBottomLeft": "Linksonder",
+		"positionBottom": "Onder",
+		"positionBottomRight": "Rechtsonder",
+		"keysGroup": "Getoonde toetsen",
+		"shortcuts": "Sneltoetsen",
+		"shortcutsDescription": "Toetscombinaties zoals ⌘K.",
+		"specialKeys": "Speciale toetsen",
+		"specialKeysDescription": "Enter, Tab, Escape en de pijltjestoetsen, als symbolen.",
+		"uppercase": "Hoofdletters",
+		"timing": "Timing verfijnen",
+		"fade": "Vervagen",
+		"linger": "Zichtbaar gedurende",
+		"grouping": "Toetsen samenvoegen binnen"
+	},
+	"crop": {
+		"instruction": "Sleep aan elke zijde om het bijsnijgebied aan te passen",
+		"top": "Boven",
+		"bottom": "Onder",
+		"left": "Links",
+		"right": "Rechts",
+		"openEditor": "Bijsnijdeditor openen",
+		"dialogTitle": "Opname bijsnijden"
+	},
+	"deviceFrame": {
+		"title": "Vensterkader",
+		"reset": "Vensterkader herstellen",
+		"stylesLabel": "Kaderstijl",
+		"styles": {
+			"none": {
+				"label": "Geen",
+				"description": "Toont de opname zoals ze is."
+			},
+			"macOS": {
+				"label": "macOS",
+				"description": "Een macOS-titelbalk met verkeerslichtknoppen."
+			},
+			"windows": {
+				"label": "Windows",
+				"description": "Een Windows-titelbalk met vensterknoppen."
+			},
+			"browser": {
+				"label": "Browser",
+				"description": "Een browserwerkbalk met adresbalk."
+			},
+			"macbook": {
+				"label": "MacBook",
+				"description": "Een laptop rond de opname. Die werpt een eigen schaduw, dus Schaduw en Rand gelden niet."
+			}
+		},
+		"theme": "Thema",
+		"themes": {
+			"dark": "Donker",
+			"light": "Licht"
+		},
+		"windowTitle": "Venstertitel",
+		"windowTitlePlaceholder": "Geen titel",
+		"url": "Adres"
+	},
+	"color": {
+		"title": "Kleur",
+		"reset": "Kleur herstellen",
+		"presetsLabel": "Kleurvoorinstellingen",
+		"strength": "Sterkte",
+		"grain": "Korrel",
+		"fineTune": "Kleuren verfijnen",
+		"customDescription": "Je eigen kleurcorrectie. Pas die aan onder Kleuren verfijnen.",
+		"exposure": "Belichting",
+		"contrast": "Contrast",
+		"saturation": "Verzadiging",
+		"temperature": "Temperatuur",
+		"tint": "Tint",
+		"fade": "Vervagen",
+		"splitTone": "Split toning",
+		"vignette": "Vignet",
+		"presets": {
+			"none": {
+				"label": "Geen",
+				"description": "Originele kleuren, geen correctie."
+			},
+			"cinematic": {
+				"label": "Filmisch",
+				"description": "Petrolblauwe schaduwen en oranje hoge lichten met lichte korrel."
+			},
+			"golden": {
+				"label": "Warm",
+				"description": "Warme gloed van het gouden uur."
+			},
+			"frost": {
+				"label": "Koel",
+				"description": "Koele, heldere tinten met gedempte kleur."
+			},
+			"vivid": {
+				"label": "Levendig",
+				"description": "Krachtige verzadiging en extra contrast."
+			},
+			"noir": {
+				"label": "Noir",
+				"description": "Contrastrijk zwart-wit met zware korrel."
+			},
+			"vintage": {
+				"label": "Vintage",
+				"description": "Vervaagde, warme filmlook met zacht contrast."
+			},
+			"midnight": {
+				"label": "Middernacht",
+				"description": "Donker, sfeervol petrolblauw met ingetogen kleur."
+			},
+			"dreamy": {
+				"label": "Dromerig",
+				"description": "Zachte, luchtige pasteltinten met opgetild zwart."
+			}
+		}
+	},
+	"background": {
+		"title": "Achtergrond",
+		"color": "Kleur",
+		"gradient": "Verloop",
+		"wallpaperPreview": "Achtergrondvoorbeeld",
+		"uploadCustom": "Afbeelding uploaden",
+		"uploadSuccess": "Eigen afbeelding succesvol geüpload!",
+		"uploadError": "Upload een JPG-, PNG- of WebP-afbeelding.",
+		"uploadErrorDescription": "Alleen JPG-, PNG- en WebP-afbeeldingen worden ondersteund.",
+		"wallpaper": "Afbeelding",
+		"video": "Video",
+		"addWallpaper": "Achtergrondafbeelding toevoegen",
+		"addVideoWallpaper": "Videoachtergrond toevoegen",
+		"customWallpaper": "Eigen achtergrond",
+		"customVideoWallpaper": "Eigen videoachtergrond",
+		"customColor": "Eigen kleur",
+		"gradientItem": "Verloop {{index}}",
+		"videoUnsupported": "Niet-ondersteund formaat",
+		"videoUnsupportedDescription": "Kies een videobestand (mp4, webm, mov, enz.).",
+		"videoAdded": "Videoachtergrond toegevoegd",
+		"videoAddFailed": "Videoachtergrond importeren mislukt"
+	},
+	"export": {
+		"codecTitle": "Codec",
+		"codec": {
+			"h264Description": "Speelt overal af. Aanbevolen.",
+			"hevcDescription": "Ongeveer 30% kleiner. Speelt niet af in Firefox of op sommige oudere Windows-pc's."
+		},
+		"loadProject": "Project laden",
+		"saveProject": "Project opslaan",
+		"reportBug": "Bug melden",
+		"starOnGithub": "Ster op GitHub",
+		"destination": {
+			"title": "Waar gaat deze video naartoe?",
+			"web": {
+				"label": "YouTube of een website",
+				"description": "Breedbeeld, tot 1080p bij 60 fps"
+			},
+			"social": {
+				"label": "X of LinkedIn",
+				"description": "Breedbeeld, tot 1080p bij 30 fps, kleiner bestand"
+			},
+			"vertical": {
+				"label": "Reels, Shorts, TikTok",
+				"description": "Staand 9:16-canvas, tot 1080p"
+			},
+			"best": {
+				"label": "Beste kwaliteit",
+				"description": "Originele grootte en vorm, meeste details"
+			},
+			"custom": {
+				"label": "Aangepast",
+				"description": "Kies zelf elke instelling"
+			}
+		},
+		"resolutionTitle": "Resolutie",
+		"resolutionOriginal": "Origineel",
+		"resolutionAboveSource": "Formaten groter dan het origineel ({{width}} × {{height}}) worden niet aangeboden.",
+		"outputSize": "Uitvoer {{width}} × {{height}}",
+		"smoothnessTitle": "Vloeiendheid",
+		"frameRate": "{{fps}} fps",
+		"qualityTitle": "Kwaliteit",
+		"encodingLevel": {
+			"fast": "Kleiner",
+			"balanced": "Gebalanceerd",
+			"quality": "Beste"
+		},
+		"encodingHint": {
+			"fast": "Kleinste bestand en snelste export. Fijne details kunnen zachter ogen.",
+			"balanced": "Scherpe tekst bij een redelijke bestandsgrootte.",
+			"quality": "Behoudt de meeste details. Grootste bestand."
+		},
+		"moreOptions": "Meer opties",
+		"captionSidecar": {
+			"title": "Ondertitelbestand exporteren",
+			"hint": "Sla .srt- en .vtt-bestanden op naast je geëxporteerde video.",
+			"formatLabel": "Bestandsformaat ondertitels",
+			"format": {
+				"srt": "SRT",
+				"vtt": "VTT",
+				"both": "Beide"
+			}
+		},
+		"saveLocation": {
+			"title": "Je kiest zelf waar je opslaat",
+			"hint": "Na de export opent een opslagvenster. Het begint in Downloads."
+		},
+		"summaryFormat": "MP4-video",
+		"estimate": "Tot ongeveer {{size}}",
+		"exportButton": "Video exporteren",
+		"exportGifButton": "GIF exporteren",
+		"summaryFormatGif": "Herhalende GIF",
+		"format": {
+			"title": "Formaat",
+			"mp4": "MP4-video",
+			"gif": "GIF"
+		},
+		"gif": {
+			"sizeTitle": "Grootte",
+			"hint": "GIF's herhalen eindeloos en hebben geen geluid. Korte clips op 15 fps blijven klein genoeg om te delen."
+		}
+	},
+	"audio": {
+		"title": "Audio",
+		"volume": "Volume",
+		"deleteRegion": "Audio verwijderen",
+		"recorded": "Opgenomen geluid",
+		"microphone": "Microfoon",
+		"systemAudio": "Systeemgeluid",
+		"recordingTrack": "Opname",
+		"evenOutLoudness": "Volume gelijktrekken",
+		"fadeIn": "Fade-in",
+		"fadeOut": "Fade-out",
+		"voiceCleanup": {
+			"label": "Stem opschonen",
+			"description": "Verwijdert constant achtergrondgeluid zoals ventilatoren en brom uit de microfoon. De originele opname blijft bewaard.",
+			"processing": "Microfoon wordt opgeschoond…",
+			"skipped": "Geen pauze om het achtergrondgeluid van te leren, dus de microfoon blijft zoals opgenomen.",
+			"unsupported": "Niet beschikbaar: deze FFmpeg kan geen audio opschonen. De microfoon blijft zoals opgenomen.",
+			"error": "Kon de microfoon niet opschonen. Het originele geluid wordt gebruikt.",
+			"muted": "De microfoon staat te zacht om op te schonen.",
+			"noMic": "Vereist een eigen microfoontrack. Deze opname heeft er geen, of de microfoon is met ander geluid gemengd.",
+			"levels": {
+				"off": "Uit",
+				"light": "Licht",
+				"balanced": "Gebalanceerd",
+				"strong": "Sterk"
+			}
+		},
+		"noRecordedAudio": "Deze video heeft geen opgenomen geluid.",
+		"music": "Muziek en geluiden",
+		"noMusic": "Nog geen muziek of geluiden. Toegevoegde bestanden beginnen bij de afspeelkop.",
+		"addFile": "Audiobestand toevoegen",
+		"untitled": "Audiobestand",
+		"sound": "Geluid"
+	},
+	"updates": {
+		"experimentalDescription": "Ontvang nieuwe versies van Framelo voordat ze breed beschikbaar zijn. Ze kunnen minder stabiel zijn.",
+		"experimental": "Experimentele updates",
+		"saveFailed": "Kan het updatekanaal niet wijzigen."
+	},
+	"inspector": {
+		"breadcrumb": "Kruimelpad van inspector",
+		"backTo": "Terug naar {{tab}}",
+		"showSwitch": "Tonen",
+		"itemZoom": "Zoom {{index}}",
+		"itemClip": "Clip {{index}}",
+		"itemCaption": "Ondertitel {{index}}",
+		"itemAudio": "Audio {{index}}",
+		"itemText": "Tekst {{index}}",
+		"itemImage": "Afbeelding {{index}}",
+		"itemArrow": "Pijl {{index}}",
+		"itemBlur": "Vervaging {{index}}"
+	},
+	"fineTune": {
+		"paddingPerSide": "Marge per zijde",
+		"zoomTiming": "Timing verfijnen",
+		"cursorClicks": "Klikken verfijnen",
+		"cameraPosition": "Positie verfijnen",
+		"speechModel": "Spraakmodel",
+		"captionLayout": "Indeling verfijnen",
+		"cameraSize": "Bijsnijden en eigen formaat",
+		"cursorPhysics": "Fysica verfijnen"
+	},
+	"camera": {
+		"show": "Camera tonen",
+		"footage": "Opname",
+		"noFootageTitle": "Geen camera-opname",
+		"noFootageDescription": "Voeg een camera-opname toe om die over de video te tonen.",
+		"cropNoFootage": "Voeg een camera-opname toe om die bij te snijden.",
+		"footageShown": "Wordt in deze video getoond",
+		"footageHidden": "Gekoppeld, maar verborgen",
+		"shape": "Vorm",
+		"shapes": {
+			"circle": "Cirkel",
+			"rounded": "Afgerond",
+			"square": "Vierkant"
+		},
+		"size": "Grootte",
+		"shadow": "Schaduw",
+		"roundness": "Afronding",
+		"width": "Breedte",
+		"height": "Hoogte",
+		"crop": "Bijsnijden",
+		"position": "Positie",
+		"corner": "Camerapositie",
+		"positions": {
+			"topLeft": "Linksboven",
+			"top": "Boven",
+			"topRight": "Rechtsboven",
+			"left": "Links",
+			"center": "Midden",
+			"right": "Rechts",
+			"bottomLeft": "Linksonder",
+			"bottom": "Onder",
+			"bottomRight": "Rechtsonder"
+		},
+		"margin": "Marge",
+		"mirror": "Spiegelen",
+		"shrinkWhileZoomed": "Verkleinen tijdens inzoomen",
+		"customPosition": "Eigen positie",
+		"horizontal": "Horizontaal",
+		"vertical": "Verticaal"
+	},
+	"looks": {
+		"title": "Opgeslagen stijlen",
+		"hint": "Stelt achtergrond, kader, cursor en beweging in één klik in.",
+		"clean": "Strak",
+		"dusk": "Schemer",
+		"sand": "Zand",
+		"moss": "Mos",
+		"midnight": "Middernacht",
+		"noBackground": "Geen achtergrond",
+		"noBackgroundHint": "Zet Transparante achtergrond aan. Cursor- en zoominstellingen blijven zoals ze zijn.",
+		"saveCurrent": "Huidige opslaan",
+		"saveTitle": "Huidige stijl opslaan",
+		"saveDescription": "Slaat de huidige instellingen van deze video op, zodat je ze met één klik opnieuw kunt gebruiken.",
+		"nameLabel": "Naam van de stijl",
+		"newRecordings": "Nieuwe opnamen",
+		"newRecordingsLastUsed": "Laatst gebruikte instellingen",
+		"usedForNewRecordings": "Gebruikt voor nieuwe opnamen",
+		"renameAction": "Hernoemen…",
+		"renameTitle": "Stijl hernoemen",
+		"updateAction": "Bijwerken met huidige instellingen",
+		"exportAction": "JSON exporteren",
+		"import": "Importeren",
+		"importAriaLabel": "Stijl importeren uit JSON"
+	},
+	"canvas": {
+		"aspectRatio": "Beeldverhouding",
+		"ratios": {
+			"native": "Gelijk aan opname",
+			"widescreen": "16:9 · Breedbeeld",
+			"vertical": "9:16 · Staand",
+			"square": "1:1 · Vierkant",
+			"standard": "4:3 · Standaard",
+			"portrait": "4:5 · Portret",
+			"laptop": "16:10 · Laptop",
+			"laptopVertical": "10:16 · Laptop, staand",
+			"custom": "Aangepast {{ratio}}"
+		},
+		"crop": "Bijsnijden",
+		"cropNone": "Niet bijgesneden",
+		"cropSummary": "{{width}}% × {{height}}% van de opname",
+		"cropRecording": "Opname bijsnijden…",
+		"resetCrop": "Bijsnijden herstellen",
+		"transparentBackground": "Transparante achtergrond",
+		"transparentBackgroundHint": "Past het canvas aan de opname aan en verwijdert de marge, zodat er geen achtergrond zichtbaar is."
+	},
+	"cursor": {
+		"style": "Stijl",
+		"moreStyles": "Meer stijlen",
+		"fewerStyles": "Minder stijlen",
+		"size": "Grootte",
+		"smoothing": "Afvlakking",
+		"clicks": "Klikken",
+		"clickEffect": "Klikeffect",
+		"effects": {
+			"none": {
+				"label": "Geen effect",
+				"description": "Geen klikanimatie."
+			},
+			"ripple": {
+				"label": "Rimpeling",
+				"description": "Ringen verspreiden zich vanaf elke klik."
+			},
+			"spotlight": {
+				"label": "Spotlight",
+				"description": "Een zachte gloed licht op rond de aanwijzer."
+			},
+			"echo": {
+				"label": "Echo",
+				"description": "Twee zachte ringen pulseren naar buiten."
+			}
+		},
+		"bounce": "Veren bij klikken",
+		"bounceDescription": "De cursor zakt bij elke klik even in.",
+		"effectColor": "Effectkleur",
+		"customEffectColor": "Aangepaste effectkleur",
+		"effectSize": "Effectgrootte",
+		"effectOpacity": "Effectdekking",
+		"effectDuration": "Effectduur",
+		"effectStyleHint": "Kies hierboven een klikeffect om de kleur, grootte, dekking en duur aan te passen.",
+		"bounceStrength": "Veerkracht",
+		"bounceSpeed": "Veersnelheid",
+		"motionBlur": "Bewegingsonscherpte",
+		"motionBlurDescription": "Maakt de cursor wazig als hij snel beweegt.",
+		"sway": "Zwaaien tijdens bewegen",
+		"loop": "Aan het eind terug naar de beginpositie",
+		"loopDescription": "Voor video's die herhalen.",
+		"pressShrink": "Indrukken bij klikken",
+		"pressShrinkDescription": "De cursor krimpt vlak voor elke klik en groeit terug bij loslaten.",
+		"hideWhenIdle": "Verbergen bij stilstand",
+		"hideWhenIdleDescription": "Laat de cursor vervagen zolang hij stilstaat.",
+		"hideWhenIdleDelay": "Verbergen na",
+		"freezeAtEnd": "Stil aan het einde",
+		"physicsHint": "De zoombeweging op het tabblad Zoom stelt deze ook in, samen met grootte, afvlakking en veren.",
+		"stiffness": "Stijfheid",
+		"damping": "Demping",
+		"mass": "Massa",
+		"show": "Cursor tonen",
+		"styleGrid": "Cursorstijl"
+	},
+	"preferences": {
+		"title": "Voorkeuren",
+		"sectionsLabel": "Voorkeurenonderdelen",
+		"menuItem": "Voorkeuren…",
+		"saveFailed": "Deze voorkeur kon niet worden opgeslagen.",
+		"sections": {
+			"general": "Algemeen",
+			"recording": "Opnemen",
+			"shortcuts": "Sneltoetsen",
+			"permissions": "Toestemmingen",
+			"updates": "Updates",
+			"about": "Over Framelo",
+			"developer": "Ontwikkelaar"
+		},
+		"general": {
+			"appearance": "Weergave",
+			"light": "Licht",
+			"dark": "Donker",
+			"system": "Systeem",
+			"onboarding": "Introductie",
+			"onboardingDescription": "Doorloop de welkomst- en toestemmingsinstellingen opnieuw.",
+			"showOnboarding": "Introductie tonen",
+			"whereProjectsGo": "Waar projecten worden opgeslagen",
+			"projectsFolder": "Projectenmap",
+			"projectsFolderDescription": "Projecten met een naam worden hier automatisch opgeslagen. Voorbeelden worden vernieuwd als je terugkeert naar de Bibliotheek."
+		},
+		"folder": {
+			"showInFinder": "Toon in Finder",
+			"change": "Wijzigen…",
+			"loading": "Laden…",
+			"openFailed": "De map kon niet worden geopend."
+		},
+		"recording": {
+			"whereRecordingsGo": "Waar opnamen worden opgeslagen",
+			"recordingsFolder": "Opnamemap",
+			"changeFailed": "De opnamemap kon niet worden gewijzigd.",
+			"recordKeystrokes": "Toetsaanslagen opnemen",
+			"recordKeystrokesDescription": "Slaat de toetsen die je indrukt, met modificatietoetsen en timing, op naast elke nieuwe opname.",
+			"recordKeystrokesMacNote": "Toetsen in wachtwoordvelden worden overgeslagen. macOS kan om toegang tot Invoermonitoring vragen.",
+			"whileRecording": "Tijdens het opnemen",
+			"countdown": "Aftellen voor het opnemen",
+			"countdownOff": "Uit",
+			"countdownSeconds": "{{seconds}} s",
+			"hideRecorderBar": "Opnamebalk verbergen in opnamen",
+			"hideRecorderBarDescription": "Geldt alleen tijdens het opnemen. In rust blijft de opnamebalk zichtbaar op schermafbeeldingen.",
+			"floatingCamera": "Zwevend cameravoorbeeld tonen tijdens het opnemen",
+			"floatingCameraDescription": "Alleen als de camera aan staat. Je kunt het nog steeds verbergen via het cameramenu van de opnamebalk.",
+			"videoQuality": "Videokwaliteit",
+			"frameRate": "Framerate",
+			"frameRateDescription": "Voor nieuwe opnamen. 120 fps vereist een scherm van 120 Hz.",
+			"frameRateOption": "{{fps}} fps",
+			"quality": "Kwaliteit",
+			"qualityCompatibility": "Kleinere bestanden",
+			"qualityBalanced": "Gebalanceerd",
+			"qualityHigh": "Hoog detail",
+			"qualityCompatibilityDescription": "Gebruikt minder schijfruimte. Fijne tekst en snelle beweging verliezen wat detail.",
+			"qualityBalancedDescription": "Scherpe tekst bij een praktische bestandsgrootte. Het beste voor de meeste opnamen.",
+			"qualityHighDescription": "Behoudt de meeste details voor dichtbij inzoomen. Maakt grotere bestanden.",
+			"inTheEditor": "In de editor",
+			"newRecordingLook": "Stijl",
+			"newRecordingLookDescription": "Nieuwe opnamen openen met deze opgeslagen stijl. Sla stijlen op in het tabblad Stijl van de editor.",
+			"afterRecordingGroup": "Na de opname",
+			"afterRecording": "Als een opname stopt",
+			"afterRecordingDescription": "Met de kaart kun je de opname bewerken, openen, kopiëren, in de map tonen of verwijderen zonder de editor te openen.",
+			"afterRecordingOpenEditor": "Editor openen",
+			"afterRecordingShowCard": "Kaart tonen",
+			"autoGenerateCaptions": "Ondertitels automatisch maken",
+			"autoGenerateCaptionsDescription": "Draait lokaal wanneer een nieuwe opname in de editor opent als er al een spraakmodel is geïnstalleerd."
+		},
+		"shortcuts": {
+			"description": "Sneltoetsen werken in de editor als je niet in een tekstveld typt.",
+			"customizeTitle": "Editorsneltoetsen",
+			"customizeDescription": "Kies je eigen toetsen voor zooms toevoegen, splitsen, afspelen en meer.",
+			"customize": "Aanpassen…",
+			"editor": "Editor",
+			"app": "App",
+			"openProjects": "Projecten openen",
+			"saveProject": "Project opslaan",
+			"saveProjectAs": "Project opslaan als",
+			"global": {
+				"title": "Opnemen, vanuit elke app",
+				"description": "Deze werken ook als Framelo niet de actieve app is. Klik op een sneltoets en druk dan op de toetsen; Esc annuleert. Reageert er een niet, dan gebruikt een andere app hem misschien al.",
+				"actions": {
+					"toggleRecording": "Opname starten / stoppen",
+					"togglePause": "Opname pauzeren / hervatten",
+					"restartRecording": "Opname opnieuw starten",
+					"discardRecording": "Opname weggooien"
+				},
+				"notSet": "Niet ingesteld",
+				"pressKeys": "Druk op toetsen…",
+				"change": "Sneltoets voor {{action}} wijzigen",
+				"clear": "Sneltoets voor {{action}} wissen",
+				"inUse": "Een andere app gebruikt deze sneltoets, dus hij werkt nu niet.",
+				"problems": {
+					"unsupportedKey": "Deze toets kan niet voor een sneltoets worden gebruikt.",
+					"needsModifier": "Gebruik ⌘ of Ctrl samen met een andere modificatietoets, of een functietoets.",
+					"reserved": "Het systeem gebruikt deze sneltoets al.",
+					"duplicate": "Wordt al gebruikt voor {{action}}.",
+					"unavailable": "Een andere app gebruikt deze sneltoets. Kies een andere."
+				}
+			}
+		},
+		"permissions": {
+			"descriptionMac": "Framelo heeft deze nodig om op te nemen. Kom hier terug nadat je toegang hebt gegeven in Systeeminstellingen; macOS vraagt mogelijk om Framelo opnieuw te starten.",
+			"checkFailed": "Toestemmingen konden niet worden gecontroleerd. Probeer het opnieuw.",
+			"openFailed": "Systeeminstellingen konden niet worden geopend.",
+			"screen": "Schermopname",
+			"screenDescription": "Leg je scherm, vensters en geselecteerde gebieden vast.",
+			"accessibility": "Toegankelijkheid (cursor)",
+			"accessibilityDescription": "Volg je cursor en markeer klikken.",
+			"microphone": "Microfoon",
+			"microphoneDescription": "Neem je stem op met een microfoon.",
+			"camera": "Camera",
+			"cameraDescription": "Neem jezelf op met een camera.",
+			"checkAgain": "Opnieuw controleren",
+			"openSetup": "Toestemmingsassistent openen…",
+			"checking": "Controleren…",
+			"allowed": "Toegestaan",
+			"onDemand": "Gevraagd bij eerste gebruik",
+			"blocked": "Geblokkeerd",
+			"allow": "Toestaan…",
+			"allowNamed": "{{name}} toestaan",
+			"opening": "Openen…"
+		},
+		"about": {
+			"version": "Versie {{version}}"
+		},
+		"developer": {
+			"previewUpdate": "Update-interface bekijken",
+			"preview": "Voorbeeld"
+		}
+	}
+}

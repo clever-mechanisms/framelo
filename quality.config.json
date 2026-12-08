@@ -1,0 +1,99 @@
+{
+	"$comment": "Thresholds for `npm run quality` (scripts/quality/README.md). max: fails above; lessThan: fails at or above; greaterThan: fails at or below.",
+	"sources": {
+		"include": [
+			"src/**/*.{ts,tsx}",
+			"electron/**/*.ts",
+			"electron/native/**/*.swift",
+			"shared/**/*.ts",
+			"scripts/**/*.mjs"
+		],
+		"exclude": [
+			"**/*.test.*",
+			"**/*.spec.*",
+			"**/*.d.ts",
+			"**/*.d.mts",
+			"**/testing/**",
+			"audit/**",
+			"dist*/**"
+		]
+	},
+	"gates": {
+		"cyclomatic": { "max": 21 },
+		"cognitive": { "max": 15 },
+		"halsteadDifficulty": { "lessThan": 80 },
+		"fileNcloc": { "lessThan": 500 },
+		"crap": {
+			"lessThan": 25,
+			"$comment": "scripts/** is outside the vitest coverage scope (and sonar.coverage.exclusions), so it has no CRAP score.",
+			"exclude": ["scripts/**"]
+		},
+		"coverage": { "greaterThan": 80 },
+		"deadCode": { "max": 0 },
+		"duplication": { "max": 0 },
+		"layering": {
+			"max": 0,
+			"$comment": "Files matching `from` (tests included) must not import anything under a `forbid` directory, through an alias or a relative path (scripts/quality/layering.mjs).",
+			"aliases": { "@/": "src/" },
+			"rules": [
+				{
+					"from": ["src/lib/**/*.{ts,tsx,mts,mjs}", "src/hooks/**/*.{ts,tsx,mts,mjs}"],
+					"forbid": ["src/components"]
+				},
+				{
+					"from": ["shared/**/*.{ts,tsx,mts,mjs}"],
+					"forbid": ["src", "electron"]
+				},
+				{
+					"from": ["electron/ipcCore/**/*.{ts,tsx,mts,mjs}"],
+					"forbid": ["electron/ipc"]
+				},
+				{
+					"from": ["src/lib/scene/**/*.{ts,tsx,mts,mjs}"],
+					"forbid": ["src/lib/exporter"]
+				},
+				{
+					"from": ["src/components/ui/**/*.{ts,tsx,mts,mjs}"],
+					"forbid": ["src/components/video-editor", "src/components/onboarding"]
+				},
+				{
+					"from": ["src/**/*.{ts,tsx,mts,mjs}"],
+					"forbid": ["electron"]
+				},
+				{
+					"from": ["electron/**/*.{ts,tsx,mts,mjs}"],
+					"forbid": ["src/components", "src/contexts", "src/hooks"]
+				}
+			],
+			"cycles": {
+				"include": ["src/**/*.{ts,tsx}", "electron/**/*.ts", "shared/**/*.ts"],
+				"exclude": [
+					"**/*.test.*",
+					"**/*.spec.*",
+					"**/*.d.ts",
+					"**/*.d.mts",
+					"**/testing/**"
+				],
+				"scopes": [
+					"src",
+					"src/lib",
+					"src/lib/exporter",
+					"src/lib/scene",
+					"src/components/video-editor",
+					"src/components/video-editor/timeline",
+					"src/hooks/screenRecorder",
+					"electron",
+					"electron/ipc",
+					"electron/ipc/recording",
+					"electron/ipc/register",
+					"shared"
+				]
+			}
+		}
+	},
+	"metrics": {
+		"cyclomatic": { "countOptionalChaining": true, "countDefaultValues": true },
+		"cognitive": { "countRecursion": true, "countOrAndNullishSequences": false }
+	},
+	"coverage": { "lcov": "coverage/lcov.info" }
+}

@@ -1,0 +1,24 @@
+{
+	"actions": {
+		"addZoom": "Добавить зум",
+		"addTrim": "Обрезать",
+		"addSpeed": "Увеличить скорость",
+		"addAnnotation": "Добавить аннотацию",
+		"addKeyframe": "Добавить ключ",
+		"deleteSelected": "Удалить выбранное",
+		"playPause": "Воспроизведение / Пауза",
+		"cycleForward": "Следующая аннотация",
+		"cycleBackward": "Предыдущая аннотация",
+		"panTimeline": "Прокрутка таймлайна",
+		"zoomTimeline": "Масштабирование таймлайна",
+		"dragWithoutSnapping": "Перетаскивание без привязки",
+		"openPreferences": "Открыть настройки",
+		"splitClip": "Разделить по указателю"
+	},
+	"keys": {
+		"space": "Пробел",
+		"delete": "Del",
+		"scroll": "Прокрутка",
+		"drag": "Перетаскивание"
+	}
+}

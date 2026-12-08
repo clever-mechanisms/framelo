@@ -1,0 +1,24 @@
+{
+	"actions": {
+		"addZoom": "Nagyítás hozzáadása",
+		"addTrim": "Vágás hozzáadása",
+		"addSpeed": "Sebesség hozzáadása",
+		"addAnnotation": "Megjegyzés hozzáadása",
+		"addKeyframe": "Kulcskocka hozzáadása",
+		"deleteSelected": "Kijelölt törlése",
+		"playPause": "Lejátszás / Szünet",
+		"cycleForward": "Következő megjegyzés",
+		"cycleBackward": "Előző megjegyzés",
+		"panTimeline": "Idővonal mozgatása",
+		"zoomTimeline": "Idővonal nagyítása",
+		"dragWithoutSnapping": "Húzás illesztés nélkül",
+		"openPreferences": "Beállítások megnyitása",
+		"splitClip": "Darabolás a lejátszófejnél"
+	},
+	"keys": {
+		"space": "Szóköz",
+		"delete": "Del",
+		"scroll": "Görgetés",
+		"drag": "Húzás"
+	}
+}

@@ -1,0 +1,1601 @@
+{
+	"version": 2,
+	"samples": [
+		{
+			"timeMs": 0,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 34,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 67,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 100,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 133,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 166,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 200,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 232,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 265,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 298,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 331,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 365,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 397,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 430,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 463,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 496,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 529,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 562,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 595,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 628,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 662,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 694,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 727,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 760,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 794,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 826,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 859,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 892,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 926,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 958,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 991,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1025,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1057,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1090,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1123,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1156,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1190,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1222,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1256,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1288,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1321,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1354,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1387,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1421,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1452,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1487,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1519,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1552,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1585,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1618,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1650,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1684,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1717,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1750,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1783,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1816,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1849,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1883,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1914,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1948,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 1981,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2014,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2047,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2081,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2113,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2146,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2179,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2213,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2245,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2278,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2312,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2344,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2377,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2410,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2444,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2476,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2509,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2543,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2575,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2609,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2641,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2674,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2707,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2740,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2773,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2806,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2839,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2873,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2905,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2938,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 2971,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3004,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3036,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3070,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3104,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3136,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3170,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3202,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3236,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3268,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3301,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3335,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3366,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3400,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3433,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3467,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3499,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3532,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3565,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3599,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3631,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3665,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3697,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3730,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3763,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3796,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3830,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3862,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3895,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3928,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3962,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 3994,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4027,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4060,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4093,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4127,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4159,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4192,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4225,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4258,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4292,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4324,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4357,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4391,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4423,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4456,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4489,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4523,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4555,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4588,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4621,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4654,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4688,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4719,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4754,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4786,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4819,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4852,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4886,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4918,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4951,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 4984,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5017,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5050,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5083,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5116,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5149,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5181,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5216,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5248,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5281,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5314,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5348,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5379,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5413,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5446,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5479,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5512,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5546,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5578,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5612,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5644,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5677,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5710,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5744,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5776,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5809,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5843,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5875,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5908,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5940,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 5974,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6007,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6040,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6073,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6107,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6139,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6172,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6206,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6238,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6271,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6305,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6343,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6371,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6402,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6436,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6469,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6502,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6535,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6568,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6602,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6634,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6667,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6700,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6733,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6766,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6799,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6832,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6864,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6898,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6931,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6965,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 6997,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 7030,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 7063,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 7096,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 7130,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 7162,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 7195,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 7228,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 7262,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 7294,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 7326,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 7360,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 7393,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 7426,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 7459,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		},
+		{
+			"timeMs": 7491,
+			"cx": 0.23197674418604652,
+			"cy": 0.44930555555555557,
+			"interactionType": "move",
+			"cursorType": "arrow"
+		}
+	]
+}

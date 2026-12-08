@@ -1,0 +1,820 @@
+{
+	"updates": {
+		"experimental": "Experimentální aktualizace",
+		"experimentalDescription": "Získejte nové verze Framelo před jejich běžným vydáním. Mohou být méně stabilní.",
+		"saveFailed": "Nepodařilo se změnit aktualizační kanál."
+	},
+	"zoom": {
+		"level": "Úroveň přiblížení",
+		"deleteZoom": "Smazat přiblížení",
+		"suggest": "Navrhnout přiblížení z kurzoru",
+		"autoApply": "Automaticky přidávat přiblížení k novým záznamům",
+		"autoApplyDescription": "Když otevřete nový záznam, přiblížení se přidají v místech kliknutí nebo zastavení.",
+		"cameraMotion": "Pohyb přiblížení",
+		"motion": {
+			"focused": {
+				"label": "Soustředěný",
+				"description": "Rychlé, svižné pohyby pro ukázky a návody."
+			},
+			"smooth": {
+				"label": "Plynulý",
+				"description": "Pomalejší, jemnější pohyby pro prezentace a uhlazená videa."
+			},
+			"custom": {
+				"label": "Vlastní",
+				"description": "Vlastní časování. Upravte jej v sekci Doladit časování."
+			}
+		},
+		"glide": "Plynule přejíždět mezi blízkými přiblíženími",
+		"glideDescription": "Přejde přímo k dalšímu přiblížení, aniž by se mezitím oddálilo.",
+		"motionBlur": "Pohybové rozmazání",
+		"motionBlurDescription": "Zjemňuje obraz při rychlých pohybech přiblížení.",
+		"zoomInDuration": "Délka přiblížení",
+		"zoomOutDuration": "Délka oddálení",
+		"classic": "Klasická animace",
+		"classicDescription": "Jednoduché křivky přiblížení na pevný bod. Přiblížení přestanou sledovat kurzor.",
+		"springCamera": "Pružná kamera",
+		"springCameraDescription": "Posouvání, přehrávání i export zobrazují přesně stejné přiblížení. Vypnutím použijete starší animaci.",
+		"listTitle": "Přiblížení v tomto videu · {{count}}",
+		"listEmpty": "Zatím žádná přiblížení. Přidejte jedno na časové ose nebo si je nechte navrhnout podle kurzoru.",
+		"listLabel": "Přiblížení v tomto videu",
+		"amount": "Míra",
+		"whereToLook": "Kam zaměřit",
+		"followCursor": "Sledovat kurzor",
+		"followCursorDescription": "Vycentruje pohled, když se kurzor přiblíží k okraji přiblížené oblasti.",
+		"followCursorClassicDescription": "Je zapnutá klasická animace, takže toto přiblížení zůstává na místě. Vypněte ji na kartě Přiblížení pro sledování kurzoru.",
+		"fixedSpot": "Pevný bod",
+		"fixedSpotDescription": "Přetažením cíle v náhledu vyberte bod.",
+		"motionFollows": "Pohyb přiblížení se řídí nastavením videa",
+		"changeMotion": "Změnit pohyb přiblížení ({{motion}})"
+	},
+	"trim": {
+		"deleteRegion": "Smazat úsek střihu"
+	},
+	"speed": {
+		"playbackSpeed": "Rychlost přehrávání",
+		"selectRegion": "Vyberte úsek rychlosti k úpravě",
+		"deleteRegion": "Smazat úsek rychlosti",
+		"label": "Rychlost",
+		"unsupported": "Není podporováno pro náhled na tomto zařízení",
+		"normalHint": "Přehrává se normální rychlostí.",
+		"fasterHint": "Přehrává se {{speed}} rychleji, než bylo nahráno.",
+		"slowerHint": "Přehrává se pomaleji, než bylo nahráno ({{speed}})."
+	},
+	"clip": {
+		"title": "Klip",
+		"mute": "Ztlumit klip",
+		"resetAudioSettings": "Obnovit nastavení zvuku",
+		"mutedState": "Zvuk je ztlumený",
+		"unmutedState": "Zvuk se přehrává",
+		"separateClipFromAudio": "Oddělit zvuk od klipu",
+		"delete": "Smazat klip",
+		"sound": "Zvuk"
+	},
+	"effects": {
+		"title": "Videoefekty",
+		"cursorStyleOptions": {
+			"macos": "macOS",
+			"tahoe": "Golden Gate",
+			"tahoe-inverted": "Golden Gate (invertovaný)",
+			"windows11": "Windows 11",
+			"dot": "Tečka",
+			"figma": "Minimalistický",
+			"lavender": "Levandule",
+			"parched": "Vyprahlý",
+			"chooper": "Chooper",
+			"amongus": "Among Us",
+			"turtle": "Želva"
+		},
+		"backgroundBlur": "Rozmazání",
+		"auto": "Automaticky",
+		"animationPresets": "Předvolby animace",
+		"off": "Vypnuto",
+		"uploadWebcamFootage": "Nahrát záznam",
+		"replaceWebcamFootage": "Nahradit záznam",
+		"removeWebcamFootage": "Odebrat záznam",
+		"webcamFootageAdded": "Záznam z kamery připojen",
+		"webcamFootageRemoved": "Záznam z kamery odebrán",
+		"shadow": "Stín",
+		"shadowFineTune": "Doladit stín",
+		"shadowSize": "Velikost stínu",
+		"shadowOpacity": "Krytí stínu",
+		"shadowBlur": "Rozmazání stínu",
+		"border": "Ohraničení",
+		"borderDescription": "Linka kolem záznamu, která kopíruje jeho rohy.",
+		"borderWidth": "Šířka ohraničení",
+		"borderColor": "Barva ohraničení",
+		"customBorderColor": "Vlastní barva ohraničení",
+		"borderOpacity": "Krytí ohraničení",
+		"roundness": "Zaoblení",
+		"padding": "Odsazení",
+		"paddingLinked": "Propojené (rovnoměrné)",
+		"paddingUnlinked": "Oddělené (nesouměrné)",
+		"paddingTop": "Nahoře",
+		"paddingBottom": "Dole",
+		"paddingLeft": "Vlevo",
+		"paddingRight": "Vpravo",
+		"corners": "Rohy",
+		"samePaddingAllSides": "Stejné odsazení ze všech stran"
+	},
+	"sections": {
+		"captions": "Titulky",
+		"keys": "Klávesy",
+		"zoom": "Přiblížení",
+		"cursor": "Kurzor",
+		"frame": "Rámeček",
+		"look": "Vzhled",
+		"camera": "Kamera",
+		"audio": "Zvuk",
+		"movement": "Pohyb",
+		"shapeAndSize": "Tvar a velikost",
+		"canvas": "Plátno",
+		"title": "Nástroje editoru"
+	},
+	"captions": {
+		"timelineQuickAdd": "Přidání najetím na časové ose",
+		"timelineQuickAddDescription": "Najeďte na stopu titulků a kliknutím přidejte titulek ručně.",
+		"language": "Jazyk",
+		"downloading": "Stahování...",
+		"generating": "Generování...",
+		"defaultFont": "Výchozí",
+		"animation": "Animace",
+		"animationFade": "Prolnutí",
+		"animationRise": "Vzestup",
+		"animationPop": "Vyskočení",
+		"textColor": "Barva textu",
+		"editor": {
+			"text": "Text",
+			"start": "Začátek",
+			"end": "Konec",
+			"splitAtPlayhead": "Rozdělit u přehrávací hlavy",
+			"mergeWithNext": "Sloučit s dalším",
+			"deleteCaption": "Smazat titulek"
+		},
+		"show": "Zobrazit titulky",
+		"languageAuto": "Rozpoznat automaticky",
+		"generate": "Vygenerovat titulky",
+		"regenerate": "Znovu vygenerovat titulky",
+		"clear": "Vymazat titulky",
+		"countNone": "Titulky se vytvářejí přímo v tomto počítači podle řeči ve videu.",
+		"countOne": "1 titulek na časové ose. Kliknutím upravíte jeho text.",
+		"countMany": "Titulky na časové ose: {{count}}. Kliknutím na některý upravíte jeho text.",
+		"downloadModelAction": "Stáhnout řečový model",
+		"downloadingModel": "Stahování řečového modelu… {{percent}} %",
+		"downloadingModelStatus": "Stahování řečového modelu",
+		"generatingStatus": "Generování titulků",
+		"modelMissing": "Titulky se vytvářejí přímo v tomto počítači. Začněte jednorázovým stažením řečového modelu.",
+		"modelError": "Řečový model se nepodařilo stáhnout. Zkontrolujte připojení a zkuste to znovu.",
+		"modelReady": "Řečový model stažen",
+		"remove": "Odebrat",
+		"removeModel": "Odebrat řečový model",
+		"customModelDescription": "Použít vlastní soubor modelu Whisper místo staženého modelu.",
+		"useCustomModelFile": "Vybrat soubor modelu…",
+		"textGroup": "Text",
+		"font": "Písmo",
+		"size": "Velikost",
+		"color": "Barva",
+		"boxAndAnimation": "Rámeček a animace",
+		"backdrop": "Podklad",
+		"animationLabel": "Animace titulků",
+		"animationNone": "Žádná",
+		"lines": "Řádky",
+		"maxWidthLabel": "Maximální šířka",
+		"distanceFromBottom": "Vzdálenost odspodu",
+		"cornerRadius": "Zaoblení rohů",
+		"editSaved": "Titulek aktualizován",
+		"customVocabulary": "Vlastní slovník",
+		"customVocabularyPlaceholder": "Názvy, zkratky, pojmy…",
+		"importSubtitles": "Importovat .srt/.vtt",
+		"exportSubtitles": "Exportovat titulky",
+		"importSuccess": "Importováno titulků: {{count}}",
+		"importFailed": "Z tohoto souboru se nepodařilo importovat titulky.",
+		"exportSuccess": "Titulky exportovány",
+		"exportFailed": "Titulky se nepodařilo exportovat.",
+		"exportEmpty": "Nejsou žádné titulky k exportu.",
+		"downloadFailed": "Nepodařilo se stáhnout hlasový model",
+		"modelDeleted": "Hlasový model odstraněn",
+		"modelPickerLabel": "Kvalita hlasového modelu",
+		"modelTierReady": "Staženo",
+		"downloadingPercent": "Stahování… {{percent}} %",
+		"download": "Stáhnout",
+		"cancel": "Zrušit",
+		"cancelDownload": "Zrušit stahování",
+		"downloadModelTier": "Stáhnout model {{model}}",
+		"removeModelTier": "Odstranit model {{model}}",
+		"legacySmallLabel": "Starší malý model",
+		"removeLegacyModel": "Odstranit starší hlasový model",
+		"customModelActive": "Vlastní model: {{file}}",
+		"modelTiers": {
+			"fast": {
+				"label": "Rychlý",
+				"description": "Kompaktní a rychlý"
+			},
+			"recommended": {
+				"label": "Doporučený",
+				"description": "Nejlepší rovnováha"
+			},
+			"best": {
+				"label": "Nejlepší",
+				"description": "Nejvyšší přesnost"
+			}
+		},
+		"presetsGroup": "Předvolby stylu",
+		"applyPreset": "Použít předvolbu: {{name}}",
+		"presets": {
+			"cleanBox": "Čistý box",
+			"boldSocial": "Tučný styl",
+			"minimalShadow": "Jemný stín",
+			"glassPill": "Skleněná pilulka",
+			"cinema": "Kino",
+			"karaoke": "Karaoke"
+		},
+		"weight": "Tloušťka",
+		"weightRegular": "Obyčejné",
+		"weightSemibold": "Polotučné",
+		"weightBold": "Tučné",
+		"weightHeavy": "Velmi tučné",
+		"uppercase": "Velká písmena",
+		"boxColor": "Barva pozadí",
+		"position": "Pozice",
+		"positionBottom": "Dole",
+		"positionMiddle": "Uprostřed",
+		"positionTop": "Nahoře",
+		"wordHighlight": "Zvýraznění slov",
+		"highlightNone": "Vypnuto",
+		"highlightColorMode": "Barva",
+		"highlightPill": "Pilulka",
+		"highlightScale": "Zvětšení",
+		"highlightColor": "Barva zvýraznění",
+		"activeTextColor": "Aktivní text",
+		"outline": "Obrys",
+		"outlineColor": "Barva obrysu",
+		"textShadow": "Stín textu",
+		"edgeOffset": "Odsazení od okraje"
+	},
+	"keystrokes": {
+		"show": "Zobrazit stisky kláves",
+		"none": "K tomuto videu nebyly zaznamenány žádné stisky kláves. Zapněte Zaznamenávat stisky kláves v Nastavení > Nahrávání a nahrajte video znovu.",
+		"count": "Zaznamenané stisky kláves: {{count}}. Zkratky pro nahrávání nastavené v Nastavení se nikdy nezobrazují.",
+		"textGroup": "Text",
+		"font": "Písmo",
+		"defaultFont": "Výchozí",
+		"size": "Velikost",
+		"weight": "Tloušťka",
+		"weightRegular": "Běžné",
+		"weightMedium": "Střední",
+		"weightBold": "Tučné",
+		"color": "Barva",
+		"textColor": "Barva textu",
+		"boxGroup": "Rámeček",
+		"background": "Pozadí",
+		"backgroundColor": "Barva pozadí",
+		"opacity": "Krytí",
+		"position": "Pozice",
+		"positionTopLeft": "Vlevo nahoře",
+		"positionTop": "Nahoře",
+		"positionTopRight": "Vpravo nahoře",
+		"positionBottomLeft": "Vlevo dole",
+		"positionBottom": "Dole",
+		"positionBottomRight": "Vpravo dole",
+		"keysGroup": "Zobrazené klávesy",
+		"shortcuts": "Zkratky",
+		"shortcutsDescription": "Kombinace kláves, například ⌘K.",
+		"specialKeys": "Speciální klávesy",
+		"specialKeysDescription": "Enter, Tab, Escape a šipky jako symboly.",
+		"uppercase": "Velká písmena",
+		"timing": "Doladit časování",
+		"fade": "Prolnutí",
+		"linger": "Doba zobrazení",
+		"grouping": "Sloučit klávesy během"
+	},
+	"crop": {
+		"instruction": "Přetažením jednotlivých stran upravte oblast ořezu",
+		"top": "Nahoře",
+		"bottom": "Dole",
+		"left": "Vlevo",
+		"right": "Vpravo",
+		"openEditor": "Otevřít editor ořezu",
+		"dialogTitle": "Oříznout záznam"
+	},
+	"deviceFrame": {
+		"title": "Rám okna",
+		"reset": "Obnovit rám okna",
+		"stylesLabel": "Styl rámu",
+		"styles": {
+			"none": {
+				"label": "Žádný",
+				"description": "Zobrazí záznam tak, jak je."
+			},
+			"macOS": {
+				"label": "macOS",
+				"description": "Záhlaví okna macOS s ovládacími tlačítky."
+			},
+			"windows": {
+				"label": "Windows",
+				"description": "Záhlaví okna Windows s ovládacími tlačítky."
+			},
+			"browser": {
+				"label": "Prohlížeč",
+				"description": "Lišta prohlížeče s adresním řádkem."
+			},
+			"macbook": {
+				"label": "MacBook",
+				"description": "Notebook kolem záznamu. Vrhá vlastní stín, takže Stín a Ohraničení se nepoužijí."
+			}
+		},
+		"theme": "Motiv",
+		"themes": {
+			"dark": "Tmavý",
+			"light": "Světlý"
+		},
+		"windowTitle": "Název okna",
+		"windowTitlePlaceholder": "Bez názvu",
+		"url": "Adresa"
+	},
+	"color": {
+		"title": "Barva",
+		"reset": "Obnovit barvy",
+		"presetsLabel": "Barevné předvolby",
+		"strength": "Intenzita",
+		"grain": "Zrno",
+		"fineTune": "Doladit barvy",
+		"customDescription": "Vlastní barevný profil. Upravte jej v sekci Doladit barvy.",
+		"exposure": "Expozice",
+		"contrast": "Kontrast",
+		"saturation": "Sytost",
+		"temperature": "Teplota",
+		"tint": "Odstín",
+		"fade": "Vyblednutí",
+		"splitTone": "Rozdělené tónování",
+		"vignette": "Vinětace",
+		"presets": {
+			"none": {
+				"label": "Žádný",
+				"description": "Původní barvy bez barevné úpravy."
+			},
+			"cinematic": {
+				"label": "Filmový",
+				"description": "Tyrkysové stíny a oranžová světla s jemným zrnem."
+			},
+			"golden": {
+				"label": "Teplý",
+				"description": "Teplá záře zlaté hodinky."
+			},
+			"frost": {
+				"label": "Chladný",
+				"description": "Chladné, čisté tóny s tlumenými barvami."
+			},
+			"vivid": {
+				"label": "Živý",
+				"description": "Výraznější sytost a vyšší kontrast."
+			},
+			"noir": {
+				"label": "Noir",
+				"description": "Černobílý obraz s vysokým kontrastem a výrazným zrnem."
+			},
+			"vintage": {
+				"label": "Retro",
+				"description": "Vybledlý teplý filmový vzhled s jemným kontrastem."
+			},
+			"midnight": {
+				"label": "Půlnoc",
+				"description": "Tmavá, náladová tyrkysová s tlumenými barvami."
+			},
+			"dreamy": {
+				"label": "Snový",
+				"description": "Jemné vzdušné pastely se zesvětlenou černou."
+			}
+		}
+	},
+	"background": {
+		"title": "Pozadí",
+		"color": "Barva",
+		"gradient": "Přechod",
+		"wallpaperPreview": "Náhled tapety",
+		"uploadCustom": "Nahrát vlastní",
+		"uploadSuccess": "Vlastní obrázek byl úspěšně nahrán!",
+		"uploadError": "Nahrajte prosím obrázek ve formátu JPG, PNG nebo WebP.",
+		"uploadErrorDescription": "Podporovány jsou pouze obrázky JPG, PNG a WebP.",
+		"wallpaper": "Tapeta",
+		"video": "Video",
+		"addWallpaper": "Přidat tapetu",
+		"addVideoWallpaper": "Přidat videotapetu",
+		"customWallpaper": "Vlastní tapeta",
+		"customVideoWallpaper": "Vlastní videotapeta",
+		"customColor": "Vlastní barva",
+		"gradientItem": "Přechod {{index}}",
+		"videoUnsupported": "Nepodporovaný formát",
+		"videoUnsupportedDescription": "Vyberte prosím videosoubor (mp4, webm, mov apod.)",
+		"videoAdded": "Videopozadí přidáno",
+		"videoAddFailed": "Nepodařilo se importovat videopozadí"
+	},
+	"export": {
+		"codecTitle": "Kodek",
+		"codec": {
+			"h264Description": "Přehraje se všude. Doporučeno.",
+			"hevcDescription": "Zhruba o 30 % menší. Nepřehraje se ve Firefoxu ani na některých starších PC s Windows."
+		},
+		"loadProject": "Načíst projekt",
+		"saveProject": "Uložit projekt",
+		"reportBug": "Nahlásit chybu",
+		"starOnGithub": "Dát hvězdičku na GitHubu",
+		"destination": {
+			"title": "Kam toto video půjde?",
+			"web": {
+				"label": "YouTube nebo web",
+				"description": "Širokoúhlé, až 1080p při 60 fps"
+			},
+			"social": {
+				"label": "X nebo LinkedIn",
+				"description": "Širokoúhlé, až 1080p při 30 fps, menší soubor"
+			},
+			"vertical": {
+				"label": "Reels, Shorts, TikTok",
+				"description": "Svislé plátno 9:16, až 1080p"
+			},
+			"best": {
+				"label": "Nejlepší kvalita",
+				"description": "Původní velikost a tvar, nejvíce detailů"
+			},
+			"custom": {
+				"label": "Vlastní",
+				"description": "Nastavte si každý parametr sami"
+			}
+		},
+		"resolutionTitle": "Rozlišení",
+		"resolutionOriginal": "Původní",
+		"resolutionAboveSource": "Rozlišení větší než původní ({{width}} × {{height}}) nejsou nabízena.",
+		"outputSize": "Výstup {{width}} × {{height}}",
+		"smoothnessTitle": "Plynulost",
+		"frameRate": "{{fps}} fps",
+		"qualityTitle": "Kvalita",
+		"encodingLevel": {
+			"fast": "Menší",
+			"balanced": "Vyvážená",
+			"quality": "Nejlepší"
+		},
+		"encodingHint": {
+			"fast": "Nejmenší soubor a nejrychlejší export. Jemné detaily mohou být měkčí.",
+			"balanced": "Ostrý text při rozumné velikosti souboru.",
+			"quality": "Zachová nejvíce detailů. Největší soubor."
+		},
+		"moreOptions": "Další možnosti",
+		"captionSidecar": {
+			"title": "Exportovat soubor titulků",
+			"hint": "Uloží soubory .srt a .vtt vedle exportovaného videa.",
+			"formatLabel": "Formát souboru titulků",
+			"format": {
+				"srt": "SRT",
+				"vtt": "VTT",
+				"both": "Oba"
+			}
+		},
+		"saveLocation": {
+			"title": "Místo uložení vyberete sami",
+			"hint": "Po dokončení exportu se otevře okno pro uložení. Výchozí složkou jsou Stahování."
+		},
+		"summaryFormat": "MP4 video",
+		"estimate": "Až přibližně {{size}}",
+		"exportButton": "Exportovat video",
+		"exportGifButton": "Exportovat GIF",
+		"summaryFormatGif": "Smyčkový GIF",
+		"format": {
+			"title": "Formát",
+			"mp4": "MP4 video",
+			"gif": "GIF"
+		},
+		"gif": {
+			"sizeTitle": "Velikost",
+			"hint": "GIFy se přehrávají v nekonečné smyčce a nemají zvuk. Krátké klipy při 15 fps zůstanou dost malé na sdílení."
+		}
+	},
+	"audio": {
+		"title": "Zvuk",
+		"volume": "Hlasitost",
+		"deleteRegion": "Smazat zvuk",
+		"recorded": "Nahraný zvuk",
+		"microphone": "Mikrofon",
+		"systemAudio": "Systémový zvuk",
+		"recordingTrack": "Záznam",
+		"evenOutLoudness": "Vyrovnat hlasitost",
+		"fadeIn": "Zesílení na začátku",
+		"fadeOut": "Zeslabení na konci",
+		"voiceCleanup": {
+			"label": "Vyčistit hlas",
+			"description": "Odstraní z mikrofonu stálý šum pozadí, jako jsou ventilátory a brum. Původní záznam zůstane zachován.",
+			"processing": "Čištění mikrofonu…",
+			"skipped": "Chybí pauza pro rozpoznání šumu pozadí, proto mikrofon zůstává beze změny.",
+			"unsupported": "Nedostupné: tato kopie FFmpeg neumí čistit zvuk. Mikrofon zůstává beze změny.",
+			"error": "Mikrofon se nepodařilo vyčistit. Použije se původní zvuk.",
+			"muted": "Mikrofon je příliš ztišený, než aby jej bylo možné vyčistit.",
+			"noMic": "Vyžaduje samostatnou stopu mikrofonu. Tento záznam ji nemá nebo je mikrofon smíchán s jiným zvukem.",
+			"levels": {
+				"off": "Vypnuto",
+				"light": "Lehké",
+				"balanced": "Vyvážené",
+				"strong": "Silné"
+			}
+		},
+		"noRecordedAudio": "Toto video nemá žádný nahraný zvuk.",
+		"music": "Hudba a zvuky",
+		"noMusic": "Zatím žádná hudba ani zvuky. Přidané soubory začínají u přehrávací hlavy.",
+		"addFile": "Přidat zvukový soubor",
+		"untitled": "Zvukový soubor",
+		"sound": "Zvuk"
+	},
+	"inspector": {
+		"breadcrumb": "Navigace inspektoru",
+		"backTo": "Zpět na {{tab}}",
+		"showSwitch": "Zobrazit",
+		"itemZoom": "Přiblížení {{index}}",
+		"itemClip": "Klip {{index}}",
+		"itemCaption": "Titulek {{index}}",
+		"itemAudio": "Zvuk {{index}}",
+		"itemText": "Text {{index}}",
+		"itemImage": "Obrázek {{index}}",
+		"itemArrow": "Šipka {{index}}",
+		"itemBlur": "Rozmazání {{index}}"
+	},
+	"fineTune": {
+		"paddingPerSide": "Odsazení na stranách",
+		"zoomTiming": "Doladit časování",
+		"cursorClicks": "Doladit kliknutí",
+		"cameraPosition": "Doladit pozici",
+		"speechModel": "Řečový model",
+		"captionLayout": "Doladit rozvržení",
+		"cameraSize": "Ořez a vlastní velikost",
+		"cursorPhysics": "Doladit fyziku"
+	},
+	"camera": {
+		"show": "Zobrazit kameru",
+		"footage": "Záznam",
+		"noFootageTitle": "Žádný záznam z kamery",
+		"noFootageDescription": "Přidejte záznam z kamery, aby se zobrazil přes video.",
+		"cropNoFootage": "Přidejte záznam z kamery, abyste jej mohli oříznout.",
+		"footageShown": "Zobrazeno v tomto videu",
+		"footageHidden": "Připojeno, ale skryto",
+		"shape": "Tvar",
+		"shapes": {
+			"circle": "Kruh",
+			"rounded": "Zaoblený",
+			"square": "Čtverec"
+		},
+		"size": "Velikost",
+		"shadow": "Stín",
+		"roundness": "Zaoblení",
+		"width": "Šířka",
+		"height": "Výška",
+		"crop": "Ořez",
+		"position": "Pozice",
+		"corner": "Pozice kamery",
+		"positions": {
+			"topLeft": "Vlevo nahoře",
+			"top": "Nahoře",
+			"topRight": "Vpravo nahoře",
+			"left": "Vlevo",
+			"center": "Uprostřed",
+			"right": "Vpravo",
+			"bottomLeft": "Vlevo dole",
+			"bottom": "Dole",
+			"bottomRight": "Vpravo dole"
+		},
+		"margin": "Okraj",
+		"mirror": "Zrcadlit",
+		"shrinkWhileZoomed": "Zmenšit při přiblížení",
+		"customPosition": "Vlastní pozice",
+		"horizontal": "Vodorovně",
+		"vertical": "Svisle"
+	},
+	"looks": {
+		"title": "Uložené vzhledy",
+		"hint": "Nastaví pozadí, rámeček, kurzor a pohyb jedním kliknutím.",
+		"clean": "Čistý",
+		"dusk": "Soumrak",
+		"sand": "Písek",
+		"moss": "Mech",
+		"midnight": "Půlnoc",
+		"noBackground": "Bez pozadí",
+		"noBackgroundHint": "Zapne Průhledné pozadí. Nastavení kurzoru a přiblížení zůstanou zachována.",
+		"saveCurrent": "Uložit aktuální",
+		"saveTitle": "Uložit aktuální vzhled",
+		"saveDescription": "Uloží aktuální nastavení tohoto videa, abyste je mohli jedním kliknutím znovu použít.",
+		"nameLabel": "Název vzhledu",
+		"newRecordings": "Nové záznamy",
+		"newRecordingsLastUsed": "Naposledy použité nastavení",
+		"usedForNewRecordings": "Používáno pro nové záznamy",
+		"renameAction": "Přejmenovat…",
+		"renameTitle": "Přejmenovat vzhled",
+		"updateAction": "Aktualizovat aktuálním nastavením",
+		"exportAction": "Exportovat JSON",
+		"import": "Importovat",
+		"importAriaLabel": "Importovat vzhled z JSON"
+	},
+	"canvas": {
+		"aspectRatio": "Poměr stran",
+		"ratios": {
+			"native": "Podle záznamu",
+			"widescreen": "16:9 · Širokoúhlý",
+			"vertical": "9:16 · Svislý",
+			"square": "1:1 · Čtverec",
+			"standard": "4:3 · Standardní",
+			"portrait": "4:5 · Na výšku",
+			"laptop": "16:10 · Notebook",
+			"laptopVertical": "10:16 · Notebook, svislý",
+			"custom": "Vlastní {{ratio}}"
+		},
+		"crop": "Ořez",
+		"cropNone": "Neoříznuto",
+		"cropSummary": "{{width}} % × {{height}} % záznamu",
+		"cropRecording": "Oříznout záznam…",
+		"resetCrop": "Obnovit ořez",
+		"transparentBackground": "Průhledné pozadí",
+		"transparentBackgroundHint": "Přizpůsobí plátno záznamu a odstraní odsazení, takže není vidět žádné pozadí."
+	},
+	"cursor": {
+		"style": "Styl",
+		"moreStyles": "Více stylů",
+		"fewerStyles": "Méně stylů",
+		"size": "Velikost",
+		"smoothing": "Vyhlazování",
+		"clicks": "Kliknutí",
+		"clickEffect": "Efekt kliknutí",
+		"effects": {
+			"none": {
+				"label": "Bez efektu",
+				"description": "Žádná animace kliknutí."
+			},
+			"ripple": {
+				"label": "Vlna",
+				"description": "Z každého kliknutí se šíří kruhy."
+			},
+			"spotlight": {
+				"label": "Reflektor",
+				"description": "Kolem ukazatele problikne jemná záře."
+			},
+			"echo": {
+				"label": "Ozvěna",
+				"description": "Dva jemné kruhy pulzují směrem ven."
+			}
+		},
+		"bounce": "Odskok při kliknutí",
+		"bounceDescription": "Kurzor při každém kliknutí krátce klesne.",
+		"effectColor": "Barva efektu",
+		"customEffectColor": "Vlastní barva efektu",
+		"effectSize": "Velikost efektu",
+		"effectOpacity": "Krytí efektu",
+		"effectDuration": "Délka efektu",
+		"effectStyleHint": "Vyberte výše efekt kliknutí, abyste mohli upravit jeho barvu, velikost, krytí a délku.",
+		"bounceStrength": "Síla odskoku",
+		"bounceSpeed": "Rychlost odskoku",
+		"motionBlur": "Pohybové rozmazání",
+		"motionBlurDescription": "Rozmaže kurzor při rychlém pohybu.",
+		"sway": "Naklánění při pohybu",
+		"loop": "Vrátit se na konci na začátek",
+		"loopDescription": "Pro videa přehrávaná ve smyčce.",
+		"pressShrink": "Zmenšit při kliknutí",
+		"pressShrinkDescription": "Kurzor se těsně před kliknutím zmenší a po uvolnění se vrátí do původní velikosti.",
+		"hideWhenIdle": "Skrýt při nečinnosti",
+		"hideWhenIdleDescription": "Při zastavení kurzor postupně zmizí.",
+		"hideWhenIdleDelay": "Skrýt po",
+		"freezeAtEnd": "Zastavit na konci",
+		"physicsHint": "Pohyb přiblížení na kartě Přiblížení nastavuje také tyto parametry spolu s velikostí, vyhlazováním a odskokem.",
+		"stiffness": "Tuhost",
+		"damping": "Tlumení",
+		"mass": "Hmotnost",
+		"show": "Zobrazit kurzor",
+		"styleGrid": "Styl kurzoru"
+	},
+	"preferences": {
+		"title": "Nastavení",
+		"sectionsLabel": "Sekce nastavení",
+		"menuItem": "Nastavení…",
+		"saveFailed": "Toto nastavení se nepodařilo uložit.",
+		"sections": {
+			"general": "Obecné",
+			"recording": "Nahrávání",
+			"shortcuts": "Klávesové zkratky",
+			"permissions": "Oprávnění",
+			"updates": "Aktualizace",
+			"about": "O aplikaci Framelo",
+			"developer": "Vývojář"
+		},
+		"general": {
+			"appearance": "Vzhled",
+			"light": "Světlý",
+			"dark": "Tmavý",
+			"system": "Systém",
+			"onboarding": "Průvodce",
+			"onboardingDescription": "Znovu projděte uvítání a nastavení oprávnění.",
+			"showOnboarding": "Zobrazit průvodce",
+			"whereProjectsGo": "Kam se ukládají projekty",
+			"projectsFolder": "Složka projektů",
+			"projectsFolderDescription": "Pojmenované projekty se sem ukládají automaticky. Náhledy se obnoví po návratu do Knihovny."
+		},
+		"folder": {
+			"showInFinder": "Zobrazit ve Finderu",
+			"change": "Změnit…",
+			"loading": "Načítání…",
+			"openFailed": "Složku se nepodařilo otevřít."
+		},
+		"recording": {
+			"whereRecordingsGo": "Kam se ukládají záznamy",
+			"recordingsFolder": "Složka záznamů",
+			"changeFailed": "Složku záznamů se nepodařilo změnit.",
+			"recordKeystrokes": "Zaznamenávat stisky kláves",
+			"recordKeystrokesDescription": "Ukládá stisknuté klávesy včetně modifikátorů a časování k novým záznamům.",
+			"recordKeystrokesMacNote": "Klávesy psané do polí pro hesla jsou vynechány. macOS může požádat o přístup Sledování vstupu.",
+			"whileRecording": "Během nahrávání",
+			"countdown": "Odpočet před nahráváním",
+			"countdownOff": "Vypnuto",
+			"countdownSeconds": "{{seconds}} s",
+			"hideRecorderBar": "Skrýt lištu záznamu v záznamech",
+			"hideRecorderBarDescription": "Platí pouze během nahrávání. Nečinná lišta záznamu se na snímcích obrazovky stále zobrazuje.",
+			"floatingCamera": "Zobrazit plovoucí náhled kamery při nahrávání",
+			"floatingCameraDescription": "Pouze když je kamera zapnutá. Stále jej můžete skrýt z nabídky kamery na liště záznamu.",
+			"videoQuality": "Kvalita videa",
+			"frameRate": "Snímková frekvence",
+			"frameRateDescription": "Pro nové záznamy. 120 fps vyžaduje displej s obnovovací frekvencí 120 Hz.",
+			"frameRateOption": "{{fps}} fps",
+			"quality": "Kvalita",
+			"qualityCompatibility": "Menší soubory",
+			"qualityBalanced": "Vyvážená",
+			"qualityHigh": "Vysoké detaily",
+			"qualityCompatibilityDescription": "Zabírá méně místa na disku. Jemný text a rychlý pohyb mají méně detailů.",
+			"qualityBalancedDescription": "Ostrý text při praktické velikosti souboru. Nejlepší pro většinu záznamů.",
+			"qualityHighDescription": "Zachovává nejvíce detailů pro velká přiblížení. Vytváří větší soubory.",
+			"inTheEditor": "V editoru",
+			"newRecordingLook": "Vzhled",
+			"newRecordingLookDescription": "Nové záznamy se otevřou s tímto uloženým vzhledem. Vzhledy uložíte na kartě Vzhled v editoru.",
+			"afterRecordingGroup": "Po nahrávání",
+			"afterRecording": "Po zastavení záznamu",
+			"afterRecordingDescription": "Karta umožňuje upravit, otevřít, zkopírovat, zobrazit nebo smazat záznam bez otevírání editoru.",
+			"afterRecordingOpenEditor": "Otevřít editor",
+			"afterRecordingShowCard": "Zobrazit kartu",
+			"autoGenerateCaptions": "Automaticky generovat titulky",
+			"autoGenerateCaptionsDescription": "Spustí se lokálně po otevření nového záznamu v editoru, pokud už je nainstalován řečový model."
+		},
+		"shortcuts": {
+			"description": "Zkratky fungují v editoru, když zrovna nepíšete do textového pole.",
+			"customizeTitle": "Zkratky editoru",
+			"customizeDescription": "Vyberte si vlastní klávesy pro přidávání přiblížení, dělení, přehrávání a další.",
+			"customize": "Upravit…",
+			"editor": "Editor",
+			"app": "Aplikace",
+			"openProjects": "Otevřít projekty",
+			"saveProject": "Uložit projekt",
+			"saveProjectAs": "Uložit projekt jako",
+			"global": {
+				"title": "Nahrávání z jakékoli aplikace",
+				"description": "Fungují i tehdy, když Framelo není aktivní aplikací. Klikněte na zkratku a stiskněte klávesy; Esc akci zruší. Pokud některá nereaguje, možná ji již používá jiná aplikace.",
+				"actions": {
+					"toggleRecording": "Spustit / zastavit nahrávání",
+					"togglePause": "Pozastavit / obnovit nahrávání",
+					"restartRecording": "Začít nahrávání znovu",
+					"discardRecording": "Zahodit záznam"
+				},
+				"notSet": "Nenastaveno",
+				"pressKeys": "Stiskněte klávesy…",
+				"change": "Změnit zkratku pro {{action}}",
+				"clear": "Vymazat zkratku pro {{action}}",
+				"inUse": "Tuto zkratku používá jiná aplikace, takže momentálně nefunguje.",
+				"problems": {
+					"unsupportedKey": "Tuto klávesu nelze pro zkratku použít.",
+					"needsModifier": "Použijte ⌘ nebo Ctrl společně s další modifikační klávesou, případně funkční klávesu.",
+					"reserved": "Tuto zkratku již používá systém.",
+					"duplicate": "Již použito pro {{action}}.",
+					"unavailable": "Tuto zkratku používá jiná aplikace. Zvolte jinou."
+				}
+			}
+		},
+		"permissions": {
+			"descriptionMac": "Framelo tato oprávnění potřebuje k nahrávání. Po povolení některého z nich v Nastavení systému se sem vraťte; macOS vás může vyzvat k restartu Framelo.",
+			"checkFailed": "Nepodařilo se zkontrolovat oprávnění. Zkuste to prosím znovu.",
+			"openFailed": "Nepodařilo se otevřít Nastavení systému.",
+			"screen": "Záznam obrazovky",
+			"screenDescription": "Zaznamenávejte obrazovku, okna a vybrané oblasti.",
+			"accessibility": "Zpřístupnění (kurzor)",
+			"accessibilityDescription": "Sledujte kurzor a zvýrazňujte kliknutí.",
+			"microphone": "Mikrofon",
+			"microphoneDescription": "Nahrávejte svůj hlas pomocí mikrofonu.",
+			"camera": "Kamera",
+			"cameraDescription": "Nahrávejte sebe pomocí kamery.",
+			"checkAgain": "Zkontrolovat znovu",
+			"openSetup": "Otevřít nastavení oprávnění…",
+			"checking": "Kontrola…",
+			"allowed": "Povoleno",
+			"onDemand": "Vyžádáno při prvním použití",
+			"blocked": "Blokováno",
+			"allow": "Povolit…",
+			"allowNamed": "Povolit {{name}}",
+			"opening": "Otevírání…"
+		},
+		"about": {
+			"version": "Verze {{version}}"
+		},
+		"developer": {
+			"previewUpdate": "Náhled rozhraní aktualizace",
+			"preview": "Náhled"
+		}
+	}
+}

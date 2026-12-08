@@ -1,0 +1,26 @@
+{
+	"path": ["src", "electron", "shared", "scripts"],
+	"format": ["typescript", "tsx", "javascript"],
+	"ignore": [
+		"**/*.test.ts",
+		"**/*.test.tsx",
+		"**/*.test.mjs",
+		"**/*.spec.ts",
+		"**/*.spec.tsx",
+		"**/*.d.ts",
+		"**/*.d.mts",
+		"**/testing/**",
+		"**/node_modules/**",
+		"**/dist/**",
+		"**/dist-electron/**",
+		"**/dist-e2e/**",
+		"**/dist-ssr/**",
+		"audit/**",
+		"tests/**",
+		"electron/native/bin/**",
+		"scripts/readme/.out/**"
+	],
+	"minTokens": 50,
+	"mode": "mild",
+	"gitignore": true
+}

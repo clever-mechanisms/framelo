@@ -1,0 +1,820 @@
+{
+	"zoom": {
+		"level": "Niveau de zoom",
+		"deleteZoom": "Supprimer le zoom",
+		"suggest": "Suggérer des zooms d'après le curseur",
+		"autoApply": "Ajouter des zooms automatiquement aux nouveaux enregistrements",
+		"autoApplyDescription": "À l'ouverture d'un nouvel enregistrement, des zooms sont ajoutés là où vous cliquez ou marquez une pause.",
+		"cameraMotion": "Mouvement du zoom",
+		"motion": {
+			"focused": {
+				"label": "Précis",
+				"description": "Mouvements vifs et rapides pour les démos et les tutoriels."
+			},
+			"smooth": {
+				"label": "Doux",
+				"description": "Mouvements plus lents et plus doux pour les présentations et les vidéos soignées."
+			},
+			"custom": {
+				"label": "Sur mesure",
+				"description": "Votre propre timing. Modifiez-le dans « Affiner le timing »."
+			}
+		},
+		"glide": "Glisser entre les zooms proches",
+		"glideDescription": "Passe directement au zoom suivant au lieu de dézoomer entre les deux.",
+		"motionBlur": "Flou de mouvement",
+		"motionBlurDescription": "Adoucit l'image pendant les mouvements de zoom rapides.",
+		"zoomInDuration": "Durée du zoom avant",
+		"zoomOutDuration": "Durée du zoom arrière",
+		"classic": "Animation classique",
+		"classicDescription": "Courbes de zoom simples sur un point fixe. Les zooms ne suivent plus le curseur.",
+		"springCamera": "Caméra à ressort",
+		"springCameraDescription": "Le défilement, la lecture et l'export montrent exactement le même zoom. Désactivez pour utiliser l'ancienne animation de zoom.",
+		"listTitle": "Zooms de cette vidéo · {{count}}",
+		"listEmpty": "Aucun zoom pour l’instant. Ajoutez-en un dans la timeline ou suggérez des zooms d’après le curseur.",
+		"listLabel": "Zooms de cette vidéo",
+		"amount": "Intensité",
+		"whereToLook": "Où regarder",
+		"followCursor": "Suivre le curseur",
+		"followCursorDescription": "Se recentre quand le curseur approche du bord de la vue zoomée.",
+		"followCursorClassicDescription": "L'animation classique est activée : ce zoom reste à sa place. Désactivez-la dans l'onglet Zoom pour suivre le curseur.",
+		"fixedSpot": "Point fixe",
+		"fixedSpotDescription": "Faites glisser la cible dans l'aperçu pour choisir le point.",
+		"motionFollows": "Le mouvement du zoom suit le réglage de la vidéo",
+		"changeMotion": "Changer le mouvement du zoom ({{motion}})"
+	},
+	"trim": {
+		"deleteRegion": "Supprimer la zone de découpe"
+	},
+	"speed": {
+		"playbackSpeed": "Vitesse de lecture",
+		"selectRegion": "Sélectionnez une zone de vitesse à ajuster",
+		"deleteRegion": "Supprimer la zone de vitesse",
+		"label": "Vitesse",
+		"unsupported": "Non pris en charge pour l’aperçu sur cet appareil",
+		"normalHint": "Lecture à vitesse normale.",
+		"fasterHint": "Lecture {{speed}} plus rapide que l’enregistrement.",
+		"slowerHint": "Lecture plus lente que l’enregistrement ({{speed}})."
+	},
+	"clip": {
+		"title": "Clip",
+		"mute": "Couper le son du clip",
+		"resetAudioSettings": "Réinitialiser les réglages audio",
+		"mutedState": "Le son est coupé",
+		"unmutedState": "Le son est activé",
+		"separateClipFromAudio": "Séparer le clip de l'audio",
+		"delete": "Supprimer le clip",
+		"sound": "Son"
+	},
+	"effects": {
+		"title": "Effets vidéo",
+		"cursorStyleOptions": {
+			"macos": "macOS",
+			"tahoe": "Golden Gate",
+			"tahoe-inverted": "Golden Gate inversé",
+			"windows11": "Windows 11",
+			"dot": "Point",
+			"figma": "Minimal",
+			"lavender": "Lavande",
+			"parched": "Parched",
+			"chooper": "Chooper",
+			"amongus": "Among Us",
+			"turtle": "Tortue"
+		},
+		"backgroundBlur": "Flou",
+		"auto": "Auto",
+		"animationPresets": "Animation Presets",
+		"off": "Désactivé",
+		"uploadWebcamFootage": "Importer une vidéo",
+		"replaceWebcamFootage": "Remplacer la vidéo",
+		"removeWebcamFootage": "Supprimer la vidéo",
+		"webcamFootageAdded": "Vidéo de caméra liée",
+		"webcamFootageRemoved": "Vidéo de caméra supprimée",
+		"shadow": "Ombre",
+		"shadowFineTune": "Affiner l'ombre",
+		"shadowSize": "Taille de l'ombre",
+		"shadowOpacity": "Opacité de l'ombre",
+		"shadowBlur": "Flou de l'ombre",
+		"border": "Bordure",
+		"borderDescription": "Une ligne autour de l'enregistrement qui suit ses coins.",
+		"borderWidth": "Épaisseur de la bordure",
+		"borderColor": "Couleur de la bordure",
+		"customBorderColor": "Couleur de bordure personnalisée",
+		"borderOpacity": "Opacité de la bordure",
+		"roundness": "Arrondi",
+		"padding": "Marge intérieure",
+		"paddingLinked": "Lié (uniforme)",
+		"paddingUnlinked": "Dissocié (asymétrique)",
+		"paddingTop": "Haut",
+		"paddingBottom": "Bas",
+		"paddingLeft": "Gauche",
+		"paddingRight": "Droite",
+		"corners": "Coins",
+		"samePaddingAllSides": "Même marge de tous les côtés"
+	},
+	"sections": {
+		"captions": "Sous-titres",
+		"keys": "Touches",
+		"zoom": "Zoom",
+		"cursor": "Curseur",
+		"frame": "Cadre",
+		"look": "Style",
+		"camera": "Caméra",
+		"audio": "Audio",
+		"movement": "Mouvement",
+		"shapeAndSize": "Forme et taille",
+		"canvas": "Canevas",
+		"title": "Outils de l’éditeur"
+	},
+	"captions": {
+		"timelineQuickAdd": "Survoler pour ajouter sur la timeline",
+		"timelineQuickAddDescription": "Survolez la piste des sous-titres et cliquez pour ajouter un sous-titre à la main.",
+		"language": "Langue",
+		"downloading": "Téléchargement...",
+		"generating": "Génération...",
+		"defaultFont": "Par défaut",
+		"animation": "Animation",
+		"animationFade": "Fondu",
+		"animationRise": "Remontée",
+		"animationPop": "Apparition",
+		"textColor": "Couleur du texte",
+		"editor": {
+			"text": "Text",
+			"start": "Start",
+			"end": "End",
+			"splitAtPlayhead": "Scinder à la tête de lecture",
+			"mergeWithNext": "Fusionner avec le suivant",
+			"deleteCaption": "Supprimer le sous-titre"
+		},
+		"show": "Afficher les sous-titres",
+		"languageAuto": "Automatique",
+		"generate": "Générer les sous-titres",
+		"regenerate": "Régénérer les sous-titres",
+		"clear": "Effacer les sous-titres",
+		"countNone": "Les sous-titres sont créés sur cet ordinateur à partir de ce qui est dit dans la vidéo.",
+		"countOne": "1 sous-titre dans la timeline. Cliquez dessus pour modifier son texte.",
+		"countMany": "{{count}} sous-titres dans la timeline. Cliquez sur l’un d’eux pour modifier son texte.",
+		"downloadModelAction": "Télécharger le modèle vocal",
+		"downloadingModel": "Téléchargement du modèle vocal… {{percent}} %",
+		"downloadingModelStatus": "Téléchargement du modèle vocal",
+		"generatingStatus": "Génération des sous-titres",
+		"modelMissing": "Les sous-titres sont créés sur cet ordinateur. Téléchargez une fois le modèle vocal pour commencer.",
+		"modelError": "Le modèle vocal n’a pas pu être téléchargé. Vérifiez votre connexion et réessayez.",
+		"modelReady": "Modèle vocal téléchargé",
+		"remove": "Supprimer",
+		"removeModel": "Supprimer le modèle vocal",
+		"customModelDescription": "Utilisez un fichier de modèle Whisper que vous avez déjà au lieu de celui téléchargé.",
+		"useCustomModelFile": "Choisir un fichier de modèle…",
+		"textGroup": "Texte",
+		"font": "Police",
+		"size": "Taille",
+		"color": "Couleur",
+		"boxAndAnimation": "Fond et animation",
+		"backdrop": "Fond",
+		"animationLabel": "Animation des sous-titres",
+		"animationNone": "Aucune",
+		"lines": "Lignes",
+		"maxWidthLabel": "Largeur max.",
+		"distanceFromBottom": "Distance du bas",
+		"cornerRadius": "Rayon des coins",
+		"editSaved": "Sous-titre mis à jour",
+		"customVocabulary": "Vocabulaire personnalisé",
+		"customVocabularyPlaceholder": "Noms, sigles, termes techniques…",
+		"importSubtitles": "Importer .srt/.vtt",
+		"exportSubtitles": "Exporter les sous-titres",
+		"importSuccess": "{{count}} sous-titres importés",
+		"importFailed": "Impossible d’importer les sous-titres depuis ce fichier.",
+		"exportSuccess": "Sous-titres exportés",
+		"exportFailed": "Impossible d’exporter les sous-titres.",
+		"exportEmpty": "Aucun sous-titre à exporter.",
+		"downloadFailed": "Échec du téléchargement du modèle vocal",
+		"modelDeleted": "Modèle vocal supprimé",
+		"modelPickerLabel": "Qualité du modèle vocal",
+		"modelTierReady": "Téléchargé",
+		"downloadingPercent": "Téléchargement… {{percent}} %",
+		"download": "Télécharger",
+		"cancel": "Annuler",
+		"cancelDownload": "Annuler le téléchargement",
+		"downloadModelTier": "Télécharger le modèle {{model}}",
+		"removeModelTier": "Supprimer le modèle {{model}}",
+		"legacySmallLabel": "Ancien modèle Small",
+		"removeLegacyModel": "Supprimer l’ancien modèle vocal",
+		"customModelActive": "Modèle personnalisé : {{file}}",
+		"modelTiers": {
+			"fast": {
+				"label": "Rapide",
+				"description": "Compact et rapide"
+			},
+			"recommended": {
+				"label": "Recommandé",
+				"description": "Meilleur équilibre"
+			},
+			"best": {
+				"label": "Optimal",
+				"description": "Précision maximale"
+			}
+		},
+		"presetsGroup": "Préréglages de style",
+		"applyPreset": "Appliquer le préréglage : {{name}}",
+		"presets": {
+			"cleanBox": "Boîte épurée",
+			"boldSocial": "Social gras",
+			"minimalShadow": "Ombre légère",
+			"glassPill": "Pilule verre",
+			"cinema": "Cinéma",
+			"karaoke": "Karaoké"
+		},
+		"weight": "Graisse",
+		"weightRegular": "Normal",
+		"weightSemibold": "Demi-gras",
+		"weightBold": "Gras",
+		"weightHeavy": "Extra-gras",
+		"uppercase": "Majuscules",
+		"boxColor": "Couleur de boîte",
+		"position": "Position",
+		"positionBottom": "Bas",
+		"positionMiddle": "Milieu",
+		"positionTop": "Haut",
+		"wordHighlight": "Mise en valeur",
+		"highlightNone": "Désactivé",
+		"highlightColorMode": "Couleur",
+		"highlightPill": "Pilule",
+		"highlightScale": "Zoom",
+		"highlightColor": "Couleur de surbrillance",
+		"activeTextColor": "Texte actif",
+		"outline": "Contour",
+		"outlineColor": "Couleur du contour",
+		"textShadow": "Ombre portée",
+		"edgeOffset": "Décalage du bord"
+	},
+	"keystrokes": {
+		"show": "Afficher les frappes",
+		"none": "Aucune frappe n’a été enregistrée avec cette vidéo. Activez Enregistrer les frappes au clavier dans Préférences > Enregistrement, puis enregistrez à nouveau.",
+		"count": "Frappes enregistrées : {{count}}. Les raccourcis d’enregistrement définis dans les Préférences ne sont jamais affichés.",
+		"textGroup": "Texte",
+		"font": "Police",
+		"defaultFont": "Par défaut",
+		"size": "Taille",
+		"weight": "Graisse",
+		"weightRegular": "Normal",
+		"weightMedium": "Moyen",
+		"weightBold": "Gras",
+		"color": "Couleur",
+		"textColor": "Couleur du texte",
+		"boxGroup": "Cadre",
+		"background": "Fond",
+		"backgroundColor": "Couleur du fond",
+		"opacity": "Opacité",
+		"position": "Position",
+		"positionTopLeft": "En haut à gauche",
+		"positionTop": "En haut",
+		"positionTopRight": "En haut à droite",
+		"positionBottomLeft": "En bas à gauche",
+		"positionBottom": "En bas",
+		"positionBottomRight": "En bas à droite",
+		"keysGroup": "Touches affichées",
+		"shortcuts": "Raccourcis",
+		"shortcutsDescription": "Combinaisons de touches comme ⌘K.",
+		"specialKeys": "Touches spéciales",
+		"specialKeysDescription": "Entrée, Tab, Échap et les flèches, sous forme de symboles.",
+		"uppercase": "Majuscules",
+		"timing": "Affiner le timing",
+		"fade": "Fondu",
+		"linger": "Durée à l’écran",
+		"grouping": "Regrouper les touches en"
+	},
+	"crop": {
+		"instruction": "Faites glisser chaque côté pour ajuster la zone de recadrage",
+		"top": "Haut",
+		"bottom": "Bas",
+		"left": "Gauche",
+		"right": "Droite",
+		"openEditor": "Ouvrir l’éditeur de recadrage",
+		"dialogTitle": "Recadrer l’enregistrement"
+	},
+	"deviceFrame": {
+		"title": "Cadre de fenêtre",
+		"reset": "Réinitialiser le cadre de fenêtre",
+		"stylesLabel": "Style de cadre",
+		"styles": {
+			"none": {
+				"label": "Aucun",
+				"description": "Affiche l'enregistrement tel quel."
+			},
+			"macOS": {
+				"label": "macOS",
+				"description": "Une barre de titre macOS avec ses trois boutons colorés."
+			},
+			"windows": {
+				"label": "Windows",
+				"description": "Une barre de titre Windows avec les commandes de fenêtre."
+			},
+			"browser": {
+				"label": "Navigateur",
+				"description": "Une barre d'outils de navigateur avec une barre d'adresse."
+			},
+			"macbook": {
+				"label": "MacBook",
+				"description": "Un ordinateur portable autour de l'enregistrement. Il projette sa propre ombre : Ombre et Bordure ne s'appliquent pas."
+			}
+		},
+		"theme": "Thème",
+		"themes": {
+			"dark": "Sombre",
+			"light": "Clair"
+		},
+		"windowTitle": "Titre de la fenêtre",
+		"windowTitlePlaceholder": "Sans titre",
+		"url": "Adresse"
+	},
+	"color": {
+		"title": "Couleur",
+		"reset": "Réinitialiser la couleur",
+		"presetsLabel": "Préréglages de couleur",
+		"strength": "Intensité",
+		"grain": "Grain",
+		"fineTune": "Affiner les couleurs",
+		"customDescription": "Votre propre étalonnage. Modifiez-le dans Affiner les couleurs.",
+		"exposure": "Exposition",
+		"contrast": "Contraste",
+		"saturation": "Saturation",
+		"temperature": "Température",
+		"tint": "Teinte",
+		"fade": "Délavé",
+		"splitTone": "Virage partiel",
+		"vignette": "Vignette",
+		"presets": {
+			"none": {
+				"label": "Aucun",
+				"description": "Couleurs d’origine, sans étalonnage."
+			},
+			"cinematic": {
+				"label": "Cinéma",
+				"description": "Ombres bleu canard et hautes lumières orangées, grain léger."
+			},
+			"golden": {
+				"label": "Chaud",
+				"description": "Lumière chaude d’heure dorée."
+			},
+			"frost": {
+				"label": "Froid",
+				"description": "Tons froids et nets, couleurs atténuées."
+			},
+			"vivid": {
+				"label": "Éclatant",
+				"description": "Saturation et contraste renforcés."
+			},
+			"noir": {
+				"label": "Noir",
+				"description": "Noir et blanc contrasté avec un grain marqué."
+			},
+			"vintage": {
+				"label": "Vintage",
+				"description": "Rendu pellicule chaud et délavé, contraste doux."
+			},
+			"midnight": {
+				"label": "Minuit",
+				"description": "Bleu canard sombre et feutré, couleurs atténuées."
+			},
+			"dreamy": {
+				"label": "Rêveur",
+				"description": "Pastels doux et aériens, noirs relevés."
+			}
+		}
+	},
+	"background": {
+		"title": "Arrière-plan",
+		"color": "Couleur",
+		"gradient": "Dégradé",
+		"wallpaperPreview": "Aperçu du fond d’écran",
+		"uploadCustom": "Importer un fond personnalisé",
+		"uploadSuccess": "Image personnalisée importée avec succès !",
+		"uploadError": "Veuillez importer un fichier image JPG, PNG ou WebP.",
+		"uploadErrorDescription": "Seules les images JPG, PNG et WebP sont prises en charge.",
+		"wallpaper": "Image",
+		"video": "Vidéo",
+		"addWallpaper": "Ajouter un fond d’écran",
+		"addVideoWallpaper": "Ajouter un fond vidéo",
+		"customWallpaper": "Fond d’écran personnalisé",
+		"customVideoWallpaper": "Fond vidéo personnalisé",
+		"customColor": "Couleur personnalisée",
+		"gradientItem": "Dégradé {{index}}",
+		"videoUnsupported": "Format non pris en charge",
+		"videoUnsupportedDescription": "Choisissez un fichier vidéo (mp4, webm, mov, etc.).",
+		"videoAdded": "Fond vidéo ajouté",
+		"videoAddFailed": "Impossible d’importer le fond vidéo"
+	},
+	"export": {
+		"codecTitle": "Codec",
+		"codec": {
+			"h264Description": "Se lit partout. Recommandé.",
+			"hevcDescription": "Environ 30 % plus léger. Ne se lit pas dans Firefox ni sur certains PC Windows anciens."
+		},
+		"loadProject": "Charger le projet",
+		"saveProject": "Enregistrer le projet",
+		"reportBug": "Signaler un bug",
+		"starOnGithub": "Mettre une étoile sur GitHub",
+		"destination": {
+			"title": "Où va cette vidéo ?",
+			"web": {
+				"label": "YouTube ou un site web",
+				"description": "Grand écran, jusqu’à 1080p à 60 fps"
+			},
+			"social": {
+				"label": "X ou LinkedIn",
+				"description": "Grand écran, jusqu’à 1080p à 30 fps, fichier plus léger"
+			},
+			"vertical": {
+				"label": "Reels, Shorts, TikTok",
+				"description": "Canevas vertical 9:16, jusqu’à 1080p"
+			},
+			"best": {
+				"label": "Meilleure qualité",
+				"description": "Taille et format d’origine, un maximum de détails"
+			},
+			"custom": {
+				"label": "Personnalisé",
+				"description": "Choisissez chaque réglage vous-même"
+			}
+		},
+		"resolutionTitle": "Résolution",
+		"resolutionOriginal": "Originale",
+		"resolutionAboveSource": "Les tailles supérieures à l’original ({{width}} × {{height}}) ne sont pas proposées.",
+		"outputSize": "Sortie {{width}} × {{height}}",
+		"smoothnessTitle": "Fluidité",
+		"frameRate": "{{fps}} i/s",
+		"qualityTitle": "Qualité",
+		"encodingLevel": {
+			"fast": "Plus léger",
+			"balanced": "Équilibrée",
+			"quality": "Maximale"
+		},
+		"encodingHint": {
+			"fast": "Fichier le plus léger et export le plus rapide. Les détails fins peuvent paraître plus doux.",
+			"balanced": "Texte net pour une taille de fichier raisonnable.",
+			"quality": "Conserve un maximum de détails. Fichier le plus lourd."
+		},
+		"moreOptions": "Plus d’options",
+		"captionSidecar": {
+			"title": "Exporter le fichier de sous-titres",
+			"hint": "Enregistre des fichiers .srt et .vtt à côté de la vidéo exportée.",
+			"formatLabel": "Format du fichier de sous-titres",
+			"format": {
+				"srt": "SRT",
+				"vtt": "VTT",
+				"both": "Les deux"
+			}
+		},
+		"saveLocation": {
+			"title": "Vous choisissez où l’enregistrer",
+			"hint": "Une fenêtre d’enregistrement s’ouvre à la fin de l’export. Elle démarre dans Téléchargements."
+		},
+		"summaryFormat": "Vidéo MP4",
+		"estimate": "Jusqu’à environ {{size}}",
+		"exportButton": "Exporter la vidéo",
+		"exportGifButton": "Exporter le GIF",
+		"summaryFormatGif": "GIF en boucle",
+		"format": {
+			"title": "Format",
+			"mp4": "Vidéo MP4",
+			"gif": "GIF"
+		},
+		"gif": {
+			"sizeTitle": "Taille",
+			"hint": "Les GIF tournent en boucle et n’ont pas de son. Un clip court à 15 fps reste assez léger pour être partagé."
+		}
+	},
+	"audio": {
+		"title": "Audio",
+		"volume": "Volume",
+		"deleteRegion": "Supprimer la zone audio",
+		"recorded": "Audio enregistré",
+		"microphone": "Micro",
+		"systemAudio": "Audio du système",
+		"recordingTrack": "Enregistrement",
+		"evenOutLoudness": "Égaliser le volume",
+		"fadeIn": "Fondu en entrée",
+		"fadeOut": "Fondu en sortie",
+		"voiceCleanup": {
+			"label": "Nettoyer la voix",
+			"description": "Supprime les bruits de fond constants, comme les ventilateurs et les ronflements, du micro. L'enregistrement d'origine est conservé.",
+			"processing": "Nettoyage du micro…",
+			"skipped": "Aucune pause pour apprendre le bruit de fond : le micro reste tel qu'enregistré.",
+			"unsupported": "Indisponible : cette copie de FFmpeg ne peut pas nettoyer l'audio. Le micro reste tel qu'enregistré.",
+			"error": "Impossible de nettoyer le micro. Le son d'origine est utilisé.",
+			"muted": "Le volume du micro est trop bas pour le nettoyer.",
+			"noMic": "Nécessite une piste micro dédiée. Cet enregistrement n'en a pas, ou son micro est mélangé à d'autres sons.",
+			"levels": {
+				"off": "Non",
+				"light": "Léger",
+				"balanced": "Équilibré",
+				"strong": "Fort"
+			}
+		},
+		"noRecordedAudio": "Cette vidéo n’a pas de son enregistré.",
+		"music": "Musique et sons",
+		"noMusic": "Pas encore de musique ni de sons. Les fichiers ajoutés commencent à la tête de lecture.",
+		"addFile": "Ajouter un fichier audio",
+		"untitled": "Fichier audio",
+		"sound": "Son"
+	},
+	"updates": {
+		"experimentalDescription": "Recevez les nouvelles versions de Framelo avant leur disponibilité générale. Elles peuvent être moins stables.",
+		"experimental": "Mises à jour expérimentales",
+		"saveFailed": "Impossible de changer le canal de mise à jour."
+	},
+	"inspector": {
+		"breadcrumb": "Fil d’Ariane de l’inspecteur",
+		"backTo": "Retour à {{tab}}",
+		"showSwitch": "Afficher",
+		"itemZoom": "Zoom {{index}}",
+		"itemClip": "Clip {{index}}",
+		"itemCaption": "Sous-titre {{index}}",
+		"itemAudio": "Audio {{index}}",
+		"itemText": "Texte {{index}}",
+		"itemImage": "Image {{index}}",
+		"itemArrow": "Flèche {{index}}",
+		"itemBlur": "Flou {{index}}"
+	},
+	"fineTune": {
+		"paddingPerSide": "Marge par côté",
+		"zoomTiming": "Affiner le timing",
+		"cursorClicks": "Affiner les clics",
+		"cameraPosition": "Affiner la position",
+		"speechModel": "Modèle vocal",
+		"captionLayout": "Affiner la mise en page",
+		"cameraSize": "Recadrage et taille personnalisée",
+		"cursorPhysics": "Affiner la physique"
+	},
+	"camera": {
+		"show": "Afficher la caméra",
+		"footage": "Vidéo",
+		"noFootageTitle": "Aucune vidéo de caméra",
+		"noFootageDescription": "Ajoutez un enregistrement de caméra pour l’afficher par-dessus la vidéo.",
+		"cropNoFootage": "Ajoutez un enregistrement de caméra pour le recadrer.",
+		"footageShown": "Affichée dans cette vidéo",
+		"footageHidden": "Liée, mais masquée",
+		"shape": "Forme",
+		"shapes": {
+			"circle": "Cercle",
+			"rounded": "Arrondie",
+			"square": "Carrée"
+		},
+		"size": "Taille",
+		"shadow": "Ombre",
+		"roundness": "Arrondi",
+		"width": "Largeur",
+		"height": "Hauteur",
+		"crop": "Recadrage",
+		"position": "Position",
+		"corner": "Position de la caméra",
+		"positions": {
+			"topLeft": "En haut à gauche",
+			"top": "En haut",
+			"topRight": "En haut à droite",
+			"left": "À gauche",
+			"center": "Au centre",
+			"right": "À droite",
+			"bottomLeft": "En bas à gauche",
+			"bottom": "En bas",
+			"bottomRight": "En bas à droite"
+		},
+		"margin": "Marge",
+		"mirror": "Miroir",
+		"shrinkWhileZoomed": "Réduire pendant le zoom",
+		"customPosition": "Position personnalisée",
+		"horizontal": "Horizontale",
+		"vertical": "Verticale"
+	},
+	"looks": {
+		"title": "Styles enregistrés",
+		"hint": "Applique l’arrière-plan, le cadre, le curseur et le mouvement en un clic.",
+		"clean": "Épuré",
+		"dusk": "Crépuscule",
+		"sand": "Sable",
+		"moss": "Mousse",
+		"midnight": "Minuit",
+		"noBackground": "Sans arrière-plan",
+		"noBackgroundHint": "Active « Arrière-plan transparent ». Les réglages du curseur et du zoom ne changent pas.",
+		"saveCurrent": "Enregistrer l’actuel",
+		"saveTitle": "Enregistrer le style actuel",
+		"saveDescription": "Enregistre les réglages actuels de cette vidéo pour les réutiliser en un clic.",
+		"nameLabel": "Nom du style",
+		"newRecordings": "Nouveaux enregistrements",
+		"newRecordingsLastUsed": "Derniers réglages utilisés",
+		"usedForNewRecordings": "Utilisé pour les nouveaux enregistrements",
+		"renameAction": "Renommer…",
+		"renameTitle": "Renommer le style",
+		"updateAction": "Mettre à jour avec les réglages actuels",
+		"exportAction": "Exporter en JSON",
+		"import": "Importer",
+		"importAriaLabel": "Importer un style depuis JSON"
+	},
+	"canvas": {
+		"aspectRatio": "Format",
+		"ratios": {
+			"native": "Comme l’enregistrement",
+			"widescreen": "16:9 · Grand écran",
+			"vertical": "9:16 · Vertical",
+			"square": "1:1 · Carré",
+			"standard": "4:3 · Standard",
+			"portrait": "4:5 · Portrait",
+			"laptop": "16:10 · Portable",
+			"laptopVertical": "10:16 · Portable, vertical",
+			"custom": "Personnalisé {{ratio}}"
+		},
+		"crop": "Recadrage",
+		"cropNone": "Non recadré",
+		"cropSummary": "{{width}} % × {{height}} % de l’enregistrement",
+		"cropRecording": "Recadrer l’enregistrement…",
+		"resetCrop": "Réinitialiser le recadrage",
+		"transparentBackground": "Arrière-plan transparent",
+		"transparentBackgroundHint": "Adapte le canevas à l’enregistrement et retire la marge pour qu’aucun arrière-plan ne soit visible."
+	},
+	"cursor": {
+		"style": "Style",
+		"moreStyles": "Plus de styles",
+		"fewerStyles": "Moins de styles",
+		"size": "Taille",
+		"smoothing": "Lissage",
+		"clicks": "Clics",
+		"clickEffect": "Effet de clic",
+		"effects": {
+			"none": {
+				"label": "Aucun effet",
+				"description": "Aucune animation de clic."
+			},
+			"ripple": {
+				"label": "Onde",
+				"description": "Des anneaux se propagent à chaque clic."
+			},
+			"spotlight": {
+				"label": "Projecteur",
+				"description": "Une lueur douce brille autour du pointeur."
+			},
+			"echo": {
+				"label": "Écho",
+				"description": "Deux anneaux doux pulsent vers l'extérieur."
+			}
+		},
+		"bounce": "Rebondir au clic",
+		"bounceDescription": "Le curseur s'enfonce brièvement à chaque clic.",
+		"effectColor": "Couleur de l'effet",
+		"customEffectColor": "Couleur personnalisée de l'effet",
+		"effectSize": "Taille de l'effet",
+		"effectOpacity": "Opacité de l'effet",
+		"effectDuration": "Durée de l'effet",
+		"effectStyleHint": "Choisissez un effet de clic ci-dessus pour modifier sa couleur, sa taille, son opacité et sa durée.",
+		"bounceStrength": "Force du rebond",
+		"bounceSpeed": "Vitesse du rebond",
+		"motionBlur": "Flou de mouvement",
+		"motionBlurDescription": "Floute le curseur quand il bouge vite.",
+		"sway": "Balancement en mouvement",
+		"loop": "Revenir à la position de départ à la fin",
+		"loopDescription": "Pour les vidéos qui tournent en boucle.",
+		"pressShrink": "Enfoncer au clic",
+		"pressShrinkDescription": "Le curseur rétrécit juste avant chaque clic et reprend sa taille au relâchement.",
+		"hideWhenIdle": "Masquer à l'arrêt",
+		"hideWhenIdleDescription": "Fait disparaître le curseur tant qu'il est immobile.",
+		"hideWhenIdleDelay": "Masquer après",
+		"freezeAtEnd": "Immobile à la fin",
+		"physicsHint": "Le mouvement du zoom de l'onglet Zoom règle aussi ces valeurs, ainsi que la taille, le lissage et le rebond.",
+		"stiffness": "Rigidité",
+		"damping": "Amortissement",
+		"mass": "Masse",
+		"show": "Afficher le curseur",
+		"styleGrid": "Style du curseur"
+	},
+	"preferences": {
+		"title": "Préférences",
+		"sectionsLabel": "Sections des préférences",
+		"menuItem": "Préférences…",
+		"saveFailed": "Impossible d’enregistrer cette préférence.",
+		"sections": {
+			"general": "Général",
+			"recording": "Enregistrement",
+			"shortcuts": "Raccourcis clavier",
+			"permissions": "Autorisations",
+			"updates": "Mises à jour",
+			"about": "À propos de Framelo",
+			"developer": "Développeur"
+		},
+		"general": {
+			"appearance": "Apparence",
+			"light": "Clair",
+			"dark": "Sombre",
+			"system": "Système",
+			"onboarding": "Prise en main",
+			"onboardingDescription": "Revoir l’accueil et la configuration des autorisations.",
+			"showOnboarding": "Afficher la prise en main",
+			"whereProjectsGo": "Emplacement des projets",
+			"projectsFolder": "Dossier des projets",
+			"projectsFolderDescription": "Les projets nommés sont enregistrés ici automatiquement. Les aperçus se mettent à jour quand vous revenez à la bibliothèque."
+		},
+		"folder": {
+			"showInFinder": "Afficher dans le Finder",
+			"change": "Modifier…",
+			"loading": "Chargement…",
+			"openFailed": "Impossible d’ouvrir le dossier."
+		},
+		"recording": {
+			"whereRecordingsGo": "Emplacement des enregistrements",
+			"recordingsFolder": "Dossier des enregistrements",
+			"changeFailed": "Impossible de changer le dossier des enregistrements.",
+			"recordKeystrokes": "Enregistrer les frappes au clavier",
+			"recordKeystrokesDescription": "Enregistre les touches pressées, avec les modificateurs et leur minutage, à côté de chaque nouvel enregistrement.",
+			"recordKeystrokesMacNote": "Les saisies dans les champs de mot de passe sont ignorées. macOS peut demander l’accès à la surveillance de l’entrée.",
+			"whileRecording": "Pendant l’enregistrement",
+			"countdown": "Compte à rebours avant l’enregistrement",
+			"countdownOff": "Désactivé",
+			"countdownSeconds": "{{seconds}} s",
+			"hideRecorderBar": "Masquer la barre d’enregistrement dans les vidéos",
+			"hideRecorderBarDescription": "S’applique uniquement pendant l’enregistrement. Au repos, la barre reste visible sur les captures d’écran.",
+			"floatingCamera": "Afficher un aperçu flottant de la caméra pendant l’enregistrement",
+			"floatingCameraDescription": "Uniquement quand la caméra est activée. Vous pouvez toujours le masquer depuis le menu Caméra de la barre d’enregistrement.",
+			"videoQuality": "Qualité vidéo",
+			"frameRate": "Fréquence d’images",
+			"frameRateDescription": "Pour les nouveaux enregistrements. 120 i/s nécessite un écran à 120 Hz.",
+			"frameRateOption": "{{fps}} i/s",
+			"quality": "Qualité",
+			"qualityCompatibility": "Fichiers plus légers",
+			"qualityBalanced": "Équilibrée",
+			"qualityHigh": "Détail maximal",
+			"qualityCompatibilityDescription": "Utilise moins d’espace disque. Le texte fin et les mouvements rapides perdent un peu de détail.",
+			"qualityBalancedDescription": "Texte net pour une taille de fichier raisonnable. Idéal pour la plupart des enregistrements.",
+			"qualityHighDescription": "Conserve le plus de détails pour les zooms rapprochés. Crée des fichiers plus volumineux.",
+			"inTheEditor": "Dans l’éditeur",
+			"newRecordingLook": "Style",
+			"newRecordingLookDescription": "Les nouveaux enregistrements s’ouvrent avec ce style enregistré. Enregistrez des styles dans l’onglet Style de l’éditeur.",
+			"afterRecordingGroup": "Après l’enregistrement",
+			"afterRecording": "Quand un enregistrement s’arrête",
+			"afterRecordingDescription": "La carte permet de modifier, ouvrir, copier, afficher ou supprimer l’enregistrement sans ouvrir l’éditeur.",
+			"afterRecordingOpenEditor": "Ouvrir l’éditeur",
+			"afterRecordingShowCard": "Afficher une carte",
+			"autoGenerateCaptions": "Générer les sous-titres automatiquement",
+			"autoGenerateCaptionsDescription": "S'exécute localement à l'ouverture d'un nouvel enregistrement dans l'éditeur si un modèle vocal est déjà installé."
+		},
+		"shortcuts": {
+			"description": "Les raccourcis fonctionnent dans l’éditeur lorsque vous ne saisissez pas de texte.",
+			"customizeTitle": "Raccourcis de l’éditeur",
+			"customizeDescription": "Choisissez vos propres touches pour ajouter des zooms, scinder, lire et plus encore.",
+			"customize": "Personnaliser…",
+			"editor": "Éditeur",
+			"app": "Application",
+			"openProjects": "Ouvrir les projets",
+			"saveProject": "Enregistrer le projet",
+			"saveProjectAs": "Enregistrer le projet sous",
+			"global": {
+				"title": "Enregistrement, depuis n'importe quelle app",
+				"description": "Ils fonctionnent même quand Framelo n'est pas l'app active. Cliquez sur un raccourci, puis appuyez sur les touches ; Échap annule. Si l'un d'eux ne répond pas, une autre app l'utilise peut-être déjà.",
+				"actions": {
+					"toggleRecording": "Démarrer / arrêter l'enregistrement",
+					"togglePause": "Mettre en pause / reprendre l'enregistrement",
+					"restartRecording": "Recommencer l'enregistrement",
+					"discardRecording": "Supprimer l'enregistrement"
+				},
+				"notSet": "Non défini",
+				"pressKeys": "Appuyez sur les touches…",
+				"change": "Modifier le raccourci de {{action}}",
+				"clear": "Effacer le raccourci de {{action}}",
+				"inUse": "Une autre app utilise ce raccourci, il ne fonctionne donc pas pour le moment.",
+				"problems": {
+					"unsupportedKey": "Cette touche ne peut pas servir de raccourci.",
+					"needsModifier": "Utilisez ⌘ ou Ctrl avec une autre touche de modification, ou une touche de fonction.",
+					"reserved": "Le système utilise déjà ce raccourci.",
+					"duplicate": "Déjà utilisé pour {{action}}.",
+					"unavailable": "Une autre app utilise ce raccourci. Choisissez-en un autre."
+				}
+			}
+		},
+		"permissions": {
+			"descriptionMac": "Framelo en a besoin pour enregistrer. Après avoir autorisé un accès dans Réglages Système, revenez ici ; macOS peut vous demander de redémarrer Framelo.",
+			"checkFailed": "Impossible de vérifier les autorisations. Veuillez réessayer.",
+			"openFailed": "Impossible d’ouvrir Réglages Système.",
+			"screen": "Enregistrement de l’écran",
+			"screenDescription": "Capturer votre écran, vos fenêtres et des zones choisies.",
+			"accessibility": "Accessibilité (curseur)",
+			"accessibilityDescription": "Suivre le curseur et mettre en valeur les clics.",
+			"microphone": "Microphone",
+			"microphoneDescription": "Enregistrer votre voix avec un micro.",
+			"camera": "Caméra",
+			"cameraDescription": "Vous filmer avec une caméra.",
+			"checkAgain": "Vérifier à nouveau",
+			"openSetup": "Ouvrir l’assistant d’autorisations…",
+			"checking": "Vérification…",
+			"allowed": "Autorisé",
+			"onDemand": "Demandé à la première utilisation",
+			"blocked": "Bloqué",
+			"allow": "Autoriser…",
+			"allowNamed": "Autoriser {{name}}",
+			"opening": "Ouverture…"
+		},
+		"about": {
+			"version": "Version {{version}}"
+		},
+		"developer": {
+			"previewUpdate": "Prévisualiser l’interface de mise à jour",
+			"preview": "Aperçu"
+		}
+	}
+}

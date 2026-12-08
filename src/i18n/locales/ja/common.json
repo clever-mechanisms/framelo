@@ -1,0 +1,139 @@
+{
+	"app": {
+		"name": "Framelo",
+		"editorTitle": "Framelo Editor",
+		"subtitle": "画面収録と編集",
+		"language": "言語",
+		"manageRecordings": "録画フォルダを開く",
+		"forkNotice": "Framelo — webadderall の Recordly からのフォーク (AGPL-3.0)"
+	},
+	"actions": {
+		"cancel": "キャンセル",
+		"close": "閉じる",
+		"export": "書き出し",
+		"load": "読み込む",
+		"redo": "やり直す",
+		"reset": "リセット",
+		"save": "保存",
+		"undo": "取り消す",
+		"delete": "削除",
+		"done": "完了"
+	},
+	"errors": {
+		"invalidFileType": "無効なファイル形式です",
+		"failedToUploadImage": "画像のアップロードに失敗しました",
+		"fileReadError": "ファイルの読み込み中にエラーが発生しました。"
+	},
+	"dashboard": {
+		"unedited": {
+			"nav": "未編集の録画",
+			"list": "未編集の録画",
+			"search": "未編集の録画を検索",
+			"searchPlaceholder": "未編集の録画を検索…",
+			"loading": "録画を読み込み中…",
+			"noMatches": "一致する録画がありません",
+			"empty": "未編集の録画はまだありません",
+			"loadFailed": "録画を読み込めませんでした",
+			"selectToRemove": "削除する録画を選択",
+			"sort": "録画を並び替え",
+			"nameLabel": "録画名",
+			"preview": "録画プレビュー"
+		},
+		"projects": {
+			"search": "プロジェクトを検索",
+			"searchPlaceholder": "プロジェクトを検索…",
+			"sort": "プロジェクトを並び替え",
+			"selectToDelete": "削除するプロジェクトを選択",
+			"list": "プロジェクト一覧",
+			"nameLabel": "プロジェクト名",
+			"noMatches": "一致するプロジェクトがありません",
+			"empty": "まだプロジェクトがありません..."
+		},
+		"label": "プロジェクトダッシュボード",
+		"nav": {
+			"label": "ライブラリナビゲーション",
+			"home": "ライブラリ",
+			"recordNew": "新規録画",
+			"recordFirst": "最初の動画を録画"
+		},
+		"folders": {
+			"title": "フォルダ",
+			"new": "新規フォルダ",
+			"untitled": "名称未設定フォルダ",
+			"untitledNumbered": "名称未設定フォルダ {{index}}",
+			"nameLabel": "フォルダ名",
+			"options": "フォルダオプション",
+			"optionsFor": "{{name}} のオプション",
+			"rename": "名称変更",
+			"remove": "フォルダを削除",
+			"changeColor": "{{name}} の色を変更",
+			"color": "フォルダの色",
+			"colors": "フォルダカラー",
+			"hexColor": "16進カラーコード",
+			"saveCustomColor": "カスタムカラーを保存",
+			"removeCustomColor": "カスタムカラーを削除",
+			"saveFailed": "フォルダを保存できませんでした",
+			"forItem": "{{name}} のフォルダ",
+			"removeItem": "{{folder}} から {{name}} を外す",
+			"more": "他 {{count}} 件のフォルダ: {{names}}",
+			"emptyTitle": "このフォルダは空です",
+			"emptyHint": "このフォルダに追加した項目がここに表示されます。"
+		},
+		"filters": {
+			"label": "期間フィルタ",
+			"all": "すべて",
+			"week": "過去7日間",
+			"month": "過去30日間"
+		},
+		"sort": {
+			"lastEdited": "最終編集日",
+			"lastCreated": "作成日",
+			"name": "名前"
+		},
+		"selection": {
+			"selectAll": "すべて選択",
+			"count": "{{count}} 件選択中",
+			"remove": "削除",
+			"select": "選択"
+		},
+		"import": "読み込み",
+		"retry": "再試行",
+		"clearSearch": "検索をクリア",
+		"card": {
+			"addFolder": "フォルダを追加",
+			"addFolderTo": "{{name}} にフォルダを追加",
+			"assignFolder": "プロジェクトフォルダを指定",
+			"removeFromAllFolders": "すべてのフォルダから外す",
+			"createFolderFirst": "サイドバーでフォルダを作成してください",
+			"optionsFor": "{{name}} のオプション",
+			"options": "プロジェクトオプション",
+			"previewFile": "ファイルをプレビュー",
+			"openProject": "プロジェクトを開く",
+			"rename": "名称変更",
+			"showInFolder": "フォルダに表示",
+			"showNameInFolder": "{{name}} をフォルダに表示",
+			"removeFromLibrary": "ライブラリから削除",
+			"deleteProject": "プロジェクトを削除"
+		},
+		"announcements": {
+			"label": "お知らせ",
+			"sidebarLabel": "サイドバーのお知らせ",
+			"previous": "前のお知らせ",
+			"next": "次のお知らせ",
+			"choose": "お知らせを選択",
+			"item": "お知らせ {{index}}",
+			"openFailed": "お知らせを開けませんでした",
+			"linkFailed": "リンクを開けませんでした",
+			"learnMore": "詳しく見る"
+		},
+		"errors": {
+			"actionFailed": "操作を完了できませんでした",
+			"preferencesSaveFailed": "ライブラリの設定を保存できませんでした"
+		}
+	},
+	"toast": {
+		"copy": "コピー",
+		"errorCopied": "エラーをコピーしました",
+		"copyFailed": "エラーをコピーできませんでした"
+	}
+}

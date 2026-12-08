@@ -1,0 +1,31 @@
+{
+	"$schema": "https://unpkg.com/knip@6/schema.json",
+	"entry": [
+		"electron/main.ts",
+		"electron/preload.ts",
+		"tests/ui/controls.tsx",
+		"tests/ui/paused-motion.tsx",
+		"scripts/build-app-icons.mjs",
+		"scripts/dev-electron-bundle.d.mts",
+		"scripts/readme/readme.capture.ts",
+		"scripts/readme/render-demo-recording.mjs",
+		"scripts/coverage/unit.mcr.config.mjs",
+		"tests/ui/coverage.setup.ts"
+	],
+	"project": [
+		"src/**/*.{ts,tsx,css}",
+		"electron/**/*.{ts,mjs}",
+		"shared/**/*.ts",
+		"scripts/**/*.{mjs,ts,mts}",
+		"tests/**/*.{ts,tsx}"
+	],
+	"ignoreBinaries": ["swiftc"],
+	"playwright": {
+		"config": [
+			"playwright.config.ts",
+			"scripts/readme/playwright.config.ts",
+			"playwright.electron.config.ts"
+		]
+	},
+	"ignoreDependencies": ["vitest-monocart-coverage"]
+}

@@ -1,0 +1,24 @@
+{
+	"actions": {
+		"addZoom": "Lägg till zoom",
+		"addTrim": "Lägg till klipp",
+		"addSpeed": "Lägg till hastighet",
+		"addAnnotation": "Lägg till anteckning",
+		"addKeyframe": "Lägg till nyckelbildruta",
+		"deleteSelected": "Radera markerat",
+		"playPause": "Spela / Pausa",
+		"cycleForward": "Nästa anteckning",
+		"cycleBackward": "Föregående anteckning",
+		"panTimeline": "Panorera tidslinjen",
+		"zoomTimeline": "Zooma tidslinjen",
+		"dragWithoutSnapping": "Dra utan fästning",
+		"openPreferences": "Öppna inställningar",
+		"splitClip": "Dela vid spelhuvudet"
+	},
+	"keys": {
+		"space": "Mellanslag",
+		"delete": "Del",
+		"scroll": "Rulla",
+		"drag": "Dra"
+	}
+}

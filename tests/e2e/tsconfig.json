@@ -1,0 +1,14 @@
+{
+	"compilerOptions": {
+		"target": "ES2022",
+		"lib": ["ES2024", "DOM", "DOM.Iterable"],
+		"module": "ESNext",
+		"moduleResolution": "bundler",
+		"skipLibCheck": true,
+		"strict": true,
+		"noEmit": true,
+		"allowJs": true,
+		"types": ["node"]
+	},
+	"include": ["./**/*.ts", "../support/**/*.ts", "../../playwright.electron.config.ts"]
+}

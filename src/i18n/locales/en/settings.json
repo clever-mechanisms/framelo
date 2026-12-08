@@ -1,0 +1,820 @@
+{
+	"updates": {
+		"experimental": "Experimental updates",
+		"experimentalDescription": "Get new versions of Framelo before they're widely available. They may be less stable.",
+		"saveFailed": "Failed to change the update channel."
+	},
+	"zoom": {
+		"level": "Zoom Level",
+		"deleteZoom": "Delete zoom",
+		"suggest": "Suggest zooms from cursor",
+		"autoApply": "Add zooms to new recordings automatically",
+		"autoApplyDescription": "When you open a new recording, zooms are added where you click or pause.",
+		"cameraMotion": "Zoom motion",
+		"motion": {
+			"focused": {
+				"label": "Focused",
+				"description": "Quick, snappy moves for demos and walkthroughs."
+			},
+			"smooth": {
+				"label": "Smooth",
+				"description": "Slower, gentler moves for presentations and polished videos."
+			},
+			"custom": {
+				"label": "Custom",
+				"description": "Your own timing. Change it under Fine-tune timing."
+			}
+		},
+		"glide": "Glide between nearby zooms",
+		"glideDescription": "Moves straight to the next zoom instead of zooming out in between.",
+		"motionBlur": "Motion blur",
+		"motionBlurDescription": "Softens the picture during fast zoom moves.",
+		"zoomInDuration": "Zoom in duration",
+		"zoomOutDuration": "Zoom out duration",
+		"classic": "Classic animation",
+		"classicDescription": "Simple zoom curves on a fixed spot. Zooms stop following the cursor.",
+		"springCamera": "Spring camera",
+		"springCameraDescription": "Scrubbing, playback and export show the exact same zoom. Turn off to use the older zoom animation.",
+		"listTitle": "Zooms in this video · {{count}}",
+		"listEmpty": "No zooms yet. Add one on the timeline or suggest zooms from the cursor.",
+		"listLabel": "Zooms in this video",
+		"amount": "Amount",
+		"whereToLook": "Where to look",
+		"followCursor": "Follow the cursor",
+		"followCursorDescription": "Re-centers when the cursor nears the edge of the zoomed view.",
+		"followCursorClassicDescription": "Classic animation is on, so this zoom stays on its spot. Turn it off in the Zoom tab to follow the cursor.",
+		"fixedSpot": "Fixed spot",
+		"fixedSpotDescription": "Drag the target on the preview to pick the spot.",
+		"motionFollows": "Zoom motion follows the video's setting",
+		"changeMotion": "Change zoom motion ({{motion}})"
+	},
+	"trim": {
+		"deleteRegion": "Delete trim region"
+	},
+	"speed": {
+		"playbackSpeed": "Playback Speed",
+		"selectRegion": "Select a speed region to adjust",
+		"deleteRegion": "Delete speed region",
+		"label": "Speed",
+		"unsupported": "Not supported for preview on this device",
+		"normalHint": "Plays at normal speed.",
+		"fasterHint": "Plays {{speed}} faster than it was recorded.",
+		"slowerHint": "Plays slower than it was recorded ({{speed}})."
+	},
+	"clip": {
+		"title": "Clip",
+		"mute": "Mute clip",
+		"resetAudioSettings": "Reset audio settings",
+		"mutedState": "Audio is muted",
+		"unmutedState": "Audio is playing",
+		"separateClipFromAudio": "Separate clip from audio",
+		"delete": "Delete clip",
+		"sound": "Sound"
+	},
+	"effects": {
+		"title": "Video Effects",
+		"cursorStyleOptions": {
+			"macos": "macOS",
+			"tahoe": "Golden Gate",
+			"tahoe-inverted": "Golden Gate Inverted",
+			"windows11": "Windows 11",
+			"dot": "Dot",
+			"figma": "Minimal",
+			"lavender": "Lavender",
+			"parched": "Parched",
+			"chooper": "Chooper",
+			"amongus": "Among Us",
+			"turtle": "Turtle"
+		},
+		"backgroundBlur": "Blur",
+		"auto": "Auto",
+		"animationPresets": "Animation Presets",
+		"off": "Off",
+		"uploadWebcamFootage": "Upload footage",
+		"replaceWebcamFootage": "Replace footage",
+		"removeWebcamFootage": "Remove footage",
+		"webcamFootageAdded": "Camera footage linked",
+		"webcamFootageRemoved": "Camera footage removed",
+		"shadow": "Shadow",
+		"shadowFineTune": "Fine-tune shadow",
+		"shadowSize": "Shadow size",
+		"shadowOpacity": "Shadow opacity",
+		"shadowBlur": "Shadow blur",
+		"border": "Border",
+		"borderDescription": "A line around the recording that follows its corners.",
+		"borderWidth": "Border width",
+		"borderColor": "Border color",
+		"customBorderColor": "Custom border color",
+		"borderOpacity": "Border opacity",
+		"roundness": "Roundness",
+		"padding": "Padding",
+		"paddingLinked": "Linked (Uniform)",
+		"paddingUnlinked": "Unlinked (Asymmetrical)",
+		"paddingTop": "Top",
+		"paddingBottom": "Bottom",
+		"paddingLeft": "Left",
+		"paddingRight": "Right",
+		"corners": "Corners",
+		"samePaddingAllSides": "Same padding on all sides"
+	},
+	"sections": {
+		"captions": "Captions",
+		"keys": "Keys",
+		"zoom": "Zoom",
+		"cursor": "Cursor",
+		"frame": "Frame",
+		"look": "Look",
+		"camera": "Camera",
+		"audio": "Audio",
+		"movement": "Movement",
+		"shapeAndSize": "Shape and size",
+		"canvas": "Canvas",
+		"title": "Editor tools"
+	},
+	"captions": {
+		"timelineQuickAdd": "Hover to add on timeline",
+		"timelineQuickAddDescription": "Point at the captions track and click to add a caption by hand.",
+		"language": "Language",
+		"downloading": "Downloading...",
+		"generating": "Generating...",
+		"defaultFont": "Default",
+		"animation": "Animation",
+		"animationFade": "Fade",
+		"animationRise": "Rise",
+		"animationPop": "Pop",
+		"textColor": "Text Color",
+		"editor": {
+			"text": "Text",
+			"start": "Start",
+			"end": "End",
+			"splitAtPlayhead": "Split at playhead",
+			"mergeWithNext": "Merge with next",
+			"deleteCaption": "Delete caption"
+		},
+		"show": "Show captions",
+		"languageAuto": "Detect automatically",
+		"generate": "Generate captions",
+		"regenerate": "Regenerate captions",
+		"clear": "Clear captions",
+		"countNone": "Captions are made on this computer from what is said in the video.",
+		"countOne": "1 caption on the timeline. Click it to edit its text.",
+		"countMany": "{{count}} captions on the timeline. Click one to edit its text.",
+		"downloadModelAction": "Download speech model",
+		"downloadingModel": "Downloading speech model… {{percent}}%",
+		"downloadingModelStatus": "Downloading speech model",
+		"generatingStatus": "Generating captions",
+		"modelMissing": "Captions are made on this computer. Download the speech model once to start.",
+		"modelError": "The speech model could not be downloaded. Check your connection and try again.",
+		"modelReady": "Speech model downloaded",
+		"remove": "Remove",
+		"removeModel": "Remove speech model",
+		"customModelDescription": "Use a Whisper model file you already have instead of the downloaded one.",
+		"useCustomModelFile": "Choose model file…",
+		"textGroup": "Text",
+		"font": "Font",
+		"size": "Size",
+		"color": "Color",
+		"boxAndAnimation": "Box and animation",
+		"backdrop": "Backdrop",
+		"animationLabel": "Caption animation",
+		"animationNone": "None",
+		"lines": "Lines",
+		"maxWidthLabel": "Max width",
+		"distanceFromBottom": "Distance from bottom",
+		"cornerRadius": "Corner radius",
+		"editSaved": "Caption updated",
+		"customVocabulary": "Custom vocabulary",
+		"customVocabularyPlaceholder": "Names, acronyms, terms…",
+		"importSubtitles": "Import .srt/.vtt",
+		"exportSubtitles": "Export subtitles",
+		"importSuccess": "Imported {{count}} captions",
+		"importFailed": "Could not import subtitles from that file.",
+		"exportSuccess": "Subtitles exported",
+		"exportFailed": "Could not export subtitles.",
+		"exportEmpty": "There are no captions to export.",
+		"downloadFailed": "Failed to download speech model",
+		"modelDeleted": "Speech model removed",
+		"modelPickerLabel": "Speech model quality",
+		"modelTierReady": "Downloaded",
+		"downloadingPercent": "Downloading… {{percent}}%",
+		"download": "Download",
+		"cancel": "Cancel",
+		"cancelDownload": "Cancel download",
+		"downloadModelTier": "Download {{model}} model",
+		"removeModelTier": "Remove {{model}} model",
+		"legacySmallLabel": "Legacy Small",
+		"removeLegacyModel": "Remove legacy speech model",
+		"customModelActive": "Custom model: {{file}}",
+		"modelTiers": {
+			"fast": {
+				"label": "Fast",
+				"description": "Compact & quick"
+			},
+			"recommended": {
+				"label": "Recommended",
+				"description": "Best balance"
+			},
+			"best": {
+				"label": "Best",
+				"description": "Highest accuracy"
+			}
+		},
+		"presetsGroup": "Style presets",
+		"applyPreset": "Apply preset: {{name}}",
+		"presets": {
+			"cleanBox": "Clean Box",
+			"boldSocial": "Bold Social",
+			"minimalShadow": "Minimal Shadow",
+			"glassPill": "Glass Pill",
+			"cinema": "Cinema",
+			"karaoke": "Karaoke"
+		},
+		"weight": "Weight",
+		"weightRegular": "Regular",
+		"weightSemibold": "Semibold",
+		"weightBold": "Bold",
+		"weightHeavy": "Extra bold",
+		"uppercase": "Uppercase",
+		"boxColor": "Box color",
+		"position": "Position",
+		"positionBottom": "Bottom",
+		"positionMiddle": "Middle",
+		"positionTop": "Top",
+		"wordHighlight": "Word highlight",
+		"highlightNone": "Off",
+		"highlightColorMode": "Color",
+		"highlightPill": "Pill",
+		"highlightScale": "Scale",
+		"highlightColor": "Highlight color",
+		"activeTextColor": "Active text",
+		"outline": "Outline",
+		"outlineColor": "Outline color",
+		"textShadow": "Drop shadow",
+		"edgeOffset": "Edge offset"
+	},
+	"keystrokes": {
+		"show": "Show keystrokes",
+		"none": "No keystrokes were recorded with this video. Turn on Record keystrokes in Preferences > Recording, then record again.",
+		"count": "Key presses recorded: {{count}}. Recording shortcuts set in Preferences are never shown.",
+		"textGroup": "Text",
+		"font": "Font",
+		"defaultFont": "Default",
+		"size": "Size",
+		"weight": "Weight",
+		"weightRegular": "Regular",
+		"weightMedium": "Medium",
+		"weightBold": "Bold",
+		"color": "Color",
+		"textColor": "Text color",
+		"boxGroup": "Box",
+		"background": "Background",
+		"backgroundColor": "Background color",
+		"opacity": "Opacity",
+		"position": "Position",
+		"positionTopLeft": "Top left",
+		"positionTop": "Top",
+		"positionTopRight": "Top right",
+		"positionBottomLeft": "Bottom left",
+		"positionBottom": "Bottom",
+		"positionBottomRight": "Bottom right",
+		"keysGroup": "Keys shown",
+		"shortcuts": "Shortcuts",
+		"shortcutsDescription": "Key combinations such as ⌘K.",
+		"specialKeys": "Special keys",
+		"specialKeysDescription": "Enter, Tab, Escape and the arrow keys, as symbols.",
+		"uppercase": "Uppercase",
+		"timing": "Fine-tune timing",
+		"fade": "Fade",
+		"linger": "Stay on screen",
+		"grouping": "Join keys within"
+	},
+	"crop": {
+		"instruction": "Drag on each side to adjust the crop area",
+		"top": "Top",
+		"bottom": "Bottom",
+		"left": "Left",
+		"right": "Right",
+		"openEditor": "Open Crop Editor",
+		"dialogTitle": "Crop recording"
+	},
+	"deviceFrame": {
+		"title": "Window frame",
+		"reset": "Reset window frame",
+		"stylesLabel": "Frame style",
+		"styles": {
+			"none": {
+				"label": "None",
+				"description": "Shows the recording as it is."
+			},
+			"macOS": {
+				"label": "macOS",
+				"description": "A macOS window title bar with traffic lights."
+			},
+			"windows": {
+				"label": "Windows",
+				"description": "A Windows title bar with window controls."
+			},
+			"browser": {
+				"label": "Browser",
+				"description": "A browser toolbar with an address bar."
+			},
+			"macbook": {
+				"label": "MacBook",
+				"description": "A laptop around the recording. It casts its own shadow, so Shadow and Border don't apply."
+			}
+		},
+		"theme": "Theme",
+		"themes": {
+			"dark": "Dark",
+			"light": "Light"
+		},
+		"windowTitle": "Window title",
+		"windowTitlePlaceholder": "No title",
+		"url": "Address"
+	},
+	"color": {
+		"title": "Color",
+		"reset": "Reset color",
+		"presetsLabel": "Color presets",
+		"strength": "Strength",
+		"grain": "Grain",
+		"fineTune": "Fine-tune colors",
+		"customDescription": "Your own grade. Change it under Fine-tune colors.",
+		"exposure": "Exposure",
+		"contrast": "Contrast",
+		"saturation": "Saturation",
+		"temperature": "Temperature",
+		"tint": "Tint",
+		"fade": "Fade",
+		"splitTone": "Split tone",
+		"vignette": "Vignette",
+		"presets": {
+			"none": {
+				"label": "None",
+				"description": "Original colors, no grade applied."
+			},
+			"cinematic": {
+				"label": "Cinematic",
+				"description": "Teal shadows and orange highlights with light grain."
+			},
+			"golden": {
+				"label": "Warm",
+				"description": "Warm golden-hour glow."
+			},
+			"frost": {
+				"label": "Cool",
+				"description": "Cool, crisp tones with muted color."
+			},
+			"vivid": {
+				"label": "Vivid",
+				"description": "Punchy saturation and contrast boost."
+			},
+			"noir": {
+				"label": "Noir",
+				"description": "High-contrast black and white with heavy grain."
+			},
+			"vintage": {
+				"label": "Vintage",
+				"description": "Faded warm film look with soft contrast."
+			},
+			"midnight": {
+				"label": "Midnight",
+				"description": "Dark, moody teal with subdued color."
+			},
+			"dreamy": {
+				"label": "Dreamy",
+				"description": "Soft, airy pastels with lifted blacks."
+			}
+		}
+	},
+	"background": {
+		"title": "Background",
+		"color": "Color",
+		"gradient": "Gradient",
+		"wallpaperPreview": "Wallpaper preview",
+		"uploadCustom": "Upload Custom",
+		"uploadSuccess": "Custom image uploaded successfully!",
+		"uploadError": "Please upload a JPG, PNG, or WebP image file.",
+		"uploadErrorDescription": "Only JPG, PNG, and WebP images are supported.",
+		"wallpaper": "Wallpaper",
+		"video": "Video",
+		"addWallpaper": "Add wallpaper",
+		"addVideoWallpaper": "Add video wallpaper",
+		"customWallpaper": "Custom wallpaper",
+		"customVideoWallpaper": "Custom video wallpaper",
+		"customColor": "Custom color",
+		"gradientItem": "Gradient {{index}}",
+		"videoUnsupported": "Unsupported format",
+		"videoUnsupportedDescription": "Please select a video file (mp4, webm, mov, etc.)",
+		"videoAdded": "Video background added",
+		"videoAddFailed": "Failed to import video background"
+	},
+	"export": {
+		"codecTitle": "Codec",
+		"codec": {
+			"h264Description": "Plays everywhere. Recommended.",
+			"hevcDescription": "About 30% smaller. Won't play in Firefox or on some older Windows PCs."
+		},
+		"loadProject": "Load Project",
+		"saveProject": "Save Project",
+		"reportBug": "Report Bug",
+		"starOnGithub": "Star on GitHub",
+		"destination": {
+			"title": "Where is this video going?",
+			"web": {
+				"label": "YouTube or a website",
+				"description": "Widescreen, up to 1080p at 60 fps"
+			},
+			"social": {
+				"label": "X or LinkedIn",
+				"description": "Widescreen, up to 1080p at 30 fps, smaller file"
+			},
+			"vertical": {
+				"label": "Reels, Shorts, TikTok",
+				"description": "Vertical 9:16 canvas, up to 1080p"
+			},
+			"best": {
+				"label": "Best quality",
+				"description": "Original size and shape, most detail"
+			},
+			"custom": {
+				"label": "Custom",
+				"description": "Choose every setting yourself"
+			}
+		},
+		"resolutionTitle": "Resolution",
+		"resolutionOriginal": "Original",
+		"resolutionAboveSource": "Sizes larger than the original ({{width}} × {{height}}) aren't offered.",
+		"outputSize": "Output {{width}} × {{height}}",
+		"smoothnessTitle": "Smoothness",
+		"frameRate": "{{fps}} fps",
+		"qualityTitle": "Quality",
+		"encodingLevel": {
+			"fast": "Smaller",
+			"balanced": "Balanced",
+			"quality": "Best"
+		},
+		"encodingHint": {
+			"fast": "Smallest file and fastest export. Fine detail can look softer.",
+			"balanced": "Sharp text at a reasonable file size.",
+			"quality": "Keeps the most detail. Largest file."
+		},
+		"moreOptions": "More options",
+		"captionSidecar": {
+			"title": "Export captions file",
+			"hint": "Save .srt and .vtt files next to your exported video.",
+			"formatLabel": "Subtitle file format",
+			"format": {
+				"srt": "SRT",
+				"vtt": "VTT",
+				"both": "Both"
+			}
+		},
+		"saveLocation": {
+			"title": "You pick where to save it",
+			"hint": "A save window opens when the export is done. It starts in Downloads."
+		},
+		"summaryFormat": "MP4 video",
+		"estimate": "Up to about {{size}}",
+		"exportButton": "Export video",
+		"exportGifButton": "Export GIF",
+		"summaryFormatGif": "Looping GIF",
+		"format": {
+			"title": "Format",
+			"mp4": "MP4 video",
+			"gif": "GIF"
+		},
+		"gif": {
+			"sizeTitle": "Size",
+			"hint": "GIFs loop forever and have no sound. Short clips at 15 fps stay small enough to share."
+		}
+	},
+	"audio": {
+		"title": "Audio",
+		"volume": "Volume",
+		"deleteRegion": "Delete audio",
+		"recorded": "Recorded audio",
+		"microphone": "Microphone",
+		"systemAudio": "System audio",
+		"recordingTrack": "Recording",
+		"evenOutLoudness": "Even out loudness",
+		"fadeIn": "Fade in",
+		"fadeOut": "Fade out",
+		"voiceCleanup": {
+			"label": "Clean up voice",
+			"description": "Removes steady background noise such as fans and hum from the microphone. The original recording is kept.",
+			"processing": "Cleaning up the microphone…",
+			"skipped": "No pause to learn the background noise from, so the microphone is left as recorded.",
+			"unsupported": "Not available: this copy of FFmpeg cannot clean audio. The microphone is left as recorded.",
+			"error": "Could not clean up the microphone. The original sound is used.",
+			"muted": "The microphone is turned down too far to clean up.",
+			"noMic": "Needs its own microphone track. This recording has none, or its microphone is mixed with other sound.",
+			"levels": {
+				"off": "Off",
+				"light": "Light",
+				"balanced": "Balanced",
+				"strong": "Strong"
+			}
+		},
+		"noRecordedAudio": "This video has no recorded sound.",
+		"music": "Music and sounds",
+		"noMusic": "No music or sounds yet. Added files start at the playhead.",
+		"addFile": "Add audio file",
+		"untitled": "Audio file",
+		"sound": "Sound"
+	},
+	"inspector": {
+		"breadcrumb": "Inspector breadcrumb",
+		"backTo": "Back to {{tab}}",
+		"showSwitch": "Show",
+		"itemZoom": "Zoom {{index}}",
+		"itemClip": "Clip {{index}}",
+		"itemCaption": "Caption {{index}}",
+		"itemAudio": "Audio {{index}}",
+		"itemText": "Text {{index}}",
+		"itemImage": "Image {{index}}",
+		"itemArrow": "Arrow {{index}}",
+		"itemBlur": "Blur {{index}}"
+	},
+	"fineTune": {
+		"paddingPerSide": "Padding per side",
+		"zoomTiming": "Fine-tune timing",
+		"cursorClicks": "Fine-tune clicks",
+		"cameraPosition": "Fine-tune position",
+		"speechModel": "Speech model",
+		"captionLayout": "Fine-tune layout",
+		"cameraSize": "Crop and custom size",
+		"cursorPhysics": "Fine-tune physics"
+	},
+	"camera": {
+		"show": "Show camera",
+		"footage": "Footage",
+		"noFootageTitle": "No camera footage",
+		"noFootageDescription": "Add a camera recording to show it over the video.",
+		"cropNoFootage": "Add a camera recording to crop it.",
+		"footageShown": "Shown in this video",
+		"footageHidden": "Linked, but hidden",
+		"shape": "Shape",
+		"shapes": {
+			"circle": "Circle",
+			"rounded": "Rounded",
+			"square": "Square"
+		},
+		"size": "Size",
+		"shadow": "Shadow",
+		"roundness": "Roundness",
+		"width": "Width",
+		"height": "Height",
+		"crop": "Crop",
+		"position": "Position",
+		"corner": "Camera position",
+		"positions": {
+			"topLeft": "Top left",
+			"top": "Top",
+			"topRight": "Top right",
+			"left": "Left",
+			"center": "Center",
+			"right": "Right",
+			"bottomLeft": "Bottom left",
+			"bottom": "Bottom",
+			"bottomRight": "Bottom right"
+		},
+		"margin": "Margin",
+		"mirror": "Mirror",
+		"shrinkWhileZoomed": "Shrink while zoomed in",
+		"customPosition": "Custom position",
+		"horizontal": "Horizontal",
+		"vertical": "Vertical"
+	},
+	"looks": {
+		"title": "Saved looks",
+		"hint": "Sets background, frame, cursor and motion in one click.",
+		"clean": "Clean",
+		"dusk": "Dusk",
+		"sand": "Sand",
+		"moss": "Moss",
+		"midnight": "Midnight",
+		"noBackground": "No background",
+		"noBackgroundHint": "Turns on Transparent background. Cursor and zoom settings stay as they are.",
+		"saveCurrent": "Save current",
+		"saveTitle": "Save current look",
+		"saveDescription": "Saves the current settings of this video so you can reuse them with one click.",
+		"nameLabel": "Look name",
+		"newRecordings": "New recordings",
+		"newRecordingsLastUsed": "Last used settings",
+		"usedForNewRecordings": "Used for new recordings",
+		"renameAction": "Rename…",
+		"renameTitle": "Rename look",
+		"updateAction": "Update with current settings",
+		"exportAction": "Export JSON",
+		"import": "Import",
+		"importAriaLabel": "Import look from JSON"
+	},
+	"canvas": {
+		"aspectRatio": "Aspect ratio",
+		"ratios": {
+			"native": "Match recording",
+			"widescreen": "16:9 · Widescreen",
+			"vertical": "9:16 · Vertical",
+			"square": "1:1 · Square",
+			"standard": "4:3 · Standard",
+			"portrait": "4:5 · Portrait",
+			"laptop": "16:10 · Laptop",
+			"laptopVertical": "10:16 · Laptop, vertical",
+			"custom": "Custom {{ratio}}"
+		},
+		"crop": "Crop",
+		"cropNone": "Not cropped",
+		"cropSummary": "{{width}}% × {{height}}% of the recording",
+		"cropRecording": "Crop recording…",
+		"resetCrop": "Reset crop",
+		"transparentBackground": "Transparent background",
+		"transparentBackgroundHint": "Matches the canvas to the recording and removes padding, so no background shows."
+	},
+	"cursor": {
+		"style": "Style",
+		"moreStyles": "More styles",
+		"fewerStyles": "Fewer styles",
+		"size": "Size",
+		"smoothing": "Smoothing",
+		"clicks": "Clicks",
+		"clickEffect": "Click effect",
+		"effects": {
+			"none": {
+				"label": "No effect",
+				"description": "No click animation."
+			},
+			"ripple": {
+				"label": "Ripple",
+				"description": "Rings spread out from every click."
+			},
+			"spotlight": {
+				"label": "Spotlight",
+				"description": "A soft glow flashes around the pointer."
+			},
+			"echo": {
+				"label": "Echo",
+				"description": "Two soft rings pulse outward."
+			}
+		},
+		"bounce": "Bounce on click",
+		"bounceDescription": "The cursor dips briefly on each click.",
+		"effectColor": "Effect color",
+		"customEffectColor": "Custom effect color",
+		"effectSize": "Effect size",
+		"effectOpacity": "Effect opacity",
+		"effectDuration": "Effect duration",
+		"effectStyleHint": "Pick a click effect above to change its color, size, opacity and duration.",
+		"bounceStrength": "Bounce strength",
+		"bounceSpeed": "Bounce speed",
+		"motionBlur": "Motion blur",
+		"motionBlurDescription": "Blurs the cursor while it moves fast.",
+		"sway": "Sway while moving",
+		"loop": "Return to start position at the end",
+		"loopDescription": "For videos that loop.",
+		"pressShrink": "Press down on click",
+		"pressShrinkDescription": "The cursor shrinks just before each click and grows back on release.",
+		"hideWhenIdle": "Hide when idle",
+		"hideWhenIdleDescription": "Fades the cursor out while it rests.",
+		"hideWhenIdleDelay": "Hide after",
+		"freezeAtEnd": "Hold still at the end",
+		"physicsHint": "Zoom motion in the Zoom tab also sets these, along with size, smoothing and bounce.",
+		"stiffness": "Stiffness",
+		"damping": "Damping",
+		"mass": "Mass",
+		"show": "Show cursor",
+		"styleGrid": "Cursor style"
+	},
+	"preferences": {
+		"title": "Preferences",
+		"sectionsLabel": "Preferences sections",
+		"menuItem": "Preferences…",
+		"saveFailed": "Could not save this preference.",
+		"sections": {
+			"general": "General",
+			"recording": "Recording",
+			"shortcuts": "Keyboard shortcuts",
+			"permissions": "Permissions",
+			"updates": "Updates",
+			"about": "About Framelo",
+			"developer": "Developer"
+		},
+		"general": {
+			"appearance": "Appearance",
+			"light": "Light",
+			"dark": "Dark",
+			"system": "System",
+			"onboarding": "Onboarding",
+			"onboardingDescription": "Go through the welcome and permission setup again.",
+			"showOnboarding": "Show onboarding",
+			"whereProjectsGo": "Where projects are saved",
+			"projectsFolder": "Projects folder",
+			"projectsFolderDescription": "Named projects save here automatically. Previews refresh when you return to the Library."
+		},
+		"folder": {
+			"showInFinder": "Show in Finder",
+			"change": "Change…",
+			"loading": "Loading…",
+			"openFailed": "Could not open the folder."
+		},
+		"recording": {
+			"whereRecordingsGo": "Where recordings go",
+			"recordingsFolder": "Recordings folder",
+			"changeFailed": "Could not change the recordings folder.",
+			"recordKeystrokes": "Record keystrokes",
+			"recordKeystrokesDescription": "Saves the keys you press, with modifiers and timing, next to each new recording.",
+			"recordKeystrokesMacNote": "Keys typed into password fields are skipped. macOS may ask for Input Monitoring access.",
+			"whileRecording": "While recording",
+			"countdown": "Countdown before recording",
+			"countdownOff": "Off",
+			"countdownSeconds": "{{seconds}}s",
+			"hideRecorderBar": "Hide the recorder bar from recordings",
+			"hideRecorderBarDescription": "Applies only while recording. The idle recorder bar still shows up in screenshots.",
+			"floatingCamera": "Show a floating camera preview while recording",
+			"floatingCameraDescription": "Only when the camera is on. You can still hide it from the recorder bar's camera menu.",
+			"videoQuality": "Video quality",
+			"frameRate": "Frame rate",
+			"frameRateDescription": "For new recordings. 120 fps needs a display that refreshes at 120 Hz.",
+			"frameRateOption": "{{fps}} fps",
+			"quality": "Quality",
+			"qualityCompatibility": "Smaller files",
+			"qualityBalanced": "Balanced",
+			"qualityHigh": "High detail",
+			"qualityCompatibilityDescription": "Uses less disk space. Fine text and fast motion keep less detail.",
+			"qualityBalancedDescription": "Sharp text at a practical file size. Best for most recordings.",
+			"qualityHighDescription": "Keeps the most detail for close zooms. Creates larger files.",
+			"inTheEditor": "In the editor",
+			"newRecordingLook": "Look",
+			"newRecordingLookDescription": "New recordings open with this saved look. Save looks in the editor's Look tab.",
+			"afterRecordingGroup": "After recording",
+			"afterRecording": "When a recording stops",
+			"afterRecordingDescription": "The card lets you edit, open, copy, reveal or delete the recording without opening the editor.",
+			"afterRecordingOpenEditor": "Open the editor",
+			"afterRecordingShowCard": "Show a card",
+			"autoGenerateCaptions": "Auto-generate captions",
+			"autoGenerateCaptionsDescription": "Runs locally when a new recording opens in the editor if a speech model is already installed."
+		},
+		"shortcuts": {
+			"description": "Shortcuts work in the editor when you're not typing in a text field.",
+			"customizeTitle": "Editor shortcuts",
+			"customizeDescription": "Choose your own keys for adding zooms, splitting, playback and more.",
+			"customize": "Customize…",
+			"editor": "Editor",
+			"app": "App",
+			"openProjects": "Open projects",
+			"saveProject": "Save project",
+			"saveProjectAs": "Save project as",
+			"global": {
+				"title": "Recording, from any app",
+				"description": "These work even when Framelo isn't the active app. Click a shortcut, then press the keys; Esc cancels. If one doesn't respond, another app may already use it.",
+				"actions": {
+					"toggleRecording": "Start / stop recording",
+					"togglePause": "Pause / resume recording",
+					"restartRecording": "Restart recording",
+					"discardRecording": "Discard recording"
+				},
+				"notSet": "Not set",
+				"pressKeys": "Press keys…",
+				"change": "Change the shortcut for {{action}}",
+				"clear": "Clear the shortcut for {{action}}",
+				"inUse": "Another app is using this shortcut, so it doesn't work right now.",
+				"problems": {
+					"unsupportedKey": "This key can't be used for a shortcut.",
+					"needsModifier": "Use ⌘ or Ctrl together with another modifier key, or a function key.",
+					"reserved": "The system already uses this shortcut.",
+					"duplicate": "Already used for {{action}}.",
+					"unavailable": "Another app is using this shortcut. Choose a different one."
+				}
+			}
+		},
+		"permissions": {
+			"descriptionMac": "Framelo needs these to record. After you allow one in System Settings, come back here; macOS may ask you to restart Framelo.",
+			"checkFailed": "Could not check permissions. Please try again.",
+			"openFailed": "Could not open System Settings.",
+			"screen": "Screen recording",
+			"screenDescription": "Capture your screen, windows and selected areas.",
+			"accessibility": "Accessibility (cursor)",
+			"accessibilityDescription": "Track your cursor and highlight clicks.",
+			"microphone": "Microphone",
+			"microphoneDescription": "Record your voice with a microphone.",
+			"camera": "Camera",
+			"cameraDescription": "Record yourself with a camera.",
+			"checkAgain": "Check again",
+			"openSetup": "Open permission setup…",
+			"checking": "Checking…",
+			"allowed": "Allowed",
+			"onDemand": "Asked when first used",
+			"blocked": "Blocked",
+			"allow": "Allow…",
+			"allowNamed": "Allow {{name}}",
+			"opening": "Opening…"
+		},
+		"about": {
+			"version": "Version {{version}}"
+		},
+		"developer": {
+			"previewUpdate": "Preview update UI",
+			"preview": "Preview"
+		}
+	}
+}

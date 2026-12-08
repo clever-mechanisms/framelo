@@ -1,0 +1,85 @@
+{
+	"zoom": {
+		"cannotPlace": "无法在此处添加缩放",
+		"existsOrNoSpace": "此处已有缩放，或到下一个缩放或片段结尾的空间不足。",
+		"suggestHandlerUnavailable": "缩放建议暂时不可用。",
+		"noTelemetry": "此视频中没有光标移动",
+		"recordFirst": "建议基于 Framelo 在每次屏幕录制时保存的光标移动。录制屏幕后即可使用。",
+		"noUsableTelemetry": "光标移动不足",
+		"notEnoughMovement": "此录制中光标几乎没有移动，因此没有可放大的地方。",
+		"noInteractionMoments": "没有明显适合放大的时刻",
+		"tryRecording": "建议会寻找点击和光标停留的位置。录制时请在重要操作处稍作停顿。",
+		"noAutoZoomSlots": "没有空间添加更多缩放",
+		"dwellPointsOverlap": "找到的每个时刻都已有缩放。",
+		"addedSuggestionsOne": "已添加 1 个建议的缩放",
+		"addedSuggestionsMany": "已添加 {{count}} 个建议的缩放",
+		"label": "缩放 {{index}}",
+		"modeShort": {
+			"auto": "光标",
+			"manual": "固定"
+		}
+	},
+	"caption": {
+		"cannotPlace": "无法在此处添加字幕",
+		"alreadyExists": "此处已有字幕。"
+	},
+	"trim": {
+		"cannotPlace": "无法在此处放置修剪",
+		"existsOrNoSpace": "此位置已存在修剪或空间不足。",
+		"label": "修剪 {{index}}",
+		"addTrim": "添加修剪 (T)"
+	},
+	"speed": {
+		"cannotPlace": "无法在此处放置变速",
+		"existsOrNoSpace": "此位置已存在变速区域或空间不足。",
+		"label": "变速"
+	},
+	"annotation": {
+		"image": "图片",
+		"addAnnotation": "添加注释 (A)"
+	},
+	"addSpeed": "添加变速 (S)",
+	"resizeLeft": "向左调整",
+	"resizeRight": "向右调整",
+	"tracks": {
+		"video": "视频",
+		"zoom": "缩放",
+		"annotations": "文字和形状",
+		"audio": "音频",
+		"captions": "字幕",
+		"audioFile": "音频文件",
+		"addZoom": "在播放头处添加缩放",
+		"addAnnotation": "添加文字、箭头、图片或模糊",
+		"addAudio": "添加音频文件",
+		"addCaption": "在播放头处添加字幕",
+		"cuttingHelp": "剪切的工作方式",
+		"annotationHint": "按 {{key}} 或 + 添加文字和形状",
+		"zoomHint": "点击或按 {{key}} 添加缩放",
+		"audioHint": "点击 + 添加音频文件"
+	},
+	"toolbar": {
+		"splitAtPlayhead": "在播放头处拆分",
+		"navigationHint": "{{panKey}} + 滚动以平移 · {{zoomKey}} + 滚动以缩放",
+		"timelineZoom": "时间线缩放",
+		"zoomIn": "放大时间线",
+		"zoomOut": "缩小时间线"
+	},
+	"cuttingHelp": {
+		"title": "剪切的工作方式",
+		"description": "剪掉录制中不需要的部分。原始文件永远不会被修改。",
+		"splitTitle": "拆分",
+		"splitBody": "将播放头移到剪切开始或结束的位置，然后按 {{key}} 或点击“在播放头处拆分”。",
+		"removeTitle": "删除片段",
+		"removeBody": "点击不需要的片段并按 Delete。其后的内容会前移以填补空隙。",
+		"trimTitle": "缩短两端",
+		"trimBody": "拖动片段的左边缘或右边缘，让它更晚开始或更早结束。",
+		"speedTitle": "更改速度",
+		"speedBody": "选中一个片段，在左侧面板中加快、放慢或将其静音。",
+		"removed": "已删除",
+		"result": "导出的视频"
+	},
+	"empty": {
+		"title": "未载入视频",
+		"description": "拖放视频即可开始编辑"
+	}
+}

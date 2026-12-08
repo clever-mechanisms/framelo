@@ -1,0 +1,139 @@
+{
+	"app": {
+		"name": "Framelo",
+		"editorTitle": "Framelo Editor",
+		"subtitle": "Képernyőfelvétel és szerkesztés",
+		"language": "Nyelv",
+		"manageRecordings": "Felvételek mappa megnyitása",
+		"forkNotice": "Framelo — a webadderall által készített Recordly forkja (AGPL-3.0)"
+	},
+	"actions": {
+		"cancel": "Mégse",
+		"close": "Bezárás",
+		"export": "Exportálás",
+		"load": "Betöltés",
+		"redo": "Újra",
+		"reset": "Visszaállítás",
+		"save": "Mentés",
+		"undo": "Visszavonás",
+		"delete": "Törlés",
+		"done": "Kész"
+	},
+	"errors": {
+		"invalidFileType": "Érvénytelen fájltípus",
+		"failedToUploadImage": "A kép feltöltése sikertelen",
+		"fileReadError": "Hiba történt a fájl olvasása közben."
+	},
+	"dashboard": {
+		"unedited": {
+			"nav": "Szerkesztetlen felvételek",
+			"list": "Szerkesztetlen felvételek",
+			"search": "Szerkesztetlen felvételek keresése",
+			"searchPlaceholder": "Szerkesztetlen felvételek keresése…",
+			"loading": "Felvételek betöltése…",
+			"noMatches": "Nincs egyező felvétel",
+			"empty": "Még nincsenek szerkesztetlen felvételek",
+			"loadFailed": "A felvételek betöltése sikertelen",
+			"selectToRemove": "Eltávolítandó felvételek kijelölése",
+			"sort": "Felvételek rendezése",
+			"nameLabel": "Felvétel neve",
+			"preview": "Felvétel előnézete"
+		},
+		"projects": {
+			"search": "Projektek keresése",
+			"searchPlaceholder": "Projektek keresése…",
+			"sort": "Projektek rendezése",
+			"selectToDelete": "Törlendő projektek kijelölése",
+			"list": "Saját projektek",
+			"nameLabel": "Projekt neve",
+			"noMatches": "Nincs egyező projekt",
+			"empty": "Itt még elég üres minden..."
+		},
+		"label": "Projektek áttekintése",
+		"nav": {
+			"label": "Könyvtár navigáció",
+			"home": "Könyvtár",
+			"recordNew": "Új felvétel",
+			"recordFirst": "Készítsd el az első videód"
+		},
+		"folders": {
+			"title": "Mappák",
+			"new": "Új mappa",
+			"untitled": "Névtelen mappa",
+			"untitledNumbered": "Névtelen mappa {{index}}",
+			"nameLabel": "Mappa neve",
+			"options": "Mappa beállításai",
+			"optionsFor": "{{name}} beállításai",
+			"rename": "Átnevezés",
+			"remove": "Mappa eltávolítása",
+			"changeColor": "{{name}} színének módosítása",
+			"color": "Mappa színe",
+			"colors": "Mappaszínek",
+			"hexColor": "Hex színkód",
+			"saveCustomColor": "Egyéni szín mentése",
+			"removeCustomColor": "Egyéni szín eltávolítása",
+			"saveFailed": "A mappák mentése sikertelen",
+			"forItem": "{{name}} mappái",
+			"removeItem": "{{name}} eltávolítása innen: {{folder}}",
+			"more": "További {{count}} mappa: {{names}}",
+			"emptyTitle": "Ez a mappa üres",
+			"emptyHint": "Minden, amit ebbe a mappába teszel, itt fog megjelenni."
+		},
+		"filters": {
+			"label": "Időszűrők",
+			"all": "Összes",
+			"week": "Elmúlt 7 nap",
+			"month": "Elmúlt 30 nap"
+		},
+		"sort": {
+			"lastEdited": "Utoljára szerkesztve",
+			"lastCreated": "Utoljára létrehozva",
+			"name": "Név"
+		},
+		"selection": {
+			"selectAll": "Összes kijelölése",
+			"count": "{{count}} kijelölve",
+			"remove": "Eltávolítás",
+			"select": "Kijelölés"
+		},
+		"import": "Importálás",
+		"retry": "Újra",
+		"clearSearch": "Keresés törlése",
+		"card": {
+			"addFolder": "Mappa hozzáadása",
+			"addFolderTo": "Mappa hozzáadása ehhez: {{name}}",
+			"assignFolder": "Projektmappa hozzárendelése",
+			"removeFromAllFolders": "Eltávolítás az összes mappából",
+			"createFolderFirst": "Hozz létre egy mappát az oldalsávban",
+			"optionsFor": "{{name}} beállításai",
+			"options": "Projekt beállításai",
+			"previewFile": "Fájl előnézete",
+			"openProject": "Projekt megnyitása",
+			"rename": "Átnevezés",
+			"showInFolder": "Megjelenítés mappában",
+			"showNameInFolder": "{{name}} megjelenítése mappában",
+			"removeFromLibrary": "Eltávolítás a könyvtárból",
+			"deleteProject": "Projekt törlése"
+		},
+		"announcements": {
+			"label": "Közlemények",
+			"sidebarLabel": "Oldalsáv közleményei",
+			"previous": "Előző közlemény",
+			"next": "Következő közlemény",
+			"choose": "Közlemény kiválasztása",
+			"item": "{{index}}. közlemény",
+			"openFailed": "A közlemény megnyitása sikertelen",
+			"linkFailed": "A hivatkozás megnyitása sikertelen",
+			"learnMore": "További információ"
+		},
+		"errors": {
+			"actionFailed": "A művelet végrehajtása sikertelen",
+			"preferencesSaveFailed": "A könyvtár beállításainak mentése sikertelen"
+		}
+	},
+	"toast": {
+		"copy": "Másolás",
+		"errorCopied": "Hiba másolva",
+		"copyFailed": "A hiba másolása sikertelen"
+	}
+}

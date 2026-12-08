@@ -1,0 +1,85 @@
+{
+	"zoom": {
+		"cannotPlace": "Nie można tutaj dodać zbliżenia",
+		"existsOrNoSpace": "W tym miejscu jest już zbliżenie lub brakuje miejsca przed kolejnym zbliżeniem albo końcem klipu.",
+		"suggestHandlerUnavailable": "Sugestie zbliżeń są obecnie niedostępne.",
+		"noTelemetry": "Brak ruchu kursora w tym wideo",
+		"recordFirst": "Sugestie korzystają z ruchu kursora zapisywanego przez Framelo podczas każdego nagrania ekranu. Nagraj ekran, aby z nich skorzystać.",
+		"noUsableTelemetry": "Za mało ruchu kursora",
+		"notEnoughMovement": "Kursor prawie się nie porusza w tym nagraniu, więc nie ma na co zrobić zbliżenia.",
+		"noInteractionMoments": "Brak wyraźnych momentów do zbliżenia",
+		"tryRecording": "Sugestie szukają kliknięć i miejsc, gdzie kursor się zatrzymuje. Podczas nagrywania zatrzymaj się na chwilę przy ważnych czynnościach.",
+		"noAutoZoomSlots": "Brak miejsca na kolejne zbliżenia",
+		"dwellPointsOverlap": "Każdy znaleziony moment ma już zbliżenie.",
+		"addedSuggestionsOne": "Dodano 1 sugerowane zbliżenie",
+		"addedSuggestionsMany": "Dodano sugerowane zbliżenia: {{count}}",
+		"label": "Zbliżenie {{index}}",
+		"modeShort": {
+			"auto": "Kursor",
+			"manual": "Stałe"
+		}
+	},
+	"caption": {
+		"cannotPlace": "Nie można tutaj dodać napisu",
+		"alreadyExists": "W tym miejscu istnieje już napis."
+	},
+	"trim": {
+		"cannotPlace": "Nie można tutaj umieścić cięcia",
+		"existsOrNoSpace": "W tym miejscu jest już cięcie lub brakuje miejsca.",
+		"label": "Cięcie {{index}}",
+		"addTrim": "Dodaj cięcie (T)"
+	},
+	"speed": {
+		"cannotPlace": "Nie można tutaj umieścić zmiany prędkości",
+		"existsOrNoSpace": "W tym miejscu jest już obszar prędkości lub brakuje miejsca.",
+		"label": "Prędkość"
+	},
+	"annotation": {
+		"image": "Obraz",
+		"addAnnotation": "Dodaj adnotację (A)"
+	},
+	"addSpeed": "Dodaj prędkość (S)",
+	"resizeLeft": "Zmień rozmiar z lewej",
+	"resizeRight": "Zmień rozmiar z prawej",
+	"tracks": {
+		"video": "Wideo",
+		"zoom": "Zbliżenie",
+		"annotations": "Tekst i kształty",
+		"audio": "Dźwięk",
+		"captions": "Napisy",
+		"audioFile": "Plik audio",
+		"addZoom": "Dodaj zbliżenie w miejscu głowicy",
+		"addAnnotation": "Dodaj tekst, strzałkę, obraz lub rozmycie",
+		"addAudio": "Dodaj plik audio",
+		"addCaption": "Dodaj napis w miejscu głowicy",
+		"cuttingHelp": "Jak działa wycinanie",
+		"annotationHint": "Naciśnij {{key}} lub +, aby dodać tekst i kształty",
+		"zoomHint": "Kliknij lub naciśnij {{key}}, aby dodać zbliżenie",
+		"audioHint": "Kliknij +, aby dodać plik audio"
+	},
+	"toolbar": {
+		"splitAtPlayhead": "Podziel przy głowicy",
+		"navigationHint": "{{panKey}} + przewijanie przesuwa · {{zoomKey}} + przewijanie powiększa",
+		"timelineZoom": "Powiększenie osi czasu",
+		"zoomIn": "Powiększ oś czasu",
+		"zoomOut": "Pomniejsz oś czasu"
+	},
+	"cuttingHelp": {
+		"title": "Jak działa wycinanie",
+		"description": "Wytnij niechciane fragmenty nagrania. Oryginalny plik nigdy nie jest modyfikowany.",
+		"splitTitle": "Podział",
+		"splitBody": "Ustaw głowicę odtwarzania w miejscu początku lub końca cięcia, a następnie naciśnij {{key}} lub kliknij Podziel przy głowicy.",
+		"removeTitle": "Usuwanie fragmentu",
+		"removeBody": "Kliknij niechciany fragment i naciśnij Delete. Kolejne fragmenty automatycznie się dosuną.",
+		"trimTitle": "Skracanie końców",
+		"trimBody": "Przeciągnij lewą lub prawą krawędź fragmentu, aby zaczął się później lub skończył wcześniej.",
+		"speedTitle": "Zmiana prędkości",
+		"speedBody": "Zaznacz fragment, aby przyspieszyć go, spowolnić lub wyciszyć w panelu po lewej.",
+		"removed": "Usunięto",
+		"result": "Wyeksportowane wideo"
+	},
+	"empty": {
+		"title": "Brak wczytanego wideo",
+		"description": "Przeciągnij i upuść wideo, aby rozpocząć edycję"
+	}
+}

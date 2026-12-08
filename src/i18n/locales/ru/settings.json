@@ -1,0 +1,820 @@
+{
+	"zoom": {
+		"level": "Масштабирование",
+		"deleteZoom": "Удалить зум",
+		"suggest": "Предложить зумы по курсору",
+		"autoApply": "Автоматически добавлять зумы в новые записи",
+		"autoApplyDescription": "При открытии новой записи зумы добавляются там, где вы кликаете или делаете паузу.",
+		"cameraMotion": "Движение зума",
+		"motion": {
+			"focused": {
+				"label": "Фокус",
+				"description": "Быстрые, чёткие движения для демо и инструкций."
+			},
+			"smooth": {
+				"label": "Плавно",
+				"description": "Более медленные и мягкие движения для презентаций и аккуратных роликов."
+			},
+			"custom": {
+				"label": "Вручную",
+				"description": "Ваш собственный тайминг. Измените его в разделе «Тонкая настройка времени»."
+			}
+		},
+		"glide": "Плавный переход между соседними зумами",
+		"glideDescription": "Сразу переходит к следующему зуму, не отдаляясь между ними.",
+		"motionBlur": "Размытие в движении",
+		"motionBlurDescription": "Смягчает изображение при быстрых движениях зума.",
+		"zoomInDuration": "Длительность приближения",
+		"zoomOutDuration": "Длительность отдаления",
+		"classic": "Классическая анимация",
+		"classicDescription": "Простые кривые зума к фиксированной точке. Зумы перестают следовать за курсором.",
+		"springCamera": "Пружинная камера",
+		"springCameraDescription": "При перемотке, воспроизведении и экспорте зум выглядит одинаково. Выключите, чтобы использовать прежнюю анимацию зума.",
+		"listTitle": "Зумы в этом видео · {{count}}",
+		"listEmpty": "Зумов пока нет. Добавьте зум на таймлайне или предложите зумы по курсору.",
+		"listLabel": "Зумы в этом видео",
+		"amount": "Степень",
+		"whereToLook": "Куда смотреть",
+		"followCursor": "За курсором",
+		"followCursorDescription": "Перецентрируется, когда курсор приближается к краю увеличенной области.",
+		"followCursorClassicDescription": "Включена классическая анимация, поэтому этот зум остаётся на месте. Выключите её на вкладке «Зум», чтобы он следовал за курсором.",
+		"fixedSpot": "Выбранная точка",
+		"fixedSpotDescription": "Перетащите цель на превью, чтобы выбрать точку.",
+		"motionFollows": "Движение зума следует настройке видео",
+		"changeMotion": "Изменить движение зума ({{motion}})"
+	},
+	"trim": {
+		"deleteRegion": "Удалить"
+	},
+	"speed": {
+		"playbackSpeed": "Скорость воспроизведения",
+		"selectRegion": "Диапазон скорости",
+		"deleteRegion": "Удалить",
+		"label": "Скорость",
+		"unsupported": "Не поддерживается для предпросмотра на этом устройстве",
+		"normalHint": "Воспроизводится с обычной скоростью.",
+		"fasterHint": "Воспроизводится быстрее, чем записано ({{speed}}).",
+		"slowerHint": "Воспроизводится медленнее, чем записано ({{speed}})."
+	},
+	"clip": {
+		"title": "Клип",
+		"mute": "Отключить звук клипа",
+		"resetAudioSettings": "Сбросить настройки звука",
+		"mutedState": "Звук выключен",
+		"unmutedState": "Звук включен",
+		"separateClipFromAudio": "Отделить аудио от клипа",
+		"delete": "Удалить клип",
+		"sound": "Звук"
+	},
+	"effects": {
+		"title": "Эффекты",
+		"cursorStyleOptions": {
+			"macos": "macOS",
+			"tahoe": "Golden Gate",
+			"tahoe-inverted": "Golden Gate (инверсия)",
+			"windows11": "Windows 11",
+			"dot": "Точка",
+			"figma": "Минималистичный",
+			"lavender": "Лаванда",
+			"parched": "Опаленный",
+			"chooper": "Чоппер",
+			"amongus": "Among Us",
+			"turtle": "Черепаха"
+		},
+		"backgroundBlur": "Размытие",
+		"auto": "Авто",
+		"animationPresets": "Пресеты анимации",
+		"off": "Выкл.",
+		"uploadWebcamFootage": "Загрузить видео",
+		"replaceWebcamFootage": "Заменить видео",
+		"removeWebcamFootage": "Удалить видео",
+		"webcamFootageAdded": "Видео с камеры добавлено",
+		"webcamFootageRemoved": "Видео с камеры удалено",
+		"shadow": "Тень",
+		"shadowFineTune": "Настроить тень",
+		"shadowSize": "Размер тени",
+		"shadowOpacity": "Непрозрачность тени",
+		"shadowBlur": "Размытие тени",
+		"border": "Обводка",
+		"borderDescription": "Линия вокруг записи, повторяющая её углы.",
+		"borderWidth": "Толщина обводки",
+		"borderColor": "Цвет обводки",
+		"customBorderColor": "Свой цвет обводки",
+		"borderOpacity": "Непрозрачность обводки",
+		"roundness": "Скругление",
+		"padding": "Отступы",
+		"paddingLinked": "Связанные (одинаковые)",
+		"paddingUnlinked": "Раздельные",
+		"paddingTop": "Сверху",
+		"paddingBottom": "Снизу",
+		"paddingLeft": "Слева",
+		"paddingRight": "Справа",
+		"corners": "Углы",
+		"samePaddingAllSides": "Одинаковый отступ со всех сторон"
+	},
+	"sections": {
+		"captions": "Субтитры",
+		"keys": "Клавиши",
+		"zoom": "Зум",
+		"cursor": "Курсор",
+		"frame": "Рамка",
+		"look": "Стиль",
+		"camera": "Камера",
+		"audio": "Аудио",
+		"movement": "Движение",
+		"shapeAndSize": "Форма и размер",
+		"canvas": "Холст",
+		"title": "Инструменты редактора"
+	},
+	"captions": {
+		"timelineQuickAdd": "Наведите курсор, чтобы добавить на таймлайн",
+		"timelineQuickAddDescription": "Наведите курсор на дорожку субтитров и щёлкните, чтобы добавить субтитр вручную.",
+		"language": "Язык",
+		"downloading": "Загрузка...",
+		"generating": "Создание...",
+		"defaultFont": "По умолчанию",
+		"animation": "Анимация",
+		"animationFade": "Появление",
+		"animationRise": "Подъем",
+		"animationPop": "Всплытие",
+		"textColor": "Цвет текста",
+		"editor": {
+			"text": "Текст",
+			"start": "Начало",
+			"end": "Конец",
+			"splitAtPlayhead": "Разделить по курсору",
+			"mergeWithNext": "Объединить со следующим",
+			"deleteCaption": "Удалить субтитр"
+		},
+		"show": "Показывать субтитры",
+		"languageAuto": "Автоматически",
+		"generate": "Создать субтитры",
+		"regenerate": "Создать субтитры заново",
+		"clear": "Удалить субтитры",
+		"countNone": "Субтитры создаются на этом компьютере по речи из видео.",
+		"countOne": "1 субтитр на шкале времени. Нажмите на него, чтобы изменить текст.",
+		"countMany": "Субтитров на шкале времени: {{count}}. Нажмите на субтитр, чтобы изменить текст.",
+		"downloadModelAction": "Скачать речевую модель",
+		"downloadingModel": "Загрузка речевой модели… {{percent}}%",
+		"downloadingModelStatus": "Загрузка речевой модели",
+		"generatingStatus": "Создание субтитров",
+		"modelMissing": "Субтитры создаются на этом компьютере. Чтобы начать, один раз скачайте речевую модель.",
+		"modelError": "Не удалось скачать речевую модель. Проверьте подключение и повторите попытку.",
+		"modelReady": "Речевая модель загружена",
+		"remove": "Удалить",
+		"removeModel": "Удалить речевую модель",
+		"customModelDescription": "Использовать имеющийся файл модели Whisper вместо загруженного.",
+		"useCustomModelFile": "Выбрать файл модели…",
+		"textGroup": "Текст",
+		"font": "Шрифт",
+		"size": "Размер",
+		"color": "Цвет",
+		"boxAndAnimation": "Фон и анимация",
+		"backdrop": "Подложка",
+		"animationLabel": "Анимация субтитров",
+		"animationNone": "Нет",
+		"lines": "Строки",
+		"maxWidthLabel": "Макс. ширина",
+		"distanceFromBottom": "Отступ снизу",
+		"cornerRadius": "Скругление углов",
+		"editSaved": "Субтитр обновлён",
+		"customVocabulary": "Свой словарь",
+		"customVocabularyPlaceholder": "Имена, аббревиатуры, термины…",
+		"importSubtitles": "Импорт .srt/.vtt",
+		"exportSubtitles": "Экспорт субтитров",
+		"importSuccess": "Импортировано субтитров: {{count}}",
+		"importFailed": "Не удалось импортировать субтитры из этого файла.",
+		"exportSuccess": "Субтитры экспортированы",
+		"exportFailed": "Не удалось экспортировать субтитры.",
+		"exportEmpty": "Нет субтитров для экспорта.",
+		"downloadFailed": "Не удалось загрузить речевую модель",
+		"modelDeleted": "Речевая модель удалена",
+		"modelPickerLabel": "Качество речевой модели",
+		"modelTierReady": "Загружена",
+		"downloadingPercent": "Загрузка… {{percent}}%",
+		"download": "Скачать",
+		"cancel": "Отмена",
+		"cancelDownload": "Отменить загрузку",
+		"downloadModelTier": "Скачать модель «{{model}}»",
+		"removeModelTier": "Удалить модель «{{model}}»",
+		"legacySmallLabel": "Прежняя Small",
+		"removeLegacyModel": "Удалить прежнюю речевую модель",
+		"customModelActive": "Своя модель: {{file}}",
+		"modelTiers": {
+			"fast": {
+				"label": "Быстрая",
+				"description": "Компактная и быстрая"
+			},
+			"recommended": {
+				"label": "Рекомендуемая",
+				"description": "Оптимальный баланс"
+			},
+			"best": {
+				"label": "Лучшая",
+				"description": "Максимальная точность"
+			}
+		},
+		"presetsGroup": "Пресеты стиля",
+		"applyPreset": "Применить стиль: {{name}}",
+		"presets": {
+			"cleanBox": "Чистый блок",
+			"boldSocial": "Жирный",
+			"minimalShadow": "Мягкая тень",
+			"glassPill": "Стекло",
+			"cinema": "Кино",
+			"karaoke": "Караоке"
+		},
+		"weight": "Начертание",
+		"weightRegular": "Обычный",
+		"weightSemibold": "Полужирный",
+		"weightBold": "Жирный",
+		"weightHeavy": "Сверхжирный",
+		"uppercase": "Заглавные буквы",
+		"boxColor": "Цвет фона",
+		"position": "Положение",
+		"positionBottom": "Внизу",
+		"positionMiddle": "По центру",
+		"positionTop": "Вверху",
+		"wordHighlight": "Подсветка слов",
+		"highlightNone": "Выкл.",
+		"highlightColorMode": "Цвет",
+		"highlightPill": "Капсула",
+		"highlightScale": "Масштаб",
+		"highlightColor": "Цвет подсветки",
+		"activeTextColor": "Активный текст",
+		"outline": "Обводка",
+		"outlineColor": "Цвет обводки",
+		"textShadow": "Тень текста",
+		"edgeOffset": "Отступ от края"
+	},
+	"keystrokes": {
+		"show": "Показывать нажатия клавиш",
+		"none": "Для этого видео нажатия клавиш не записаны. Включите «Записывать нажатия клавиш» в Настройки > Запись и запишите видео снова.",
+		"count": "Записано нажатий клавиш: {{count}}. Сочетания для записи из Настроек никогда не показываются.",
+		"textGroup": "Текст",
+		"font": "Шрифт",
+		"defaultFont": "По умолчанию",
+		"size": "Размер",
+		"weight": "Насыщенность",
+		"weightRegular": "Обычный",
+		"weightMedium": "Средний",
+		"weightBold": "Жирный",
+		"color": "Цвет",
+		"textColor": "Цвет текста",
+		"boxGroup": "Плашка",
+		"background": "Фон",
+		"backgroundColor": "Цвет фона",
+		"opacity": "Непрозрачность",
+		"position": "Положение",
+		"positionTopLeft": "Слева вверху",
+		"positionTop": "Вверху",
+		"positionTopRight": "Справа вверху",
+		"positionBottomLeft": "Слева внизу",
+		"positionBottom": "Внизу",
+		"positionBottomRight": "Справа внизу",
+		"keysGroup": "Показываемые клавиши",
+		"shortcuts": "Сочетания клавиш",
+		"shortcutsDescription": "Сочетания вроде ⌘K.",
+		"specialKeys": "Специальные клавиши",
+		"specialKeysDescription": "Enter, Tab, Esc и стрелки в виде символов.",
+		"uppercase": "Заглавные буквы",
+		"timing": "Тонкая настройка времени",
+		"fade": "Появление и исчезание",
+		"linger": "Время на экране",
+		"grouping": "Объединять нажатия в пределах"
+	},
+	"crop": {
+		"instruction": "Перетащите края для обрезки",
+		"top": "Верх",
+		"bottom": "Низ",
+		"left": "Левый край",
+		"right": "Правый край",
+		"openEditor": "Открыть редактор",
+		"dialogTitle": "Обрезка записи"
+	},
+	"deviceFrame": {
+		"title": "Рамка окна",
+		"reset": "Сбросить рамку окна",
+		"stylesLabel": "Стиль рамки",
+		"styles": {
+			"none": {
+				"label": "Нет",
+				"description": "Показывает запись как есть."
+			},
+			"macOS": {
+				"label": "macOS",
+				"description": "Заголовок окна macOS с цветными кнопками."
+			},
+			"windows": {
+				"label": "Windows",
+				"description": "Заголовок окна Windows с кнопками управления."
+			},
+			"browser": {
+				"label": "Браузер",
+				"description": "Панель браузера с адресной строкой."
+			},
+			"macbook": {
+				"label": "MacBook",
+				"description": "Ноутбук вокруг записи. Он отбрасывает собственную тень, поэтому Тень и Обводка не применяются."
+			}
+		},
+		"theme": "Тема",
+		"themes": {
+			"dark": "Тёмная",
+			"light": "Светлая"
+		},
+		"windowTitle": "Заголовок окна",
+		"windowTitlePlaceholder": "Без заголовка",
+		"url": "Адрес"
+	},
+	"color": {
+		"title": "Цвет",
+		"reset": "Сбросить цвет",
+		"presetsLabel": "Цветовые пресеты",
+		"strength": "Сила",
+		"grain": "Зерно",
+		"fineTune": "Точная настройка цвета",
+		"customDescription": "Ваша цветокоррекция. Измените её в точной настройке цвета.",
+		"exposure": "Экспозиция",
+		"contrast": "Контраст",
+		"saturation": "Насыщенность",
+		"temperature": "Температура",
+		"tint": "Оттенок",
+		"fade": "Выцветание",
+		"splitTone": "Сплит-тонирование",
+		"vignette": "Виньетка",
+		"presets": {
+			"none": {
+				"label": "Нет",
+				"description": "Исходные цвета без коррекции."
+			},
+			"cinematic": {
+				"label": "Кино",
+				"description": "Бирюзовые тени и оранжевые света с лёгким зерном."
+			},
+			"golden": {
+				"label": "Тёплый",
+				"description": "Тёплый свет золотого часа."
+			},
+			"frost": {
+				"label": "Холодный",
+				"description": "Холодные чёткие тона с приглушённым цветом."
+			},
+			"vivid": {
+				"label": "Яркий",
+				"description": "Сочная насыщенность и больше контраста."
+			},
+			"noir": {
+				"label": "Нуар",
+				"description": "Контрастное чёрно-белое изображение с сильным зерном."
+			},
+			"vintage": {
+				"label": "Винтаж",
+				"description": "Выцветший тёплый плёночный вид с мягким контрастом."
+			},
+			"midnight": {
+				"label": "Полночь",
+				"description": "Тёмный атмосферный бирюзовый с приглушённым цветом."
+			},
+			"dreamy": {
+				"label": "Мечтательный",
+				"description": "Мягкие воздушные пастельные тона с приподнятыми чёрными."
+			}
+		}
+	},
+	"background": {
+		"title": "Фон",
+		"color": "Цвет",
+		"gradient": "Градиент",
+		"wallpaperPreview": "Предпросмотр",
+		"uploadCustom": "Загрузить",
+		"uploadSuccess": "Изображение загружено.",
+		"uploadError": "Загрузите изображение JPG, PNG или WebP.",
+		"uploadErrorDescription": "Поддерживаются только изображения JPG, PNG и WebP.",
+		"wallpaper": "Обои",
+		"video": "Видео",
+		"addWallpaper": "Добавить обои",
+		"addVideoWallpaper": "Добавить видеофон",
+		"customWallpaper": "Свои обои",
+		"customVideoWallpaper": "Свой видеофон",
+		"customColor": "Свой цвет",
+		"gradientItem": "Градиент {{index}}",
+		"videoUnsupported": "Неподдерживаемый формат",
+		"videoUnsupportedDescription": "Выберите видеофайл (mp4, webm, mov и т. д.).",
+		"videoAdded": "Видеофон добавлен",
+		"videoAddFailed": "Не удалось импортировать видеофон"
+	},
+	"export": {
+		"codecTitle": "Кодек",
+		"codec": {
+			"h264Description": "Воспроизводится везде. Рекомендуется.",
+			"hevcDescription": "Примерно на 30% меньше. Не воспроизводится в Firefox и на некоторых старых ПК с Windows."
+		},
+		"loadProject": "Загрузить проект",
+		"saveProject": "Сохранить проект",
+		"reportBug": "Сообщить об ошибке",
+		"starOnGithub": "Оценить на GitHub",
+		"destination": {
+			"title": "Куда пойдёт это видео?",
+			"web": {
+				"label": "YouTube или сайт",
+				"description": "Широкий экран, до 1080p, 60 кадр/с"
+			},
+			"social": {
+				"label": "X или LinkedIn",
+				"description": "Широкий экран, до 1080p, 30 кадр/с, файл меньше"
+			},
+			"vertical": {
+				"label": "Reels, Shorts, TikTok",
+				"description": "Вертикальный холст 9:16, до 1080p"
+			},
+			"best": {
+				"label": "Наилучшее качество",
+				"description": "Исходный размер и форма, максимум деталей"
+			},
+			"custom": {
+				"label": "Свои настройки",
+				"description": "Выберите каждый параметр сами"
+			}
+		},
+		"resolutionTitle": "Разрешение",
+		"resolutionOriginal": "Исходное",
+		"resolutionAboveSource": "Размеры больше исходного ({{width}} × {{height}}) недоступны.",
+		"outputSize": "На выходе {{width}} × {{height}}",
+		"smoothnessTitle": "Плавность",
+		"frameRate": "{{fps}} кадр/с",
+		"qualityTitle": "Качество",
+		"encodingLevel": {
+			"fast": "Меньше",
+			"balanced": "Баланс",
+			"quality": "Лучшее"
+		},
+		"encodingHint": {
+			"fast": "Самый маленький файл и самый быстрый экспорт. Мелкие детали могут выглядеть мягче.",
+			"balanced": "Чёткий текст при разумном размере файла.",
+			"quality": "Сохраняет больше всего деталей. Самый большой файл."
+		},
+		"moreOptions": "Другие параметры",
+		"captionSidecar": {
+			"title": "Экспортировать файл субтитров",
+			"hint": "Сохраняет файлы .srt и .vtt рядом с экспортированным видео.",
+			"formatLabel": "Формат файла субтитров",
+			"format": {
+				"srt": "SRT",
+				"vtt": "VTT",
+				"both": "Оба"
+			}
+		},
+		"saveLocation": {
+			"title": "Место сохранения выбираете вы",
+			"hint": "Когда экспорт закончится, откроется окно сохранения. Оно начинается с папки «Загрузки»."
+		},
+		"summaryFormat": "Видео MP4",
+		"estimate": "Примерно до {{size}}",
+		"exportButton": "Экспортировать видео",
+		"exportGifButton": "Экспортировать GIF",
+		"summaryFormatGif": "Зацикленный GIF",
+		"format": {
+			"title": "Формат",
+			"mp4": "Видео MP4",
+			"gif": "GIF"
+		},
+		"gif": {
+			"sizeTitle": "Размер",
+			"hint": "GIF повторяется бесконечно и не содержит звука. Короткие ролики с 15 кадр/с достаточно лёгкие, чтобы ими делиться."
+		}
+	},
+	"audio": {
+		"title": "Аудио",
+		"volume": "Громкость",
+		"deleteRegion": "Удалить аудио",
+		"recorded": "Записанный звук",
+		"microphone": "Микрофон",
+		"systemAudio": "Системный звук",
+		"recordingTrack": "Запись",
+		"evenOutLoudness": "Выровнять громкость",
+		"fadeIn": "Плавное появление",
+		"fadeOut": "Плавное затухание",
+		"voiceCleanup": {
+			"label": "Очистить голос",
+			"description": "Убирает из микрофона постоянный фоновый шум, например вентиляторы и гул. Исходная запись сохраняется.",
+			"processing": "Очистка микрофона…",
+			"skipped": "Нет паузы, по которой можно изучить фоновый шум, поэтому микрофон остаётся как записан.",
+			"unsupported": "Недоступно: эта версия FFmpeg не умеет очищать звук. Микрофон остаётся как записан.",
+			"error": "Не удалось очистить микрофон. Используется исходный звук.",
+			"muted": "Громкость микрофона слишком низкая для очистки.",
+			"noMic": "Нужна отдельная дорожка микрофона. В этой записи её нет или микрофон сведён с другим звуком.",
+			"levels": {
+				"off": "Выкл.",
+				"light": "Слабо",
+				"balanced": "Средне",
+				"strong": "Сильно"
+			}
+		},
+		"noRecordedAudio": "В этом видео нет записанного звука.",
+		"music": "Музыка и звуки",
+		"noMusic": "Музыки и звуков пока нет. Добавленные файлы начинаются с позиции курсора.",
+		"addFile": "Добавить аудиофайл",
+		"untitled": "Аудиофайл",
+		"sound": "Звук"
+	},
+	"updates": {
+		"experimental": "Экспериментальные обновления",
+		"saveFailed": "Не удалось изменить канал обновлений.",
+		"experimentalDescription": "Получайте новые версии Framelo раньше всех. Они могут работать менее стабильно."
+	},
+	"inspector": {
+		"breadcrumb": "Путь инспектора",
+		"backTo": "Назад: {{tab}}",
+		"showSwitch": "Показывать",
+		"itemZoom": "Зум {{index}}",
+		"itemClip": "Клип {{index}}",
+		"itemCaption": "Субтитр {{index}}",
+		"itemAudio": "Аудио {{index}}",
+		"itemText": "Текст {{index}}",
+		"itemImage": "Изображение {{index}}",
+		"itemArrow": "Стрелка {{index}}",
+		"itemBlur": "Размытие {{index}}"
+	},
+	"fineTune": {
+		"paddingPerSide": "Отступ для каждой стороны",
+		"zoomTiming": "Тонкая настройка времени",
+		"cursorClicks": "Тонкая настройка кликов",
+		"cameraPosition": "Тонкая настройка положения",
+		"speechModel": "Речевая модель",
+		"captionLayout": "Тонкая настройка макета",
+		"cameraSize": "Обрезка и свой размер",
+		"cursorPhysics": "Тонкая настройка физики"
+	},
+	"camera": {
+		"show": "Показывать камеру",
+		"footage": "Запись",
+		"noFootageTitle": "Нет записи с камеры",
+		"noFootageDescription": "Добавьте запись с камеры, чтобы показать её поверх видео.",
+		"cropNoFootage": "Добавьте запись с камеры, чтобы обрезать её.",
+		"footageShown": "Показывается в этом видео",
+		"footageHidden": "Привязана, но скрыта",
+		"shape": "Форма",
+		"shapes": {
+			"circle": "Круг",
+			"rounded": "Скруглённая",
+			"square": "Квадрат"
+		},
+		"size": "Размер",
+		"shadow": "Тень",
+		"roundness": "Скругление",
+		"width": "Ширина",
+		"height": "Высота",
+		"crop": "Обрезка",
+		"position": "Положение",
+		"corner": "Положение камеры",
+		"positions": {
+			"topLeft": "Сверху слева",
+			"top": "Сверху",
+			"topRight": "Сверху справа",
+			"left": "Слева",
+			"center": "По центру",
+			"right": "Справа",
+			"bottomLeft": "Снизу слева",
+			"bottom": "Снизу",
+			"bottomRight": "Снизу справа"
+		},
+		"margin": "Отступ",
+		"mirror": "Зеркально",
+		"shrinkWhileZoomed": "Уменьшать при приближении",
+		"customPosition": "Своё положение",
+		"horizontal": "По горизонтали",
+		"vertical": "По вертикали"
+	},
+	"looks": {
+		"title": "Сохранённые стили",
+		"hint": "Задаёт фон, рамку, курсор и движение одним щелчком.",
+		"clean": "Чистый",
+		"dusk": "Сумерки",
+		"sand": "Песок",
+		"moss": "Мох",
+		"midnight": "Полночь",
+		"noBackground": "Без фона",
+		"noBackgroundHint": "Включает «Прозрачный фон». Настройки курсора и зума не меняются.",
+		"saveCurrent": "Сохранить текущий",
+		"saveTitle": "Сохранить текущий стиль",
+		"saveDescription": "Сохраняет текущие настройки этого видео, чтобы применять их одним щелчком.",
+		"nameLabel": "Название стиля",
+		"newRecordings": "Новые записи",
+		"newRecordingsLastUsed": "Последние настройки",
+		"usedForNewRecordings": "Используется для новых записей",
+		"renameAction": "Переименовать…",
+		"renameTitle": "Переименовать стиль",
+		"updateAction": "Обновить текущими настройками",
+		"exportAction": "Экспортировать JSON",
+		"import": "Импорт",
+		"importAriaLabel": "Импортировать стиль из JSON"
+	},
+	"canvas": {
+		"aspectRatio": "Соотношение сторон",
+		"ratios": {
+			"native": "Как у записи",
+			"widescreen": "16:9 · Широкий",
+			"vertical": "9:16 · Вертикальный",
+			"square": "1:1 · Квадрат",
+			"standard": "4:3 · Стандартный",
+			"portrait": "4:5 · Портрет",
+			"laptop": "16:10 · Ноутбук",
+			"laptopVertical": "10:16 · Ноутбук, вертикальный",
+			"custom": "Свой {{ratio}}"
+		},
+		"crop": "Обрезка",
+		"cropNone": "Без обрезки",
+		"cropSummary": "{{width}}% × {{height}}% записи",
+		"cropRecording": "Обрезать запись…",
+		"resetCrop": "Сбросить обрезку",
+		"transparentBackground": "Прозрачный фон",
+		"transparentBackgroundHint": "Подгоняет холст под запись и убирает отступы, чтобы фон не был виден."
+	},
+	"cursor": {
+		"style": "Стиль",
+		"moreStyles": "Больше стилей",
+		"fewerStyles": "Меньше стилей",
+		"size": "Размер",
+		"smoothing": "Сглаживание",
+		"clicks": "Клики",
+		"clickEffect": "Эффект клика",
+		"effects": {
+			"none": {
+				"label": "Без эффекта",
+				"description": "Без анимации клика."
+			},
+			"ripple": {
+				"label": "Волны",
+				"description": "От каждого клика расходятся кольца."
+			},
+			"spotlight": {
+				"label": "Пятно света",
+				"description": "Вокруг указателя вспыхивает мягкое свечение."
+			},
+			"echo": {
+				"label": "Эхо",
+				"description": "Два мягких кольца расходятся наружу."
+			}
+		},
+		"bounce": "Отскок при клике",
+		"bounceDescription": "При каждом клике курсор ненадолго проседает.",
+		"effectColor": "Цвет эффекта",
+		"customEffectColor": "Свой цвет эффекта",
+		"effectSize": "Размер эффекта",
+		"effectOpacity": "Непрозрачность эффекта",
+		"effectDuration": "Длительность эффекта",
+		"effectStyleHint": "Выберите эффект клика выше, чтобы изменить его цвет, размер, непрозрачность и длительность.",
+		"bounceStrength": "Сила отскока",
+		"bounceSpeed": "Скорость отскока",
+		"motionBlur": "Размытие в движении",
+		"motionBlurDescription": "Размывает курсор при быстром движении.",
+		"sway": "Покачивание при движении",
+		"loop": "Вернуться в начальную позицию в конце",
+		"loopDescription": "Для зацикленных видео.",
+		"pressShrink": "Нажатие при клике",
+		"pressShrinkDescription": "Курсор уменьшается перед каждым кликом и возвращается после отпускания.",
+		"hideWhenIdle": "Скрывать в покое",
+		"hideWhenIdleDescription": "Плавно скрывает курсор, пока он не двигается.",
+		"hideWhenIdleDelay": "Скрыть через",
+		"freezeAtEnd": "Замереть в конце",
+		"physicsHint": "Движение зума на вкладке «Зум» тоже задаёт эти значения вместе с размером, сглаживанием и отскоком.",
+		"stiffness": "Жёсткость",
+		"damping": "Затухание",
+		"mass": "Масса",
+		"show": "Показать курсор",
+		"styleGrid": "Стиль курсора"
+	},
+	"preferences": {
+		"title": "Настройки",
+		"sectionsLabel": "Разделы настроек",
+		"menuItem": "Настройки…",
+		"saveFailed": "Не удалось сохранить эту настройку.",
+		"sections": {
+			"general": "Общие",
+			"recording": "Запись",
+			"shortcuts": "Сочетания клавиш",
+			"permissions": "Разрешения",
+			"updates": "Обновления",
+			"about": "О Framelo",
+			"developer": "Разработчик"
+		},
+		"general": {
+			"appearance": "Оформление",
+			"light": "Светлое",
+			"dark": "Тёмное",
+			"system": "Системное",
+			"onboarding": "Знакомство",
+			"onboardingDescription": "Снова пройти приветствие и настройку разрешений.",
+			"showOnboarding": "Показать знакомство",
+			"whereProjectsGo": "Где сохраняются проекты",
+			"projectsFolder": "Папка проектов",
+			"projectsFolderDescription": "Проекты с названием автоматически сохраняются здесь. Превью обновляются, когда вы возвращаетесь в библиотеку."
+		},
+		"folder": {
+			"showInFinder": "Показать в Finder",
+			"change": "Изменить…",
+			"loading": "Загрузка…",
+			"openFailed": "Не удалось открыть папку."
+		},
+		"recording": {
+			"whereRecordingsGo": "Куда сохраняются записи",
+			"recordingsFolder": "Папка записей",
+			"changeFailed": "Не удалось изменить папку записей.",
+			"recordKeystrokes": "Записывать нажатия клавиш",
+			"recordKeystrokesDescription": "Сохраняет нажатые клавиши с модификаторами и временем рядом с каждой новой записью.",
+			"recordKeystrokesMacNote": "Ввод в полях пароля пропускается. macOS может запросить доступ к мониторингу ввода.",
+			"whileRecording": "Во время записи",
+			"countdown": "Обратный отсчёт перед записью",
+			"countdownOff": "Выкл.",
+			"countdownSeconds": "{{seconds}} с",
+			"hideRecorderBar": "Скрывать панель записи на видео",
+			"hideRecorderBarDescription": "Действует только во время записи. В режиме ожидания панель записи видна на снимках экрана.",
+			"floatingCamera": "Показывать плавающее превью камеры во время записи",
+			"floatingCameraDescription": "Только при включённой камере. Его можно скрыть в меню камеры на панели записи.",
+			"videoQuality": "Качество видео",
+			"frameRate": "Частота кадров",
+			"frameRateDescription": "Для новых записей. Для 120 к/с нужен дисплей с частотой 120 Гц.",
+			"frameRateOption": "{{fps}} к/с",
+			"quality": "Качество",
+			"qualityCompatibility": "Файлы меньше",
+			"qualityBalanced": "Сбалансированное",
+			"qualityHigh": "Максимум деталей",
+			"qualityCompatibilityDescription": "Занимает меньше места. Мелкий текст и быстрое движение теряют часть деталей.",
+			"qualityBalancedDescription": "Чёткий текст при разумном размере файла. Подходит для большинства записей.",
+			"qualityHighDescription": "Сохраняет больше всего деталей для крупного масштаба. Файлы получаются больше.",
+			"inTheEditor": "В редакторе",
+			"newRecordingLook": "Стиль",
+			"newRecordingLookDescription": "Новые записи открываются с этим сохранённым стилем. Стили сохраняются на вкладке «Стиль» в редакторе.",
+			"afterRecordingGroup": "После записи",
+			"afterRecording": "Когда запись останавливается",
+			"afterRecordingDescription": "Карточка позволяет редактировать, открыть, скопировать, показать в папке или удалить запись, не открывая редактор.",
+			"afterRecordingOpenEditor": "Открыть редактор",
+			"afterRecordingShowCard": "Показать карточку",
+			"autoGenerateCaptions": "Автоматически создавать субтитры",
+			"autoGenerateCaptionsDescription": "Запускается локально при открытии новой записи в редакторе, если речевая модель уже установлена."
+		},
+		"shortcuts": {
+			"description": "Сочетания клавиш работают в редакторе, когда вы не вводите текст.",
+			"customizeTitle": "Сочетания клавиш редактора",
+			"customizeDescription": "Назначьте свои клавиши для зума, разделения, воспроизведения и других действий.",
+			"customize": "Настроить…",
+			"editor": "Редактор",
+			"app": "Приложение",
+			"openProjects": "Открыть проекты",
+			"saveProject": "Сохранить проект",
+			"saveProjectAs": "Сохранить проект как",
+			"global": {
+				"title": "Запись — из любого приложения",
+				"description": "Работают, даже когда Framelo не активно. Нажмите на сочетание, затем нажмите клавиши; Esc — отмена. Если сочетание не срабатывает, возможно, его уже использует другое приложение.",
+				"actions": {
+					"toggleRecording": "Начать / остановить запись",
+					"togglePause": "Приостановить / продолжить запись",
+					"restartRecording": "Начать запись заново",
+					"discardRecording": "Удалить запись"
+				},
+				"notSet": "Не задано",
+				"pressKeys": "Нажмите клавиши…",
+				"change": "Изменить сочетание для «{{action}}»",
+				"clear": "Очистить сочетание для «{{action}}»",
+				"inUse": "Это сочетание занято другим приложением, поэтому сейчас оно не работает.",
+				"problems": {
+					"unsupportedKey": "Эту клавишу нельзя использовать в сочетании.",
+					"needsModifier": "Используйте ⌘ или Ctrl вместе с ещё одной клавишей-модификатором либо функциональную клавишу.",
+					"reserved": "Это сочетание уже использует система.",
+					"duplicate": "Уже используется для «{{action}}».",
+					"unavailable": "Это сочетание занято другим приложением. Выберите другое."
+				}
+			}
+		},
+		"permissions": {
+			"descriptionMac": "Эти разрешения нужны Framelo для записи. Разрешив доступ в Системных настройках, вернитесь сюда; macOS может попросить перезапустить Framelo.",
+			"checkFailed": "Не удалось проверить разрешения. Попробуйте ещё раз.",
+			"openFailed": "Не удалось открыть Системные настройки.",
+			"screen": "Запись экрана",
+			"screenDescription": "Запись экрана, окон и выбранных областей.",
+			"accessibility": "Универсальный доступ (курсор)",
+			"accessibilityDescription": "Отслеживание курсора и подсветка кликов.",
+			"microphone": "Микрофон",
+			"microphoneDescription": "Запись голоса с микрофона.",
+			"camera": "Камера",
+			"cameraDescription": "Запись себя с камеры.",
+			"checkAgain": "Проверить снова",
+			"openSetup": "Открыть мастер разрешений…",
+			"checking": "Проверка…",
+			"allowed": "Разрешено",
+			"onDemand": "Запрашивается при первом использовании",
+			"blocked": "Заблокировано",
+			"allow": "Разрешить…",
+			"allowNamed": "Разрешить: {{name}}",
+			"opening": "Открытие…"
+		},
+		"about": {
+			"version": "Версия {{version}}"
+		},
+		"developer": {
+			"previewUpdate": "Предпросмотр интерфейса обновления",
+			"preview": "Просмотр"
+		}
+	}
+}

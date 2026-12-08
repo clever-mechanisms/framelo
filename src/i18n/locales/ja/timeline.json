@@ -1,0 +1,85 @@
+{
+	"zoom": {
+		"cannotPlace": "ここにはズームを追加できません",
+		"existsOrNoSpace": "この位置にはすでにズームがあるか、次のズームまたはクリップ末尾までの空きが足りません。",
+		"suggestHandlerUnavailable": "ズームの提案は現在利用できません。",
+		"noTelemetry": "この動画にはカーソルの動きがありません",
+		"recordFirst": "ズーム提案は、Framelo が画面収録ごとに記録するカーソルの動きを使用します。利用するには画面を録画してください。",
+		"noUsableTelemetry": "カーソルの動きが不足しています",
+		"notEnoughMovement": "この録画ではカーソルがほとんど動いていないため、ズームできる箇所がありません。",
+		"noInteractionMoments": "ズームに適した箇所が見つかりませんでした",
+		"tryRecording": "クリックやカーソルが静止した位置を検出します。録画中は重要な操作で少し止めてみてください。",
+		"noAutoZoomSlots": "これ以上ズームを追加する空きがありません",
+		"dwellPointsOverlap": "見つかったすべての箇所にすでにズームがあります。",
+		"addedSuggestionsOne": "提案されたズームを 1 件追加しました",
+		"addedSuggestionsMany": "提案されたズームを {{count}} 件追加しました",
+		"label": "ズーム {{index}}",
+		"modeShort": {
+			"auto": "カーソル",
+			"manual": "固定"
+		}
+	},
+	"caption": {
+		"cannotPlace": "ここには字幕を追加できません",
+		"alreadyExists": "この位置にはすでに字幕があります。"
+	},
+	"trim": {
+		"cannotPlace": "ここにはトリムを配置できません",
+		"existsOrNoSpace": "この位置にはすでにトリムがあるか、十分な空きがありません。",
+		"label": "トリム {{index}}",
+		"addTrim": "トリムを追加 (T)"
+	},
+	"speed": {
+		"cannotPlace": "ここには速度変更を配置できません",
+		"existsOrNoSpace": "この位置にはすでに速度区間があるか、十分な空きがありません。",
+		"label": "速度"
+	},
+	"annotation": {
+		"image": "画像",
+		"addAnnotation": "注釈を追加 (A)"
+	},
+	"addSpeed": "速度を追加 (S)",
+	"resizeLeft": "左端を調整",
+	"resizeRight": "右端を調整",
+	"tracks": {
+		"video": "ビデオ",
+		"zoom": "ズーム",
+		"annotations": "テキストと図形",
+		"audio": "オーディオ",
+		"captions": "字幕",
+		"audioFile": "オーディオファイル",
+		"addZoom": "再生ヘッドの位置にズームを追加",
+		"addAnnotation": "テキスト、矢印、画像、またはぼかしを追加",
+		"addAudio": "オーディオファイルを追加",
+		"addCaption": "再生ヘッドの位置に字幕を追加",
+		"cuttingHelp": "カットの使い方",
+		"annotationHint": "{{key}} または + を押してテキストや図形を追加",
+		"zoomHint": "クリックまたは {{key}} を押してズームを追加",
+		"audioHint": "+ をクリックしてオーディオファイルを追加"
+	},
+	"toolbar": {
+		"splitAtPlayhead": "再生ヘッドで分割",
+		"navigationHint": "{{panKey}} + スクロールで移動 · {{zoomKey}} + スクロールで拡大・縮小",
+		"timelineZoom": "タイムラインのズーム",
+		"zoomIn": "タイムラインを拡大",
+		"zoomOut": "タイムラインを縮小"
+	},
+	"cuttingHelp": {
+		"title": "カットの使い方",
+		"description": "録画の不要な部分をカットできます。元のファイルは一切変更されません。",
+		"splitTitle": "分割",
+		"splitBody": "カットを始めたい場所や終えたい場所に再生ヘッドを合わせ、{{key}} を押すか「再生ヘッドで分割」をクリックします。",
+		"removeTitle": "区間を削除",
+		"removeBody": "不要な区間をクリックして Delete を押します。後ろの区間が自動で詰まります。",
+		"trimTitle": "端を短くする",
+		"trimBody": "区間の左端または右端をドラッグして、開始を遅らせたり終了を早めたりできます。",
+		"speedTitle": "速度を変更",
+		"speedBody": "区間を選択し、左のパネルで早送り・スロー・ミュートを設定できます。",
+		"removed": "削除済み",
+		"result": "書き出し動画"
+	},
+	"empty": {
+		"title": "動画が読み込まれていません",
+		"description": "動画をドラッグ＆ドロップして編集を開始"
+	}
+}

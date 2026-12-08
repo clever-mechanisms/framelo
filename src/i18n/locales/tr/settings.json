@@ -1,0 +1,820 @@
+{
+	"updates": {
+		"experimental": "Deneysel güncellemeler",
+		"experimentalDescription": "Framelo’nun yeni sürümlerini genel kullanıma sunulmadan önce alın. Daha az kararlı olabilirler.",
+		"saveFailed": "Güncelleme kanalı değiştirilemedi."
+	},
+	"zoom": {
+		"level": "Yakınlaştırma Düzeyi",
+		"deleteZoom": "Yakınlaştırmayı sil",
+		"suggest": "İmleçten yakınlaştırma öner",
+		"autoApply": "Yeni kayıtlara otomatik yakınlaştırma ekle",
+		"autoApplyDescription": "Yeni bir kayıt açtığınızda tıkladığınız veya durakladığınız yerlere yakınlaştırma eklenir.",
+		"cameraMotion": "Yakınlaştırma hareketi",
+		"motion": {
+			"focused": {
+				"label": "Odaklı",
+				"description": "Demolar ve anlatımlar için hızlı, keskin hareketler."
+			},
+			"smooth": {
+				"label": "Akıcı",
+				"description": "Sunumlar ve özenli videolar için daha yavaş, yumuşak hareketler."
+			},
+			"custom": {
+				"label": "Özel",
+				"description": "Kendi zamanlamanız. Zamanlamayı ince ayarla bölümünden değiştirin."
+			}
+		},
+		"glide": "Yakın yakınlaştırmalar arasında kaydır",
+		"glideDescription": "Arada uzaklaşmak yerine doğrudan sonraki yakınlaştırmaya geçer.",
+		"motionBlur": "Hareket bulanıklığı",
+		"motionBlurDescription": "Hızlı yakınlaştırma hareketleri sırasında görüntüyü yumuşatır.",
+		"zoomInDuration": "Yakınlaştırma süresi",
+		"zoomOutDuration": "Uzaklaştırma süresi",
+		"classic": "Klasik animasyon",
+		"classicDescription": "Sabit bir noktada basit yakınlaştırma eğrileri. Yakınlaştırmalar imleci izlemeyi bırakır.",
+		"springCamera": "Yaylı kamera",
+		"springCameraDescription": "Gezinme, oynatma ve dışa aktarma tam olarak aynı yakınlaştırmayı gösterir. Eski animasyon için kapatın.",
+		"listTitle": "Bu videodaki yakınlaştırmalar · {{count}}",
+		"listEmpty": "Henüz yakınlaştırma yok. Zaman çizelgesinden ekleyin veya imleçten önerin.",
+		"listLabel": "Bu videodaki yakınlaştırmalar",
+		"amount": "Miktar",
+		"whereToLook": "Odak noktası",
+		"followCursor": "İmleci izle",
+		"followCursorDescription": "İmleç yakınlaştırılmış alanın kenarına yaklaştığında yeniden ortalar.",
+		"followCursorClassicDescription": "Klasik animasyon açık olduğu için bu yakınlaştırma sabit noktasında kalır. İmleci izlemek için Yakınlaştırma sekmesinden kapatın.",
+		"fixedSpot": "Sabit nokta",
+		"fixedSpotDescription": "Noktayı seçmek için önizlemedeki hedefi sürükleyin.",
+		"motionFollows": "Yakınlaştırma hareketi videonun ayarını izler",
+		"changeMotion": "Yakınlaştırma hareketini değiştir ({{motion}})"
+	},
+	"trim": {
+		"deleteRegion": "Kırpma bölgesini sil"
+	},
+	"speed": {
+		"playbackSpeed": "Oynatma Hızı",
+		"selectRegion": "Ayarlamak için bir hız bölgesi seçin",
+		"deleteRegion": "Hız bölgesini sil",
+		"label": "Hız",
+		"unsupported": "Bu aygıtta önizleme için desteklenmiyor",
+		"normalHint": "Normal hızda oynatılır.",
+		"fasterHint": "Kaydedilenden {{speed}} daha hızlı oynatılır.",
+		"slowerHint": "Kaydedilenden daha yavaş oynatılır ({{speed}})."
+	},
+	"clip": {
+		"title": "Klip",
+		"mute": "Klibin sesini kapat",
+		"resetAudioSettings": "Ses ayarlarını sıfırla",
+		"mutedState": "Ses kapalı",
+		"unmutedState": "Ses çalıyor",
+		"separateClipFromAudio": "Klibi sesten ayır",
+		"delete": "Klibi sil",
+		"sound": "Ses"
+	},
+	"effects": {
+		"title": "Video Efektleri",
+		"cursorStyleOptions": {
+			"macos": "macOS",
+			"tahoe": "Golden Gate",
+			"tahoe-inverted": "Golden Gate Ters",
+			"windows11": "Windows 11",
+			"dot": "Nokta",
+			"figma": "Minimal",
+			"lavender": "Lavanta",
+			"parched": "Kurak",
+			"chooper": "Chooper",
+			"amongus": "Among Us",
+			"turtle": "Kaplumbağa"
+		},
+		"backgroundBlur": "Bulanıklık",
+		"auto": "Otomatik",
+		"animationPresets": "Animasyon Ön Ayarları",
+		"off": "Kapalı",
+		"uploadWebcamFootage": "Görüntü yükle",
+		"replaceWebcamFootage": "Görüntüyü değiştir",
+		"removeWebcamFootage": "Görüntüyü kaldır",
+		"webcamFootageAdded": "Kamera görüntüsü bağlandı",
+		"webcamFootageRemoved": "Kamera görüntüsü kaldırıldı",
+		"shadow": "Gölge",
+		"shadowFineTune": "Gölgeyi ince ayarla",
+		"shadowSize": "Gölge boyutu",
+		"shadowOpacity": "Gölge opaklığı",
+		"shadowBlur": "Gölge bulanıklığı",
+		"border": "Kenarlık",
+		"borderDescription": "Kaydın köşelerini izleyen çevre çizgisi.",
+		"borderWidth": "Kenarlık genişliği",
+		"borderColor": "Kenarlık rengi",
+		"customBorderColor": "Özel kenarlık rengi",
+		"borderOpacity": "Kenarlık opaklığı",
+		"roundness": "Yuvarlaklık",
+		"padding": "Dolgu",
+		"paddingLinked": "Bağlı (Eşit)",
+		"paddingUnlinked": "Bağımsız (Asimetrik)",
+		"paddingTop": "Üst",
+		"paddingBottom": "Alt",
+		"paddingLeft": "Sol",
+		"paddingRight": "Sağ",
+		"corners": "Köşeler",
+		"samePaddingAllSides": "Tüm kenarlarda aynı dolgu"
+	},
+	"sections": {
+		"captions": "Alt yazılar",
+		"keys": "Tuşlar",
+		"zoom": "Yakınlaştırma",
+		"cursor": "İmleç",
+		"frame": "Çerçeve",
+		"look": "Stil",
+		"camera": "Kamera",
+		"audio": "Ses",
+		"movement": "Hareket",
+		"shapeAndSize": "Şekil ve boyut",
+		"canvas": "Tuval",
+		"title": "Düzenleyici araçları"
+	},
+	"captions": {
+		"timelineQuickAdd": "Zaman çizelgesinde üzerine gelip ekle",
+		"timelineQuickAddDescription": "Elle alt yazı eklemek için alt yazı izinin üzerine gelip tıklayın.",
+		"language": "Dil",
+		"downloading": "İndiriliyor...",
+		"generating": "Oluşturuluyor...",
+		"defaultFont": "Varsayılan",
+		"animation": "Animasyon",
+		"animationFade": "Solma",
+		"animationRise": "Yükselme",
+		"animationPop": "Fırlama",
+		"textColor": "Metin Rengi",
+		"editor": {
+			"text": "Metin",
+			"start": "Başlangıç",
+			"end": "Bitiş",
+			"splitAtPlayhead": "Oynatma çubuğundan böl",
+			"mergeWithNext": "Sonrakiyle birleştir",
+			"deleteCaption": "Alt yazıyı sil"
+		},
+		"show": "Alt yazıları göster",
+		"languageAuto": "Otomatik algıla",
+		"generate": "Alt yazı oluştur",
+		"regenerate": "Alt yazıları yeniden oluştur",
+		"clear": "Alt yazıları temizle",
+		"countNone": "Alt yazılar, videoda konuşulanlardan bu bilgisayarda oluşturulur.",
+		"countOne": "Zaman çizelgesinde 1 alt yazı var. Metnini düzenlemek için tıklayın.",
+		"countMany": "Zaman çizelgesinde {{count}} alt yazı var. Metnini düzenlemek için birine tıklayın.",
+		"downloadModelAction": "Konuşma modelini indir",
+		"downloadingModel": "Konuşma modeli indiriliyor… %{{percent}}",
+		"downloadingModelStatus": "Konuşma modeli indiriliyor",
+		"generatingStatus": "Alt yazılar oluşturuluyor",
+		"modelMissing": "Alt yazılar bu bilgisayarda oluşturulur. Başlamak için konuşma modelini bir kez indirin.",
+		"modelError": "Konuşma modeli indirilemedi. Bağlantınızı kontrol edip yeniden deneyin.",
+		"modelReady": "Konuşma modeli indirildi",
+		"remove": "Kaldır",
+		"removeModel": "Konuşma modelini kaldır",
+		"customModelDescription": "İndirilen model yerine zaten sahip olduğunuz bir Whisper model dosyasını kullanın.",
+		"useCustomModelFile": "Model dosyası seç…",
+		"textGroup": "Metin",
+		"font": "Font",
+		"size": "Boyut",
+		"color": "Renk",
+		"boxAndAnimation": "Kutu ve animasyon",
+		"backdrop": "Arka plan kutusu",
+		"animationLabel": "Alt yazı animasyonu",
+		"animationNone": "Yok",
+		"lines": "Satırlar",
+		"maxWidthLabel": "Maksimum genişlik",
+		"distanceFromBottom": "Alttan uzaklık",
+		"cornerRadius": "Köşe yarıçapı",
+		"editSaved": "Alt yazı güncellendi",
+		"customVocabulary": "Özel sözlük",
+		"customVocabularyPlaceholder": "Adlar, kısaltmalar, terimler…",
+		"importSubtitles": ".srt/.vtt içe aktar",
+		"exportSubtitles": "Altyazıları dışa aktar",
+		"importSuccess": "{{count}} altyazı içe aktarıldı",
+		"importFailed": "Bu dosyadan altyazı içe aktarılamadı.",
+		"exportSuccess": "Altyazılar dışa aktarıldı",
+		"exportFailed": "Altyazılar dışa aktarılamadı.",
+		"exportEmpty": "Dışa aktarılacak altyazı yok.",
+		"downloadFailed": "Konuşma modeli indirilemedi",
+		"modelDeleted": "Konuşma modeli kaldırıldı",
+		"modelPickerLabel": "Konuşma modeli kalitesi",
+		"modelTierReady": "İndirildi",
+		"downloadingPercent": "İndiriliyor… %{{percent}}",
+		"download": "İndir",
+		"cancel": "İptal",
+		"cancelDownload": "İndirmeyi iptal et",
+		"downloadModelTier": "{{model}} modelini indir",
+		"removeModelTier": "{{model}} modelini kaldır",
+		"legacySmallLabel": "Eski Small modeli",
+		"removeLegacyModel": "Eski konuşma modelini kaldır",
+		"customModelActive": "Özel model: {{file}}",
+		"modelTiers": {
+			"fast": {
+				"label": "Hızlı",
+				"description": "Kompakt ve hızlı"
+			},
+			"recommended": {
+				"label": "Önerilen",
+				"description": "En iyi denge"
+			},
+			"best": {
+				"label": "En iyi",
+				"description": "En yüksek doğruluk"
+			}
+		},
+		"presetsGroup": "Stil ön ayarları",
+		"applyPreset": "Ön ayarı uygula: {{name}}",
+		"presets": {
+			"cleanBox": "Temiz Kutu",
+			"boldSocial": "Kalın Sosyal",
+			"minimalShadow": "Hafif Gölge",
+			"glassPill": "Cam Hap",
+			"cinema": "Sinema",
+			"karaoke": "Karaoke"
+		},
+		"weight": "Kalınlık",
+		"weightRegular": "Normal",
+		"weightSemibold": "Yarı kalın",
+		"weightBold": "Kalın",
+		"weightHeavy": "Çok kalın",
+		"uppercase": "Büyük harf",
+		"boxColor": "Kutu rengi",
+		"position": "Konum",
+		"positionBottom": "Alt",
+		"positionMiddle": "Orta",
+		"positionTop": "Üst",
+		"wordHighlight": "Kelime vurgusu",
+		"highlightNone": "Kapalı",
+		"highlightColorMode": "Renk",
+		"highlightPill": "Hap",
+		"highlightScale": "Ölçek",
+		"highlightColor": "Vurgu rengi",
+		"activeTextColor": "Etkin metin",
+		"outline": "Dış çizgi",
+		"outlineColor": "Dış çizgi rengi",
+		"textShadow": "Gölge",
+		"edgeOffset": "Kenar boşluğu"
+	},
+	"keystrokes": {
+		"show": "Tuş vuruşlarını göster",
+		"none": "Bu videoyla birlikte tuş vuruşu kaydedilmedi. Ayarlar > Kayıt altında Tuş vuruşlarını kaydet seçeneğini açıp yeniden kaydedin.",
+		"count": "Kaydedilen tuş vuruşları: {{count}}. Ayarlar’da tanımlanan kayıt kestirmeleri asla gösterilmez.",
+		"textGroup": "Metin",
+		"font": "Font",
+		"defaultFont": "Varsayılan",
+		"size": "Boyut",
+		"weight": "Kalınlık",
+		"weightRegular": "Normal",
+		"weightMedium": "Orta",
+		"weightBold": "Kalın",
+		"color": "Renk",
+		"textColor": "Metin rengi",
+		"boxGroup": "Kutu",
+		"background": "Arka plan",
+		"backgroundColor": "Arka plan rengi",
+		"opacity": "Opaklık",
+		"position": "Konum",
+		"positionTopLeft": "Sol üst",
+		"positionTop": "Üst",
+		"positionTopRight": "Sağ üst",
+		"positionBottomLeft": "Sol alt",
+		"positionBottom": "Alt",
+		"positionBottomRight": "Sağ alt",
+		"keysGroup": "Gösterilen tuşlar",
+		"shortcuts": "Kestirmeler",
+		"shortcutsDescription": "⌘K gibi tuş kombinasyonları.",
+		"specialKeys": "Özel tuşlar",
+		"specialKeysDescription": "Enter, Tab, Escape ve ok tuşları simge olarak.",
+		"uppercase": "Büyük harf",
+		"timing": "Zamanlamayı ince ayarla",
+		"fade": "Solma",
+		"linger": "Ekranda kalma süresi",
+		"grouping": "Tuşları şu süre içinde birleştir"
+	},
+	"crop": {
+		"instruction": "Kırpma alanını ayarlamak için her kenardan sürükleyin",
+		"top": "Üst",
+		"bottom": "Alt",
+		"left": "Sol",
+		"right": "Sağ",
+		"openEditor": "Kırpma Düzenleyicisini Aç",
+		"dialogTitle": "Kaydı kırp"
+	},
+	"deviceFrame": {
+		"title": "Pencere çerçevesi",
+		"reset": "Pencere çerçevesini sıfırla",
+		"stylesLabel": "Çerçeve stili",
+		"styles": {
+			"none": {
+				"label": "Yok",
+				"description": "Kaydı olduğu gibi gösterir."
+			},
+			"macOS": {
+				"label": "macOS",
+				"description": "Trafik ışığı düğmeli macOS pencere başlık çubuğu."
+			},
+			"windows": {
+				"label": "Windows",
+				"description": "Pencere denetimli Windows başlık çubuğu."
+			},
+			"browser": {
+				"label": "Tarayıcı",
+				"description": "Adres çubuklu tarayıcı araç çubuğu."
+			},
+			"macbook": {
+				"label": "MacBook",
+				"description": "Kaydı çevreleyen dizüstü bilgisayar çerçevesi. Kendi gölgesini oluşturduğu için Gölge ve Kenarlık uygulanmaz."
+			}
+		},
+		"theme": "Tema",
+		"themes": {
+			"dark": "Koyu",
+			"light": "Açık"
+		},
+		"windowTitle": "Pencere başlığı",
+		"windowTitlePlaceholder": "Başlıksız",
+		"url": "Adres"
+	},
+	"color": {
+		"title": "Renk",
+		"reset": "Rengi sıfırla",
+		"presetsLabel": "Renk ön ayarları",
+		"strength": "Yoğunluk",
+		"grain": "Gren",
+		"fineTune": "Renkleri ince ayarla",
+		"customDescription": "Kendi renk düzenlemeniz. Renkleri ince ayarla altından değiştirin.",
+		"exposure": "Pozlama",
+		"contrast": "Kontrast",
+		"saturation": "Doygunluk",
+		"temperature": "Sıcaklık",
+		"tint": "Ton",
+		"fade": "Soldurma",
+		"splitTone": "Bölünmüş ton",
+		"vignette": "Vinyet",
+		"presets": {
+			"none": {
+				"label": "Yok",
+				"description": "Orijinal renkler, renk düzenlemesi yok."
+			},
+			"cinematic": {
+				"label": "Sinematik",
+				"description": "Hafif grenli camgöbeği gölgeler ve turuncu vurgular."
+			},
+			"golden": {
+				"label": "Sıcak",
+				"description": "Sıcak altın saat ışıltısı."
+			},
+			"frost": {
+				"label": "Soğuk",
+				"description": "Yumuşatılmış renklerle serin, net tonlar."
+			},
+			"vivid": {
+				"label": "Canlı",
+				"description": "Güçlü doygunluk ve kontrast artışı."
+			},
+			"noir": {
+				"label": "Noir",
+				"description": "Yoğun grenli yüksek kontrastlı siyah beyaz."
+			},
+			"vintage": {
+				"label": "Vintage",
+				"description": "Yumuşak kontrastlı soluk, sıcak film görünümü."
+			},
+			"midnight": {
+				"label": "Gece yarısı",
+				"description": "Sakin renklerle koyu, derin camgöbeği tonu."
+			},
+			"dreamy": {
+				"label": "Rüya gibi",
+				"description": "Yükseltilmiş siyahlarla yumuşak, ferah pasteller."
+			}
+		}
+	},
+	"background": {
+		"title": "Arka plan",
+		"color": "Renk",
+		"gradient": "Gradyan",
+		"wallpaperPreview": "Duvar kağıdı önizlemesi",
+		"uploadCustom": "Özel Yükle",
+		"uploadSuccess": "Özel görsel başarıyla yüklendi!",
+		"uploadError": "Lütfen bir JPG, PNG veya WebP görsel dosyası yükleyin.",
+		"uploadErrorDescription": "Yalnızca JPG, PNG ve WebP görselleri desteklenir.",
+		"wallpaper": "Duvar kağıdı",
+		"video": "Video",
+		"addWallpaper": "Duvar kağıdı ekle",
+		"addVideoWallpaper": "Video duvar kağıdı ekle",
+		"customWallpaper": "Özel duvar kağıdı",
+		"customVideoWallpaper": "Özel video duvar kağıdı",
+		"customColor": "Özel renk",
+		"gradientItem": "Gradyan {{index}}",
+		"videoUnsupported": "Desteklenmeyen biçim",
+		"videoUnsupportedDescription": "Lütfen bir video dosyası seçin (mp4, webm, mov vb.)",
+		"videoAdded": "Video arka planı eklendi",
+		"videoAddFailed": "Video arka planı içe aktarılamadı"
+	},
+	"export": {
+		"codecTitle": "Kodek",
+		"codec": {
+			"h264Description": "Her yerde oynatılır. Önerilen.",
+			"hevcDescription": "Yaklaşık %30 daha küçük. Firefox’ta veya bazı eski Windows bilgisayarlarda oynatılmaz."
+		},
+		"loadProject": "Proje Yükle",
+		"saveProject": "Projeyi Kaydet",
+		"reportBug": "Hata Bildir",
+		"starOnGithub": "GitHub’da Yıldızla",
+		"destination": {
+			"title": "Bu video nereye gidecek?",
+			"web": {
+				"label": "YouTube veya bir web sitesi",
+				"description": "Geniş ekran, 60 fps’de 1080p’ye kadar"
+			},
+			"social": {
+				"label": "X veya LinkedIn",
+				"description": "Geniş ekran, 30 fps’de 1080p’ye kadar, daha küçük dosya"
+			},
+			"vertical": {
+				"label": "Reels, Shorts, TikTok",
+				"description": "Dikey 9:16 tuval, 1080p’ye kadar"
+			},
+			"best": {
+				"label": "En iyi kalite",
+				"description": "Orijinal boyut ve oran, en yüksek ayrıntı"
+			},
+			"custom": {
+				"label": "Özel",
+				"description": "Her ayarı kendiniz seçin"
+			}
+		},
+		"resolutionTitle": "Çözünürlük",
+		"resolutionOriginal": "Orijinal",
+		"resolutionAboveSource": "Orijinalinden ({{width}} × {{height}}) büyük boyutlar sunulmaz.",
+		"outputSize": "Çıktı {{width}} × {{height}}",
+		"smoothnessTitle": "Akıcılık",
+		"frameRate": "{{fps}} fps",
+		"qualityTitle": "Kalite",
+		"encodingLevel": {
+			"fast": "Daha küçük",
+			"balanced": "Dengeli",
+			"quality": "En iyi"
+		},
+		"encodingHint": {
+			"fast": "En küçük dosya ve en hızlı dışa aktarma. İnce ayrıntılar biraz yumuşayabilir.",
+			"balanced": "Makul dosya boyutunda keskin metin.",
+			"quality": "En fazla ayrıntıyı korur. En büyük dosya."
+		},
+		"moreOptions": "Daha fazla seçenek",
+		"captionSidecar": {
+			"title": "Alt yazı dosyasını dışa aktar",
+			"hint": "Dışa aktarılan videonun yanına .srt ve .vtt dosyalarını kaydeder.",
+			"formatLabel": "Altyazı dosya biçimi",
+			"format": {
+				"srt": "SRT",
+				"vtt": "VTT",
+				"both": "İkisi de"
+			}
+		},
+		"saveLocation": {
+			"title": "Nereye kaydedileceğini siz seçersiniz",
+			"hint": "Dışa aktarma bittiğinde kaydetme penceresi İndirilenler klasöründe açılır."
+		},
+		"summaryFormat": "MP4 video",
+		"estimate": "Yaklaşık {{size}} boyutuna kadar",
+		"exportButton": "Videoyu dışa aktar",
+		"exportGifButton": "GIF dışa aktar",
+		"summaryFormatGif": "Döngülü GIF",
+		"format": {
+			"title": "Biçim",
+			"mp4": "MP4 video",
+			"gif": "GIF"
+		},
+		"gif": {
+			"sizeTitle": "Boyut",
+			"hint": "GIF’ler sonsuz döngüde oynar ve sessizdir. 15 fps’deki kısa klipler paylaşılacak kadar küçük kalır."
+		}
+	},
+	"audio": {
+		"title": "Ses",
+		"volume": "Ses düzeyi",
+		"deleteRegion": "Sesi sil",
+		"recorded": "Kaydedilen ses",
+		"microphone": "Mikrofon",
+		"systemAudio": "Sistem sesi",
+		"recordingTrack": "Kayıt",
+		"evenOutLoudness": "Ses yüksekliğini dengele",
+		"fadeIn": "Yavaşça aç",
+		"fadeOut": "Yavaşça kıs",
+		"voiceCleanup": {
+			"label": "Sesi temizle",
+			"description": "Mikrofondaki fan ve uğultu gibi sürekli arka plan gürültülerini giderir. Orijinal kayıt korunur.",
+			"processing": "Mikrofon sesi temizleniyor…",
+			"skipped": "Arka plan gürültüsünü öğrenmek için duraklama bulunamadığından mikrofon kaydedildiği gibi bırakıldı.",
+			"unsupported": "Kullanılamıyor: bu FFmpeg kopyası sesi temizleyemiyor. Mikrofon kaydedildiği gibi bırakıldı.",
+			"error": "Mikrofon sesi temizlenemedi. Orijinal ses kullanılıyor.",
+			"muted": "Mikrofon temizlenemeyecek kadar kısık.",
+			"noMic": "Ayrı bir mikrofon izi gerekir. Bu kayıtta ayrı bir mikrofon izi yok veya diğer seslerle karışmış.",
+			"levels": {
+				"off": "Kapalı",
+				"light": "Hafif",
+				"balanced": "Dengeli",
+				"strong": "Güçlü"
+			}
+		},
+		"noRecordedAudio": "Bu videoda kaydedilmiş ses yok.",
+		"music": "Müzik ve sesler",
+		"noMusic": "Henüz müzik veya ses yok. Eklenen dosyalar oynatma çubuğunda başlar.",
+		"addFile": "Ses dosyası ekle",
+		"untitled": "Ses dosyası",
+		"sound": "Ses"
+	},
+	"inspector": {
+		"breadcrumb": "Denetçi gezintisi",
+		"backTo": "{{tab}} sekmesine dön",
+		"showSwitch": "Göster",
+		"itemZoom": "Yakınlaştırma {{index}}",
+		"itemClip": "Klip {{index}}",
+		"itemCaption": "Alt yazı {{index}}",
+		"itemAudio": "Ses {{index}}",
+		"itemText": "Metin {{index}}",
+		"itemImage": "Görsel {{index}}",
+		"itemArrow": "Ok {{index}}",
+		"itemBlur": "Bulanıklık {{index}}"
+	},
+	"fineTune": {
+		"paddingPerSide": "Kenar başına dolgu",
+		"zoomTiming": "Zamanlamayı ince ayarla",
+		"cursorClicks": "Tıklamaları ince ayarla",
+		"cameraPosition": "Konumu ince ayarla",
+		"speechModel": "Konuşma modeli",
+		"captionLayout": "Düzeni ince ayarla",
+		"cameraSize": "Kırpma ve özel boyut",
+		"cursorPhysics": "Fiziği ince ayarla"
+	},
+	"camera": {
+		"show": "Kamerayı göster",
+		"footage": "Görüntü",
+		"noFootageTitle": "Kamera görüntüsü yok",
+		"noFootageDescription": "Videonun üzerinde göstermek için bir kamera kaydı ekleyin.",
+		"cropNoFootage": "Kırpmak için bir kamera kaydı ekleyin.",
+		"footageShown": "Bu videoda gösteriliyor",
+		"footageHidden": "Bağlı, ancak gizli",
+		"shape": "Şekil",
+		"shapes": {
+			"circle": "Daire",
+			"rounded": "Yuvarlatılmış",
+			"square": "Kare"
+		},
+		"size": "Boyut",
+		"shadow": "Gölge",
+		"roundness": "Yuvarlaklık",
+		"width": "Genişlik",
+		"height": "Yükseklik",
+		"crop": "Kırp",
+		"position": "Konum",
+		"corner": "Kamera konumu",
+		"positions": {
+			"topLeft": "Sol üst",
+			"top": "Üst",
+			"topRight": "Sağ üst",
+			"left": "Sol",
+			"center": "Orta",
+			"right": "Sağ",
+			"bottomLeft": "Sol alt",
+			"bottom": "Alt",
+			"bottomRight": "Sağ alt"
+		},
+		"margin": "Kenar boşluğu",
+		"mirror": "Yansıt",
+		"shrinkWhileZoomed": "Yakınlaştırıldığında küçült",
+		"customPosition": "Özel konum",
+		"horizontal": "Yatay",
+		"vertical": "Dikey"
+	},
+	"looks": {
+		"title": "Kayıtlı stiller",
+		"hint": "Tek tıklamayla arka plan, çerçeve, imleç ve hareketi ayarlar.",
+		"clean": "Temiz",
+		"dusk": "Alacakaranlık",
+		"sand": "Kum",
+		"moss": "Yosun",
+		"midnight": "Gece yarısı",
+		"noBackground": "Arka plan yok",
+		"noBackgroundHint": "Saydam arka planı açar. İmleç ve yakınlaştırma ayarları aynı kalır.",
+		"saveCurrent": "Mevcut olanı kaydet",
+		"saveTitle": "Mevcut stili kaydet",
+		"saveDescription": "Tek tıklamayla yeniden kullanabilmek için bu videonun mevcut ayarlarını kaydeder.",
+		"nameLabel": "Stil adı",
+		"newRecordings": "Yeni kayıtlar",
+		"newRecordingsLastUsed": "Son kullanılan ayarlar",
+		"usedForNewRecordings": "Yeni kayıtlar için kullanılır",
+		"renameAction": "Yeniden adlandır…",
+		"renameTitle": "Stili yeniden adlandır",
+		"updateAction": "Geçerli ayarlarla güncelle",
+		"exportAction": "JSON olarak dışa aktar",
+		"import": "İçe aktar",
+		"importAriaLabel": "JSON dosyasından stil içe aktar"
+	},
+	"canvas": {
+		"aspectRatio": "En-boy oranı",
+		"ratios": {
+			"native": "Kayıtla eşleştir",
+			"widescreen": "16:9 · Geniş ekran",
+			"vertical": "9:16 · Dikey",
+			"square": "1:1 · Kare",
+			"standard": "4:3 · Standart",
+			"portrait": "4:5 · Dikey portre",
+			"laptop": "16:10 · Dizüstü",
+			"laptopVertical": "10:16 · Dizüstü, dikey",
+			"custom": "Özel {{ratio}}"
+		},
+		"crop": "Kırp",
+		"cropNone": "Kırpılmadı",
+		"cropSummary": "Kaydın %{{width}} × %{{height}} kadarı",
+		"cropRecording": "Kaydı kırp…",
+		"resetCrop": "Kırpmayı sıfırla",
+		"transparentBackground": "Saydam arka plan",
+		"transparentBackgroundHint": "Tuvali kayıtla eşleştirir ve dolguyu kaldırır, böylece arka plan görünmez."
+	},
+	"cursor": {
+		"style": "Stil",
+		"moreStyles": "Daha fazla stil",
+		"fewerStyles": "Daha az stil",
+		"size": "Boyut",
+		"smoothing": "Yumuşatma",
+		"clicks": "Tıklamalar",
+		"clickEffect": "Tıklama efekti",
+		"effects": {
+			"none": {
+				"label": "Efekt yok",
+				"description": "Tıklama animasyonu yok."
+			},
+			"ripple": {
+				"label": "Dalga",
+				"description": "Her tıklamadan halkalar yayılır."
+			},
+			"spotlight": {
+				"label": "Spot ışığı",
+				"description": "İmlecin çevresinde yumuşak bir parıltı yanar."
+			},
+			"echo": {
+				"label": "Yankı",
+				"description": "İki yumuşak halka dışa doğru yayılır."
+			}
+		},
+		"bounce": "Tıklamada sıçrama",
+		"bounceDescription": "İmleç her tıklamada kısaca aşağı iner.",
+		"effectColor": "Efekt rengi",
+		"customEffectColor": "Özel efekt rengi",
+		"effectSize": "Efekt boyutu",
+		"effectOpacity": "Efekt opaklığı",
+		"effectDuration": "Efekt süresi",
+		"effectStyleHint": "Rengini, boyutunu, opaklığını ve süresini değiştirmek için yukarıdan bir tıklama efekti seçin.",
+		"bounceStrength": "Sıçrama gücü",
+		"bounceSpeed": "Sıçrama hızı",
+		"motionBlur": "Hareket bulanıklığı",
+		"motionBlurDescription": "Hızlı hareket ederken imleci bulanıklaştırır.",
+		"sway": "Hareket ederken eğil",
+		"loop": "Sonda başlangıç konumuna dön",
+		"loopDescription": "Döngülü videolar için.",
+		"pressShrink": "Tıklarken bastır",
+		"pressShrinkDescription": "İmleç her tıklamadan hemen önce küçülür ve bırakıldığında eski boyutuna döner.",
+		"hideWhenIdle": "Hareketsizken gizle",
+		"hideWhenIdleDescription": "İmleç durduğunda yavaşça kaybolur.",
+		"hideWhenIdleDelay": "Gizleme gecikmesi",
+		"freezeAtEnd": "Sonda sabit tut",
+		"physicsHint": "Yakınlaştırma sekmesindeki Yakınlaştırma hareketi; boyut, yumuşatma ve sıçramayla birlikte bunları da ayarlar.",
+		"stiffness": "Sertlik",
+		"damping": "Sönümleme",
+		"mass": "Kütle",
+		"show": "İmleci göster",
+		"styleGrid": "İmleç stili"
+	},
+	"preferences": {
+		"title": "Ayarlar",
+		"sectionsLabel": "Ayarlar bölümleri",
+		"menuItem": "Ayarlar…",
+		"saveFailed": "Bu ayar kaydedilemedi.",
+		"sections": {
+			"general": "Genel",
+			"recording": "Kayıt",
+			"shortcuts": "Klavye kestirmeleri",
+			"permissions": "İzinler",
+			"updates": "Güncellemeler",
+			"about": "Framelo Hakkında",
+			"developer": "Geliştirici"
+		},
+		"general": {
+			"appearance": "Görünüş",
+			"light": "Açık",
+			"dark": "Koyu",
+			"system": "Sistem",
+			"onboarding": "Başlangıç rehberi",
+			"onboardingDescription": "Karşılama ve izin kurulumunu yeniden gözden geçirin.",
+			"showOnboarding": "Başlangıç rehberini göster",
+			"whereProjectsGo": "Projelerin kaydedildiği yer",
+			"projectsFolder": "Projeler klasörü",
+			"projectsFolderDescription": "Adlandırılan projeler otomatik olarak buraya kaydedilir. Arşive döndüğünüzde önizlemeler yenilenir."
+		},
+		"folder": {
+			"showInFinder": "Finder’da Göster",
+			"change": "Değiştir…",
+			"loading": "Yükleniyor…",
+			"openFailed": "Klasör açılamadı."
+		},
+		"recording": {
+			"whereRecordingsGo": "Kayıtların kaydedildiği yer",
+			"recordingsFolder": "Kayıtlar klasörü",
+			"changeFailed": "Kayıtlar klasörü değiştirilemedi.",
+			"recordKeystrokes": "Tuş vuruşlarını kaydet",
+			"recordKeystrokesDescription": "Her yeni kaydın yanına bastığınız tuşları, değiştirici tuşlar ve zamanlamayla birlikte kaydeder.",
+			"recordKeystrokesMacNote": "Parola alanlarına yazılan tuşlar atlanır. macOS, Giriş İzleme izni isteyebilir.",
+			"whileRecording": "Kayıt sırasında",
+			"countdown": "Kayıt öncesi geri sayım",
+			"countdownOff": "Kapalı",
+			"countdownSeconds": "{{seconds}} sn",
+			"hideRecorderBar": "Kayıt çubuğunu kayıtlardan gizle",
+			"hideRecorderBarDescription": "Yalnızca kayıt sırasında geçerlidir. Bekleyen kayıt çubuğu ekran görüntülerinde yine görünür.",
+			"floatingCamera": "Kayıt sırasında yüzen kamera önizlemesi göster",
+			"floatingCameraDescription": "Yalnızca kamera açıkken. Kayıt çubuğunun kamera menüsünden yine gizleyebilirsiniz.",
+			"videoQuality": "Video kalitesi",
+			"frameRate": "Kare hızı",
+			"frameRateDescription": "Yeni kayıtlar için. 120 fps, 120 Hz yenileme hızına sahip bir ekran gerektirir.",
+			"frameRateOption": "{{fps}} fps",
+			"quality": "Kalite",
+			"qualityCompatibility": "Daha küçük dosyalar",
+			"qualityBalanced": "Dengeli",
+			"qualityHigh": "Yüksek ayrıntı",
+			"qualityCompatibilityDescription": "Daha az disk alanı kullanır. İnce metinler ve hızlı hareketler daha az ayrıntı korur.",
+			"qualityBalancedDescription": "Pratik dosya boyutunda keskin metin. Çoğu kayıt için en iyisi.",
+			"qualityHighDescription": "Yakın büyütmeler için en fazla ayrıntıyı korur. Daha büyük dosyalar oluşturur.",
+			"inTheEditor": "Düzenleyicide",
+			"newRecordingLook": "Stil",
+			"newRecordingLookDescription": "Yeni kayıtlar bu kayıtlı stille açılır. Düzenleyicinin Stil sekmesinden stil kaydedebilirsiniz.",
+			"afterRecordingGroup": "Kayıttan sonra",
+			"afterRecording": "Kayıt durduğunda",
+			"afterRecordingDescription": "Kart, düzenleyiciyi açmadan kaydı düzenlemenize, açmanıza, kopyalamanıza, göstermenize veya silmenize olanak tanır.",
+			"afterRecordingOpenEditor": "Düzenleyiciyi aç",
+			"afterRecordingShowCard": "Kart göster",
+			"autoGenerateCaptions": "Altyazıları otomatik oluştur",
+			"autoGenerateCaptionsDescription": "Bir konuşma modeli zaten yüklüyse yeni kayıt düzenleyicide açıldığında yerel olarak çalışır."
+		},
+		"shortcuts": {
+			"description": "Kestirmeler, bir metin alanına yazmadığınız sürece düzenleyicide çalışır.",
+			"customizeTitle": "Düzenleyici kestirmeleri",
+			"customizeDescription": "Yakınlaştırma ekleme, bölme, oynatma ve diğer işlemler için kendi tuşlarınızı seçin.",
+			"customize": "Özelleştir…",
+			"editor": "Düzenleyici",
+			"app": "Uygulama",
+			"openProjects": "Projeleri aç",
+			"saveProject": "Projeyi kaydet",
+			"saveProjectAs": "Projeyi farklı kaydet",
+			"global": {
+				"title": "Herhangi bir uygulamadan kayıt",
+				"description": "Framelo etkin uygulama olmasa bile çalışırlar. Bir kestirmeye tıklayıp tuşlara basın; Esc iptal eder. Biri yanıt vermiyorsa başka bir uygulama onu kullanıyor olabilir.",
+				"actions": {
+					"toggleRecording": "Kaydı başlat / durdur",
+					"togglePause": "Kaydı duraklat / sürdür",
+					"restartRecording": "Kaydı yeniden başlat",
+					"discardRecording": "Kaydı sil"
+				},
+				"notSet": "Ayarlanmadı",
+				"pressKeys": "Tuşlara basın…",
+				"change": "{{action}} için kestirmeyi değiştir",
+				"clear": "{{action}} için kestirmeyi temizle",
+				"inUse": "Bu kestirmeyi başka bir uygulama kullandığı için şu anda çalışmıyor.",
+				"problems": {
+					"unsupportedKey": "Bu tuş kestirme için kullanılamaz.",
+					"needsModifier": "⌘ veya Ctrl tuşunu başka bir değiştirici tuşla birlikte kullanın ya da bir işlev tuşu seçin.",
+					"reserved": "Bu kestirmeyi sistem zaten kullanıyor.",
+					"duplicate": "{{action}} için zaten kullanılıyor.",
+					"unavailable": "Bu kestirmeyi başka bir uygulama kullanıyor. Başka bir tane seçin."
+				}
+			}
+		},
+		"permissions": {
+			"descriptionMac": "Framelo’nun kayıt yapabilmesi için bunlar gerekir. Sistem Ayarları’nda izin verdikten sonra buraya dönün; macOS, Framelo’yu yeniden başlatmanızı isteyebilir.",
+			"checkFailed": "İzinler denetlenemedi. Lütfen yeniden deneyin.",
+			"openFailed": "Sistem Ayarları açılamadı.",
+			"screen": "Ekran kaydı",
+			"screenDescription": "Ekranınızı, pencereleri ve seçili alanları yakalayın.",
+			"accessibility": "Erişilebilirlik (imleç)",
+			"accessibilityDescription": "İmlecinizi izleyin ve tıklamaları vurgulayın.",
+			"microphone": "Mikrofon",
+			"microphoneDescription": "Sesinizi mikrofonla kaydedin.",
+			"camera": "Kamera",
+			"cameraDescription": "Kendinizi kamerayla kaydedin.",
+			"checkAgain": "Yeniden denetle",
+			"openSetup": "İzin kurulumunu aç…",
+			"checking": "Denetleniyor…",
+			"allowed": "İzin verildi",
+			"onDemand": "İlk kullanımda sorulur",
+			"blocked": "Engellendi",
+			"allow": "İzin ver…",
+			"allowNamed": "{{name}} izni ver",
+			"opening": "Açılıyor…"
+		},
+		"about": {
+			"version": "Sürüm {{version}}"
+		},
+		"developer": {
+			"previewUpdate": "Güncelleme arayüzünü önizle",
+			"preview": "Önizle"
+		}
+	}
+}

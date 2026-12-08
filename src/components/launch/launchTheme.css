@@ -1,0 +1,30 @@
+.launch-theme {
+	--launch-surface: var(--overlay);
+	--launch-panel: var(--surface);
+	--launch-border: var(--border);
+	--launch-border-strong: var(--separator);
+	--launch-text: var(--foreground);
+	--launch-text-muted: var(--muted);
+	--launch-label: var(--muted);
+	--launch-hover: var(--default-hover);
+	--launch-selected: var(--accent-soft);
+	--launch-accent: var(--accent);
+	--launch-accent-soft: var(--accent-soft);
+	/* The bar, its menus and the camera preview are one floating material: the overlay
+	   fill, a quiet hairline edge and overlay-level lift in both themes. */
+	--launch-bar-bg: var(--overlay);
+	--launch-bar-border: color-mix(in oklab, var(--foreground) 8%, transparent);
+	--launch-bar-shadow: var(--float-shadow);
+	/* Space between the bar's edge and its 36px controls, on every side. Menus open
+	   8px above the bar's outer edge, so they offset from the control by this + border. */
+	--launch-bar-inset: 6px;
+	/* Group dividers in the recorder bar. */
+	--launch-separator: var(--separator);
+	color: var(--foreground);
+}
+
+/* In dark the float shadow already draws the menus' inset hairline; a border on top would
+   double the edge. */
+.dark .launch-theme {
+	--launch-bar-border: transparent;
+}

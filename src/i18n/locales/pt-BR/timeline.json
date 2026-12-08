@@ -1,0 +1,85 @@
+{
+	"zoom": {
+		"cannotPlace": "Não é possível adicionar um zoom aqui",
+		"existsOrNoSpace": "Já existe um zoom aqui, ou não há espaço suficiente antes do próximo zoom ou do fim do clipe.",
+		"suggestHandlerUnavailable": "As sugestões de zoom não estão disponíveis no momento.",
+		"noTelemetry": "Nenhum movimento do cursor neste vídeo",
+		"recordFirst": "As sugestões usam o movimento do cursor que o Framelo salva em cada gravação de tela. Grave sua tela para usá-las.",
+		"noUsableTelemetry": "Pouco movimento do cursor",
+		"notEnoughMovement": "O cursor quase não se move nesta gravação, então não há onde dar zoom.",
+		"noInteractionMoments": "Nenhum momento claro para dar zoom",
+		"tryRecording": "As sugestões procuram cliques e pontos onde o cursor para. Faça uma pausa nas ações importantes durante a gravação.",
+		"noAutoZoomSlots": "Não há espaço para mais zooms",
+		"dwellPointsOverlap": "Todos os momentos encontrados já têm um zoom.",
+		"addedSuggestionsOne": "1 zoom sugerido adicionado",
+		"addedSuggestionsMany": "{{count}} zooms sugeridos adicionados",
+		"label": "Zoom {{index}}",
+		"modeShort": {
+			"auto": "Cursor",
+			"manual": "Fixo"
+		}
+	},
+	"caption": {
+		"cannotPlace": "Não é possível adicionar uma legenda aqui",
+		"alreadyExists": "Já existe uma legenda neste ponto."
+	},
+	"trim": {
+		"cannotPlace": "Não é possível inserir corte aqui",
+		"existsOrNoSpace": "Já existe corte nesse local ou não há espaço suficiente.",
+		"label": "Corte {{index}}",
+		"addTrim": "Adicionar corte (T)"
+	},
+	"speed": {
+		"cannotPlace": "Não é possível inserir velocidade aqui",
+		"existsOrNoSpace": "Já existe uma região de velocidade nesse local ou não há espaço suficiente.",
+		"label": "Velocidade"
+	},
+	"annotation": {
+		"image": "Imagem",
+		"addAnnotation": "Adicionar anotação (A)"
+	},
+	"addSpeed": "Adicionar velocidade (S)",
+	"resizeLeft": "Redimensionar para a esquerda",
+	"resizeRight": "Redimensionar para a direita",
+	"tracks": {
+		"video": "Vídeo",
+		"zoom": "Zoom",
+		"annotations": "Texto e formas",
+		"audio": "Áudio",
+		"captions": "Legendas",
+		"audioFile": "Arquivo de áudio",
+		"addZoom": "Adicionar zoom no cursor de reprodução",
+		"addAnnotation": "Adicionar texto, seta, imagem ou desfoque",
+		"addAudio": "Adicionar arquivo de áudio",
+		"addCaption": "Adicionar legenda no cursor de reprodução",
+		"cuttingHelp": "Como funcionam os cortes",
+		"annotationHint": "Pressione {{key}} ou + para adicionar texto e formas",
+		"zoomHint": "Clique ou pressione {{key}} para adicionar um zoom",
+		"audioHint": "Clique em + para adicionar um arquivo de áudio"
+	},
+	"toolbar": {
+		"splitAtPlayhead": "Dividir no cursor de reprodução",
+		"navigationHint": "{{panKey}} + rolar para mover · {{zoomKey}} + rolar para aproximar",
+		"timelineZoom": "Zoom da linha do tempo",
+		"zoomIn": "Aproximar a linha do tempo",
+		"zoomOut": "Afastar a linha do tempo"
+	},
+	"cuttingHelp": {
+		"title": "Como funcionam os cortes",
+		"description": "Remova as partes da gravação que você não quer. Seu arquivo original nunca é alterado.",
+		"splitTitle": "Dividir",
+		"splitBody": "Mova o cursor de reprodução até onde um corte deve começar ou terminar e pressione {{key}} ou clique em Dividir no cursor de reprodução.",
+		"removeTitle": "Remover uma parte",
+		"removeBody": "Clique na parte que você não quer e pressione Delete. Tudo o que vem depois avança para fechar o espaço.",
+		"trimTitle": "Encurtar as pontas",
+		"trimBody": "Arraste a borda esquerda ou direita de uma parte para que ela comece mais tarde ou termine mais cedo.",
+		"speedTitle": "Mudar a velocidade",
+		"speedBody": "Selecione uma parte para acelerá-la, desacelerá-la ou silenciá-la no painel à esquerda.",
+		"removed": "Removido",
+		"result": "Vídeo exportado"
+	},
+	"empty": {
+		"title": "Nenhum vídeo carregado",
+		"description": "Arraste e solte um vídeo para começar a editar"
+	}
+}

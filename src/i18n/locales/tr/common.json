@@ -1,0 +1,139 @@
+{
+	"app": {
+		"name": "Framelo",
+		"editorTitle": "Framelo Editor",
+		"subtitle": "Ekran kaydı ve düzenleme",
+		"language": "Dil",
+		"manageRecordings": "Kayıtlar klasörünü aç",
+		"forkNotice": "Framelo — webadderall tarafından geliştirilen Recordly çatallaması (AGPL-3.0)"
+	},
+	"actions": {
+		"cancel": "Vazgeç",
+		"close": "Kapat",
+		"export": "Dışa Aktar",
+		"load": "Yükle",
+		"redo": "Yinele",
+		"reset": "Sıfırla",
+		"save": "Kaydet",
+		"undo": "Geri Al",
+		"delete": "Sil",
+		"done": "Bitti"
+	},
+	"errors": {
+		"invalidFileType": "Geçersiz dosya türü",
+		"failedToUploadImage": "Görsel yüklenemedi",
+		"fileReadError": "Dosya okunurken bir hata oluştu."
+	},
+	"dashboard": {
+		"unedited": {
+			"nav": "Düzenlenmemiş kayıtlar",
+			"list": "Düzenlenmemiş kayıtlar",
+			"search": "Düzenlenmemiş kayıtlarda ara",
+			"searchPlaceholder": "Düzenlenmemiş kayıtlarda ara…",
+			"loading": "Kayıtlar yükleniyor…",
+			"noMatches": "Eşleşen kayıt yok",
+			"empty": "Henüz düzenlenmemiş kayıt yok",
+			"loadFailed": "Kayıtlar yüklenemedi",
+			"selectToRemove": "Kaldırılacak kayıtları seç",
+			"sort": "Kayıtları sırala",
+			"nameLabel": "Kayıt adı",
+			"preview": "Kayıt önizlemesi"
+		},
+		"projects": {
+			"search": "Projelerde ara",
+			"searchPlaceholder": "Projelerde ara…",
+			"sort": "Projeleri sırala",
+			"selectToDelete": "Silinecek projeleri seç",
+			"list": "Projeleriniz",
+			"nameLabel": "Proje adı",
+			"noMatches": "Eşleşen proje yok",
+			"empty": "Burası şimdilik boş görünüyor..."
+		},
+		"label": "Proje panosu",
+		"nav": {
+			"label": "Arşiv gezintisi",
+			"home": "Arşiv",
+			"recordNew": "Yeni kayıt",
+			"recordFirst": "İlk videonuzu kaydedin"
+		},
+		"folders": {
+			"title": "Klasörler",
+			"new": "Yeni klasör",
+			"untitled": "Adsız klasör",
+			"untitledNumbered": "Adsız klasör {{index}}",
+			"nameLabel": "Klasör adı",
+			"options": "Klasör seçenekleri",
+			"optionsFor": "{{name}} için seçenekler",
+			"rename": "Adını değiştir",
+			"remove": "Klasörü kaldır",
+			"changeColor": "{{name}} rengini değiştir",
+			"color": "Klasör rengi",
+			"colors": "Klasör renkleri",
+			"hexColor": "Hex renk",
+			"saveCustomColor": "Özel rengi kaydet",
+			"removeCustomColor": "Özel rengi kaldır",
+			"saveFailed": "Klasörler kaydedilemedi",
+			"forItem": "{{name}} klasörleri",
+			"removeItem": "{{name}} öğesini {{folder}} klasöründen kaldır",
+			"more": "{{count}} klasör daha: {{names}}",
+			"emptyTitle": "Bu klasör boş",
+			"emptyHint": "Bu klasöre eklediğiniz her şey burada görünür."
+		},
+		"filters": {
+			"label": "Zaman filtreleri",
+			"all": "Tümü",
+			"week": "Son 7 gün",
+			"month": "Son 30 gün"
+		},
+		"sort": {
+			"lastEdited": "Son düzenleme",
+			"lastCreated": "Son oluşturma",
+			"name": "Ad"
+		},
+		"selection": {
+			"selectAll": "Tümünü seç",
+			"count": "{{count}} seçili",
+			"remove": "Kaldır",
+			"select": "Seç"
+		},
+		"import": "İçe Aktar",
+		"retry": "Yeniden dene",
+		"clearSearch": "Aramayı temizle",
+		"card": {
+			"addFolder": "Klasör ekle",
+			"addFolderTo": "{{name}} öğesine klasör ekle",
+			"assignFolder": "Proje klasörü ata",
+			"removeFromAllFolders": "Tüm klasörlerden kaldır",
+			"createFolderFirst": "Kenar çubuğunda bir klasör oluşturun",
+			"optionsFor": "{{name}} için seçenekler",
+			"options": "Proje seçenekleri",
+			"previewFile": "Dosyayı önizle",
+			"openProject": "Projeyi aç",
+			"rename": "Adını değiştir",
+			"showInFolder": "Klasörde göster",
+			"showNameInFolder": "{{name}} öğesini klasörde göster",
+			"removeFromLibrary": "Arşivden kaldır",
+			"deleteProject": "Projeyi sil"
+		},
+		"announcements": {
+			"label": "Duyurular",
+			"sidebarLabel": "Kenar çubuğu duyuruları",
+			"previous": "Önceki duyuru",
+			"next": "Sonraki duyuru",
+			"choose": "Duyuru seç",
+			"item": "Duyuru {{index}}",
+			"openFailed": "Duyuru açılamadı",
+			"linkFailed": "Bağlantı açılamadı",
+			"learnMore": "Daha fazla bilgi"
+		},
+		"errors": {
+			"actionFailed": "İşlem tamamlanamadı",
+			"preferencesSaveFailed": "Arşiv tercihleri kaydedilemedi"
+		}
+	},
+	"toast": {
+		"copy": "Kopyala",
+		"errorCopied": "Hata kopyalandı",
+		"copyFailed": "Hata kopyalanamadı"
+	}
+}

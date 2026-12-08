@@ -1,0 +1,24 @@
+{
+	"actions": {
+		"addZoom": "Zoom toevoegen",
+		"addTrim": "Trim toevoegen",
+		"addSpeed": "Snelheid toevoegen",
+		"addAnnotation": "Annotatie toevoegen",
+		"addKeyframe": "Keyframe toevoegen",
+		"deleteSelected": "Selectie verwijderen",
+		"playPause": "Afspelen / Pauzeren",
+		"cycleForward": "Annotaties vooruit doorlopen",
+		"cycleBackward": "Annotaties achteruit doorlopen",
+		"panTimeline": "Tijdlijn verschuiven",
+		"zoomTimeline": "Tijdlijn zoomen",
+		"dragWithoutSnapping": "Slepen zonder uitlijnen",
+		"openPreferences": "Voorkeuren openen",
+		"splitClip": "Splitsen bij afspeelkop"
+	},
+	"keys": {
+		"space": "Spatie",
+		"delete": "Del",
+		"scroll": "Scrollen",
+		"drag": "Slepen"
+	}
+}

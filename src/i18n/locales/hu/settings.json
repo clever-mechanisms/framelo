@@ -1,0 +1,820 @@
+{
+	"updates": {
+		"experimental": "Kísérleti frissítések",
+		"experimentalDescription": "Kapd meg a Framelo új verzióit még a széles körű kiadás előtt. Előfordulhat, hogy kevésbé stabilak.",
+		"saveFailed": "A frissítési csatorna módosítása sikertelen."
+	},
+	"zoom": {
+		"level": "Nagyítás mértéke",
+		"deleteZoom": "Nagyítás törlése",
+		"suggest": "Nagyítások javaslata kurzor alapján",
+		"autoApply": "Nagyítások automatikus hozzáadása új felvételekhez",
+		"autoApplyDescription": "Új felvétel megnyitásakor a nagyítások automatikusan oda kerülnek, ahol kattintottál vagy megálltál.",
+		"cameraMotion": "Nagyítás mozgása",
+		"motion": {
+			"focused": {
+				"label": "Fókuszált",
+				"description": "Gyors, határozott mozgások bemutatókhoz és útmutatókhoz."
+			},
+			"smooth": {
+				"label": "Sima",
+				"description": "Lassabb, lágyabb mozgások prezentációkhoz és igényes videókhoz."
+			},
+			"custom": {
+				"label": "Egyéni",
+				"description": "Saját időzítés. Az Időzítés finomhangolása alatt módosíthatod."
+			}
+		},
+		"glide": "Átúszás közeli nagyítások között",
+		"glideDescription": "Közvetlenül a következő nagyításra mozog ahelyett, hogy közben kicsinyítene.",
+		"motionBlur": "Mozgási elmosás",
+		"motionBlurDescription": "Lágyítja a képet gyors nagyítási mozgások közben.",
+		"zoomInDuration": "Ránagyítás időtartama",
+		"zoomOutDuration": "Kicsinyítés időtartama",
+		"classic": "Klasszikus animáció",
+		"classicDescription": "Egyszerű nagyítási görbék egy rögzített pontra. A nagyítások nem követik tovább a kurzort.",
+		"springCamera": "Rugós kamera",
+		"springCameraDescription": "A tekerés, a lejátszás és az export pontosan ugyanazt a nagyítást mutatja. Kapcsold ki a régebbi animációhoz.",
+		"listTitle": "Nagyítások ebben a videóban · {{count}}",
+		"listEmpty": "Még nincsenek nagyítások. Adj hozzá egyet az idővonalon, vagy kérj javaslatokat a kurzor alapján.",
+		"listLabel": "Nagyítások ebben a videóban",
+		"amount": "Mérték",
+		"whereToLook": "Fókuszpont",
+		"followCursor": "Kurzor követése",
+		"followCursorDescription": "Újraközpontosít, amikor a kurzor a nagyított nézet széléhez ér.",
+		"followCursorClassicDescription": "A klasszikus animáció aktív, így ez a nagyítás egy helyben marad. Kapcsold ki a Nagyítás lapon a kurzor követéséhez.",
+		"fixedSpot": "Rögzített pont",
+		"fixedSpotDescription": "Húzd a célpontot az előnézeten a hely kiválasztásához.",
+		"motionFollows": "A nagyítás mozgása a videó beállítását követi",
+		"changeMotion": "Nagyítás mozgásának módosítása ({{motion}})"
+	},
+	"trim": {
+		"deleteRegion": "Vágási szakasz törlése"
+	},
+	"speed": {
+		"playbackSpeed": "Lejátszási sebesség",
+		"selectRegion": "Jelölj ki egy sebességszakaszt a módosításhoz",
+		"deleteRegion": "Sebességszakasz törlése",
+		"label": "Sebesség",
+		"unsupported": "Nem támogatott előnézethez ezen az eszközön",
+		"normalHint": "Normál sebességgel játszik le.",
+		"fasterHint": "{{speed}} gyorsabban játszik le a felvettnél.",
+		"slowerHint": "Lassabban játszik le a felvettnél ({{speed}})."
+	},
+	"clip": {
+		"title": "Klip",
+		"mute": "Klip némítása",
+		"resetAudioSettings": "Hangbeállítások visszaállítása",
+		"mutedState": "A hang némítva van",
+		"unmutedState": "A hang szól",
+		"separateClipFromAudio": "Hang leválasztása a klipről",
+		"delete": "Klip törlése",
+		"sound": "Hang"
+	},
+	"effects": {
+		"title": "Videóeffektek",
+		"cursorStyleOptions": {
+			"macos": "macOS",
+			"tahoe": "Golden Gate",
+			"tahoe-inverted": "Golden Gate (invertált)",
+			"windows11": "Windows 11",
+			"dot": "Pont",
+			"figma": "Minimalista",
+			"lavender": "Levendula",
+			"parched": "Kiszáradt",
+			"chooper": "Chooper",
+			"amongus": "Among Us",
+			"turtle": "Teknős"
+		},
+		"backgroundBlur": "Elmosás",
+		"auto": "Automatikus",
+		"animationPresets": "Animációs sablonok",
+		"off": "Ki",
+		"uploadWebcamFootage": "Felvétel feltöltése",
+		"replaceWebcamFootage": "Felvétel cseréje",
+		"removeWebcamFootage": "Felvétel eltávolítása",
+		"webcamFootageAdded": "Kamerafelvétel csatolva",
+		"webcamFootageRemoved": "Kamerafelvétel eltávolítva",
+		"shadow": "Árnyék",
+		"shadowFineTune": "Árnyék finomhangolása",
+		"shadowSize": "Árnyék mérete",
+		"shadowOpacity": "Árnyék átlátszatlansága",
+		"shadowBlur": "Árnyék elmosása",
+		"border": "Szegély",
+		"borderDescription": "A felvétel sarkait követő vonal a keret körül.",
+		"borderWidth": "Szegély vastagsága",
+		"borderColor": "Szegély színe",
+		"customBorderColor": "Egyéni szegélyszín",
+		"borderOpacity": "Szegély átlátszatlansága",
+		"roundness": "Kerekítés",
+		"padding": "Margó",
+		"paddingLinked": "Összekapcsolt (egységes)",
+		"paddingUnlinked": "Különálló (aszimmetrikus)",
+		"paddingTop": "Fent",
+		"paddingBottom": "Lent",
+		"paddingLeft": "Bal",
+		"paddingRight": "Jobb",
+		"corners": "Sarkok",
+		"samePaddingAllSides": "Azonos margó minden oldalon"
+	},
+	"sections": {
+		"captions": "Feliratok",
+		"keys": "Billentyűk",
+		"zoom": "Nagyítás",
+		"cursor": "Kurzor",
+		"frame": "Keret",
+		"look": "Stílus",
+		"camera": "Kamera",
+		"audio": "Hang",
+		"movement": "Mozgás",
+		"shapeAndSize": "Alak és méret",
+		"canvas": "Vászon",
+		"title": "Szerkesztőeszközök"
+	},
+	"captions": {
+		"timelineQuickAdd": "Hozzáadás rámutatással az idővonalon",
+		"timelineQuickAddDescription": "Mutass a feliratsávra, és kattints egy felirat kézi hozzáadásához.",
+		"language": "Nyelv",
+		"downloading": "Letöltés...",
+		"generating": "Létrehozás...",
+		"defaultFont": "Alapértelmezett",
+		"animation": "Animáció",
+		"animationFade": "Áttűnés",
+		"animationRise": "Emelkedés",
+		"animationPop": "Felugrás",
+		"textColor": "Szövegszín",
+		"editor": {
+			"text": "Szöveg",
+			"start": "Kezdés",
+			"end": "Vége",
+			"splitAtPlayhead": "Darabolás a lejátszófejnél",
+			"mergeWithNext": "Összevonás a következővel",
+			"deleteCaption": "Felirat törlése"
+		},
+		"show": "Feliratok megjelenítése",
+		"languageAuto": "Automatikus felismerés",
+		"generate": "Feliratok generálása",
+		"regenerate": "Feliratok újragenerálása",
+		"clear": "Feliratok törlése",
+		"countNone": "A feliratok ezen a számítógépen készülnek a videóban elhangzottak alapján.",
+		"countOne": "1 felirat az idővonalon. Kattints rá a szöveg szerkesztéséhez.",
+		"countMany": "{{count}} felirat az idővonalon. Kattints bármelyikre a szerkesztéshez.",
+		"downloadModelAction": "Beszédmodell letöltése",
+		"downloadingModel": "Beszédmodell letöltése… {{percent}}%",
+		"downloadingModelStatus": "Beszédmodell letöltése",
+		"generatingStatus": "Feliratok generálása",
+		"modelMissing": "A feliratok ezen a számítógépen készülnek. A kezdéshez töltsd le egyszer a beszédmodellt.",
+		"modelError": "A beszédmodell letöltése sikertelen. Ellenőrizd a kapcsolatot, és próbáld újra.",
+		"modelReady": "Beszédmodell letöltve",
+		"remove": "Eltávolítás",
+		"removeModel": "Beszédmodell eltávolítása",
+		"customModelDescription": "Használj egy már meglévő Whisper modellfájlt a letöltött helyett.",
+		"useCustomModelFile": "Modellfájl kiválasztása…",
+		"textGroup": "Szöveg",
+		"font": "Betűtípus",
+		"size": "Méret",
+		"color": "Szín",
+		"boxAndAnimation": "Doboz és animáció",
+		"backdrop": "Háttér",
+		"animationLabel": "Felirat animációja",
+		"animationNone": "Nincs",
+		"lines": "Sorok",
+		"maxWidthLabel": "Maximális szélesség",
+		"distanceFromBottom": "Távolság alulról",
+		"cornerRadius": "Sarokkerekítés",
+		"editSaved": "Felirat frissítve",
+		"customVocabulary": "Egyéni szókincs",
+		"customVocabularyPlaceholder": "Nevek, mozaikszavak, szakkifejezések…",
+		"importSubtitles": ".srt/.vtt importálása",
+		"exportSubtitles": "Feliratok exportálása",
+		"importSuccess": "{{count}} felirat importálva",
+		"importFailed": "Nem sikerült feliratokat importálni ebből a fájlból.",
+		"exportSuccess": "Feliratok exportálva",
+		"exportFailed": "Nem sikerült exportálni a feliratokat.",
+		"exportEmpty": "Nincs exportálható felirat.",
+		"downloadFailed": "A beszédmodell letöltése sikertelen",
+		"modelDeleted": "Beszédmodell eltávolítva",
+		"modelPickerLabel": "Beszédmodell minősége",
+		"modelTierReady": "Letöltve",
+		"downloadingPercent": "Letöltés… {{percent}}%",
+		"download": "Letöltés",
+		"cancel": "Mégse",
+		"cancelDownload": "Letöltés megszakítása",
+		"downloadModelTier": "{{model}} modell letöltése",
+		"removeModelTier": "{{model}} modell eltávolítása",
+		"legacySmallLabel": "Korábbi Small modell",
+		"removeLegacyModel": "Korábbi beszédmodell eltávolítása",
+		"customModelActive": "Egyéni modell: {{file}}",
+		"modelTiers": {
+			"fast": {
+				"label": "Gyors",
+				"description": "Kompakt és gyors"
+			},
+			"recommended": {
+				"label": "Ajánlott",
+				"description": "Legjobb egyensúly"
+			},
+			"best": {
+				"label": "Legjobb",
+				"description": "Legnagyobb pontosság"
+			}
+		},
+		"presetsGroup": "Stílusbeállítások",
+		"applyPreset": "Stílus alkalmazása: {{name}}",
+		"presets": {
+			"cleanBox": "Tiszta doboz",
+			"boldSocial": "Félkövér közösségi",
+			"minimalShadow": "Finom árnyék",
+			"glassPill": "Üveg kapszula",
+			"cinema": "Mozi",
+			"karaoke": "Karaoke"
+		},
+		"weight": "Vastagság",
+		"weightRegular": "Normál",
+		"weightSemibold": "Félkövér",
+		"weightBold": "Kövér",
+		"weightHeavy": "Extrakövér",
+		"uppercase": "Nagybetűs",
+		"boxColor": "Doboz színe",
+		"position": "Pozíció",
+		"positionBottom": "Alul",
+		"positionMiddle": "Középen",
+		"positionTop": "Felül",
+		"wordHighlight": "Szókiemelés",
+		"highlightNone": "Ki",
+		"highlightColorMode": "Szín",
+		"highlightPill": "Kapszula",
+		"highlightScale": "Nagyítás",
+		"highlightColor": "Kiemelés színe",
+		"activeTextColor": "Aktív szöveg",
+		"outline": "Körvonal",
+		"outlineColor": "Körvonal színe",
+		"textShadow": "Vetett árnyék",
+		"edgeOffset": "Széltávolság"
+	},
+	"keystrokes": {
+		"show": "Billentyűleütések megjelenítése",
+		"none": "Ehhez a videóhoz nem lettek billentyűleütések rögzítve. Kapcsold be a Billentyűleütések rögzítése opciót a Beállítások > Felvétel alatt, majd készíts új felvételt.",
+		"count": "Rögzített billentyűleütések: {{count}}. A Beállításokban megadott felvételi parancsok sosem jelennek meg.",
+		"textGroup": "Szöveg",
+		"font": "Betűtípus",
+		"defaultFont": "Alapértelmezett",
+		"size": "Méret",
+		"weight": "Vastagság",
+		"weightRegular": "Normál",
+		"weightMedium": "Közepes",
+		"weightBold": "Félkövér",
+		"color": "Szín",
+		"textColor": "Szövegszín",
+		"boxGroup": "Doboz",
+		"background": "Háttér",
+		"backgroundColor": "Háttérszín",
+		"opacity": "Átlátszatlanság",
+		"position": "Pozíció",
+		"positionTopLeft": "Bal fent",
+		"positionTop": "Fent",
+		"positionTopRight": "Jobb fent",
+		"positionBottomLeft": "Bal lent",
+		"positionBottom": "Lent",
+		"positionBottomRight": "Jobb lent",
+		"keysGroup": "Megjelenített billentyűk",
+		"shortcuts": "Billentyűparancsok",
+		"shortcutsDescription": "Billentyűkombinációk, például ⌘K.",
+		"specialKeys": "Speciális billentyűk",
+		"specialKeysDescription": "Az Enter, Tab, Escape és a nyílbillentyűk szimbólumként.",
+		"uppercase": "Nagybetűs",
+		"timing": "Időzítés finomhangolása",
+		"fade": "Áttűnés",
+		"linger": "Megjelenés ideje",
+		"grouping": "Billentyűk összevonása ennyin belül"
+	},
+	"crop": {
+		"instruction": "Húzd az egyes oldalakat a vágási terület beállításához",
+		"top": "Fent",
+		"bottom": "Lent",
+		"left": "Bal",
+		"right": "Jobb",
+		"openEditor": "Vágásszerkesztő megnyitása",
+		"dialogTitle": "Felvétel körbevágása"
+	},
+	"deviceFrame": {
+		"title": "Ablakkeret",
+		"reset": "Ablakkeret visszaállítása",
+		"stylesLabel": "Keret stílusa",
+		"styles": {
+			"none": {
+				"label": "Nincs",
+				"description": "Változtatás nélkül mutatja a felvételt."
+			},
+			"macOS": {
+				"label": "macOS",
+				"description": "macOS ablak címsor a három vezérlőgombbal."
+			},
+			"windows": {
+				"label": "Windows",
+				"description": "Windows címsor ablakvezérlőkkel."
+			},
+			"browser": {
+				"label": "Böngésző",
+				"description": "Böngésző eszköztár címsorral."
+			},
+			"macbook": {
+				"label": "MacBook",
+				"description": "Laptopkeret a felvétel körül. Saját árnyékot vet, így az Árnyék és a Szegély nem érvényesül."
+			}
+		},
+		"theme": "Téma",
+		"themes": {
+			"dark": "Sötét",
+			"light": "Világos"
+		},
+		"windowTitle": "Ablak címe",
+		"windowTitlePlaceholder": "Névtelen",
+		"url": "Cím"
+	},
+	"color": {
+		"title": "Szín",
+		"reset": "Színek visszaállítása",
+		"presetsLabel": "Színsablonok",
+		"strength": "Erősség",
+		"grain": "Szemcsézettség",
+		"fineTune": "Színek finomhangolása",
+		"customDescription": "Saját színkorrekció. A Színek finomhangolása alatt módosíthatod.",
+		"exposure": "Expozíció",
+		"contrast": "Kontraszt",
+		"saturation": "Telítettség",
+		"temperature": "Színhőmérséklet",
+		"tint": "Árnyalat",
+		"fade": "Fakulás",
+		"splitTone": "Osztott színezés",
+		"vignette": "Vignetta",
+		"presets": {
+			"none": {
+				"label": "Nincs",
+				"description": "Eredeti színek, színkorrekció nélkül."
+			},
+			"cinematic": {
+				"label": "Mozis",
+				"description": "Kékeszöld árnyékok és narancsos csúcsfények enyhe szemcsézettséggel."
+			},
+			"golden": {
+				"label": "Meleg",
+				"description": "Meleg aranyóra hangulat."
+			},
+			"frost": {
+				"label": "Hűvös",
+				"description": "Hűvös, tiszta tónusok visszafogott színekkel."
+			},
+			"vivid": {
+				"label": "Élénk",
+				"description": "Erőteljesebb telítettség és kontraszt."
+			},
+			"noir": {
+				"label": "Noir",
+				"description": "Nagy kontrasztú fekete-fehér erős szemcsézettséggel."
+			},
+			"vintage": {
+				"label": "Retró",
+				"description": "Fakó, meleg filmes hatás lágy kontraszttal."
+			},
+			"midnight": {
+				"label": "Éjfél",
+				"description": "Sötét, hangulatos kékeszöld visszafogott színekkel."
+			},
+			"dreamy": {
+				"label": "Álomszerű",
+				"description": "Lágy, légies pasztellek emelt feketékkel."
+			}
+		}
+	},
+	"background": {
+		"title": "Háttér",
+		"color": "Szín",
+		"gradient": "Színátmenet",
+		"wallpaperPreview": "Háttérkép előnézete",
+		"uploadCustom": "Egyéni feltöltése",
+		"uploadSuccess": "Egyéni kép sikeresen feltöltve!",
+		"uploadError": "Tölts fel JPG, PNG vagy WebP képfájlt.",
+		"uploadErrorDescription": "Csak JPG, PNG és WebP képek támogatottak.",
+		"wallpaper": "Háttérkép",
+		"video": "Videó",
+		"addWallpaper": "Háttérkép hozzáadása",
+		"addVideoWallpaper": "Videóháttér hozzáadása",
+		"customWallpaper": "Egyéni háttérkép",
+		"customVideoWallpaper": "Egyéni videóháttér",
+		"customColor": "Egyéni szín",
+		"gradientItem": "Színátmenet {{index}}",
+		"videoUnsupported": "Nem támogatott formátum",
+		"videoUnsupportedDescription": "Válassz egy videófájlt (mp4, webm, mov stb.)",
+		"videoAdded": "Videóháttér hozzáadva",
+		"videoAddFailed": "A videóháttér importálása sikertelen"
+	},
+	"export": {
+		"codecTitle": "Kodek",
+		"codec": {
+			"h264Description": "Mindenhol lejátszható. Ajánlott.",
+			"hevcDescription": "Körülbelül 30%-kal kisebb. Nem játszható le Firefoxban és néhány régebbi Windows PC-n."
+		},
+		"loadProject": "Projekt betöltése",
+		"saveProject": "Projekt mentése",
+		"reportBug": "Hiba jelentése",
+		"starOnGithub": "Csillagozás GitHubon",
+		"destination": {
+			"title": "Hová készül ez a videó?",
+			"web": {
+				"label": "YouTube vagy weboldal",
+				"description": "Szélesvásznú, akár 1080p, 60 fps"
+			},
+			"social": {
+				"label": "X vagy LinkedIn",
+				"description": "Szélesvásznú, akár 1080p, 30 fps, kisebb fájl"
+			},
+			"vertical": {
+				"label": "Reels, Shorts, TikTok",
+				"description": "Függőleges 9:16 vászon, akár 1080p"
+			},
+			"best": {
+				"label": "Legjobb minőség",
+				"description": "Eredeti méret és arány, legtöbb részlet"
+			},
+			"custom": {
+				"label": "Egyéni",
+				"description": "Minden beállítást magad adhatsz meg"
+			}
+		},
+		"resolutionTitle": "Felbontás",
+		"resolutionOriginal": "Eredeti",
+		"resolutionAboveSource": "Az eredetinél ({{width}} × {{height}}) nagyobb méretek nem választhatók.",
+		"outputSize": "Kimenet: {{width}} × {{height}}",
+		"smoothnessTitle": "Folyamatosság",
+		"frameRate": "{{fps}} fps",
+		"qualityTitle": "Minőség",
+		"encodingLevel": {
+			"fast": "Kisebb",
+			"balanced": "Kiegyensúlyozott",
+			"quality": "Legjobb"
+		},
+		"encodingHint": {
+			"fast": "Legkisebb fájl és leggyorsabb export. Az apró részletek lágyabbak lehetnek.",
+			"balanced": "Éles szöveg észszerű fájlméret mellett.",
+			"quality": "A legtöbb részletet őrzi meg. Legnagyobb fájl."
+		},
+		"moreOptions": "További beállítások",
+		"captionSidecar": {
+			"title": "Feliratfájl exportálása",
+			"hint": ".srt és .vtt fájlok mentése az exportált videó mellé.",
+			"formatLabel": "Feliratfájl formátuma",
+			"format": {
+				"srt": "SRT",
+				"vtt": "VTT",
+				"both": "Mindkettő"
+			}
+		},
+		"saveLocation": {
+			"title": "Te választod ki a mentés helyét",
+			"hint": "Az exportálás végén mentési ablak nyílik meg, alapértelmezetten a Letöltések mappában."
+		},
+		"summaryFormat": "MP4 videó",
+		"estimate": "Legfeljebb kb. {{size}}",
+		"exportButton": "Videó exportálása",
+		"exportGifButton": "GIF exportálása",
+		"summaryFormatGif": "Végtelenített GIF",
+		"format": {
+			"title": "Formátum",
+			"mp4": "MP4 videó",
+			"gif": "GIF"
+		},
+		"gif": {
+			"sizeTitle": "Méret",
+			"hint": "A GIF-ek végtelenül ismétlődnek és nincs hangjuk. A rövid klipek 15 fps-sel könnyen megosztható méretűek maradnak."
+		}
+	},
+	"audio": {
+		"title": "Hang",
+		"volume": "Hangerő",
+		"deleteRegion": "Hang törlése",
+		"recorded": "Rögzített hang",
+		"microphone": "Mikrofon",
+		"systemAudio": "Rendszerhang",
+		"recordingTrack": "Felvétel",
+		"evenOutLoudness": "Hangerő kiegyenlítése",
+		"fadeIn": "Beúsztatás",
+		"fadeOut": "Kiúsztatás",
+		"voiceCleanup": {
+			"label": "Beszédhang tisztítása",
+			"description": "Eltávolítja az állandó háttérzajt (például ventilátor vagy zúgás) a mikrofonból. Az eredeti felvétel megmarad.",
+			"processing": "Mikrofon hangjának tisztítása…",
+			"skipped": "Nincs szünet a háttérzaj mintavételezéséhez, így a mikrofon hangja változatlan marad.",
+			"unsupported": "Nem elérhető: ez az FFmpeg változat nem támogatja a hangtisztítást. A mikrofon hangja változatlan marad.",
+			"error": "Nem sikerült megtisztítani a mikrofon hangját. Az eredeti hang kerül felhasználásra.",
+			"muted": "A mikrofon hangereje túl alacsony a tisztításhoz.",
+			"noMic": "Önálló mikrofonsáv szükséges hozzá. Ebben a felvételben nincs ilyen, vagy a mikrofon más hanggal van összekeverve.",
+			"levels": {
+				"off": "Ki",
+				"light": "Enyhe",
+				"balanced": "Kiegyensúlyozott",
+				"strong": "Erős"
+			}
+		},
+		"noRecordedAudio": "Ebben a videóban nincs rögzített hang.",
+		"music": "Zene és hangok",
+		"noMusic": "Még nincs zene vagy hang. A hozzáadott fájlok a lejátszófejnél kezdődnek.",
+		"addFile": "Hangfájl hozzáadása",
+		"untitled": "Hangfájl",
+		"sound": "Hang"
+	},
+	"inspector": {
+		"breadcrumb": "Vizsgáló navigáció",
+		"backTo": "Vissza ide: {{tab}}",
+		"showSwitch": "Megjelenítés",
+		"itemZoom": "Nagyítás {{index}}",
+		"itemClip": "Klip {{index}}",
+		"itemCaption": "Felirat {{index}}",
+		"itemAudio": "Hang {{index}}",
+		"itemText": "Szöveg {{index}}",
+		"itemImage": "Kép {{index}}",
+		"itemArrow": "Nyíl {{index}}",
+		"itemBlur": "Elmosás {{index}}"
+	},
+	"fineTune": {
+		"paddingPerSide": "Oldalankénti margó",
+		"zoomTiming": "Időzítés finomhangolása",
+		"cursorClicks": "Kattintások finomhangolása",
+		"cameraPosition": "Pozíció finomhangolása",
+		"speechModel": "Beszédmodell",
+		"captionLayout": "Elrendezés finomhangolása",
+		"cameraSize": "Körbevágás és egyéni méret",
+		"cursorPhysics": "Fizika finomhangolása"
+	},
+	"camera": {
+		"show": "Kamera megjelenítése",
+		"footage": "Felvétel",
+		"noFootageTitle": "Nincs kamerafelvétel",
+		"noFootageDescription": "Adj hozzá kamerafelvételt, hogy megjelenjen a videó felett.",
+		"cropNoFootage": "Adj hozzá kamerafelvételt a körbevágáshoz.",
+		"footageShown": "Megjelenítve ebben a videóban",
+		"footageHidden": "Csatolva, de elrejtve",
+		"shape": "Alak",
+		"shapes": {
+			"circle": "Kör",
+			"rounded": "Lekerekített",
+			"square": "Négyzet"
+		},
+		"size": "Méret",
+		"shadow": "Árnyék",
+		"roundness": "Kerekítés",
+		"width": "Szélesség",
+		"height": "Magasság",
+		"crop": "Körbevágás",
+		"position": "Pozíció",
+		"corner": "Kamera pozíciója",
+		"positions": {
+			"topLeft": "Bal fent",
+			"top": "Fent",
+			"topRight": "Jobb fent",
+			"left": "Balra",
+			"center": "Középen",
+			"right": "Jobbra",
+			"bottomLeft": "Bal lent",
+			"bottom": "Lent",
+			"bottomRight": "Jobb lent"
+		},
+		"margin": "Margó",
+		"mirror": "Tükrözés",
+		"shrinkWhileZoomed": "Kicsinyítés nagyításkor",
+		"customPosition": "Egyéni pozíció",
+		"horizontal": "Vízszintes",
+		"vertical": "Függőleges"
+	},
+	"looks": {
+		"title": "Mentett stílusok",
+		"hint": "Egy kattintással beállítja a hátteret, a keretet, a kurzort és a mozgást.",
+		"clean": "Letisztult",
+		"dusk": "Alkonyat",
+		"sand": "Homok",
+		"moss": "Moha",
+		"midnight": "Éjfél",
+		"noBackground": "Háttér nélkül",
+		"noBackgroundHint": "Bekapcsolja az Átlátszó hátteret. A kurzor- és nagyításbeállítások változatlanok maradnak.",
+		"saveCurrent": "Jelenlegi mentése",
+		"saveTitle": "Jelenlegi stílus mentése",
+		"saveDescription": "Elmenti a videó aktuális beállításait, hogy egy kattintással újrahasznosíthasd őket.",
+		"nameLabel": "Stílus neve",
+		"newRecordings": "Új felvételek",
+		"newRecordingsLastUsed": "Utoljára használt beállítások",
+		"usedForNewRecordings": "Új felvételekhez használva",
+		"renameAction": "Átnevezés…",
+		"renameTitle": "Stílus átnevezése",
+		"updateAction": "Frissítés a jelenlegi beállításokkal",
+		"exportAction": "JSON exportálása",
+		"import": "Importálás",
+		"importAriaLabel": "Stílus importálása JSON-ból"
+	},
+	"canvas": {
+		"aspectRatio": "Képarány",
+		"ratios": {
+			"native": "Felvételhez igazítás",
+			"widescreen": "16:9 · Szélesvásznú",
+			"vertical": "9:16 · Függőleges",
+			"square": "1:1 · Négyzet",
+			"standard": "4:3 · Normál",
+			"portrait": "4:5 · Álló",
+			"laptop": "16:10 · Laptop",
+			"laptopVertical": "10:16 · Laptop, álló",
+			"custom": "Egyéni {{ratio}}"
+		},
+		"crop": "Körbevágás",
+		"cropNone": "Nincs körbevágva",
+		"cropSummary": "A felvétel {{width}}% × {{height}}%-a",
+		"cropRecording": "Felvétel körbevágása…",
+		"resetCrop": "Körbevágás visszaállítása",
+		"transparentBackground": "Átlátszó háttér",
+		"transparentBackgroundHint": "A vásznat a felvételhez igazítja és eltávolítja a margót, így nem látszik háttér."
+	},
+	"cursor": {
+		"style": "Stílus",
+		"moreStyles": "Több stílus",
+		"fewerStyles": "Kevesebb stílus",
+		"size": "Méret",
+		"smoothing": "Simítás",
+		"clicks": "Kattintások",
+		"clickEffect": "Kattintás effekt",
+		"effects": {
+			"none": {
+				"label": "Nincs effekt",
+				"description": "Nincs kattintási animáció."
+			},
+			"ripple": {
+				"label": "Hullám",
+				"description": "Gyűrűk terjednek szét minden kattintásból."
+			},
+			"spotlight": {
+				"label": "Reflektorfény",
+				"description": "Lágy fény villan fel a mutató körül."
+			},
+			"echo": {
+				"label": "Visszhang",
+				"description": "Két lágy gyűrű pulzál kifelé."
+			}
+		},
+		"bounce": "Pattanás kattintáskor",
+		"bounceDescription": "A kurzor röviden megmozdul minden kattintáskor.",
+		"effectColor": "Effekt színe",
+		"customEffectColor": "Egyéni effektszín",
+		"effectSize": "Effekt mérete",
+		"effectOpacity": "Effekt átlátszatlansága",
+		"effectDuration": "Effekt időtartama",
+		"effectStyleHint": "Válassz fent egy kattintási effektet a szín, méret, átlátszatlanság és időtartam módosításához.",
+		"bounceStrength": "Pattanás ereje",
+		"bounceSpeed": "Pattanás sebessége",
+		"motionBlur": "Mozgási elmosás",
+		"motionBlurDescription": "Elmosódik a kurzor gyors mozgás közben.",
+		"sway": "Dőlés mozgás közben",
+		"loop": "Visszatérés a kezdőpozícióba a végén",
+		"loopDescription": "Végtelenített videókhoz.",
+		"pressShrink": "Összehúzódás kattintáskor",
+		"pressShrinkDescription": "A kurzor közvetlenül kattintás előtt összehúzódik, felengedéskor visszanő.",
+		"hideWhenIdle": "Elrejtés tétlenségkor",
+		"hideWhenIdleDescription": "Elhalványítja a kurzort, amikor megáll.",
+		"hideWhenIdleDelay": "Elrejtés ennyi után",
+		"freezeAtEnd": "Megállás a végén",
+		"physicsHint": "A Nagyítás lapon lévő Nagyítás mozgása ezeket is beállítja a méret, a simítás és a pattanás mellett.",
+		"stiffness": "Merevség",
+		"damping": "Csillapítás",
+		"mass": "Tömeg",
+		"show": "Kurzor megjelenítése",
+		"styleGrid": "Kurzor stílusa"
+	},
+	"preferences": {
+		"title": "Beállítások",
+		"sectionsLabel": "Beállítások szakaszai",
+		"menuItem": "Beállítások…",
+		"saveFailed": "Nem sikerült menteni ezt a beállítást.",
+		"sections": {
+			"general": "Általános",
+			"recording": "Felvétel",
+			"shortcuts": "Billentyűparancsok",
+			"permissions": "Engedélyek",
+			"updates": "Frissítések",
+			"about": "A Framelo névjegye",
+			"developer": "Fejlesztői"
+		},
+		"general": {
+			"appearance": "Megjelenés",
+			"light": "Világos",
+			"dark": "Sötét",
+			"system": "Rendszer",
+			"onboarding": "Bevezetés",
+			"onboardingDescription": "Járd végig újra az üdvözlő és engedélybeállító lépéseket.",
+			"showOnboarding": "Bevezetés megjelenítése",
+			"whereProjectsGo": "Projektek mentési helye",
+			"projectsFolder": "Projektek mappája",
+			"projectsFolderDescription": "Az elnevezett projektek automatikusan ide kerülnek. Az előnézetek frissülnek, amikor visszatérsz a Könyvtárba."
+		},
+		"folder": {
+			"showInFinder": "Megjelenítés a Finderben",
+			"change": "Módosítás…",
+			"loading": "Betöltés…",
+			"openFailed": "A mappa megnyitása sikertelen."
+		},
+		"recording": {
+			"whereRecordingsGo": "Felvételek mentési helye",
+			"recordingsFolder": "Felvételek mappája",
+			"changeFailed": "A felvételek mappájának módosítása sikertelen.",
+			"recordKeystrokes": "Billentyűleütések rögzítése",
+			"recordKeystrokesDescription": "Minden új felvétel mellé elmenti a lenyomott billentyűket, módosítókat és az időzítést.",
+			"recordKeystrokesMacNote": "A jelszómezőkbe írt karaktereket kihagyja. A macOS Bemenetfigyelés hozzáférést kérhet.",
+			"whileRecording": "Felvétel közben",
+			"countdown": "Visszaszámlálás felvétel előtt",
+			"countdownOff": "Ki",
+			"countdownSeconds": "{{seconds}} mp",
+			"hideRecorderBar": "Felvételi sáv elrejtése a felvételeken",
+			"hideRecorderBarDescription": "Csak felvétel közben érvényes. A tétlen felvételi sáv továbbra is megjelenik a képernyőképeken.",
+			"floatingCamera": "Lebegő kameraelőnézet megjelenítése felvétel közben",
+			"floatingCameraDescription": "Csak bekapcsolt kameránál. A felvételi sáv kameramenüjéből továbbra is elrejtheted.",
+			"videoQuality": "Videóminőség",
+			"frameRate": "Képkockasebesség",
+			"frameRateDescription": "Új felvételekhez. A 120 fps-hez 120 Hz-es képfrissítésű kijelző szükséges.",
+			"frameRateOption": "{{fps}} fps",
+			"quality": "Minőség",
+			"qualityCompatibility": "Kisebb fájlok",
+			"qualityBalanced": "Kiegyensúlyozott",
+			"qualityHigh": "Nagy részletesség",
+			"qualityCompatibilityDescription": "Kevesebb tárhelyet használ. Az apró szövegek és a gyors mozgás kevésbé részletes.",
+			"qualityBalancedDescription": "Éles szöveg praktikus fájlméret mellett. A legtöbb felvételhez ez a legjobb.",
+			"qualityHighDescription": "A legtöbb részletet őrzi meg erős nagyításokhoz. Nagyobb fájlokat készít.",
+			"inTheEditor": "A szerkesztőben",
+			"newRecordingLook": "Stílus",
+			"newRecordingLookDescription": "Az új felvételek ezzel a mentett stílussal nyílnak meg. Stílusokat a szerkesztő Stílus lapján menthetsz.",
+			"afterRecordingGroup": "Felvétel után",
+			"afterRecording": "Amikor a felvétel megáll",
+			"afterRecordingDescription": "A kártyáról a szerkesztő megnyitása nélkül szerkesztheted, megnyithatod, másolhatod, megmutathatod vagy törölheted a felvételt.",
+			"afterRecordingOpenEditor": "Szerkesztő megnyitása",
+			"afterRecordingShowCard": "Kártya megjelenítése",
+			"autoGenerateCaptions": "Feliratok automatikus készítése",
+			"autoGenerateCaptionsDescription": "Helyben fut le, amikor új felvétel nyílik meg a szerkesztőben, ha már telepítve van beszédmodell."
+		},
+		"shortcuts": {
+			"description": "A billentyűparancsok akkor működnek a szerkesztőben, amikor nem szövegmezőbe írsz.",
+			"customizeTitle": "Szerkesztő parancsai",
+			"customizeDescription": "Válassz saját billentyűket a nagyításhoz, daraboláshoz, lejátszáshoz és más műveletekhez.",
+			"customize": "Testreszabás…",
+			"editor": "Szerkesztő",
+			"app": "Alkalmazás",
+			"openProjects": "Projektek megnyitása",
+			"saveProject": "Projekt mentése",
+			"saveProjectAs": "Projekt mentése másként",
+			"global": {
+				"title": "Felvétel bármely alkalmazásból",
+				"description": "Akkor is működnek, amikor nem a Framelo az aktív alkalmazás. Kattints egy parancsra, majd nyomd le a billentyűket; az Esc megszakítja. Ha valamelyik nem reagál, lehet, hogy egy másik alkalmazás már használja.",
+				"actions": {
+					"toggleRecording": "Felvétel indítása / leállítása",
+					"togglePause": "Felvétel szüneteltetése / folytatása",
+					"restartRecording": "Felvétel újrakezdése",
+					"discardRecording": "Felvétel elvetése"
+				},
+				"notSet": "Nincs beállítva",
+				"pressKeys": "Nyomj le billentyűket…",
+				"change": "{{action}} parancs módosítása",
+				"clear": "{{action}} parancs törlése",
+				"inUse": "Ezt a parancsot egy másik alkalmazás használja, ezért most nem működik.",
+				"problems": {
+					"unsupportedKey": "Ez a billentyű nem használható billentyűparancshoz.",
+					"needsModifier": "Használd a ⌘ vagy a Ctrl billentyűt egy másik módosítóval együtt, vagy válassz funkcióbillentyűt.",
+					"reserved": "Ezt a parancsot a rendszer már használja.",
+					"duplicate": "Már használatban van ehhez: {{action}}.",
+					"unavailable": "Ezt a parancsot egy másik alkalmazás használja. Válassz másikat."
+				}
+			}
+		},
+		"permissions": {
+			"descriptionMac": "A Framelo ezekre az engedélyekre szorul a felvételhez. Miután engedélyeztél egyet a Rendszerbeállításokban, térj vissza ide; a macOS kérheti a Framelo újraindítását.",
+			"checkFailed": "Az engedélyek ellenőrzése sikertelen. Próbáld újra.",
+			"openFailed": "A Rendszerbeállítások megnyitása sikertelen.",
+			"screen": "Képernyőfelvétel",
+			"screenDescription": "Rögzítsd a képernyőt, az ablakokat és a kijelölt területeket.",
+			"accessibility": "Kisegítő lehetőségek (kurzor)",
+			"accessibilityDescription": "Kövesd a kurzort és emeld ki a kattintásokat.",
+			"microphone": "Mikrofon",
+			"microphoneDescription": "Rögzítsd a hangodat mikrofonnal.",
+			"camera": "Kamera",
+			"cameraDescription": "Rögzítsd magadat kamerával.",
+			"checkAgain": "Ellenőrzés újra",
+			"openSetup": "Engedélybeállítás megnyitása…",
+			"checking": "Ellenőrzés…",
+			"allowed": "Engedélyezve",
+			"onDemand": "Első használatkor kérdez",
+			"blocked": "Letiltva",
+			"allow": "Engedélyezés…",
+			"allowNamed": "{{name}} engedélyezése",
+			"opening": "Megnyitás…"
+		},
+		"about": {
+			"version": "{{version}}. verzió"
+		},
+		"developer": {
+			"previewUpdate": "Frissítési felület előnézete",
+			"preview": "Előnézet"
+		}
+	}
+}

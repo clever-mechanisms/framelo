@@ -1,0 +1,139 @@
+{
+	"app": {
+		"name": "Framelo",
+		"editorTitle": "Framelo Editor",
+		"subtitle": "Запис і редагування екрана",
+		"language": "Мова",
+		"manageRecordings": "Відкрити папку записів",
+		"forkNotice": "Framelo — форк Recordly від webadderall (AGPL-3.0)"
+	},
+	"actions": {
+		"cancel": "Скасувати",
+		"close": "Закрити",
+		"export": "Експортувати",
+		"load": "Завантажити",
+		"redo": "Повторити",
+		"reset": "Скинути",
+		"save": "Зберегти",
+		"undo": "Скасувати дію",
+		"delete": "Видалити",
+		"done": "Готово"
+	},
+	"errors": {
+		"invalidFileType": "Неприпустимий тип файлу",
+		"failedToUploadImage": "Не вдалося завантажити зображення",
+		"fileReadError": "Під час читання файлу сталася помилка."
+	},
+	"dashboard": {
+		"unedited": {
+			"nav": "Нередаговані записи",
+			"list": "Нередаговані записи",
+			"search": "Пошук нередагованих записів",
+			"searchPlaceholder": "Пошук нередагованих записів…",
+			"loading": "Завантаження записів…",
+			"noMatches": "Немає відповідних записів",
+			"empty": "Поки немає нередагованих записів",
+			"loadFailed": "Не вдалося завантажити записи",
+			"selectToRemove": "Вибрати записи для видалення",
+			"sort": "Сортувати записи",
+			"nameLabel": "Назва запису",
+			"preview": "Перегляд запису"
+		},
+		"projects": {
+			"search": "Пошук проєктів",
+			"searchPlaceholder": "Пошук проєктів…",
+			"sort": "Сортувати проєкти",
+			"selectToDelete": "Вибрати проєкти для видалення",
+			"list": "Ваші проєкти",
+			"nameLabel": "Назва проєкту",
+			"noMatches": "Немає відповідних проєктів",
+			"empty": "Тут поки що порожньо..."
+		},
+		"label": "Панель проєктів",
+		"nav": {
+			"label": "Навігація бібліотекою",
+			"home": "Бібліотека",
+			"recordNew": "Новий запис",
+			"recordFirst": "Запишіть перше відео"
+		},
+		"folders": {
+			"title": "Папки",
+			"new": "Нова папка",
+			"untitled": "Папка без назви",
+			"untitledNumbered": "Папка без назви {{index}}",
+			"nameLabel": "Назва папки",
+			"options": "Параметри папки",
+			"optionsFor": "Параметри для {{name}}",
+			"rename": "Перейменувати",
+			"remove": "Видалити папку",
+			"changeColor": "Змінити колір для {{name}}",
+			"color": "Колір папки",
+			"colors": "Кольори папок",
+			"hexColor": "Hex-колір",
+			"saveCustomColor": "Зберегти власний колір",
+			"removeCustomColor": "Видалити власний колір",
+			"saveFailed": "Не вдалося зберегти папки",
+			"forItem": "Папки для {{name}}",
+			"removeItem": "Прибрати {{name}} з папки {{folder}}",
+			"more": "Ще папок ({{count}}): {{names}}",
+			"emptyTitle": "Ця папка порожня",
+			"emptyHint": "Усе, що ви додасте до цієї папки, з’явиться тут."
+		},
+		"filters": {
+			"label": "Фільтри за часом",
+			"all": "Усі",
+			"week": "Останні 7 днів",
+			"month": "Останні 30 днів"
+		},
+		"sort": {
+			"lastEdited": "Останні змінені",
+			"lastCreated": "Останні створені",
+			"name": "Назва"
+		},
+		"selection": {
+			"selectAll": "Вибрати все",
+			"count": "Вибрано: {{count}}",
+			"remove": "Прибрати",
+			"select": "Вибрати"
+		},
+		"import": "Імпортувати",
+		"retry": "Повторити",
+		"clearSearch": "Очистити пошук",
+		"card": {
+			"addFolder": "Додати папку",
+			"addFolderTo": "Додати папку до {{name}}",
+			"assignFolder": "Призначити папку проєкту",
+			"removeFromAllFolders": "Прибрати з усіх папок",
+			"createFolderFirst": "Створіть папку на бічній панелі",
+			"optionsFor": "Параметри для {{name}}",
+			"options": "Параметри проєкту",
+			"previewFile": "Переглянути файл",
+			"openProject": "Відкрити проєкт",
+			"rename": "Перейменувати",
+			"showInFolder": "Показати в папці",
+			"showNameInFolder": "Показати {{name}} у папці",
+			"removeFromLibrary": "Прибрати з бібліотеки",
+			"deleteProject": "Видалити проєкт"
+		},
+		"announcements": {
+			"label": "Оголошення",
+			"sidebarLabel": "Оголошення бічної панелі",
+			"previous": "Попереднє оголошення",
+			"next": "Наступне оголошення",
+			"choose": "Вибрати оголошення",
+			"item": "Оголошення {{index}}",
+			"openFailed": "Не вдалося відкрити оголошення",
+			"linkFailed": "Не вдалося відкрити посилання",
+			"learnMore": "Докладніше"
+		},
+		"errors": {
+			"actionFailed": "Не вдалося виконати дію",
+			"preferencesSaveFailed": "Не вдалося зберегти налаштування бібліотеки"
+		}
+	},
+	"toast": {
+		"copy": "Копіювати",
+		"errorCopied": "Помилку скопійовано",
+		"copyFailed": "Не вдалося скопіювати помилку"
+	}
+}

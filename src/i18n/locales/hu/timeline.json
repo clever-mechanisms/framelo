@@ -1,0 +1,85 @@
+{
+	"zoom": {
+		"cannotPlace": "Ide nem helyezhető el nagyítás",
+		"existsOrNoSpace": "Itt már van nagyítás, vagy nincs elég hely a következő nagyításig vagy a klip végéig.",
+		"suggestHandlerUnavailable": "A nagyítási javaslatok jelenleg nem érhetők el.",
+		"noTelemetry": "Nincs kurzormozgás ebben a videóban",
+		"recordFirst": "A javaslatok a Framelo által minden képernyőfelvételhez mentett kurzormozgást használják. Készíts képernyőfelvételt a használatukhoz.",
+		"noUsableTelemetry": "Nincs elég kurzormozgás",
+		"notEnoughMovement": "A kurzor alig mozog ebben a felvételben, így nincs mire ránagyítani.",
+		"noInteractionMoments": "Nincsenek egyértelmű ránagyítható pillanatok",
+		"tryRecording": "A javaslatok a kattintásokat és a kurzor megállásait keresik. Felvétel közben állj meg röviden a fontos műveleteknél.",
+		"noAutoZoomSlots": "Nincs hely további nagyításoknak",
+		"dwellPointsOverlap": "Minden megtalált pillanathoz már tartozik nagyítás.",
+		"addedSuggestionsOne": "1 javasolt nagyítás hozzáadva",
+		"addedSuggestionsMany": "{{count}} javasolt nagyítás hozzáadva",
+		"label": "Nagyítás {{index}}",
+		"modeShort": {
+			"auto": "Kurzor",
+			"manual": "Rögzített"
+		}
+	},
+	"caption": {
+		"cannotPlace": "Ide nem helyezhető el felirat",
+		"alreadyExists": "Ezen a ponton már van felirat."
+	},
+	"trim": {
+		"cannotPlace": "Ide nem helyezhető el vágás",
+		"existsOrNoSpace": "Ezen a helyen már van vágás, vagy nincs elég szabad hely.",
+		"label": "Vágás {{index}}",
+		"addTrim": "Vágás hozzáadása (T)"
+	},
+	"speed": {
+		"cannotPlace": "Ide nem helyezhető el sebesség",
+		"existsOrNoSpace": "Ezen a helyen már van sebességszakasz, vagy nincs elég szabad hely.",
+		"label": "Sebesség"
+	},
+	"annotation": {
+		"image": "Kép",
+		"addAnnotation": "Megjegyzés hozzáadása (A)"
+	},
+	"addSpeed": "Sebesség hozzáadása (S)",
+	"resizeLeft": "Átméretezés balról",
+	"resizeRight": "Átméretezés jobbról",
+	"tracks": {
+		"video": "Videó",
+		"zoom": "Nagyítás",
+		"annotations": "Szöveg és alakzatok",
+		"audio": "Hang",
+		"captions": "Feliratok",
+		"audioFile": "Hangfájl",
+		"addZoom": "Nagyítás hozzáadása a lejátszófejnél",
+		"addAnnotation": "Szöveg, nyíl, kép vagy elmosás hozzáadása",
+		"addAudio": "Hangfájl hozzáadása",
+		"addCaption": "Felirat hozzáadása a lejátszófejnél",
+		"cuttingHelp": "Hogyan működik a vágás",
+		"annotationHint": "Nyomd le a(z) {{key}} billentyűt vagy a + gombot szöveg és alakzatok hozzáadásához",
+		"zoomHint": "Kattints vagy nyomd le a(z) {{key}} billentyűt nagyítás hozzáadásához",
+		"audioHint": "Kattints a + gombra hangfájl hozzáadásához"
+	},
+	"toolbar": {
+		"splitAtPlayhead": "Darabolás a lejátszófejnél",
+		"navigationHint": "{{panKey}} + görgetés a mozgatáshoz · {{zoomKey}} + görgetés a nagyításhoz",
+		"timelineZoom": "Idővonal nagyítása",
+		"zoomIn": "Idővonal nagyítása",
+		"zoomOut": "Idővonal kicsinyítése"
+	},
+	"cuttingHelp": {
+		"title": "Hogyan működik a vágás",
+		"description": "Vágd ki a felvétel nem kívánt részeit. Az eredeti fájl sosem módosul.",
+		"splitTitle": "Darabolás",
+		"splitBody": "Vidd a lejátszófejet oda, ahol a vágás kezdődjön vagy végződjön, majd nyomd le a(z) {{key}} billentyűt vagy kattints a Darabolás a lejátszófejnél gombra.",
+		"removeTitle": "Rész eltávolítása",
+		"removeBody": "Kattints a nem kívánt részre, majd nyomd le a Delete billentyűt. Az utána lévő részek összezárnak.",
+		"trimTitle": "Végek rövidítése",
+		"trimBody": "Húzd egy rész bal vagy jobb szélét, hogy később kezdődjön vagy korábban végződjön.",
+		"speedTitle": "Sebesség módosítása",
+		"speedBody": "Jelölj ki egy részt, hogy a bal oldali panelen felgyorsítsd, lelassítsd vagy elnémítsd.",
+		"removed": "Eltávolítva",
+		"result": "Exportált videó"
+	},
+	"empty": {
+		"title": "Nincs betöltött videó",
+		"description": "Húzz ide egy videót a szerkesztés megkezdéséhez"
+	}
+}

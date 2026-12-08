@@ -1,0 +1,281 @@
+.electronNoDrag {
+	-webkit-app-region: no-drag;
+}
+
+.bar {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	width: max-content;
+	max-width: 1200px;
+	background: var(--launch-bar-bg);
+	border: 1px solid var(--launch-bar-border);
+	/* Concentric with its 36px pill controls: the same 6px inset on every side. */
+	border-radius: 9999px;
+	padding: var(--launch-bar-inset);
+	box-shadow: var(--launch-bar-shadow);
+	overflow: visible;
+	position: relative;
+	transform-origin: center bottom;
+}
+
+.barStateViewport {
+	position: relative;
+	display: flex;
+	align-items: center;
+	flex: 0 1 auto;
+	min-height: 36px;
+	min-width: fit-content;
+}
+
+.barState {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex: 0 1 auto;
+	white-space: nowrap;
+	min-width: fit-content;
+	pointer-events: auto;
+}
+
+/*
+ * Menus size to their longest row, so no translation is cut short, from a
+ * minimum width up to a cap; the width classes below only change the minimum.
+ * They grow up to the room above the bar that the popover measured (its inline
+ * max-height), so the camera menu's settings are not cut off in the HUD window,
+ * and scroll only past that.
+ */
+.menuCard {
+	width: max-content;
+	min-width: 300px;
+	max-width: min(420px, calc(100vw - 20px));
+	max-height: inherit;
+	overflow-y: auto;
+	overflow-x: hidden;
+	pointer-events: auto;
+}
+
+.menuCardCompact {
+	min-width: 220px;
+}
+
+/* Room for a full device name next to the level meter. */
+.menuCardWide {
+	min-width: 340px;
+}
+
+/* Menu section caption: 12/600 muted, on the rows' icon column. */
+.ddLabel {
+	font-size: var(--text-xs);
+	line-height: var(--text-xs--line-height);
+	font-weight: 600;
+	color: var(--launch-label);
+	padding: 6px 10px 4px;
+}
+
+.finalizingState {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 240px;
+	min-height: 36px;
+	padding-inline: 4px 12px;
+	color: var(--foreground);
+}
+
+.finalizingSpin {
+	color: var(--accent);
+	animation: finalizingSpin 0.9s linear infinite;
+}
+
+/* Title 13/600, subtitle 12/400 muted (RULES.md "Type"). */
+.finalizingCopy {
+	display: flex;
+	flex-direction: column;
+	font-size: var(--text-sm);
+	line-height: var(--text-sm--line-height);
+	font-weight: 600;
+}
+
+.finalizingCopy small {
+	color: var(--muted);
+	font-size: var(--text-xs);
+	line-height: var(--text-xs--line-height);
+	font-weight: 400;
+}
+
+@keyframes finalizingSpin {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.recDot {
+	width: 10px;
+	height: 10px;
+	flex-shrink: 0;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.recordingWebcamPreview {
+	position: fixed;
+	right: 32px;
+	bottom: 120px;
+	overflow: hidden;
+	border-radius: 1rem;
+	background: var(--launch-surface);
+	border: 1px solid var(--launch-bar-border);
+	/* Same lift as the bar; a stronger edge on hover says it can be moved. */
+	box-shadow: var(--launch-bar-shadow);
+	transition: border-color 150ms ease-out;
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+	will-change: transform;
+	z-index: 120;
+}
+
+.recordingWebcamPreview:active {
+	cursor: grabbing;
+}
+
+.recordingWebcamPreview:hover {
+	border-color: color-mix(in oklab, var(--foreground) 24%, transparent);
+}
+
+.recordingWebcamPreviewResizeHandle {
+	position: absolute;
+	z-index: 1;
+	width: 20px;
+	height: 20px;
+}
+
+/* Corner grips: hidden at rest, fade in while the preview is hovered. */
+.recordingWebcamPreviewResizeHandle::after {
+	content: "";
+	position: absolute;
+	width: 10px;
+	height: 10px;
+	border: 0 solid rgb(255 255 255 / 0.9);
+	filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.5));
+	opacity: 0;
+	transition: opacity 150ms ease-out;
+}
+
+.recordingWebcamPreview:hover .recordingWebcamPreviewResizeHandle::after {
+	opacity: 1;
+}
+
+.recordingWebcamPreviewResizeHandle[data-resize-handle="nw"]::after {
+	top: 6px;
+	left: 6px;
+	border-top-width: 2px;
+	border-left-width: 2px;
+	border-top-left-radius: 6px;
+}
+
+.recordingWebcamPreviewResizeHandle[data-resize-handle="ne"]::after {
+	top: 6px;
+	right: 6px;
+	border-top-width: 2px;
+	border-right-width: 2px;
+	border-top-right-radius: 6px;
+}
+
+.recordingWebcamPreviewResizeHandle[data-resize-handle="sw"]::after {
+	bottom: 6px;
+	left: 6px;
+	border-bottom-width: 2px;
+	border-left-width: 2px;
+	border-bottom-left-radius: 6px;
+}
+
+.recordingWebcamPreviewResizeHandle[data-resize-handle="se"]::after {
+	bottom: 6px;
+	right: 6px;
+	border-bottom-width: 2px;
+	border-right-width: 2px;
+	border-bottom-right-radius: 6px;
+}
+
+.recordingWebcamPreviewResizeHandle[data-resize-handle="nw"] {
+	top: 0;
+	left: 0;
+	cursor: nwse-resize;
+}
+
+.recordingWebcamPreviewResizeHandle[data-resize-handle="ne"] {
+	top: 0;
+	right: 0;
+	cursor: nesw-resize;
+}
+
+.recordingWebcamPreviewResizeHandle[data-resize-handle="sw"] {
+	bottom: 0;
+	left: 0;
+	cursor: nesw-resize;
+}
+
+.recordingWebcamPreviewResizeHandle[data-resize-handle="se"] {
+	bottom: 0;
+	right: 0;
+	cursor: nwse-resize;
+}
+
+/* A circle clips the corners, so centre the handles on its edge at 45° (1 - 1/√2 of the radius). */
+.recordingWebcamPreview[data-shape="circle"] .recordingWebcamPreviewResizeHandle {
+	margin: calc(14.64% - 10px);
+}
+
+/* There a corner bracket would be clipped by the edge: each grip is a short stroke along the
+   edge instead, the brackets' weight and color, nudged just inside the circle. */
+.recordingWebcamPreview[data-shape="circle"] .recordingWebcamPreviewResizeHandle::after {
+	inset: auto;
+	top: 50%;
+	left: 50%;
+	width: 16px;
+	height: 2px;
+	border: 0;
+	border-radius: 9999px;
+	background: rgb(255 255 255 / 0.9);
+	transform: translate(-50%, -50%) translate(var(--grip-x), var(--grip-y))
+		rotate(var(--grip-angle));
+}
+
+.recordingWebcamPreview[data-shape="circle"] [data-resize-handle="nw"] {
+	--grip-x: 4px;
+	--grip-y: 4px;
+	--grip-angle: -45deg;
+}
+
+.recordingWebcamPreview[data-shape="circle"] [data-resize-handle="ne"] {
+	--grip-x: -4px;
+	--grip-y: 4px;
+	--grip-angle: 45deg;
+}
+
+.recordingWebcamPreview[data-shape="circle"] [data-resize-handle="sw"] {
+	--grip-x: 4px;
+	--grip-y: -4px;
+	--grip-angle: 45deg;
+}
+
+.recordingWebcamPreview[data-shape="circle"] [data-resize-handle="se"] {
+	--grip-x: -4px;
+	--grip-y: -4px;
+	--grip-angle: -45deg;
+}
+
+.recordingWebcamPreviewVideo {
+	display: block;
+	height: 100%;
+	width: 100%;
+	object-fit: cover;
+	border-radius: inherit;
+	overflow: hidden;
+	transform: translateZ(0);
+}

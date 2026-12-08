@@ -1,0 +1,139 @@
+{
+	"app": {
+		"name": "Framelo",
+		"editorTitle": "Editor de Framelo",
+		"subtitle": "Grabación de pantalla y edición",
+		"language": "Idioma",
+		"manageRecordings": "Abrir carpeta de grabaciones",
+		"forkNotice": "Framelo: un fork de Recordly de webadderall (AGPL-3.0)"
+	},
+	"actions": {
+		"cancel": "Cancelar",
+		"close": "Cerrar",
+		"export": "Exportar",
+		"load": "Cargar",
+		"redo": "Rehacer",
+		"reset": "Restablecer",
+		"save": "Guardar",
+		"undo": "Deshacer",
+		"delete": "Eliminar",
+		"done": "Hecho"
+	},
+	"errors": {
+		"invalidFileType": "Tipo de archivo inválido",
+		"failedToUploadImage": "Error al subir la imagen",
+		"fileReadError": "Hubo un error al leer el archivo."
+	},
+	"dashboard": {
+		"unedited": {
+			"nav": "Grabaciones sin editar",
+			"list": "Grabaciones sin editar",
+			"search": "Buscar grabaciones sin editar",
+			"searchPlaceholder": "Buscar grabaciones sin editar…",
+			"loading": "Cargando grabaciones…",
+			"noMatches": "No hay grabaciones que coincidan",
+			"empty": "Aún no hay grabaciones sin editar",
+			"loadFailed": "No se pudieron cargar las grabaciones",
+			"selectToRemove": "Seleccionar grabaciones para quitar",
+			"sort": "Ordenar grabaciones",
+			"nameLabel": "Nombre de la grabación",
+			"preview": "Vista previa de la grabación"
+		},
+		"projects": {
+			"search": "Buscar proyectos",
+			"searchPlaceholder": "Buscar proyectos…",
+			"sort": "Ordenar proyectos",
+			"selectToDelete": "Seleccionar proyectos para eliminar",
+			"list": "Tus proyectos",
+			"nameLabel": "Nombre del proyecto",
+			"noMatches": "No hay proyectos que coincidan",
+			"empty": "Esto está muy vacío..."
+		},
+		"label": "Panel de proyectos",
+		"nav": {
+			"label": "Navegación de la biblioteca",
+			"home": "Biblioteca",
+			"recordNew": "Nueva grabación",
+			"recordFirst": "Graba tu primer vídeo"
+		},
+		"folders": {
+			"title": "Carpetas",
+			"new": "Nueva carpeta",
+			"untitled": "Carpeta sin título",
+			"untitledNumbered": "Carpeta sin título {{index}}",
+			"nameLabel": "Nombre de la carpeta",
+			"options": "Opciones de la carpeta",
+			"optionsFor": "Opciones de {{name}}",
+			"rename": "Cambiar nombre",
+			"remove": "Quitar carpeta",
+			"changeColor": "Cambiar el color de {{name}}",
+			"color": "Color de la carpeta",
+			"colors": "Colores de carpeta",
+			"hexColor": "Color hexadecimal",
+			"saveCustomColor": "Guardar color personalizado",
+			"removeCustomColor": "Quitar color personalizado",
+			"saveFailed": "No se pudieron guardar las carpetas",
+			"forItem": "Carpetas de {{name}}",
+			"removeItem": "Quitar {{name}} de {{folder}}",
+			"more": "{{count}} carpetas más: {{names}}",
+			"emptyTitle": "Esta carpeta está vacía",
+			"emptyHint": "Todo lo que añadas a esta carpeta aparecerá aquí."
+		},
+		"filters": {
+			"label": "Filtros de tiempo",
+			"all": "Todo",
+			"week": "Últimos 7 días",
+			"month": "Últimos 30 días"
+		},
+		"sort": {
+			"lastEdited": "Última edición",
+			"lastCreated": "Creación más reciente",
+			"name": "Nombre"
+		},
+		"selection": {
+			"selectAll": "Seleccionar todo",
+			"count": "{{count}} seleccionados",
+			"remove": "Quitar",
+			"select": "Seleccionar"
+		},
+		"import": "Importar",
+		"retry": "Reintentar",
+		"clearSearch": "Borrar búsqueda",
+		"card": {
+			"addFolder": "Añadir carpeta",
+			"addFolderTo": "Añadir {{name}} a una carpeta",
+			"assignFolder": "Asignar carpeta al proyecto",
+			"removeFromAllFolders": "Quitar de todas las carpetas",
+			"createFolderFirst": "Crea una carpeta en la barra lateral",
+			"optionsFor": "Opciones de {{name}}",
+			"options": "Opciones del proyecto",
+			"previewFile": "Previsualizar archivo",
+			"openProject": "Abrir proyecto",
+			"rename": "Cambiar nombre",
+			"showInFolder": "Mostrar en la carpeta",
+			"showNameInFolder": "Mostrar {{name}} en la carpeta",
+			"removeFromLibrary": "Quitar de la biblioteca",
+			"deleteProject": "Eliminar proyecto"
+		},
+		"announcements": {
+			"label": "Novedades",
+			"sidebarLabel": "Novedades de la barra lateral",
+			"previous": "Novedad anterior",
+			"next": "Siguiente novedad",
+			"choose": "Elegir novedad",
+			"item": "Novedad {{index}}",
+			"openFailed": "No se pudo abrir la novedad",
+			"linkFailed": "No se pudo abrir el enlace",
+			"learnMore": "Más información"
+		},
+		"errors": {
+			"actionFailed": "No se pudo completar la acción",
+			"preferencesSaveFailed": "No se pudieron guardar las preferencias de la biblioteca"
+		}
+	},
+	"toast": {
+		"copy": "Copiar",
+		"errorCopied": "Error copiado",
+		"copyFailed": "No se pudo copiar el error"
+	}
+}

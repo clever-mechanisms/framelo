@@ -1,0 +1,8 @@
+{
+	"generator": "Built-in image generation",
+	"concept": "The Edit Fold: a vermilion film-strip F whose folded upper arm forms a play triangle, on warm ivory",
+	"master": "framelo-icon.png",
+	"transparent_background": true,
+	"rebuild": "node scripts/build-app-icons.mjs",
+	"prompt": "Use case: logo-brand. Create one finished premium macOS app icon for Framelo, a screen recording and video editing app. Concept: THE EDIT FOLD. An ingenious, extremely simple sculptural letter F made from one broad folded strip of vermilion film/paper. Its upper arm folds diagonally back on itself, exposing a deep oxblood reverse side and creating a subtle right-pointing triangular negative space at the fold, referencing playback and a cut in a timeline. The F must have a decisive readable silhouette at 32 pixels, with a substantial vertical stem and only two arms. Thick geometry, precise edges, slightly softened corners, elegant asymmetric balance. No thin details or actual film perforations. Center this large emblem on a warm porcelain ivory rounded-square macOS tile, subtle physical depth and tiny soft contact shadow only, no dramatic drop shadows. Tile occupies 84 percent of a square image, equal transparent padding on all sides. Front facing orthographic, no perspective tilt of tile. Beautifully restrained contemporary editorial identity, like a carefully folded piece of solid dyed paper. Main colors warm ivory, saturated vermilion and oxblood fold. No camera, lens, outlined square emblem, circles, dots, rainbow, purple pink gradient, text, wordmark, badges, border, mockup or surrounding objects. This is a production icon asset, not a presentation. Fully opaque tile and emblem; genuinely transparent area outside tile."
+}

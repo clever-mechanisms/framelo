@@ -1,0 +1,24 @@
+{
+	"actions": {
+		"addZoom": "ズームを追加",
+		"addTrim": "カットを追加",
+		"addSpeed": "速度を追加",
+		"addAnnotation": "注釈を追加",
+		"addKeyframe": "キーフレームを追加",
+		"deleteSelected": "選択項目を削除",
+		"playPause": "再生 / 一時停止",
+		"cycleForward": "次の注釈へ切り替え",
+		"cycleBackward": "前の注釈へ切り替え",
+		"panTimeline": "タイムラインをスクロール",
+		"zoomTimeline": "タイムラインを拡大・縮小",
+		"dragWithoutSnapping": "スナップなしでドラッグ",
+		"openPreferences": "設定を開く",
+		"splitClip": "再生ヘッドの位置で分割"
+	},
+	"keys": {
+		"space": "スペース",
+		"delete": "Del",
+		"scroll": "スクロール",
+		"drag": "ドラッグ"
+	}
+}

@@ -1,0 +1,139 @@
+{
+	"app": {
+		"name": "Framelo",
+		"editorTitle": "Framelo Editor",
+		"subtitle": "Záznam a úprava obrazovky",
+		"language": "Jazyk",
+		"manageRecordings": "Otevřít složku záznamů",
+		"forkNotice": "Framelo — fork projektu Recordly od webadderall (AGPL-3.0)"
+	},
+	"actions": {
+		"cancel": "Zrušit",
+		"close": "Zavřít",
+		"export": "Exportovat",
+		"load": "Načíst",
+		"redo": "Znovu",
+		"reset": "Obnovit",
+		"save": "Uložit",
+		"undo": "Zpět",
+		"delete": "Smazat",
+		"done": "Hotovo"
+	},
+	"errors": {
+		"invalidFileType": "Neplatný typ souboru",
+		"failedToUploadImage": "Nepodařilo se nahrát obrázek",
+		"fileReadError": "Při čtení souboru došlo k chybě."
+	},
+	"dashboard": {
+		"unedited": {
+			"nav": "Neupravené záznamy",
+			"list": "Neupravené záznamy",
+			"search": "Hledat neupravené záznamy",
+			"searchPlaceholder": "Hledat neupravené záznamy…",
+			"loading": "Načítání záznamů…",
+			"noMatches": "Žádné odpovídající záznamy",
+			"empty": "Zatím žádné neupravené záznamy",
+			"loadFailed": "Nepodařilo se načíst záznamy",
+			"selectToRemove": "Vybrat záznamy k odstranění",
+			"sort": "Seřadit záznamy",
+			"nameLabel": "Název záznamu",
+			"preview": "Náhled záznamu"
+		},
+		"projects": {
+			"search": "Hledat projekty",
+			"searchPlaceholder": "Hledat projekty…",
+			"sort": "Seřadit projekty",
+			"selectToDelete": "Vybrat projekty ke smazání",
+			"list": "Vaše projekty",
+			"nameLabel": "Název projektu",
+			"noMatches": "Žádné odpovídající projekty",
+			"empty": "Zatím tu nic není..."
+		},
+		"label": "Přehled projektů",
+		"nav": {
+			"label": "Navigace v knihovně",
+			"home": "Knihovna",
+			"recordNew": "Nový záznam",
+			"recordFirst": "Natočit první video"
+		},
+		"folders": {
+			"title": "Složky",
+			"new": "Nová složka",
+			"untitled": "Složka bez názvu",
+			"untitledNumbered": "Složka bez názvu {{index}}",
+			"nameLabel": "Název složky",
+			"options": "Možnosti složky",
+			"optionsFor": "Možnosti pro {{name}}",
+			"rename": "Přejmenovat",
+			"remove": "Odstranit složku",
+			"changeColor": "Změnit barvu pro {{name}}",
+			"color": "Barva složky",
+			"colors": "Barvy složek",
+			"hexColor": "Hex barva",
+			"saveCustomColor": "Uložit vlastní barvu",
+			"removeCustomColor": "Odstranit vlastní barvu",
+			"saveFailed": "Nepodařilo se uložit složky",
+			"forItem": "Složky pro {{name}}",
+			"removeItem": "Odebrat {{name}} ze složky {{folder}}",
+			"more": "Další složky ({{count}}): {{names}}",
+			"emptyTitle": "Tato složka je prázdná",
+			"emptyHint": "Vše, co do této složky přidáte, se zobrazí zde."
+		},
+		"filters": {
+			"label": "Časové filtry",
+			"all": "Vše",
+			"week": "Posledních 7 dní",
+			"month": "Posledních 30 dní"
+		},
+		"sort": {
+			"lastEdited": "Naposledy upraveno",
+			"lastCreated": "Naposledy vytvořeno",
+			"name": "Název"
+		},
+		"selection": {
+			"selectAll": "Vybrat vše",
+			"count": "Vybráno: {{count}}",
+			"remove": "Odebrat",
+			"select": "Vybrat"
+		},
+		"import": "Importovat",
+		"retry": "Zkusit znovu",
+		"clearSearch": "Vymazat hledání",
+		"card": {
+			"addFolder": "Přidat složku",
+			"addFolderTo": "Přidat složku k {{name}}",
+			"assignFolder": "Přiřadit složku projektu",
+			"removeFromAllFolders": "Odebrat ze všech složek",
+			"createFolderFirst": "Vytvořte složku na bočním panelu",
+			"optionsFor": "Možnosti pro {{name}}",
+			"options": "Možnosti projektu",
+			"previewFile": "Náhled souboru",
+			"openProject": "Otevřít projekt",
+			"rename": "Přejmenovat",
+			"showInFolder": "Zobrazit ve složce",
+			"showNameInFolder": "Zobrazit {{name}} ve složce",
+			"removeFromLibrary": "Odebrat z knihovny",
+			"deleteProject": "Smazat projekt"
+		},
+		"announcements": {
+			"label": "Oznámení",
+			"sidebarLabel": "Oznámení na bočním panelu",
+			"previous": "Předchozí oznámení",
+			"next": "Další oznámení",
+			"choose": "Vybrat oznámení",
+			"item": "Oznámení {{index}}",
+			"openFailed": "Nepodařilo se otevřít oznámení",
+			"linkFailed": "Nepodařilo se otevřít odkaz",
+			"learnMore": "Další informace"
+		},
+		"errors": {
+			"actionFailed": "Akci se nepodařilo dokončit",
+			"preferencesSaveFailed": "Nepodařilo se uložit předvolby knihovny"
+		}
+	},
+	"toast": {
+		"copy": "Kopírovat",
+		"errorCopied": "Chyba zkopírována",
+		"copyFailed": "Chybu se nepodařilo zkopírovat"
+	}
+}

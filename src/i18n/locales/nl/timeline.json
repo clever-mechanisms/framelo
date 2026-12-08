@@ -1,0 +1,85 @@
+{
+	"zoom": {
+		"cannotPlace": "Kan hier geen zoom toevoegen",
+		"existsOrNoSpace": "Er staat hier al een zoom, of er is niet genoeg ruimte tot de volgende zoom of het einde van de clip.",
+		"suggestHandlerUnavailable": "Zoomsuggesties zijn nu niet beschikbaar.",
+		"noTelemetry": "Geen cursorbeweging in deze video",
+		"recordFirst": "Suggesties gebruiken de cursorbeweging die Framelo bij elke schermopname bewaart. Neem je scherm op om ze te gebruiken.",
+		"noUsableTelemetry": "Niet genoeg cursorbeweging",
+		"notEnoughMovement": "De cursor beweegt nauwelijks in deze opname, dus er valt niets in te zoomen.",
+		"noInteractionMoments": "Geen duidelijke momenten om in te zoomen",
+		"tryRecording": "Suggesties zoeken naar klikken en plekken waar de cursor stilstaat. Pauzeer even bij belangrijke handelingen tijdens het opnemen.",
+		"noAutoZoomSlots": "Geen ruimte voor meer zooms",
+		"dwellPointsOverlap": "Elk gevonden moment heeft al een zoom.",
+		"addedSuggestionsOne": "1 voorgestelde zoom toegevoegd",
+		"addedSuggestionsMany": "{{count}} voorgestelde zooms toegevoegd",
+		"label": "Zoom {{index}}",
+		"modeShort": {
+			"auto": "Cursor",
+			"manual": "Vast"
+		}
+	},
+	"caption": {
+		"cannotPlace": "Kan hier geen ondertitel toevoegen",
+		"alreadyExists": "Op dit punt staat al een ondertitel."
+	},
+	"trim": {
+		"cannotPlace": "Kan trim hier niet plaatsen",
+		"existsOrNoSpace": "Er bestaat al een trim op deze locatie of er is niet genoeg ruimte beschikbaar.",
+		"label": "Trim {{index}}",
+		"addTrim": "Trim toevoegen (T)"
+	},
+	"speed": {
+		"cannotPlace": "Kan snelheid hier niet plaatsen",
+		"existsOrNoSpace": "Er bestaat al een snelheidsregio op deze locatie of er is niet genoeg ruimte beschikbaar.",
+		"label": "Snelheid"
+	},
+	"annotation": {
+		"image": "Afbeelding",
+		"addAnnotation": "Annotatie toevoegen (A)"
+	},
+	"addSpeed": "Snelheid toevoegen (S)",
+	"resizeLeft": "Links verkleinen",
+	"resizeRight": "Rechts verkleinen",
+	"tracks": {
+		"video": "Video",
+		"zoom": "Zoom",
+		"annotations": "Tekst en vormen",
+		"audio": "Audio",
+		"captions": "Ondertitels",
+		"audioFile": "Audiobestand",
+		"addZoom": "Zoom toevoegen bij de afspeelkop",
+		"addAnnotation": "Tekst, pijl, afbeelding of vervaging toevoegen",
+		"addAudio": "Audiobestand toevoegen",
+		"addCaption": "Ondertitel toevoegen bij de afspeelkop",
+		"cuttingHelp": "Zo werkt knippen",
+		"annotationHint": "Druk op {{key}} of + om tekst en vormen toe te voegen",
+		"zoomHint": "Klik of druk op {{key}} om een zoom toe te voegen",
+		"audioHint": "Klik op + om een audiobestand toe te voegen"
+	},
+	"toolbar": {
+		"splitAtPlayhead": "Splitsen bij de afspeelkop",
+		"navigationHint": "{{panKey}} + scrollen om te verschuiven · {{zoomKey}} + scrollen om te zoomen",
+		"timelineZoom": "Tijdlijnzoom",
+		"zoomIn": "Inzoomen op de tijdlijn",
+		"zoomOut": "Uitzoomen op de tijdlijn"
+	},
+	"cuttingHelp": {
+		"title": "Zo werkt knippen",
+		"description": "Knip de delen van de opname weg die je niet wilt. Je originele bestand blijft altijd ongewijzigd.",
+		"splitTitle": "Splitsen",
+		"splitBody": "Zet de afspeelkop waar een knip moet beginnen of eindigen en druk op {{key}} of klik op Splitsen bij de afspeelkop.",
+		"removeTitle": "Een deel verwijderen",
+		"removeBody": "Klik op het deel dat je niet wilt en druk op Delete. Alles erna schuift op om het gat te dichten.",
+		"trimTitle": "De uiteinden inkorten",
+		"trimBody": "Sleep de linker- of rechterrand van een deel om het later te laten beginnen of eerder te laten eindigen.",
+		"speedTitle": "Snelheid wijzigen",
+		"speedBody": "Selecteer een deel om het in het paneel links te versnellen, te vertragen of te dempen.",
+		"removed": "Verwijderd",
+		"result": "Geëxporteerde video"
+	},
+	"empty": {
+		"title": "Geen video geladen",
+		"description": "Sleep een video hierheen om te beginnen met bewerken"
+	}
+}

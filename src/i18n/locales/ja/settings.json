@@ -1,0 +1,820 @@
+{
+	"updates": {
+		"experimental": "実験版アップデート",
+		"experimentalDescription": "一般公開前の Framelo の最新バージョンを受け取ります。動作が不安定な場合があります。",
+		"saveFailed": "アップデートチャンネルを変更できませんでした。"
+	},
+	"zoom": {
+		"level": "ズーム倍率",
+		"deleteZoom": "ズームを削除",
+		"suggest": "カーソルからズームを提案",
+		"autoApply": "新規録画に自動でズームを追加",
+		"autoApplyDescription": "新しい録画を開くと、クリックや停止した位置に自動でズームが追加されます。",
+		"cameraMotion": "ズームの動き",
+		"motion": {
+			"focused": {
+				"label": "フォーカス",
+				"description": "デモや手順解説に向いた、きびきびした素早い動き。"
+			},
+			"smooth": {
+				"label": "スムーズ",
+				"description": "プレゼンや洗練された動画に向いた、ゆったり滑らかな動き。"
+			},
+			"custom": {
+				"label": "カスタム",
+				"description": "独自のタイミング。「タイミングを微調整」で変更できます。"
+			}
+		},
+		"glide": "近いズーム間を滑らかに移動",
+		"glideDescription": "途中でズームアウトせず、次のズーム位置へ直接移動します。",
+		"motionBlur": "モーションブラー",
+		"motionBlurDescription": "速いズーム移動中に画面を滑らかにぼかします。",
+		"zoomInDuration": "ズームインの時間",
+		"zoomOutDuration": "ズームアウトの時間",
+		"classic": "クラシックアニメーション",
+		"classicDescription": "固定位置へのシンプルなズームカーブです。カーソルへの追従は止まります。",
+		"springCamera": "スプリングカメラ",
+		"springCameraDescription": "スクラブ、再生、書き出しでまったく同じズームを表示します。オフにすると旧来のアニメーションを使います。",
+		"listTitle": "この動画のズーム · {{count}}",
+		"listEmpty": "ズームはまだありません。タイムラインで追加するか、カーソルから提案させてください。",
+		"listLabel": "この動画のズーム",
+		"amount": "倍率",
+		"whereToLook": "ズーム位置",
+		"followCursor": "カーソルを追従",
+		"followCursorDescription": "カーソルが拡大画面の端に近づくと中央に戻します。",
+		"followCursorClassicDescription": "クラシックアニメーションがオンのため、このズームは固定位置のままです。追従するには「ズーム」タブでオフにしてください。",
+		"fixedSpot": "固定位置",
+		"fixedSpotDescription": "プレビュー上のターゲットをドラッグして位置を指定します。",
+		"motionFollows": "ズームの動きは動画全体の設定に従います",
+		"changeMotion": "ズームの動きを変更 ({{motion}})"
+	},
+	"trim": {
+		"deleteRegion": "トリム区間を削除"
+	},
+	"speed": {
+		"playbackSpeed": "再生速度",
+		"selectRegion": "調整する速度区間を選択してください",
+		"deleteRegion": "速度区間を削除",
+		"label": "速度",
+		"unsupported": "このデバイスのプレビューには対応していません",
+		"normalHint": "通常の速度で再生します。",
+		"fasterHint": "録画時より {{speed}} 速く再生します。",
+		"slowerHint": "録画時より遅く再生します ({{speed}})。"
+	},
+	"clip": {
+		"title": "クリップ",
+		"mute": "クリップをミュート",
+		"resetAudioSettings": "オーディオ設定をリセット",
+		"mutedState": "音声はミュート中です",
+		"unmutedState": "音声を再生中",
+		"separateClipFromAudio": "クリップから音声を分離",
+		"delete": "クリップを削除",
+		"sound": "サウンド"
+	},
+	"effects": {
+		"title": "ビデオエフェクト",
+		"cursorStyleOptions": {
+			"macos": "macOS",
+			"tahoe": "Golden Gate",
+			"tahoe-inverted": "Golden Gate（反転）",
+			"windows11": "Windows 11",
+			"dot": "ドット",
+			"figma": "ミニマル",
+			"lavender": "ラベンダー",
+			"parched": "パーチド",
+			"chooper": "チョッパー",
+			"amongus": "Among Us",
+			"turtle": "カメ"
+		},
+		"backgroundBlur": "ぼかし",
+		"auto": "自動",
+		"animationPresets": "アニメーションプリセット",
+		"off": "オフ",
+		"uploadWebcamFootage": "映像をアップロード",
+		"replaceWebcamFootage": "映像を差し替え",
+		"removeWebcamFootage": "映像を削除",
+		"webcamFootageAdded": "カメラ映像をリンクしました",
+		"webcamFootageRemoved": "カメラ映像を削除しました",
+		"shadow": "影",
+		"shadowFineTune": "影を微調整",
+		"shadowSize": "影の大きさ",
+		"shadowOpacity": "影の不透明度",
+		"shadowBlur": "影のぼかし",
+		"border": "枠線",
+		"borderDescription": "録画の角に沿った周囲のラインです。",
+		"borderWidth": "枠線の太さ",
+		"borderColor": "枠線の色",
+		"customBorderColor": "カスタム枠線色",
+		"borderOpacity": "枠線の不透明度",
+		"roundness": "角丸",
+		"padding": "余白",
+		"paddingLinked": "連動（均等）",
+		"paddingUnlinked": "個別（非対称）",
+		"paddingTop": "上",
+		"paddingBottom": "下",
+		"paddingLeft": "左",
+		"paddingRight": "右",
+		"corners": "角",
+		"samePaddingAllSides": "四辺すべて同じ余白"
+	},
+	"sections": {
+		"captions": "字幕",
+		"keys": "キー",
+		"zoom": "ズーム",
+		"cursor": "カーソル",
+		"frame": "フレーム",
+		"look": "ルック",
+		"camera": "カメラ",
+		"audio": "オーディオ",
+		"movement": "動き",
+		"shapeAndSize": "形とサイズ",
+		"canvas": "キャンバス",
+		"title": "編集ツール"
+	},
+	"captions": {
+		"timelineQuickAdd": "タイムラインにカーソルを合わせて追加",
+		"timelineQuickAddDescription": "字幕トラックにカーソルを合わせてクリックすると手動で字幕を追加できます。",
+		"language": "言語",
+		"downloading": "ダウンロード中...",
+		"generating": "生成中...",
+		"defaultFont": "デフォルト",
+		"animation": "アニメーション",
+		"animationFade": "フェード",
+		"animationRise": "ライズ",
+		"animationPop": "ポップ",
+		"textColor": "文字色",
+		"editor": {
+			"text": "テキスト",
+			"start": "開始",
+			"end": "終了",
+			"splitAtPlayhead": "再生ヘッドで分割",
+			"mergeWithNext": "次と結合",
+			"deleteCaption": "字幕を削除"
+		},
+		"show": "字幕を表示",
+		"languageAuto": "自動検出",
+		"generate": "字幕を生成",
+		"regenerate": "字幕を再生成",
+		"clear": "字幕をクリア",
+		"countNone": "動画内の音声から、このコンピュータ上で字幕を作成します。",
+		"countOne": "タイムラインに 1 件の字幕があります。クリックしてテキストを編集できます。",
+		"countMany": "タイムラインに {{count}} 件の字幕があります。クリックしてテキストを編集できます。",
+		"downloadModelAction": "音声モデルをダウンロード",
+		"downloadingModel": "音声モデルをダウンロード中… {{percent}}%",
+		"downloadingModelStatus": "音声モデルをダウンロード中",
+		"generatingStatus": "字幕を生成中",
+		"modelMissing": "字幕はこのコンピュータ上で生成されます。最初に一度だけ音声モデルをダウンロードしてください。",
+		"modelError": "音声モデルをダウンロードできませんでした。接続を確認して再度お試しください。",
+		"modelReady": "音声モデルをダウンロード済み",
+		"remove": "削除",
+		"removeModel": "音声モデルを削除",
+		"customModelDescription": "ダウンロード済みモデルの代わりに、手持ちの Whisper モデルファイルを使用します。",
+		"useCustomModelFile": "モデルファイルを選択…",
+		"textGroup": "テキスト",
+		"font": "フォント",
+		"size": "サイズ",
+		"color": "色",
+		"boxAndAnimation": "ボックスとアニメーション",
+		"backdrop": "背景ボックス",
+		"animationLabel": "字幕アニメーション",
+		"animationNone": "なし",
+		"lines": "行数",
+		"maxWidthLabel": "最大幅",
+		"distanceFromBottom": "下端からの距離",
+		"cornerRadius": "角丸の半径",
+		"editSaved": "字幕を更新しました",
+		"customVocabulary": "カスタム語彙",
+		"customVocabularyPlaceholder": "固有名詞、略語、専門用語…",
+		"importSubtitles": ".srt/.vtt を読み込む",
+		"exportSubtitles": "字幕を書き出す",
+		"importSuccess": "{{count}}件の字幕を読み込みました",
+		"importFailed": "そのファイルから字幕を読み込めませんでした。",
+		"exportSuccess": "字幕を書き出しました",
+		"exportFailed": "字幕を書き出せませんでした。",
+		"exportEmpty": "書き出す字幕がありません。",
+		"downloadFailed": "音声モデルのダウンロードに失敗しました",
+		"modelDeleted": "音声モデルを削除しました",
+		"modelPickerLabel": "音声モデルの品質",
+		"modelTierReady": "ダウンロード済み",
+		"downloadingPercent": "ダウンロード中… {{percent}}%",
+		"download": "ダウンロード",
+		"cancel": "キャンセル",
+		"cancelDownload": "ダウンロードをキャンセル",
+		"downloadModelTier": "{{model}}モデルをダウンロード",
+		"removeModelTier": "{{model}}モデルを削除",
+		"legacySmallLabel": "旧 Small モデル",
+		"removeLegacyModel": "旧音声モデルを削除",
+		"customModelActive": "カスタムモデル: {{file}}",
+		"modelTiers": {
+			"fast": {
+				"label": "高速",
+				"description": "軽量・高速"
+			},
+			"recommended": {
+				"label": "おすすめ",
+				"description": "最適なバランス"
+			},
+			"best": {
+				"label": "最高",
+				"description": "最高精度"
+			}
+		},
+		"presetsGroup": "スタイルプリセット",
+		"applyPreset": "プリセットを適用: {{name}}",
+		"presets": {
+			"cleanBox": "クリーンボックス",
+			"boldSocial": "ボールドSNS",
+			"minimalShadow": "ミニマルシャドウ",
+			"glassPill": "グラスピル",
+			"cinema": "シネマ",
+			"karaoke": "カラオケ"
+		},
+		"weight": "太さ",
+		"weightRegular": "標準",
+		"weightSemibold": "中太",
+		"weightBold": "太字",
+		"weightHeavy": "極太",
+		"uppercase": "大文字",
+		"boxColor": "背景色",
+		"position": "位置",
+		"positionBottom": "下",
+		"positionMiddle": "中央",
+		"positionTop": "上",
+		"wordHighlight": "単語ハイライト",
+		"highlightNone": "オフ",
+		"highlightColorMode": "色",
+		"highlightPill": "ピル",
+		"highlightScale": "拡大",
+		"highlightColor": "ハイライト色",
+		"activeTextColor": "強調文字色",
+		"outline": "輪郭",
+		"outlineColor": "輪郭の色",
+		"textShadow": "ドロップシャドウ",
+		"edgeOffset": "端からの距離"
+	},
+	"keystrokes": {
+		"show": "キー入力を表示",
+		"none": "この動画にはキー入力が記録されていません。「設定 > 録画」で「キー入力を記録」をオンにしてから再度録画してください。",
+		"count": "記録されたキー入力: {{count}} 件。設定で指定した録画用ショートカットは表示されません。",
+		"textGroup": "テキスト",
+		"font": "フォント",
+		"defaultFont": "デフォルト",
+		"size": "サイズ",
+		"weight": "太さ",
+		"weightRegular": "標準",
+		"weightMedium": "中太",
+		"weightBold": "太字",
+		"color": "色",
+		"textColor": "文字色",
+		"boxGroup": "ボックス",
+		"background": "背景",
+		"backgroundColor": "背景色",
+		"opacity": "不透明度",
+		"position": "位置",
+		"positionTopLeft": "左上",
+		"positionTop": "上",
+		"positionTopRight": "右上",
+		"positionBottomLeft": "左下",
+		"positionBottom": "下",
+		"positionBottomRight": "右下",
+		"keysGroup": "表示するキー",
+		"shortcuts": "ショートカット",
+		"shortcutsDescription": "⌘K などのキーの組み合わせ。",
+		"specialKeys": "特殊キー",
+		"specialKeysDescription": "Enter、Tab、Escape、矢印キーを記号で表示します。",
+		"uppercase": "大文字",
+		"timing": "タイミングを微調整",
+		"fade": "フェード",
+		"linger": "表示を維持する時間",
+		"grouping": "キーをまとめる間隔"
+	},
+	"crop": {
+		"instruction": "各辺をドラッグして切り抜き範囲を調整してください",
+		"top": "上",
+		"bottom": "下",
+		"left": "左",
+		"right": "右",
+		"openEditor": "切り抜きエディタを開く",
+		"dialogTitle": "録画を切り抜き"
+	},
+	"deviceFrame": {
+		"title": "ウィンドウフレーム",
+		"reset": "ウィンドウフレームをリセット",
+		"stylesLabel": "フレームスタイル",
+		"styles": {
+			"none": {
+				"label": "なし",
+				"description": "録画をそのまま表示します。"
+			},
+			"macOS": {
+				"label": "macOS",
+				"description": "信号ボタン付きの macOS ウィンドウタイトルバー。"
+			},
+			"windows": {
+				"label": "Windows",
+				"description": "ウィンドウボタン付きの Windows タイトルバー。"
+			},
+			"browser": {
+				"label": "ブラウザ",
+				"description": "アドレスバー付きのブラウザツールバー。"
+			},
+			"macbook": {
+				"label": "MacBook",
+				"description": "録画を囲むノート PC フレーム。独自の影を持つため、影と枠線は適用されません。"
+			}
+		},
+		"theme": "テーマ",
+		"themes": {
+			"dark": "ダーク",
+			"light": "ライト"
+		},
+		"windowTitle": "ウィンドウタイトル",
+		"windowTitlePlaceholder": "タイトルなし",
+		"url": "アドレス"
+	},
+	"color": {
+		"title": "カラー",
+		"reset": "カラーをリセット",
+		"presetsLabel": "カラープリセット",
+		"strength": "強さ",
+		"grain": "グレイン",
+		"fineTune": "カラーを微調整",
+		"customDescription": "カスタム補正です。「カラーを微調整」で変更できます。",
+		"exposure": "露光量",
+		"contrast": "コントラスト",
+		"saturation": "彩度",
+		"temperature": "色温度",
+		"tint": "色合い",
+		"fade": "フェード",
+		"splitTone": "スプリットトーン",
+		"vignette": "ビネット",
+		"presets": {
+			"none": {
+				"label": "なし",
+				"description": "元の色のまま、補正を適用しません。"
+			},
+			"cinematic": {
+				"label": "シネマティック",
+				"description": "ティールのシャドウとオレンジのハイライトに軽い粒子感。"
+			},
+			"golden": {
+				"label": "ウォーム",
+				"description": "ゴールデンアワーの温かな光彩。"
+			},
+			"frost": {
+				"label": "クール",
+				"description": "彩度を抑えたクールでシャープな色調。"
+			},
+			"vivid": {
+				"label": "ビビッド",
+				"description": "彩度とコントラストを鮮やかに強調。"
+			},
+			"noir": {
+				"label": "ノワール",
+				"description": "強い粒子感のある高コントラストなモノクロ。"
+			},
+			"vintage": {
+				"label": "ヴィンテージ",
+				"description": "柔らかなコントラストの色あせた温かみのあるフィルム調。"
+			},
+			"midnight": {
+				"label": "ミッドナイト",
+				"description": "落ち着いた色味の暗く深みのあるティール。"
+			},
+			"dreamy": {
+				"label": "ドリーミー",
+				"description": "黒を持ち上げた柔らかく軽やかなパステル調。"
+			}
+		}
+	},
+	"background": {
+		"title": "背景",
+		"color": "カラー",
+		"gradient": "グラデーション",
+		"wallpaperPreview": "壁紙プレビュー",
+		"uploadCustom": "カスタムをアップロード",
+		"uploadSuccess": "カスタム画像をアップロードしました！",
+		"uploadError": "JPG、PNG、または WebP の画像ファイルをアップロードしてください。",
+		"uploadErrorDescription": "JPG、PNG、および WebP 画像のみ対応しています。",
+		"wallpaper": "壁紙",
+		"video": "動画",
+		"addWallpaper": "壁紙を追加",
+		"addVideoWallpaper": "動画壁紙を追加",
+		"customWallpaper": "カスタム壁紙",
+		"customVideoWallpaper": "カスタム動画壁紙",
+		"customColor": "カスタムカラー",
+		"gradientItem": "グラデーション {{index}}",
+		"videoUnsupported": "非対応の形式",
+		"videoUnsupportedDescription": "動画ファイル（mp4、webm、mov など）を選択してください",
+		"videoAdded": "動画背景を追加しました",
+		"videoAddFailed": "動画背景の読み込みに失敗しました"
+	},
+	"export": {
+		"codecTitle": "コーデック",
+		"codec": {
+			"h264Description": "ほとんどの環境で再生できます。推奨。",
+			"hevcDescription": "ファイルサイズが約 30% 小さくなります。Firefox や一部の古い Windows PC では再生できません。"
+		},
+		"loadProject": "プロジェクトを読み込む",
+		"saveProject": "プロジェクトを保存",
+		"reportBug": "バグを報告",
+		"starOnGithub": "GitHub でスターを付ける",
+		"destination": {
+			"title": "この動画の公開先は？",
+			"web": {
+				"label": "YouTube やウェブサイト",
+				"description": "ワイド画面、最大 1080p・60 fps"
+			},
+			"social": {
+				"label": "X や LinkedIn",
+				"description": "ワイド画面、最大 1080p・30 fps、小さめのファイル"
+			},
+			"vertical": {
+				"label": "Reels、Shorts、TikTok",
+				"description": "縦長 9:16 キャンバス、最大 1080p"
+			},
+			"best": {
+				"label": "最高品質",
+				"description": "元のサイズと比率のまま、最大限の精細さ"
+			},
+			"custom": {
+				"label": "カスタム",
+				"description": "すべての設定を自分で選ぶ"
+			}
+		},
+		"resolutionTitle": "解像度",
+		"resolutionOriginal": "オリジナル",
+		"resolutionAboveSource": "元のサイズ（{{width}} × {{height}}）より大きい解像度は選択できません。",
+		"outputSize": "出力 {{width}} × {{height}}",
+		"smoothnessTitle": "滑らかさ",
+		"frameRate": "{{fps}} fps",
+		"qualityTitle": "画質",
+		"encodingLevel": {
+			"fast": "小さめ",
+			"balanced": "バランス",
+			"quality": "最高"
+		},
+		"encodingHint": {
+			"fast": "最小のファイルサイズと最速の書き出し。細かい描写はやや柔らかくなります。",
+			"balanced": "適切なファイルサイズで文字もくっきり。",
+			"quality": "細部を最大限に保持します。ファイルサイズは最大になります。"
+		},
+		"moreOptions": "詳細オプション",
+		"captionSidecar": {
+			"title": "字幕ファイルを書き出す",
+			"hint": "書き出した動画と同じ場所に .srt と .vtt ファイルを保存します。",
+			"formatLabel": "字幕ファイル形式",
+			"format": {
+				"srt": "SRT",
+				"vtt": "VTT",
+				"both": "両方"
+			}
+		},
+		"saveLocation": {
+			"title": "保存先を自分で選択",
+			"hint": "書き出し完了後に保存ウィンドウが開きます。初期フォルダは「ダウンロード」です。"
+		},
+		"summaryFormat": "MP4 動画",
+		"estimate": "最大 約 {{size}}",
+		"exportButton": "動画を書き出す",
+		"exportGifButton": "GIF を書き出す",
+		"summaryFormatGif": "ループ GIF",
+		"format": {
+			"title": "形式",
+			"mp4": "MP4 動画",
+			"gif": "GIF"
+		},
+		"gif": {
+			"sizeTitle": "サイズ",
+			"hint": "GIF は音声なしで無限ループします。15 fps の短いクリップなら共有しやすいサイズに収まります。"
+		}
+	},
+	"audio": {
+		"title": "オーディオ",
+		"volume": "音量",
+		"deleteRegion": "オーディオを削除",
+		"recorded": "録音音声",
+		"microphone": "マイク",
+		"systemAudio": "システムオーディオ",
+		"recordingTrack": "録画",
+		"evenOutLoudness": "音量を均一化",
+		"fadeIn": "フェードイン",
+		"fadeOut": "フェードアウト",
+		"voiceCleanup": {
+			"label": "音声をクリーンアップ",
+			"description": "ファン音やハムノイズなどの定常的な背景ノイズをマイクから除去します。元の録音は保持されます。",
+			"processing": "マイク音声をクリーンアップ中…",
+			"skipped": "背景ノイズを学習できる無音区間がなかったため、マイク音声はそのままにします。",
+			"unsupported": "利用不可: この FFmpeg では音声クリーンアップができません。マイク音声はそのままにします。",
+			"error": "マイク音声をクリーンアップできませんでした。元の音声を使用します。",
+			"muted": "マイクの音量が小さすぎるためクリーンアップできません。",
+			"noMic": "独立したマイクトラックが必要です。この録画にはマイクトラックがないか、他の音声とミックスされています。",
+			"levels": {
+				"off": "オフ",
+				"light": "弱",
+				"balanced": "バランス",
+				"strong": "強"
+			}
+		},
+		"noRecordedAudio": "この動画には録音された音声がありません。",
+		"music": "音楽と効果音",
+		"noMusic": "音楽や効果音はまだありません。追加したファイルは再生ヘッドの位置から始まります。",
+		"addFile": "オーディオファイルを追加",
+		"untitled": "オーディオファイル",
+		"sound": "サウンド"
+	},
+	"inspector": {
+		"breadcrumb": "インスペクタ階層",
+		"backTo": "{{tab}} に戻る",
+		"showSwitch": "表示",
+		"itemZoom": "ズーム {{index}}",
+		"itemClip": "クリップ {{index}}",
+		"itemCaption": "字幕 {{index}}",
+		"itemAudio": "オーディオ {{index}}",
+		"itemText": "テキスト {{index}}",
+		"itemImage": "画像 {{index}}",
+		"itemArrow": "矢印 {{index}}",
+		"itemBlur": "ぼかし {{index}}"
+	},
+	"fineTune": {
+		"paddingPerSide": "辺ごとの余白",
+		"zoomTiming": "タイミングを微調整",
+		"cursorClicks": "クリックを微調整",
+		"cameraPosition": "位置を微調整",
+		"speechModel": "音声モデル",
+		"captionLayout": "レイアウトを微調整",
+		"cameraSize": "切り抜きとカスタムサイズ",
+		"cursorPhysics": "物理挙動を微調整"
+	},
+	"camera": {
+		"show": "カメラを表示",
+		"footage": "映像",
+		"noFootageTitle": "カメラ映像なし",
+		"noFootageDescription": "動画の上に重ねて表示するカメラ映像を追加します。",
+		"cropNoFootage": "切り抜くにはカメラ映像を追加してください。",
+		"footageShown": "この動画に表示中",
+		"footageHidden": "リンク済み（非表示）",
+		"shape": "形",
+		"shapes": {
+			"circle": "円形",
+			"rounded": "角丸",
+			"square": "正方形"
+		},
+		"size": "サイズ",
+		"shadow": "影",
+		"roundness": "角丸",
+		"width": "幅",
+		"height": "高さ",
+		"crop": "切り抜き",
+		"position": "位置",
+		"corner": "カメラの位置",
+		"positions": {
+			"topLeft": "左上",
+			"top": "上",
+			"topRight": "右上",
+			"left": "左",
+			"center": "中央",
+			"right": "右",
+			"bottomLeft": "左下",
+			"bottom": "下",
+			"bottomRight": "右下"
+		},
+		"margin": "マージン",
+		"mirror": "左右反転",
+		"shrinkWhileZoomed": "ズーム中は縮小",
+		"customPosition": "カスタム位置",
+		"horizontal": "水平",
+		"vertical": "垂直"
+	},
+	"looks": {
+		"title": "保存済みルック",
+		"hint": "背景、フレーム、カーソル、動きをワンクリックで設定します。",
+		"clean": "クリーン",
+		"dusk": "ダスク",
+		"sand": "サンド",
+		"moss": "モス",
+		"midnight": "ミッドナイト",
+		"noBackground": "背景なし",
+		"noBackgroundHint": "透明な背景をオンにします。カーソルとズームの設定は維持されます。",
+		"saveCurrent": "現在を保存",
+		"saveTitle": "現在のルックを保存",
+		"saveDescription": "この動画の現在の設定を保存し、ワンクリックで再利用できるようにします。",
+		"nameLabel": "ルック名",
+		"newRecordings": "新規録画",
+		"newRecordingsLastUsed": "最後に使った設定",
+		"usedForNewRecordings": "新規録画に使用中",
+		"renameAction": "名前を変更…",
+		"renameTitle": "ルック名を変更",
+		"updateAction": "現在の設定で更新",
+		"exportAction": "JSON を書き出し",
+		"import": "読み込み",
+		"importAriaLabel": "JSON からルックを読み込む"
+	},
+	"canvas": {
+		"aspectRatio": "アスペクト比",
+		"ratios": {
+			"native": "録画に合わせる",
+			"widescreen": "16:9 · ワイド画面",
+			"vertical": "9:16 · 縦長",
+			"square": "1:1 · 正方形",
+			"standard": "4:3 · 標準",
+			"portrait": "4:5 · ポートレート",
+			"laptop": "16:10 · ノート PC",
+			"laptopVertical": "10:16 · ノート PC（縦）",
+			"custom": "カスタム {{ratio}}"
+		},
+		"crop": "切り抜き",
+		"cropNone": "切り抜きなし",
+		"cropSummary": "録画の {{width}}% × {{height}}%",
+		"cropRecording": "録画を切り抜き…",
+		"resetCrop": "切り抜きをリセット",
+		"transparentBackground": "透明な背景",
+		"transparentBackgroundHint": "キャンバスを録画サイズに合わせて余白をなくし、背景が表示されないようにします。"
+	},
+	"cursor": {
+		"style": "スタイル",
+		"moreStyles": "スタイルをもっと見る",
+		"fewerStyles": "スタイルを折りたたむ",
+		"size": "サイズ",
+		"smoothing": "スムージング",
+		"clicks": "クリック",
+		"clickEffect": "クリックエフェクト",
+		"effects": {
+			"none": {
+				"label": "エフェクトなし",
+				"description": "クリックアニメーションなし。"
+			},
+			"ripple": {
+				"label": "波紋",
+				"description": "クリックごとに波紋が広がります。"
+			},
+			"spotlight": {
+				"label": "スポットライト",
+				"description": "ポインタの周囲が柔らかく光ります。"
+			},
+			"echo": {
+				"label": "エコー",
+				"description": "2 つの柔らかなリングが外側へ広がります。"
+			}
+		},
+		"bounce": "クリック時にバウンス",
+		"bounceDescription": "クリックするたびにカーソルが軽く沈みます。",
+		"effectColor": "エフェクトの色",
+		"customEffectColor": "カスタムエフェクト色",
+		"effectSize": "エフェクトのサイズ",
+		"effectOpacity": "エフェクトの不透明度",
+		"effectDuration": "エフェクトの長さ",
+		"effectStyleHint": "上でクリックエフェクトを選ぶと、色・サイズ・不透明度・長さを調整できます。",
+		"bounceStrength": "バウンスの強さ",
+		"bounceSpeed": "バウンスの速さ",
+		"motionBlur": "モーションブラー",
+		"motionBlurDescription": "速く動くときにカーソルをぼかします。",
+		"sway": "移動中に傾ける",
+		"loop": "最後に開始位置へ戻す",
+		"loopDescription": "ループ再生する動画向けです。",
+		"pressShrink": "クリック時に押し込む",
+		"pressShrinkDescription": "クリック直前にカーソルが縮み、離すと元に戻ります。",
+		"hideWhenIdle": "静止時に非表示",
+		"hideWhenIdleDescription": "カーソルが止まっているとフェードアウトします。",
+		"hideWhenIdleDelay": "非表示までの時間",
+		"freezeAtEnd": "最後に静止させる",
+		"physicsHint": "「ズーム」タブの「ズームの動き」でも、サイズ・スムージング・バウンスとあわせてこれらが設定されます。",
+		"stiffness": "剛性",
+		"damping": "減衰",
+		"mass": "質量",
+		"show": "カーソルを表示",
+		"styleGrid": "カーソルスタイル"
+	},
+	"preferences": {
+		"title": "設定",
+		"sectionsLabel": "設定セクション",
+		"menuItem": "設定…",
+		"saveFailed": "この設定を保存できませんでした。",
+		"sections": {
+			"general": "一般",
+			"recording": "録画",
+			"shortcuts": "キーボードショートカット",
+			"permissions": "アクセス権限",
+			"updates": "アップデート",
+			"about": "Framelo について",
+			"developer": "開発者"
+		},
+		"general": {
+			"appearance": "外観",
+			"light": "ライト",
+			"dark": "ダーク",
+			"system": "システム",
+			"onboarding": "オンボーディング",
+			"onboardingDescription": "ようこそ画面と権限設定をもう一度確認します。",
+			"showOnboarding": "オンボーディングを表示",
+			"whereProjectsGo": "プロジェクトの保存先",
+			"projectsFolder": "プロジェクトフォルダ",
+			"projectsFolderDescription": "名前を付けたプロジェクトはここに自動保存されます。ライブラリに戻るとプレビューが更新されます。"
+		},
+		"folder": {
+			"showInFinder": "Finder に表示",
+			"change": "変更…",
+			"loading": "読み込み中…",
+			"openFailed": "フォルダを開けませんでした。"
+		},
+		"recording": {
+			"whereRecordingsGo": "録画の保存先",
+			"recordingsFolder": "録画フォルダ",
+			"changeFailed": "録画フォルダを変更できませんでした。",
+			"recordKeystrokes": "キー入力を記録",
+			"recordKeystrokesDescription": "押したキー、修飾キー、タイミングを新しい録画ごとに保存します。",
+			"recordKeystrokesMacNote": "パスワード入力欄のキーは記録されません。macOS から「入力監視」の許可を求められる場合があります。",
+			"whileRecording": "録画中",
+			"countdown": "録画前のカウントダウン",
+			"countdownOff": "オフ",
+			"countdownSeconds": "{{seconds}}秒",
+			"hideRecorderBar": "録画に録画バーを写さない",
+			"hideRecorderBarDescription": "録画中のみ適用されます。待機中の録画バーはスクリーンショットに写ります。",
+			"floatingCamera": "録画中にカメラのフローティングプレビューを表示",
+			"floatingCameraDescription": "カメラがオンのときのみ表示されます。録画バーのカメラメニューから非表示にもできます。",
+			"videoQuality": "動画品質",
+			"frameRate": "フレームレート",
+			"frameRateDescription": "新規録画用。120 fps には 120 Hz 対応ディスプレイが必要です。",
+			"frameRateOption": "{{fps}} fps",
+			"quality": "品質",
+			"qualityCompatibility": "小さめのファイル",
+			"qualityBalanced": "バランス",
+			"qualityHigh": "高精細",
+			"qualityCompatibilityDescription": "ストレージ消費を抑えます。細かい文字や速い動きの精細さはやや下がります。",
+			"qualityBalancedDescription": "扱いやすいファイルサイズで文字もくっきり。ほとんどの録画に最適です。",
+			"qualityHighDescription": "大きくズームしても細部を最大限に保ちます。ファイルサイズは大きくなります。",
+			"inTheEditor": "エディタで",
+			"newRecordingLook": "ルック",
+			"newRecordingLookDescription": "新しい録画はこの保存済みルックで開きます。ルックはエディタの「ルック」タブで保存できます。",
+			"afterRecordingGroup": "録画後",
+			"afterRecording": "録画を停止したとき",
+			"afterRecordingDescription": "カードを使うと、エディタを開かずに録画の編集、再生、コピー、表示、削除ができます。",
+			"afterRecordingOpenEditor": "エディタを開く",
+			"afterRecordingShowCard": "カードを表示",
+			"autoGenerateCaptions": "字幕を自動生成",
+			"autoGenerateCaptionsDescription": "音声モデルがすでにインストールされている場合、新しい録画をエディターで開いたときにローカルで実行されます。"
+		},
+		"shortcuts": {
+			"description": "テキスト入力欄にフォーカスがないときにエディタでショートカットが使えます。",
+			"customizeTitle": "エディタショートカット",
+			"customizeDescription": "ズームの追加、分割、再生などのキーを自由に設定できます。",
+			"customize": "カスタマイズ…",
+			"editor": "エディタ",
+			"app": "アプリ",
+			"openProjects": "プロジェクトを開く",
+			"saveProject": "プロジェクトを保存",
+			"saveProjectAs": "プロジェクトを別名で保存",
+			"global": {
+				"title": "どのアプリからでも録画操作",
+				"description": "Framelo がアクティブでなくても動作します。ショートカットをクリックしてキーを押してください（Esc でキャンセル）。反応しない場合は他のアプリが使用している可能性があります。",
+				"actions": {
+					"toggleRecording": "録画を開始 / 停止",
+					"togglePause": "録画を一時停止 / 再開",
+					"restartRecording": "録画をやり直す",
+					"discardRecording": "録画を破棄"
+				},
+				"notSet": "未設定",
+				"pressKeys": "キーを押してください…",
+				"change": "{{action}} のショートカットを変更",
+				"clear": "{{action}} のショートカットをクリア",
+				"inUse": "このショートカットは他のアプリが使用しているため、現在は動作しません。",
+				"problems": {
+					"unsupportedKey": "このキーはショートカットに使用できません。",
+					"needsModifier": "⌘ または Ctrl と別の修飾キーを組み合わせるか、ファンクションキーを使用してください。",
+					"reserved": "このショートカットはシステムで使用されています。",
+					"duplicate": "{{action}} で既に使用されています。",
+					"unavailable": "このショートカットは他のアプリが使用しています。別のキーを選んでください。"
+				}
+			}
+		},
+		"permissions": {
+			"descriptionMac": "録画にはこれらの権限が必要です。システム設定で許可したらここに戻ってください。macOS から Framelo の再起動を求められる場合があります。",
+			"checkFailed": "権限を確認できませんでした。もう一度お試しください。",
+			"openFailed": "システム設定を開けませんでした。",
+			"screen": "画面収録",
+			"screenDescription": "画面、ウィンドウ、選択した範囲を収録します。",
+			"accessibility": "アクセシビリティ（カーソル）",
+			"accessibilityDescription": "カーソルを追跡し、クリックを強調表示します。",
+			"microphone": "マイク",
+			"microphoneDescription": "マイクで自分の声を録音します。",
+			"camera": "カメラ",
+			"cameraDescription": "カメラで自分の映像を録画します。",
+			"checkAgain": "再確認",
+			"openSetup": "権限設定を開く…",
+			"checking": "確認中…",
+			"allowed": "許可済み",
+			"onDemand": "初回使用時に確認",
+			"blocked": "ブロック済み",
+			"allow": "許可…",
+			"allowNamed": "{{name}} を許可",
+			"opening": "開いています…"
+		},
+		"about": {
+			"version": "バージョン {{version}}"
+		},
+		"developer": {
+			"previewUpdate": "アップデート UI をプレビュー",
+			"preview": "プレビュー"
+		}
+	}
+}

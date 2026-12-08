@@ -1,0 +1,24 @@
+{
+	"actions": {
+		"addZoom": "Yakınlaştırma ekle",
+		"addTrim": "Kesim ekle",
+		"addSpeed": "Hız ekle",
+		"addAnnotation": "Açıklama ekle",
+		"addKeyframe": "Anahtar kare ekle",
+		"deleteSelected": "Seçiliyi sil",
+		"playPause": "Oynat / Duraklat",
+		"cycleForward": "Sonraki açıklamaya geç",
+		"cycleBackward": "Önceki açıklamaya geç",
+		"panTimeline": "Zaman çizelgesini kaydır",
+		"zoomTimeline": "Zaman çizelgesini yakınlaştır",
+		"dragWithoutSnapping": "Yapışmadan sürükle",
+		"openPreferences": "Ayarları aç",
+		"splitClip": "Oynatma çubuğundan böl"
+	},
+	"keys": {
+		"space": "Boşluk",
+		"delete": "Sil",
+		"scroll": "Kaydır",
+		"drag": "Sürükle"
+	}
+}

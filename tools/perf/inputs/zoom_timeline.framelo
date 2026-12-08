@@ -1,0 +1,221 @@
+{
+  "version": 2,
+  "projectId": "a393a732-6c7c-4138-b6d1-477b3ad99648",
+  "videoPath": "./synth_60s_3440.mp4",
+  "editor": {
+    "wallpaper": "/wallpapers/tahoe-light.jpg",
+    "shadowIntensity": 0.67,
+    "frameShadow": {
+      "size": 1,
+      "opacity": 1,
+      "blur": 1
+    },
+    "frameBorder": {
+      "enabled": false,
+      "width": 2,
+      "color": "#FFFFFF",
+      "opacity": 0.8
+    },
+    "keystrokeOverlay": {
+      "enabled": false,
+      "fontFamily": "",
+      "size": 50,
+      "textColor": "#FFFFFF",
+      "backgroundColor": "#000000",
+      "backgroundOpacity": 95,
+      "position": "bottom-center",
+      "fontWeight": 400,
+      "fadeDurationMs": 150,
+      "lingerDurationMs": 800,
+      "groupingThresholdMs": 500,
+      "showShortcuts": true,
+      "showSpecialKeys": true,
+      "uppercase": false
+    },
+    "deviceFrame": {
+      "style": "none",
+      "theme": "dark",
+      "url": "example.com",
+      "title": ""
+    },
+    "backgroundBlur": 0,
+    "zoomMotionBlur": 1,
+    "connectZooms": true,
+    "zoomInDurationMs": 200,
+    "zoomInOverlapMs": 200,
+    "zoomOutDurationMs": 200,
+    "connectedZoomGapMs": 1500,
+    "connectedZoomDurationMs": 1000,
+    "zoomInEasing": "framelo",
+    "zoomOutEasing": "framelo",
+    "connectedZoomEasing": "glide",
+    "showCursor": true,
+    "loopCursor": false,
+    "cursorStyle": "tahoe",
+    "cursorSize": 2.5,
+    "cursorSmoothing": 0.67,
+    "cursorSpringStiffnessMultiplier": 1.35,
+    "cursorSpringDampingMultiplier": 0.79,
+    "cursorSpringMassMultiplier": 1.29,
+    "cameraSpringStiffnessMultiplier": 1,
+    "cameraSpringDampingMultiplier": 1.13,
+    "cameraSpringMassMultiplier": 1.12,
+    "zoomSmoothness": 0.5,
+    "zoomClassicMode": false,
+    "zoomEngine": "timeline",
+    "cursorMotionBlur": 0.6,
+    "cursorClickEffect": "none",
+    "cursorClickEffectColor": "#2563EB",
+    "cursorClickEffectScale": 1,
+    "cursorClickEffectOpacity": 1,
+    "cursorClickEffectDurationMs": 600,
+    "cursorClickBounce": 2,
+    "cursorClickBounceDuration": 350,
+    "cursorSway": 0.4,
+    "cursorPressShrink": false,
+    "cursorHideWhenIdle": false,
+    "cursorHideWhenIdleDelayMs": 2000,
+    "cursorFreezeAtEndSeconds": 0,
+    "borderRadius": 8,
+    "padding": {
+      "top": 20,
+      "bottom": 20,
+      "left": 20,
+      "right": 20,
+      "linked": true
+    },
+    "cropRegion": {
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1
+    },
+    "colorGrade": {
+      "preset": "none",
+      "intensity": 1,
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": 0,
+      "temperature": 0,
+      "tint": 0,
+      "fade": 0,
+      "splitTone": 0,
+      "vignette": 0,
+      "grain": 0
+    },
+    "webcam": {
+      "enabled": false,
+      "sourcePath": null,
+      "mirror": true,
+      "cropRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "positionPreset": "bottom-right",
+      "positionX": 1,
+      "positionY": 1,
+      "corner": "bottom-right",
+      "size": 40,
+      "width": 40,
+      "height": 40,
+      "reactToZoom": true,
+      "roundness": 100,
+      "shadow": 0.3,
+      "timeOffsetMs": 0,
+      "margin": 24
+    },
+    "zoomRegions": [
+      {
+        "id": "z1",
+        "startMs": 3000,
+        "endMs": 9000,
+        "depth": 3,
+        "focus": {
+          "cx": 0.3,
+          "cy": 0.4
+        },
+        "mode": "manual"
+      },
+      {
+        "id": "z2",
+        "startMs": 12000,
+        "endMs": 20000,
+        "depth": 2,
+        "focus": {
+          "cx": 0.7,
+          "cy": 0.6
+        },
+        "mode": "manual"
+      },
+      {
+        "id": "z3",
+        "startMs": 20500,
+        "endMs": 26000,
+        "depth": 4,
+        "focus": {
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "mode": "manual"
+      },
+      {
+        "id": "z4",
+        "startMs": 30000,
+        "endMs": 42000,
+        "depth": 3,
+        "focus": {
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "mode": "auto"
+      },
+      {
+        "id": "z5",
+        "startMs": 45000,
+        "endMs": 52000,
+        "depth": 5,
+        "focus": {
+          "cx": 0.2,
+          "cy": 0.8
+        },
+        "mode": "manual"
+      }
+    ],
+    "trimRegions": [],
+    "clipRegions": [
+      {
+        "id": "clip-1",
+        "startMs": 0,
+        "endMs": 60000,
+        "speed": 1,
+        "muted": false,
+        "showSourceAudio": false
+      }
+    ],
+    "speedRegions": [],
+    "annotationRegions": [],
+    "audioRegions": [],
+    "autoCaptions": [],
+    "autoCaptionSettings": {
+      "enabled": false,
+      "timelineQuickAdd": true,
+      "language": "auto",
+      "fontFamily": "\"SF Pro Text\", \"SF Pro Display\", \"Helvetica Neue\", sans-serif",
+      "fontSize": 30,
+      "bottomOffset": 3,
+      "maxWidth": 62,
+      "maxRows": 1,
+      "animationStyle": "fade",
+      "boxRadius": 17.5,
+      "textColor": "#FFFFFF",
+      "inactiveTextColor": "#A3A3A3",
+      "backgroundOpacity": 0.9
+    },
+    "aspectRatio": "16:9",
+    "sourceAudioTrackSettingsByClip": {},
+    "defaultSourceAudioTrackSettings": {},
+    "micNoiseRemoval": "off"
+  }
+}

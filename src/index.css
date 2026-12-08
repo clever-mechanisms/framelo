@@ -1,0 +1,647 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+@plugin "tailwindcss-animate";
+@custom-variant dark (&:where(.dark, .dark *));
+@source "../index.html";
+
+/* DM Sans is bundled for consistent typography and offline desktop use. */
+@font-face {
+	font-family: "DM Sans";
+	src: url("./assets/fonts/dm-sans/DMSans-Variable.ttf") format("truetype");
+	font-style: normal;
+	font-weight: 100 1000;
+	font-display: swap;
+}
+@font-face {
+	font-family: "DM Sans";
+	src: url("./assets/fonts/dm-sans/DMSans-Italic-Variable.ttf") format("truetype");
+	font-style: italic;
+	font-weight: 100 1000;
+	font-display: swap;
+}
+
+/* Layout aliases only. All component colors and styling come from HeroUI's default theme. */
+@theme inline {
+	--font-sans: var(--app-font-sans);
+	--color-primary: var(--accent);
+	--color-primary-foreground: var(--accent-foreground);
+	--color-secondary: var(--default);
+	--color-secondary-foreground: var(--default-foreground);
+	--color-muted-foreground: var(--muted);
+	--color-card: var(--surface);
+	--color-card-foreground: var(--surface-foreground);
+	--color-popover: var(--overlay);
+	--color-popover-foreground: var(--overlay-foreground);
+	--color-destructive: var(--danger);
+	--color-destructive-foreground: var(--danger-foreground);
+	--color-input: var(--field-border);
+	--color-ring: var(--focus);
+	--color-editor-bg: var(--background);
+	--color-editor-header: var(--surface);
+	--color-editor-panel: var(--surface);
+	--color-editor-surface: var(--surface);
+	--color-editor-surface-alt: var(--surface-secondary);
+	--color-editor-dialog: var(--overlay);
+	--color-editor-dialog-alt: var(--surface-secondary);
+	--color-editor-timeline: var(--background);
+	--color-editor-row: var(--surface);
+	--color-editor-subrow: var(--surface-secondary);
+	/* Elevation: shadow-float for bars and cards floating over other windows' content,
+	   shadow-segment for the raised segment of a segmented control. */
+	--shadow-float: var(--float-shadow);
+	--shadow-segment: var(--segment-shadow);
+}
+
+/*
+ * App type scale (RULES.md "Type"). One global scale: text-sm is 13px everywhere, including
+ * portalled popovers and menus, so nothing needs a scoped override or `text-[13px]`.
+ *   2xs 11/16 meta · xs 12/16 labels, values, hints · sm 13/20 body and controls
+ *   md 15/22 panel titles · base 16/24 page and dialog titles
+ */
+@theme {
+	--text-2xs: 0.6875rem;
+	--text-2xs--line-height: calc(16 / 11);
+	--text-sm: 0.8125rem;
+	--text-sm--line-height: calc(20 / 13);
+	--text-md: 0.9375rem;
+	--text-md--line-height: calc(22 / 15);
+	/* Motion (RULES.md "Motion"): fast 100ms, base 150ms, slow 240ms. */
+	--ease-standard: cubic-bezier(0.2, 0, 0, 1);
+	--ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/*
+ * Theme tuning (RULES.md "Surfaces"). Same hues and accent as HeroUI's default theme, only
+ * lightness steps: dark gets a lifted canvas, visible-but-quiet hairlines and overlays that sit
+ * above panels. This layer beats HeroUI's theme layer, so every token set on :root here must be
+ * set again under .dark when the dark value differs.
+ */
+@layer base {
+	:root {
+		/* Form fields are filled, like chips and secondary buttons: one control family. */
+		--field-background: var(--default);
+		--field-hover: var(--default-hover);
+		--field-focus: var(--default);
+		--field-shadow: 0 0 0 0 transparent;
+		/* Tracks of switches and sliders: visible on white and on the gray page. */
+		--control-track: color-mix(in oklab, var(--foreground) 13%, transparent);
+		--overlay-shadow:
+			0 0 0 1px rgb(0 0 0 / 0.06), 0 2px 8px 0 rgb(0 0 0 / 0.06),
+			0 14px 28px 0 rgb(0 0 0 / 0.1);
+		/* A floating bar or card over arbitrary content (recorder bar, camera preview). */
+		--float-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px rgb(0 0 0 / 0.16);
+		--segment-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.1);
+		/* Scrollbars (see "Always-visible scrollbars" below). HeroUI's `scrollbar` utility reads
+		   width/color: auto keeps it on the styled ::-webkit-scrollbar instead of overlay ones. */
+		--scrollbar-width: auto;
+		--scrollbar-color: auto;
+		--scrollbar-thumb: color-mix(in oklab, var(--foreground) 24%, transparent);
+		--scrollbar-thumb-hover: color-mix(in oklab, var(--foreground) 38%, transparent);
+		--scrollbar-thumb-active: color-mix(in oklab, var(--foreground) 48%, transparent);
+		--scrollbar-track-hover: color-mix(in oklab, var(--foreground) 5%, transparent);
+	}
+	.dark {
+		--background: oklch(17% 0.005 285.823);
+		/* Control fill one clear step above panels (.21) and grouped cards (.257). */
+		--default: oklch(30% 0.006 286.033);
+		--overlay: oklch(0.235 0.0059 285.89);
+		--separator: oklch(29% 0.006 286.033);
+		--border: oklch(31% 0.006 286.033);
+		--accent-soft: color-mix(in oklab, var(--accent) 20%, transparent);
+		--accent-soft-hover: color-mix(in oklab, var(--accent) 26%, transparent);
+		--field-background: var(--default);
+		--field-hover: var(--default-hover);
+		--field-focus: var(--default);
+		--control-track: color-mix(in oklab, var(--foreground) 18%, transparent);
+		--overlay-shadow:
+			inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 2px 8px 0 rgb(0 0 0 / 0.35),
+			0 16px 36px 0 rgb(0 0 0 / 0.45);
+		--float-shadow:
+			inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.4),
+			0 10px 28px rgb(0 0 0 / 0.5);
+		--segment-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.08), 0 1px 2px rgb(0 0 0 / 0.3);
+		--scrollbar-width: auto;
+		--scrollbar-color: auto;
+		--scrollbar-thumb: color-mix(in oklab, var(--foreground) 24%, transparent);
+		--scrollbar-thumb-hover: color-mix(in oklab, var(--foreground) 38%, transparent);
+		--scrollbar-thumb-active: color-mix(in oklab, var(--foreground) 48%, transparent);
+		--scrollbar-track-hover: color-mix(in oklab, var(--foreground) 6%, transparent);
+	}
+}
+
+@layer base {
+	:root {
+		--app-font-sans:
+			"DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+			sans-serif;
+		--brand-accent: var(--accent);
+		--primary: var(--accent);
+		--primary-foreground: var(--accent-foreground);
+		--muted-foreground: var(--muted);
+		--destructive: var(--danger);
+		--input: var(--field-border);
+	}
+	html,
+	body,
+	#root {
+		width: 100%;
+		height: 100%;
+		margin: 0;
+	}
+	body {
+		background: var(--background);
+		color: var(--foreground);
+		font-family: var(--app-font-sans);
+		user-select: none;
+	}
+	html.hud-overlay-window,
+	body.hud-overlay-window,
+	#root.hud-overlay-window {
+		overflow: hidden;
+	}
+
+	/*
+	 * Always-visible scrollbars. macOS overlay scrollbars only show while scrolling, so people
+	 * missed panels, menus and lists that continue below. A styled ::-webkit-scrollbar makes
+	 * Chromium draw a classic one instead: shown whenever the area overflows, nothing otherwise.
+	 * It takes layout room, so a panel whose width matters reserves it with
+	 * `scrollbar-gutter: stable` and trims its end padding by the same 10px.
+	 * - Scoped to elements inside body: the windows themselves (html, body) keep the native
+	 *   overlay scrollbar, so the transparent HUD, countdown and toast windows never paint one.
+	 * - The standard scrollbar-width / scrollbar-color switch these rules off for an element, so
+	 *   only use them to hide a scrollbar on purpose (`scrollbar-none`).
+	 * The track is 10px for the hit area; the 2px transparent border leaves a 6px thumb that
+	 * widens to 8px under the pointer.
+	 */
+	body *::-webkit-scrollbar {
+		width: 10px;
+		height: 10px;
+		background: transparent;
+	}
+	body *::-webkit-scrollbar:hover {
+		background: var(--scrollbar-track-hover);
+	}
+	body *::-webkit-scrollbar-track,
+	body *::-webkit-scrollbar-corner {
+		background: transparent;
+	}
+	body *::-webkit-scrollbar-thumb {
+		min-width: 24px;
+		min-height: 24px;
+		border: 2px solid transparent;
+		border-radius: 9999px;
+		background: var(--scrollbar-thumb) padding-box;
+	}
+	body *::-webkit-scrollbar-thumb:hover {
+		border-width: 1px;
+		background-color: var(--scrollbar-thumb-hover);
+	}
+	body *::-webkit-scrollbar-thumb:active {
+		border-width: 1px;
+		background-color: var(--scrollbar-thumb-active);
+	}
+	input,
+	textarea {
+		user-select: text;
+	}
+	button,
+	input,
+	textarea,
+	select,
+	[role="button"],
+	[role="slider"],
+	[role="switch"] {
+		-webkit-app-region: no-drag;
+	}
+}
+
+/*
+ * HeroUI component tuning (RULES.md). Same layer as HeroUI's component CSS and later, so these
+ * win at equal specificity while Tailwind classes passed by callers still win over both.
+ */
+@layer components {
+	/* One height per size at every window width (HeroUI grows controls below 768px). */
+	.button {
+		height: 2.25rem;
+	}
+	.button--sm {
+		height: 2rem;
+	}
+	.button--lg {
+		height: 2.5rem;
+	}
+	.button--icon-only {
+		width: 2.25rem;
+	}
+	.button--icon-only.button--sm {
+		width: 2rem;
+	}
+	.button--icon-only.button--lg {
+		width: 2.5rem;
+	}
+	/* Secondary is a neutral action: gray fill, foreground text. Accent text means "primary". */
+	.button--secondary {
+		--button-fg: var(--default-foreground);
+	}
+	/*
+	 * react-aria keeps an overlay trigger "pressed" while its popover is open. An open trigger
+	 * shows the pressed fill only (RULES.md "Interaction states"), not a button stuck mid-press.
+	 */
+	.button[aria-expanded="true"][data-pressed="true"] {
+		transform: none;
+	}
+
+	/* Fields: 13px at every window width; the filled look comes from the --field-* tokens. */
+	.input,
+	.textarea,
+	.select__value {
+		font-size: var(--text-sm);
+		line-height: var(--text-sm--line-height);
+	}
+	/* The value line sits on the trigger's center, level with its chevron. */
+	.select__trigger {
+		align-items: center;
+	}
+	.input--secondary,
+	.textarea--secondary {
+		--input-bg: var(--field-background);
+		--input-bg-hover: var(--field-hover);
+		--input-bg-focus: var(--field-focus);
+	}
+
+	/* Sliders: 4px track, 16px white round thumb, accent fill only. */
+	.slider {
+		row-gap: 0.625rem;
+	}
+	.slider [data-slot="label"] {
+		font-size: var(--text-xs);
+		line-height: var(--text-xs--line-height);
+		font-weight: 500;
+	}
+	.slider .slider__output {
+		font-size: var(--text-xs);
+		line-height: var(--text-xs--line-height);
+		font-weight: 400;
+		color: var(--muted);
+	}
+	.slider .slider__track {
+		border-radius: 9999px;
+		background-color: var(--control-track);
+	}
+	/* A taller invisible hit area around the thin track. */
+	.slider .slider__track::before {
+		content: "";
+		position: absolute;
+		inset: -6px -8px;
+	}
+	.slider[data-orientation="horizontal"] .slider__track {
+		height: 0.25rem;
+		margin-block: 0.375rem;
+		border-inline-width: 0.5rem;
+	}
+	.slider[data-orientation="vertical"] .slider__track {
+		width: 0.25rem;
+		margin-inline: 0.375rem;
+		border-block-width: 0.5rem;
+	}
+	/* Square ends: the fill meets the track's colored end cap without a notch. */
+	.slider .slider__fill {
+		border-radius: 0;
+	}
+	.slider .slider__thumb {
+		border-radius: 9999px;
+		background-color: transparent;
+	}
+	.slider[data-orientation="horizontal"] .slider__thumb {
+		width: 1rem;
+	}
+	.slider[data-orientation="vertical"] .slider__thumb {
+		height: 1rem;
+	}
+	.slider .slider__thumb::after,
+	.slider[data-orientation="horizontal"] .slider__thumb::after,
+	.slider[data-orientation="vertical"] .slider__thumb::after {
+		width: 1rem;
+		height: 1rem;
+		flex-shrink: 0;
+		border-radius: 9999px;
+		background-color: var(--white);
+		box-shadow:
+			0 0 0 0.5px rgb(0 0 0 / 0.14),
+			0 1px 3px rgb(0 0 0 / 0.2);
+	}
+	.slider .slider__thumb[data-focus-visible="true"] {
+		box-shadow: none;
+	}
+	.slider .slider__thumb[data-focus-visible="true"]::after {
+		box-shadow:
+			0 0 0 0.5px rgb(0 0 0 / 0.14),
+			0 0 0 2px var(--surface),
+			0 0 0 4px var(--focus);
+	}
+
+	/* Switches: an off track that reads on white and on dark panels. */
+	.switch {
+		--switch-control-bg: var(--control-track);
+	}
+
+	/* Menus and listboxes (dropdowns, selects): 12px card, 4px inset, 32px rows at 13px. */
+	.dropdown__popover,
+	.select__popover {
+		border-radius: 0.75rem;
+	}
+	.dropdown__popover [data-slot="dropdown-menu"] {
+		padding: 0.25rem;
+	}
+	.menu-item,
+	.list-box-item {
+		min-height: 2rem;
+		gap: 0.5rem;
+		border-radius: 0.5rem;
+		padding-block: 0.375rem;
+		font-size: var(--text-sm);
+		line-height: var(--text-sm--line-height);
+	}
+	.dropdown__menu {
+		gap: 1px;
+	}
+	.list-box > * + * {
+		margin-top: 1px;
+	}
+	.dropdown__menu [data-slot="separator"],
+	.list-box [data-slot="separator"][data-orientation="horizontal"] {
+		margin-block: 0.25rem;
+	}
+
+	/* Content popovers (color picker, save look, …): 16px corners around 16px padding. */
+	.popover {
+		border-radius: 1rem;
+	}
+
+	.tooltip {
+		border-radius: 0.5rem;
+		padding: 0.375rem 0.5rem;
+	}
+
+	/* Keyboard keys: a quiet outlined chip at meta size, never a filled gray box. */
+	.kbd {
+		height: 1.25rem;
+		min-width: 1.25rem;
+		justify-content: center;
+		padding-inline: 0.3125rem;
+		border-radius: 0.3125rem;
+		background-color: transparent;
+		box-shadow: inset 0 0 0 1px var(--border);
+		font-size: var(--text-2xs);
+		line-height: 1;
+		color: var(--muted);
+		font-variant-numeric: tabular-nums;
+		/* HeroUI pulls words together (-0.25rem); the shortcut formatter's spaces ("⌘ Scroll",
+		   "Del / ⌫") are meant to show. */
+		word-spacing: normal;
+	}
+
+	/* Toasts: title in foreground (the icon carries the status color), menu-sized corners. */
+	.toast {
+		border-radius: 1rem;
+		/* Same layer as menus and popovers: a step above the panels in dark. */
+		background-color: var(--overlay);
+	}
+	/* Lets a long description (a file name) truncate instead of widening the toast. */
+	.toast__content {
+		min-width: 0;
+	}
+	.toast__content > * {
+		max-width: 100%;
+	}
+	.toast--accent .toast__title,
+	.toast--success .toast__title,
+	.toast--warning .toast__title,
+	.toast--danger .toast__title {
+		color: var(--overlay-foreground);
+	}
+	.toast__description {
+		font-size: var(--text-xs);
+		line-height: 1.375;
+	}
+	.toast--accent .toast__indicator {
+		color: var(--accent);
+	}
+
+	/* Disclosures own no padding: their content lines up with the rows around them. */
+	.disclosure__body {
+		padding: 0;
+	}
+}
+
+@layer utilities {
+	.timeline-cursor-smooth {
+		will-change: transform;
+		transition:
+			left 33ms linear,
+			right 33ms linear;
+	}
+}
+
+/* Responsive geometry belongs to the editor, leaving HeroUI control styles intact. */
+.editor-header-start,
+.editor-header-end {
+	white-space: nowrap;
+}
+.editor-playback {
+	container-type: inline-size;
+}
+@container (max-width: 760px) {
+	.editor-playback-tools {
+		grid-row: 2;
+		grid-column: 1 / -1;
+		justify-content: center;
+		padding-bottom: 8px;
+	}
+	.editor-playback-center {
+		grid-row: 1;
+		grid-column: 2;
+	}
+	.editor-playback-volume {
+		grid-row: 1;
+		grid-column: 3;
+	}
+}
+@container (max-width: 520px) {
+	.editor-playback-volume .slider {
+		display: none;
+	}
+}
+
+/* HeroUI owns control focus rings; native controls use the same accent token.
+   Do not outline dialogs or other programmatically focused containers.
+   Timeline blocks draw their own rounded focus ring (ItemGlass.module.css); their square
+   dnd-kit wrapper must not. */
+:root,
+.dark {
+	--focus: var(--accent);
+}
+:focus-visible:not([data-rac]):not([role="dialog"]):not([role="alertdialog"]):not(
+		[tabindex="-1"]
+	):not([data-timeline-item]):not(.inline-project-name) {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+}
+[data-timeline-item]:focus-visible {
+	outline: none;
+}
+::selection {
+	background: var(--accent-soft);
+	color: var(--foreground);
+}
+/* HeroUI focus rings: 2px accent with a real 2px gap (RULES §8).
+   HeroUI draws the ring as two box-shadows: the gap is a solid shadow in --background (a gray
+   or black halo on panels) laid over the ring. A box-shadow cannot leave the gap see-through:
+   made transparent, it lets the ring show through, so the ring turns into a 4px band flush
+   with the control, the same color as an accent button. An outline follows the radius and
+   leaves the gap clear on every surface, so HeroUI's focus rings are drawn as outlines.
+   An element that styles its own focus ring with ring utilities (`focus-visible:ring-2`,
+   `data-[focus-visible=true]:ring-inset`, `…:ring-0`) keeps that box-shadow ring, flush
+   unless it sets its own offset. Menu and listbox rows get an inset ring, clear of the scroller. */
+@layer components {
+	:is(
+			.button,
+			.toggle-button,
+			.close-button,
+			.link,
+			.tag,
+			.tabs__tab,
+			.tabs__list-container__scroll-prev,
+			.tabs__list-container__scroll-next,
+			.dropdown__trigger,
+			.popover__trigger,
+			.tooltip__trigger,
+			.select__trigger,
+			.modal__trigger,
+			.alert-dialog__trigger,
+			.drawer__trigger,
+			.disclosure__trigger,
+			.accordion__trigger,
+			.pagination__link,
+			.color-picker__trigger,
+			.color-swatch-picker__item,
+			.color-area__thumb,
+			.color-slider__thumb,
+			.menu-item,
+			.list-box-item
+		):is(:focus-visible:not([data-focused]), [data-focus-visible="true"]):not(
+			[class*="focus-visible]:ring"],
+			[class*="focus-visible:ring"]
+		),
+	:is(.switch, .checkbox, .radio):is(:focus-visible, :has([data-slot][data-focus-visible="true"]))
+		:is(.switch__control, .checkbox__control, .radio__control) {
+		--tw-ring-offset-shadow: 0 0 #0000;
+		--tw-ring-shadow: 0 0 #0000;
+		outline: 2px solid var(--focus);
+		outline-offset: var(--ring-offset-width);
+	}
+	:is(.menu-item, .list-box-item):is(
+			:focus-visible:not([data-focused]),
+			[data-focus-visible="true"]
+		):not([class*="focus-visible]:ring"], [class*="focus-visible:ring"]) {
+		outline-offset: -2px;
+	}
+	:is([class*="focus-visible]:ring"], [class*="focus-visible:ring"]):is(
+			:focus-visible:not([data-focused]),
+			[data-focus-visible="true"][data-focus-visible]
+		)[class] {
+		--tw-ring-offset-width: 0px;
+		--tw-ring-offset-shadow: 0 0 #0000;
+	}
+}
+
+/* Reduced motion: transitions finish at once everywhere. Animations are left to their owners
+   (HeroUI and the app's keyframes check the preference), so spinners keep turning.
+   The playhead's short transition is positional, not decorative. */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	::before,
+	::after {
+		transition-duration: 0.01ms !important;
+		transition-delay: 0s !important;
+		scroll-behavior: auto !important;
+	}
+	.timeline-cursor-smooth {
+		transition-duration: 33ms !important;
+	}
+}
+
+@container (max-width: 110px) {
+	.zoom-icon,
+	.zoom-mode {
+		display: none;
+	}
+}
+@container (min-height: 40px) and (min-width: 110px) {
+	.zoom-mode {
+		display: block;
+		margin-left: 0;
+		font-size: var(--text-2xs);
+		text-align: start;
+	}
+}
+@container (max-height: 39px) {
+	.zoom-mode {
+		margin-left: 4px;
+	}
+}
+
+@keyframes editor-section-enter {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+.editor-section-enter {
+	animation: editor-section-enter 150ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+	.editor-section-enter {
+		animation: none;
+	}
+}
+
+/* The in-place rename field (editor header, project cards): the filled field recipe at the
+   row's own height, its text where the name was (the 6px inset is pulled back by a negative
+   margin) and an inset focus ring that stays inside the row (RULES §4, §8). Layered, so
+   size and padding utilities on the input still apply. */
+@layer components {
+	.inline-project-name {
+		background: var(--field-background);
+		border: 0;
+		border-radius: var(--radius-lg);
+		box-shadow: none;
+		padding-inline: 0.375rem;
+		margin-inline: -0.375rem;
+		color: inherit;
+	}
+}
+.inline-project-name:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: -2px;
+}
+
+.dashboard-shell {
+	background-color: color-mix(in srgb, var(--background) 92%, var(--foreground) 8%);
+	/* The light shell is darker than --background: muted on it measures 3.8:1. The sidebar
+	   on it takes one darker muted step (4.9:1). Resolved here, so the aside can reuse it. */
+	--shell-muted: color-mix(in oklab, var(--muted) 80%, var(--foreground));
+}
+.dashboard-shell > aside {
+	--muted: var(--shell-muted);
+}
+
+.dark .dashboard-shell {
+	background-color: var(--background);
+	--shell-muted: var(--muted);
+}
+.dark .dashboard-shell > .card {
+	background-color: var(--surface);
+}

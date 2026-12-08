@@ -1,0 +1,139 @@
+{
+	"app": {
+		"name": "Framelo",
+		"editorTitle": "Editor do Framelo",
+		"subtitle": "Gravação e edição de tela",
+		"language": "Idioma",
+		"manageRecordings": "Abrir pasta de gravações",
+		"forkNotice": "Framelo — um fork do Recordly de webadderall (AGPL-3.0)"
+	},
+	"actions": {
+		"cancel": "Cancelar",
+		"close": "Fechar",
+		"export": "Exportar",
+		"load": "Carregar",
+		"redo": "Refazer",
+		"reset": "Redefinir",
+		"save": "Salvar",
+		"undo": "Desfazer",
+		"delete": "Excluir",
+		"done": "Concluído"
+	},
+	"errors": {
+		"invalidFileType": "Tipo de arquivo inválido",
+		"failedToUploadImage": "Falha ao enviar imagem",
+		"fileReadError": "Ocorreu um erro ao ler o arquivo."
+	},
+	"dashboard": {
+		"unedited": {
+			"nav": "Gravações sem edição",
+			"list": "Gravações sem edição",
+			"search": "Pesquisar gravações sem edição",
+			"searchPlaceholder": "Pesquisar gravações sem edição…",
+			"loading": "Carregando gravações…",
+			"noMatches": "Nenhuma gravação correspondente",
+			"empty": "Ainda não há gravações sem edição",
+			"loadFailed": "Não foi possível carregar as gravações",
+			"selectToRemove": "Selecionar gravações para remover",
+			"sort": "Ordenar gravações",
+			"nameLabel": "Nome da gravação",
+			"preview": "Prévia da gravação"
+		},
+		"projects": {
+			"search": "Pesquisar projetos",
+			"searchPlaceholder": "Pesquisar projetos…",
+			"sort": "Ordenar projetos",
+			"selectToDelete": "Selecionar projetos para excluir",
+			"list": "Seus projetos",
+			"nameLabel": "Nome do projeto",
+			"noMatches": "Nenhum projeto correspondente",
+			"empty": "Está bem vazio por aqui..."
+		},
+		"label": "Painel de projetos",
+		"nav": {
+			"label": "Navegação da biblioteca",
+			"home": "Biblioteca",
+			"recordNew": "Nova gravação",
+			"recordFirst": "Grave seu primeiro vídeo"
+		},
+		"folders": {
+			"title": "Pastas",
+			"new": "Nova pasta",
+			"untitled": "Pasta sem título",
+			"untitledNumbered": "Pasta sem título {{index}}",
+			"nameLabel": "Nome da pasta",
+			"options": "Opções da pasta",
+			"optionsFor": "Opções de {{name}}",
+			"rename": "Renomear",
+			"remove": "Remover pasta",
+			"changeColor": "Alterar a cor de {{name}}",
+			"color": "Cor da pasta",
+			"colors": "Cores de pasta",
+			"hexColor": "Cor hexadecimal",
+			"saveCustomColor": "Salvar cor personalizada",
+			"removeCustomColor": "Remover cor personalizada",
+			"saveFailed": "Não foi possível salvar as pastas",
+			"forItem": "Pastas de {{name}}",
+			"removeItem": "Remover {{name}} de {{folder}}",
+			"more": "Mais {{count}} pastas: {{names}}",
+			"emptyTitle": "Esta pasta está vazia",
+			"emptyHint": "Tudo o que você adicionar a esta pasta aparecerá aqui."
+		},
+		"filters": {
+			"label": "Filtros de período",
+			"all": "Tudo",
+			"week": "Últimos 7 dias",
+			"month": "Últimos 30 dias"
+		},
+		"sort": {
+			"lastEdited": "Última edição",
+			"lastCreated": "Criação mais recente",
+			"name": "Nome"
+		},
+		"selection": {
+			"selectAll": "Selecionar tudo",
+			"count": "{{count}} selecionados",
+			"remove": "Remover",
+			"select": "Selecionar"
+		},
+		"import": "Importar",
+		"retry": "Tentar novamente",
+		"clearSearch": "Limpar pesquisa",
+		"card": {
+			"addFolder": "Adicionar pasta",
+			"addFolderTo": "Adicionar {{name}} a uma pasta",
+			"assignFolder": "Atribuir pasta ao projeto",
+			"removeFromAllFolders": "Remover de todas as pastas",
+			"createFolderFirst": "Crie uma pasta na barra lateral",
+			"optionsFor": "Opções de {{name}}",
+			"options": "Opções do projeto",
+			"previewFile": "Visualizar arquivo",
+			"openProject": "Abrir projeto",
+			"rename": "Renomear",
+			"showInFolder": "Mostrar na pasta",
+			"showNameInFolder": "Mostrar {{name}} na pasta",
+			"removeFromLibrary": "Remover da biblioteca",
+			"deleteProject": "Excluir projeto"
+		},
+		"announcements": {
+			"label": "Novidades",
+			"sidebarLabel": "Novidades da barra lateral",
+			"previous": "Novidade anterior",
+			"next": "Próxima novidade",
+			"choose": "Escolher novidade",
+			"item": "Novidade {{index}}",
+			"openFailed": "Não foi possível abrir a novidade",
+			"linkFailed": "Não foi possível abrir o link",
+			"learnMore": "Saiba mais"
+		},
+		"errors": {
+			"actionFailed": "Não foi possível concluir a ação",
+			"preferencesSaveFailed": "Não foi possível salvar as preferências da biblioteca"
+		}
+	},
+	"toast": {
+		"copy": "Copiar",
+		"errorCopied": "Erro copiado",
+		"copyFailed": "Não foi possível copiar o erro"
+	}
+}

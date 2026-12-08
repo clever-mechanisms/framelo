@@ -1,0 +1,139 @@
+{
+	"app": {
+		"name": "Framelo",
+		"editorTitle": "Framelo 編輯器",
+		"subtitle": "螢幕錄製與編輯",
+		"language": "語言",
+		"manageRecordings": "打開錄製影像文件夾",
+		"forkNotice": "Framelo — 基於 webadderall 的 Recordly 的分支（AGPL-3.0）"
+	},
+	"actions": {
+		"cancel": "取消",
+		"close": "關閉",
+		"export": "導出",
+		"load": "讀取",
+		"redo": "重做",
+		"reset": "重置",
+		"save": "保存",
+		"undo": "撤銷",
+		"delete": "刪除",
+		"done": "完成"
+	},
+	"errors": {
+		"invalidFileType": "無效的檔案類型",
+		"failedToUploadImage": "上傳圖片失敗",
+		"fileReadError": "讀取檔案時出錯。"
+	},
+	"dashboard": {
+		"unedited": {
+			"nav": "未編輯錄製",
+			"list": "未編輯錄製",
+			"search": "搜尋未編輯錄製",
+			"searchPlaceholder": "搜尋未編輯錄製…",
+			"loading": "正在載入錄製…",
+			"noMatches": "沒有符合的錄製",
+			"empty": "還沒有未編輯錄製",
+			"loadFailed": "無法載入錄製",
+			"selectToRemove": "選擇要移除的錄製",
+			"sort": "排序錄製",
+			"nameLabel": "錄製名稱",
+			"preview": "錄製預覽"
+		},
+		"projects": {
+			"search": "搜尋專案",
+			"searchPlaceholder": "搜尋專案…",
+			"sort": "排序專案",
+			"selectToDelete": "選取要刪除的專案",
+			"list": "你的專案",
+			"nameLabel": "專案名稱",
+			"noMatches": "沒有符合的專案",
+			"empty": "這裡空空如也..."
+		},
+		"label": "專案面板",
+		"nav": {
+			"label": "資料庫導覽",
+			"home": "資料庫",
+			"recordNew": "新增錄製",
+			"recordFirst": "錄製你的第一部影片"
+		},
+		"folders": {
+			"title": "資料夾",
+			"new": "新增資料夾",
+			"untitled": "未命名資料夾",
+			"untitledNumbered": "未命名資料夾 {{index}}",
+			"nameLabel": "資料夾名稱",
+			"options": "資料夾選項",
+			"optionsFor": "{{name}} 的選項",
+			"rename": "重新命名",
+			"remove": "移除資料夾",
+			"changeColor": "變更 {{name}} 的顏色",
+			"color": "資料夾顏色",
+			"colors": "資料夾顏色列表",
+			"hexColor": "十六進位顏色",
+			"saveCustomColor": "儲存自訂顏色",
+			"removeCustomColor": "移除自訂顏色",
+			"saveFailed": "無法儲存資料夾",
+			"forItem": "{{name}} 所在的資料夾",
+			"removeItem": "從 {{folder}} 中移除 {{name}}",
+			"more": "另外 {{count}} 個資料夾：{{names}}",
+			"emptyTitle": "此資料夾是空的",
+			"emptyHint": "你加入此資料夾的內容會顯示在這裡。"
+		},
+		"filters": {
+			"label": "時間篩選",
+			"all": "全部",
+			"week": "最近 7 天",
+			"month": "最近 30 天"
+		},
+		"sort": {
+			"lastEdited": "最近編輯",
+			"lastCreated": "最近建立",
+			"name": "名稱"
+		},
+		"selection": {
+			"selectAll": "全選",
+			"count": "已選取 {{count}} 項",
+			"remove": "移除",
+			"select": "選取"
+		},
+		"import": "匯入",
+		"retry": "重試",
+		"clearSearch": "清除搜尋",
+		"card": {
+			"addFolder": "加入資料夾",
+			"addFolderTo": "將 {{name}} 加入資料夾",
+			"assignFolder": "指定專案資料夾",
+			"removeFromAllFolders": "從所有資料夾中移除",
+			"createFolderFirst": "請在側邊欄中建立資料夾",
+			"optionsFor": "{{name}} 的選項",
+			"options": "專案選項",
+			"previewFile": "預覽檔案",
+			"openProject": "開啟專案",
+			"rename": "重新命名",
+			"showInFolder": "在資料夾中顯示",
+			"showNameInFolder": "在資料夾中顯示 {{name}}",
+			"removeFromLibrary": "從資料庫中移除",
+			"deleteProject": "刪除專案"
+		},
+		"announcements": {
+			"label": "公告",
+			"sidebarLabel": "側邊欄公告",
+			"previous": "上一則公告",
+			"next": "下一則公告",
+			"choose": "選擇公告",
+			"item": "公告 {{index}}",
+			"openFailed": "無法開啟公告",
+			"linkFailed": "無法開啟連結",
+			"learnMore": "了解更多"
+		},
+		"errors": {
+			"actionFailed": "無法完成操作",
+			"preferencesSaveFailed": "無法儲存資料庫偏好設定"
+		}
+	},
+	"toast": {
+		"copy": "複製",
+		"errorCopied": "已複製錯誤",
+		"copyFailed": "無法複製錯誤"
+	}
+}

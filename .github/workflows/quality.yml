@@ -1,0 +1,87 @@
+name: Code Quality
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Repository quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: true
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        id: install
+        run: npm ci --ignore-scripts
+
+      # Real recording-import tests require the binary skipped by --ignore-scripts.
+      - name: Install FFmpeg for integration tests
+        id: ffmpeg
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm rebuild ffmpeg-static
+
+      # Same checks as the local pre-push hook (scripts/verify.mjs) minus Playwright: tsc ×3,
+      # vitest, Biome, i18n and the quality gates that don't need a coverage run.
+      - name: Verify
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && steps.ffmpeg.outcome == 'success' }}
+        run: npm run verify -- --no-ui
+
+  # The Swift behaviour tests compile parts of the capture helper with `xcrun swiftc` and skip
+  # where it is missing (ubuntu above). They exercise pure logic and AVFoundation writers only,
+  # never ScreenCaptureKit or capture devices, so they run on a hosted macOS runner.
+  swift-behaviour:
+    name: Swift behaviour tests (macOS)
+    runs-on: macos-15
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      CI: true
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      # Fail here rather than let every Swift test skip when the toolchain is missing.
+      - name: Check the Swift toolchain
+        run: /usr/bin/xcrun swiftc --version
+
+      - name: Swift behaviour tests
+        run: npx vitest run electron/native

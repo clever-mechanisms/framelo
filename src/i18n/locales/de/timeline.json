@@ -1,0 +1,85 @@
+{
+	"zoom": {
+		"cannotPlace": "Zoom kann hier nicht hinzugefügt werden",
+		"existsOrNoSpace": "Hier gibt es schon einen Zoom, oder bis zum nächsten Zoom oder zum Ende des Clips ist nicht genug Platz.",
+		"suggestHandlerUnavailable": "Zoom-Vorschläge sind gerade nicht verfügbar.",
+		"noTelemetry": "Keine Cursorbewegung in diesem Video",
+		"recordFirst": "Vorschläge nutzen die Cursorbewegung, die Framelo bei jeder Bildschirmaufnahme speichert. Nehmen Sie Ihren Bildschirm auf, um sie zu verwenden.",
+		"noUsableTelemetry": "Zu wenig Cursorbewegung",
+		"notEnoughMovement": "Der Cursor bewegt sich in dieser Aufnahme kaum, daher gibt es nichts zum Heranzoomen.",
+		"noInteractionMoments": "Keine klaren Momente zum Heranzoomen",
+		"tryRecording": "Vorschläge suchen nach Klicks und Stellen, an denen der Cursor verweilt. Halten Sie bei wichtigen Schritten während der Aufnahme kurz inne.",
+		"noAutoZoomSlots": "Kein Platz für weitere Zooms",
+		"dwellPointsOverlap": "Jeder gefundene Moment hat schon einen Zoom.",
+		"addedSuggestionsOne": "1 vorgeschlagener Zoom hinzugefügt",
+		"addedSuggestionsMany": "{{count}} vorgeschlagene Zooms hinzugefügt",
+		"label": "Zoom {{index}}",
+		"modeShort": {
+			"auto": "Cursor",
+			"manual": "Fest"
+		}
+	},
+	"caption": {
+		"cannotPlace": "Untertitel kann hier nicht hinzugefügt werden",
+		"alreadyExists": "An dieser Stelle gibt es schon einen Untertitel."
+	},
+	"trim": {
+		"cannotPlace": "Trim kann hier nicht platziert werden",
+		"existsOrNoSpace": "Trim existiert bereits an dieser Stelle oder es ist nicht genügend Platz verfügbar.",
+		"label": "Trim {{index}}",
+		"addTrim": "Trim hinzufügen (T)"
+	},
+	"speed": {
+		"cannotPlace": "Geschwindigkeit kann hier nicht platziert werden",
+		"existsOrNoSpace": "Geschwindigkeitsbereich existiert bereits an dieser Stelle oder es ist nicht genügend Platz verfügbar.",
+		"label": "Geschwindigkeit"
+	},
+	"annotation": {
+		"image": "Bild",
+		"addAnnotation": "Anmerkung hinzufügen (A)"
+	},
+	"addSpeed": "Geschwindigkeit hinzufügen (S)",
+	"resizeLeft": "Größe links anpassen",
+	"resizeRight": "Größe rechts anpassen",
+	"tracks": {
+		"video": "Video",
+		"zoom": "Zoom",
+		"annotations": "Text und Formen",
+		"audio": "Audio",
+		"captions": "Untertitel",
+		"audioFile": "Audiodatei",
+		"addZoom": "Zoom am Abspielkopf hinzufügen",
+		"addAnnotation": "Text, Pfeil, Bild oder Unschärfe hinzufügen",
+		"addAudio": "Audiodatei hinzufügen",
+		"addCaption": "Untertitel am Abspielkopf hinzufügen",
+		"cuttingHelp": "So funktioniert das Schneiden",
+		"annotationHint": "Drücke {{key}} oder +, um Text und Formen hinzuzufügen",
+		"zoomHint": "Klicke oder drücke {{key}}, um einen Zoom hinzuzufügen",
+		"audioHint": "Klicke auf +, um eine Audiodatei hinzuzufügen"
+	},
+	"toolbar": {
+		"splitAtPlayhead": "Am Abspielkopf teilen",
+		"navigationHint": "{{panKey}} + Scrollen zum Verschieben · {{zoomKey}} + Scrollen zum Zoomen",
+		"timelineZoom": "Zeitleisten-Zoom",
+		"zoomIn": "Zeitleiste vergrößern",
+		"zoomOut": "Zeitleiste verkleinern"
+	},
+	"cuttingHelp": {
+		"title": "So funktioniert das Schneiden",
+		"description": "Schneide die Teile der Aufnahme heraus, die du nicht brauchst. Deine Originaldatei bleibt unverändert.",
+		"splitTitle": "Teilen",
+		"splitBody": "Setze den Abspielkopf dorthin, wo ein Schnitt beginnen oder enden soll, und drücke {{key}} oder klicke auf „Am Abspielkopf teilen“.",
+		"removeTitle": "Einen Teil entfernen",
+		"removeBody": "Klicke auf den Teil, den du nicht willst, und drücke Entf. Alles danach rückt nach und schließt die Lücke.",
+		"trimTitle": "Enden kürzen",
+		"trimBody": "Ziehe den linken oder rechten Rand eines Teils, damit er später beginnt oder früher endet.",
+		"speedTitle": "Tempo ändern",
+		"speedBody": "Wähle einen Teil aus, um ihn im linken Bereich schneller, langsamer oder stumm zu schalten.",
+		"removed": "Entfernt",
+		"result": "Exportiertes Video"
+	},
+	"empty": {
+		"title": "Kein Video geladen",
+		"description": "Ziehen Sie ein Video hierher, um mit der Bearbeitung zu beginnen"
+	}
+}

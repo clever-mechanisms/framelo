@@ -1,0 +1,85 @@
+{
+	"zoom": {
+		"cannotPlace": "Buraya yakınlaştırma eklenemez",
+		"existsOrNoSpace": "Burada zaten bir yakınlaştırma var ya da sonraki yakınlaştırmaya veya klip sonuna kadar yeterli alan yok.",
+		"suggestHandlerUnavailable": "Yakınlaştırma önerileri şu anda kullanılamıyor.",
+		"noTelemetry": "Bu videoda imleç hareketi yok",
+		"recordFirst": "Öneriler, Framelo’nun her ekran kaydıyla birlikte kaydettiği imleç hareketlerini kullanır. Kullanmak için ekranınızı kaydedin.",
+		"noUsableTelemetry": "Yeterli imleç hareketi yok",
+		"notEnoughMovement": "Bu kayıtta imleç neredeyse hiç hareket etmediği için yakınlaştırılacak bir yer yok.",
+		"noInteractionMoments": "Yakınlaştırılacak belirgin bir an yok",
+		"tryRecording": "Öneriler tıklamaları ve imlecin durduğu yerleri arar. Kaydederken önemli işlemlerde kısaca duraklayın.",
+		"noAutoZoomSlots": "Daha fazla yakınlaştırma için yer yok",
+		"dwellPointsOverlap": "Bulunan her an zaten bir yakınlaştırmaya sahip.",
+		"addedSuggestionsOne": "1 önerilen yakınlaştırma eklendi",
+		"addedSuggestionsMany": "{{count}} önerilen yakınlaştırma eklendi",
+		"label": "Yakınlaştırma {{index}}",
+		"modeShort": {
+			"auto": "İmleç",
+			"manual": "Sabit"
+		}
+	},
+	"caption": {
+		"cannotPlace": "Buraya alt yazı eklenemez",
+		"alreadyExists": "Bu noktada zaten bir alt yazı var."
+	},
+	"trim": {
+		"cannotPlace": "Buraya kırpma yerleştirilemez",
+		"existsOrNoSpace": "Bu konumda zaten bir kırpma var veya yeterli alan yok.",
+		"label": "Kırpma {{index}}",
+		"addTrim": "Kırpma Ekle (T)"
+	},
+	"speed": {
+		"cannotPlace": "Buraya hız yerleştirilemez",
+		"existsOrNoSpace": "Bu konumda zaten bir hız bölgesi var veya yeterli alan yok.",
+		"label": "Hız"
+	},
+	"annotation": {
+		"image": "Görsel",
+		"addAnnotation": "Açıklama Ekle (A)"
+	},
+	"addSpeed": "Hız Ekle (S)",
+	"resizeLeft": "Soldan boyutlandır",
+	"resizeRight": "Sağdan boyutlandır",
+	"tracks": {
+		"video": "Video",
+		"zoom": "Yakınlaştırma",
+		"annotations": "Metin ve şekiller",
+		"audio": "Ses",
+		"captions": "Alt yazılar",
+		"audioFile": "Ses dosyası",
+		"addZoom": "Oynatma çubuğuna yakınlaştırma ekle",
+		"addAnnotation": "Metin, ok, görsel veya bulanıklık ekle",
+		"addAudio": "Ses dosyası ekle",
+		"addCaption": "Oynatma çubuğuna alt yazı ekle",
+		"cuttingHelp": "Kesme nasıl çalışır",
+		"annotationHint": "Metin ve şekil eklemek için {{key}} tuşuna veya + düğmesine basın",
+		"zoomHint": "Yakınlaştırma eklemek için tıklayın veya {{key}} tuşuna basın",
+		"audioHint": "Ses dosyası eklemek için + düğmesine tıklayın"
+	},
+	"toolbar": {
+		"splitAtPlayhead": "Oynatma çubuğundan böl",
+		"navigationHint": "Kaydırmak için {{panKey}} + kaydır · Yakınlaştırmak için {{zoomKey}} + kaydır",
+		"timelineZoom": "Zaman çizelgesi yakınlaştırması",
+		"zoomIn": "Zaman çizelgesini yakınlaştır",
+		"zoomOut": "Zaman çizelgesini uzaklaştır"
+	},
+	"cuttingHelp": {
+		"title": "Kesme nasıl çalışır",
+		"description": "Kaydın istemediğiniz bölümlerini kesin. Orijinal dosyanız hiçbir zaman değişmez.",
+		"splitTitle": "Böl",
+		"splitBody": "Oynatma çubuğunu kesimin başlayacağı veya biteceği yere getirin, ardından {{key}} tuşuna basın veya Oynatma çubuğundan böl düğmesine tıklayın.",
+		"removeTitle": "Bir bölümü kaldır",
+		"removeBody": "İstemediğiniz bölüme tıklayıp Delete tuşuna basın. Sonrasındaki her şey boşluğu kapatmak için öne kayar.",
+		"trimTitle": "Uçları kısalt",
+		"trimBody": "Bir bölümün daha geç başlaması veya daha erken bitmesi için sol ya da sağ kenarını sürükleyin.",
+		"speedTitle": "Hızı değiştir",
+		"speedBody": "Sol panelden hızlandırmak, yavaşlatmak veya sesini kapatmak için bir bölüm seçin.",
+		"removed": "Kaldırıldı",
+		"result": "Dışa aktarılan video"
+	},
+	"empty": {
+		"title": "Yüklenen video yok",
+		"description": "Düzenlemeye başlamak için bir video sürükleyip bırakın"
+	}
+}

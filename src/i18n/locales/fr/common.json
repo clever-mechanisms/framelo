@@ -1,0 +1,139 @@
+{
+	"app": {
+		"name": "Framelo",
+		"editorTitle": "Framelo Editor",
+		"subtitle": "Enregistrement et édition d’écran",
+		"language": "Langue",
+		"manageRecordings": "Ouvrir le dossier des enregistrements",
+		"forkNotice": "Framelo — un fork de Recordly par webadderall (AGPL-3.0)"
+	},
+	"actions": {
+		"cancel": "Annuler",
+		"close": "Fermer",
+		"export": "Exporter",
+		"load": "Charger",
+		"redo": "Rétablir",
+		"reset": "Réinitialiser",
+		"save": "Enregistrer",
+		"undo": "Annuler",
+		"delete": "Supprimer",
+		"done": "Terminé"
+	},
+	"errors": {
+		"invalidFileType": "Type de fichier invalide",
+		"failedToUploadImage": "Échec du téléchargement de l’image",
+		"fileReadError": "Une erreur s’est produite lors de la lecture du fichier."
+	},
+	"dashboard": {
+		"unedited": {
+			"nav": "Enregistrements non modifiés",
+			"list": "Enregistrements non modifiés",
+			"search": "Rechercher des enregistrements non modifiés",
+			"searchPlaceholder": "Rechercher des enregistrements non modifiés…",
+			"loading": "Chargement des enregistrements…",
+			"noMatches": "Aucun enregistrement correspondant",
+			"empty": "Aucun enregistrement non modifié pour l’instant",
+			"loadFailed": "Impossible de charger les enregistrements",
+			"selectToRemove": "Sélectionner des enregistrements à retirer",
+			"sort": "Trier les enregistrements",
+			"nameLabel": "Nom de l’enregistrement",
+			"preview": "Aperçu de l’enregistrement"
+		},
+		"projects": {
+			"search": "Rechercher des projets",
+			"searchPlaceholder": "Rechercher des projets…",
+			"sort": "Trier les projets",
+			"selectToDelete": "Sélectionner des projets à supprimer",
+			"list": "Vos projets",
+			"nameLabel": "Nom du projet",
+			"noMatches": "Aucun projet correspondant",
+			"empty": "C'est bien vide ici..."
+		},
+		"label": "Tableau de bord des projets",
+		"nav": {
+			"label": "Navigation de la bibliothèque",
+			"home": "Bibliothèque",
+			"recordNew": "Nouvel enregistrement",
+			"recordFirst": "Enregistrez votre première vidéo"
+		},
+		"folders": {
+			"title": "Dossiers",
+			"new": "Nouveau dossier",
+			"untitled": "Dossier sans titre",
+			"untitledNumbered": "Dossier sans titre {{index}}",
+			"nameLabel": "Nom du dossier",
+			"options": "Options du dossier",
+			"optionsFor": "Options de {{name}}",
+			"rename": "Renommer",
+			"remove": "Supprimer le dossier",
+			"changeColor": "Changer la couleur de {{name}}",
+			"color": "Couleur du dossier",
+			"colors": "Couleurs de dossier",
+			"hexColor": "Couleur hexadécimale",
+			"saveCustomColor": "Enregistrer la couleur personnalisée",
+			"removeCustomColor": "Retirer la couleur personnalisée",
+			"saveFailed": "Impossible d'enregistrer les dossiers",
+			"forItem": "Dossiers de {{name}}",
+			"removeItem": "Retirer {{name}} de {{folder}}",
+			"more": "{{count}} dossiers de plus : {{names}}",
+			"emptyTitle": "Ce dossier est vide",
+			"emptyHint": "Tout ce que vous ajoutez à ce dossier apparaîtra ici."
+		},
+		"filters": {
+			"label": "Filtres de période",
+			"all": "Tout",
+			"week": "7 derniers jours",
+			"month": "30 derniers jours"
+		},
+		"sort": {
+			"lastEdited": "Dernière modification",
+			"lastCreated": "Création la plus récente",
+			"name": "Nom"
+		},
+		"selection": {
+			"selectAll": "Tout sélectionner",
+			"count": "{{count}} sélectionné(s)",
+			"remove": "Retirer",
+			"select": "Sélectionner"
+		},
+		"import": "Importer",
+		"retry": "Réessayer",
+		"clearSearch": "Effacer la recherche",
+		"card": {
+			"addFolder": "Ajouter un dossier",
+			"addFolderTo": "Ajouter {{name}} à un dossier",
+			"assignFolder": "Attribuer un dossier au projet",
+			"removeFromAllFolders": "Retirer de tous les dossiers",
+			"createFolderFirst": "Créez un dossier dans la barre latérale",
+			"optionsFor": "Options de {{name}}",
+			"options": "Options du projet",
+			"previewFile": "Aperçu du fichier",
+			"openProject": "Ouvrir le projet",
+			"rename": "Renommer",
+			"showInFolder": "Afficher dans le dossier",
+			"showNameInFolder": "Afficher {{name}} dans le dossier",
+			"removeFromLibrary": "Retirer de la bibliothèque",
+			"deleteProject": "Supprimer le projet"
+		},
+		"announcements": {
+			"label": "Annonces",
+			"sidebarLabel": "Annonces de la barre latérale",
+			"previous": "Annonce précédente",
+			"next": "Annonce suivante",
+			"choose": "Choisir une annonce",
+			"item": "Annonce {{index}}",
+			"openFailed": "Impossible d'ouvrir l'annonce",
+			"linkFailed": "Impossible d'ouvrir le lien",
+			"learnMore": "En savoir plus"
+		},
+		"errors": {
+			"actionFailed": "Impossible de terminer l'action",
+			"preferencesSaveFailed": "Impossible d'enregistrer les préférences de la bibliothèque"
+		}
+	},
+	"toast": {
+		"copy": "Copier",
+		"errorCopied": "Erreur copiée",
+		"copyFailed": "Impossible de copier l'erreur"
+	}
+}

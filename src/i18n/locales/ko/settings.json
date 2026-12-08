@@ -1,0 +1,820 @@
+{
+	"zoom": {
+		"level": "확대 레벨",
+		"deleteZoom": "확대 삭제",
+		"suggest": "커서 기반 확대 추천",
+		"autoApply": "새 녹화에 확대 자동 추가",
+		"autoApplyDescription": "새 녹화를 열면 클릭하거나 멈춘 곳에 확대가 추가됩니다.",
+		"cameraMotion": "확대 움직임",
+		"motion": {
+			"focused": {
+				"label": "집중",
+				"description": "데모와 사용법 안내에 맞는 빠르고 경쾌한 움직임입니다."
+			},
+			"smooth": {
+				"label": "부드럽게",
+				"description": "프레젠테이션과 완성도 높은 영상에 맞는 느리고 부드러운 움직임입니다."
+			},
+			"custom": {
+				"label": "사용자 지정",
+				"description": "직접 정한 타이밍입니다. '타이밍 세부 조정'에서 바꿀 수 있습니다."
+			}
+		},
+		"glide": "가까운 확대 사이를 이어서 이동",
+		"glideDescription": "중간에 축소하지 않고 다음 확대로 바로 이동합니다.",
+		"motionBlur": "모션 블러",
+		"motionBlurDescription": "빠르게 확대·이동할 때 화면을 부드럽게 만듭니다.",
+		"zoomInDuration": "확대 시간",
+		"zoomOutDuration": "축소 시간",
+		"classic": "클래식 애니메이션",
+		"classicDescription": "고정된 지점으로 단순하게 확대합니다. 확대가 커서를 따라가지 않습니다.",
+		"springCamera": "스프링 카메라",
+		"springCameraDescription": "탐색, 재생, 내보내기에서 똑같은 확대가 보입니다. 끄면 이전 확대 애니메이션을 사용합니다.",
+		"listTitle": "이 동영상의 확대 · {{count}}",
+		"listEmpty": "아직 확대가 없습니다. 타임라인에서 추가하거나 커서 기반 확대를 추천받으세요.",
+		"listLabel": "이 동영상의 확대",
+		"amount": "확대 정도",
+		"whereToLook": "보는 위치",
+		"followCursor": "커서 따라가기",
+		"followCursorDescription": "커서가 확대 화면 가장자리에 가까워지면 다시 가운데로 맞춥니다.",
+		"followCursorClassicDescription": "클래식 애니메이션이 켜져 있어 이 확대는 제자리에 머뭅니다. 커서를 따라가려면 확대 탭에서 끄세요.",
+		"fixedSpot": "고정 지점",
+		"fixedSpotDescription": "미리보기에서 대상을 끌어 지점을 고르세요.",
+		"motionFollows": "확대 움직임은 동영상 설정을 따릅니다",
+		"changeMotion": "확대 움직임 변경 ({{motion}})"
+	},
+	"trim": {
+		"deleteRegion": "트림 구간 삭제"
+	},
+	"speed": {
+		"playbackSpeed": "재생 속도",
+		"selectRegion": "조정할 속도 구간을 선택하세요",
+		"deleteRegion": "속도 구간 삭제",
+		"label": "속도",
+		"unsupported": "이 기기에서는 미리보기를 지원하지 않습니다",
+		"normalHint": "보통 속도로 재생됩니다.",
+		"fasterHint": "녹화된 속도보다 빠르게 재생됩니다({{speed}}).",
+		"slowerHint": "녹화된 속도보다 느리게 재생됩니다({{speed}})."
+	},
+	"clip": {
+		"title": "클립",
+		"mute": "클립 음소거",
+		"resetAudioSettings": "오디오 설정 초기화",
+		"mutedState": "오디오가 음소거됨",
+		"unmutedState": "오디오가 재생 중",
+		"separateClipFromAudio": "클립에서 오디오 분리",
+		"delete": "클립 삭제",
+		"sound": "소리"
+	},
+	"effects": {
+		"title": "비디오 효과",
+		"cursorStyleOptions": {
+			"macos": "macOS",
+			"tahoe": "Golden Gate",
+			"tahoe-inverted": "Golden Gate 반전",
+			"windows11": "Windows 11",
+			"dot": "Dot",
+			"figma": "Minimal",
+			"lavender": "Lavender",
+			"parched": "Parched",
+			"chooper": "Chooper",
+			"amongus": "Among Us",
+			"turtle": "Turtle"
+		},
+		"backgroundBlur": "블러",
+		"auto": "Auto",
+		"animationPresets": "Animation Presets",
+		"off": "끔",
+		"uploadWebcamFootage": "영상 업로드",
+		"replaceWebcamFootage": "영상 교체",
+		"removeWebcamFootage": "영상 제거",
+		"webcamFootageAdded": "카메라 영상을 연결했습니다",
+		"webcamFootageRemoved": "카메라 영상을 제거했습니다",
+		"shadow": "그림자",
+		"shadowFineTune": "그림자 세부 조정",
+		"shadowSize": "그림자 크기",
+		"shadowOpacity": "그림자 불투명도",
+		"shadowBlur": "그림자 흐림",
+		"border": "테두리",
+		"borderDescription": "녹화 화면의 모서리를 따라 그려지는 선입니다.",
+		"borderWidth": "테두리 두께",
+		"borderColor": "테두리 색상",
+		"customBorderColor": "사용자 지정 테두리 색상",
+		"borderOpacity": "테두리 불투명도",
+		"roundness": "둥글기",
+		"padding": "여백",
+		"paddingLinked": "연결됨 (균일)",
+		"paddingUnlinked": "연결 안 됨 (비대칭)",
+		"paddingTop": "위",
+		"paddingBottom": "아래",
+		"paddingLeft": "왼쪽",
+		"paddingRight": "오른쪽",
+		"corners": "모서리",
+		"samePaddingAllSides": "모든 방향에 같은 여백"
+	},
+	"sections": {
+		"captions": "자막",
+		"keys": "키",
+		"zoom": "확대",
+		"cursor": "커서",
+		"frame": "프레임",
+		"look": "스타일",
+		"camera": "카메라",
+		"audio": "오디오",
+		"movement": "움직임",
+		"shapeAndSize": "모양 및 크기",
+		"canvas": "캔버스",
+		"title": "편집 도구"
+	},
+	"captions": {
+		"timelineQuickAdd": "타임라인에 마우스를 올려 추가",
+		"timelineQuickAddDescription": "자막 트랙에 마우스를 올리고 클릭하면 자막을 직접 추가할 수 있습니다.",
+		"language": "언어",
+		"downloading": "다운로드 중...",
+		"generating": "생성 중...",
+		"defaultFont": "기본값",
+		"animation": "애니메이션",
+		"animationFade": "페이드",
+		"animationRise": "올라오기",
+		"animationPop": "팝",
+		"textColor": "텍스트 색상",
+		"editor": {
+			"text": "Text",
+			"start": "Start",
+			"end": "End",
+			"splitAtPlayhead": "재생 헤드에서 분할",
+			"mergeWithNext": "다음 자막과 병합",
+			"deleteCaption": "자막 삭제"
+		},
+		"show": "자막 표시",
+		"languageAuto": "자동 감지",
+		"generate": "자막 생성",
+		"regenerate": "자막 다시 생성",
+		"clear": "자막 지우기",
+		"countNone": "자막은 영상 속 말소리를 바탕으로 이 컴퓨터에서 만들어집니다.",
+		"countOne": "타임라인에 자막 1개. 클릭하면 텍스트를 편집할 수 있습니다.",
+		"countMany": "타임라인에 자막 {{count}}개. 하나를 클릭하면 텍스트를 편집할 수 있습니다.",
+		"downloadModelAction": "음성 모델 다운로드",
+		"downloadingModel": "음성 모델 다운로드 중… {{percent}}%",
+		"downloadingModelStatus": "음성 모델 다운로드 중",
+		"generatingStatus": "자막 생성 중",
+		"modelMissing": "자막은 이 컴퓨터에서 만들어집니다. 시작하려면 음성 모델을 한 번 다운로드하세요.",
+		"modelError": "음성 모델을 다운로드하지 못했습니다. 연결을 확인하고 다시 시도하세요.",
+		"modelReady": "음성 모델 다운로드됨",
+		"remove": "삭제",
+		"removeModel": "음성 모델 삭제",
+		"customModelDescription": "다운로드한 모델 대신 이미 가지고 있는 Whisper 모델 파일을 사용합니다.",
+		"useCustomModelFile": "모델 파일 선택…",
+		"textGroup": "텍스트",
+		"font": "글꼴",
+		"size": "크기",
+		"color": "색상",
+		"boxAndAnimation": "배경 및 애니메이션",
+		"backdrop": "배경",
+		"animationLabel": "자막 애니메이션",
+		"animationNone": "없음",
+		"lines": "줄 수",
+		"maxWidthLabel": "최대 너비",
+		"distanceFromBottom": "아래쪽 간격",
+		"cornerRadius": "모서리 반경",
+		"editSaved": "자막을 업데이트했습니다",
+		"customVocabulary": "사용자 지정 어휘",
+		"customVocabularyPlaceholder": "제품명, 약어, 전문 용어…",
+		"importSubtitles": ".srt/.vtt 가져오기",
+		"exportSubtitles": "자막 내보내기",
+		"importSuccess": "자막 {{count}}개를 가져왔습니다",
+		"importFailed": "해당 파일에서 자막을 가져올 수 없습니다.",
+		"exportSuccess": "자막을 내보냈습니다",
+		"exportFailed": "자막을 내보낼 수 없습니다.",
+		"exportEmpty": "내보낼 자막이 없습니다.",
+		"downloadFailed": "음성 모델 다운로드에 실패했습니다",
+		"modelDeleted": "음성 모델이 삭제되었습니다",
+		"modelPickerLabel": "음성 모델 품질",
+		"modelTierReady": "다운로드됨",
+		"downloadingPercent": "다운로드 중… {{percent}}%",
+		"download": "다운로드",
+		"cancel": "취소",
+		"cancelDownload": "다운로드 취소",
+		"downloadModelTier": "{{model}} 모델 다운로드",
+		"removeModelTier": "{{model}} 모델 삭제",
+		"legacySmallLabel": "이전 Small 모델",
+		"removeLegacyModel": "이전 음성 모델 삭제",
+		"customModelActive": "사용자 지정 모델: {{file}}",
+		"modelTiers": {
+			"fast": {
+				"label": "빠름",
+				"description": "가볍고 빠름"
+			},
+			"recommended": {
+				"label": "권장",
+				"description": "최적의 균형"
+			},
+			"best": {
+				"label": "최고",
+				"description": "최고 정확도"
+			}
+		},
+		"presetsGroup": "스타일 프리셋",
+		"applyPreset": "프리셋 적용: {{name}}",
+		"presets": {
+			"cleanBox": "클린 박스",
+			"boldSocial": "볼드 소셜",
+			"minimalShadow": "미니멀 섀도우",
+			"glassPill": "글래스 필",
+			"cinema": "시네마",
+			"karaoke": "노래방"
+		},
+		"weight": "굵기",
+		"weightRegular": "보통",
+		"weightSemibold": "세미볼드",
+		"weightBold": "굵게",
+		"weightHeavy": "아주 굵게",
+		"uppercase": "대문자",
+		"boxColor": "박스 색상",
+		"position": "위치",
+		"positionBottom": "하단",
+		"positionMiddle": "중앙",
+		"positionTop": "상단",
+		"wordHighlight": "단어 강조",
+		"highlightNone": "끄기",
+		"highlightColorMode": "색상",
+		"highlightPill": "알약",
+		"highlightScale": "확대",
+		"highlightColor": "강조 색상",
+		"activeTextColor": "활성 텍스트",
+		"outline": "외곽선",
+		"outlineColor": "외곽선 색상",
+		"textShadow": "그림자",
+		"edgeOffset": "가장자리 여백"
+	},
+	"keystrokes": {
+		"show": "키 입력 표시",
+		"none": "이 동영상에는 기록된 키 입력이 없습니다. 환경설정 > 녹화에서 키 입력 기록을 켠 다음 다시 녹화하세요.",
+		"count": "키 입력 {{count}}개가 기록되었습니다. 환경설정에서 지정한 녹화 단축키는 표시되지 않습니다.",
+		"textGroup": "텍스트",
+		"font": "글꼴",
+		"defaultFont": "기본값",
+		"size": "크기",
+		"weight": "굵기",
+		"weightRegular": "보통",
+		"weightMedium": "중간",
+		"weightBold": "굵게",
+		"color": "색상",
+		"textColor": "텍스트 색상",
+		"boxGroup": "상자",
+		"background": "배경",
+		"backgroundColor": "배경 색상",
+		"opacity": "불투명도",
+		"position": "위치",
+		"positionTopLeft": "왼쪽 위",
+		"positionTop": "위",
+		"positionTopRight": "오른쪽 위",
+		"positionBottomLeft": "왼쪽 아래",
+		"positionBottom": "아래",
+		"positionBottomRight": "오른쪽 아래",
+		"keysGroup": "표시할 키",
+		"shortcuts": "단축키",
+		"shortcutsDescription": "⌘K 같은 키 조합.",
+		"specialKeys": "특수 키",
+		"specialKeysDescription": "Enter, Tab, Esc, 화살표 키를 기호로 표시.",
+		"uppercase": "대문자",
+		"timing": "타이밍 세부 조정",
+		"fade": "페이드",
+		"linger": "표시 시간",
+		"grouping": "키 묶기 간격"
+	},
+	"crop": {
+		"instruction": "각 가장자리를 드래그해 자르기 영역을 조정하세요",
+		"top": "상단",
+		"bottom": "하단",
+		"left": "왼쪽",
+		"right": "오른쪽",
+		"openEditor": "자르기 편집기 열기",
+		"dialogTitle": "녹화 자르기"
+	},
+	"deviceFrame": {
+		"title": "창 프레임",
+		"reset": "창 프레임 초기화",
+		"stylesLabel": "프레임 스타일",
+		"styles": {
+			"none": {
+				"label": "없음",
+				"description": "녹화를 그대로 보여줍니다."
+			},
+			"macOS": {
+				"label": "macOS",
+				"description": "신호등 버튼이 있는 macOS 창 제목 표시줄입니다."
+			},
+			"windows": {
+				"label": "Windows",
+				"description": "창 컨트롤이 있는 Windows 제목 표시줄입니다."
+			},
+			"browser": {
+				"label": "브라우저",
+				"description": "주소 표시줄이 있는 브라우저 도구 막대입니다."
+			},
+			"macbook": {
+				"label": "MacBook",
+				"description": "녹화를 감싸는 노트북입니다. 자체 그림자가 있어 그림자와 테두리 설정은 적용되지 않습니다."
+			}
+		},
+		"theme": "테마",
+		"themes": {
+			"dark": "어둡게",
+			"light": "밝게"
+		},
+		"windowTitle": "창 제목",
+		"windowTitlePlaceholder": "제목 없음",
+		"url": "주소"
+	},
+	"color": {
+		"title": "색상",
+		"reset": "색상 재설정",
+		"presetsLabel": "색상 프리셋",
+		"strength": "강도",
+		"grain": "그레인",
+		"fineTune": "색상 세부 조정",
+		"customDescription": "직접 만든 색 보정입니다. 색상 세부 조정에서 바꿀 수 있습니다.",
+		"exposure": "노출",
+		"contrast": "대비",
+		"saturation": "채도",
+		"temperature": "색온도",
+		"tint": "색조",
+		"fade": "페이드",
+		"splitTone": "스플릿 톤",
+		"vignette": "비네트",
+		"presets": {
+			"none": {
+				"label": "없음",
+				"description": "원본 색상, 보정 없음."
+			},
+			"cinematic": {
+				"label": "시네마틱",
+				"description": "청록색 그림자와 주황색 하이라이트, 약한 그레인."
+			},
+			"golden": {
+				"label": "따뜻함",
+				"description": "따뜻한 골든아워 느낌."
+			},
+			"frost": {
+				"label": "차가움",
+				"description": "차갑고 선명한 톤, 차분한 색상."
+			},
+			"vivid": {
+				"label": "선명함",
+				"description": "강한 채도와 대비."
+			},
+			"noir": {
+				"label": "누아르",
+				"description": "강한 대비의 흑백, 짙은 그레인."
+			},
+			"vintage": {
+				"label": "빈티지",
+				"description": "부드러운 대비의 바랜 따뜻한 필름 느낌."
+			},
+			"midnight": {
+				"label": "미드나잇",
+				"description": "어둡고 분위기 있는 청록색, 차분한 색상."
+			},
+			"dreamy": {
+				"label": "몽환",
+				"description": "부드럽고 가벼운 파스텔, 들뜬 검정."
+			}
+		}
+	},
+	"background": {
+		"title": "배경",
+		"color": "색상",
+		"gradient": "그라데이션",
+		"wallpaperPreview": "배경화면 미리보기",
+		"uploadCustom": "사용자 이미지 업로드",
+		"uploadSuccess": "사용자 이미지를 업로드했습니다!",
+		"uploadError": "JPG, PNG 또는 WebP 이미지 파일을 업로드해 주세요.",
+		"uploadErrorDescription": "JPG, PNG 및 WebP 이미지만 지원됩니다.",
+		"wallpaper": "배경화면",
+		"video": "비디오",
+		"addWallpaper": "배경화면 추가",
+		"addVideoWallpaper": "비디오 배경 추가",
+		"customWallpaper": "사용자 배경화면",
+		"customVideoWallpaper": "사용자 비디오 배경",
+		"customColor": "사용자 색상",
+		"gradientItem": "그라데이션 {{index}}",
+		"videoUnsupported": "지원되지 않는 형식",
+		"videoUnsupportedDescription": "비디오 파일(mp4, webm, mov 등)을 선택하세요.",
+		"videoAdded": "비디오 배경을 추가했습니다",
+		"videoAddFailed": "비디오 배경을 가져오지 못했습니다"
+	},
+	"export": {
+		"codecTitle": "코덱",
+		"codec": {
+			"h264Description": "어디서나 재생됩니다. 권장.",
+			"hevcDescription": "약 30% 더 작습니다. Firefox나 일부 오래된 Windows PC에서는 재생되지 않습니다."
+		},
+		"loadProject": "프로젝트 불러오기",
+		"saveProject": "프로젝트 저장",
+		"reportBug": "버그 신고",
+		"starOnGithub": "GitHub에서 별표 주기",
+		"destination": {
+			"title": "이 동영상을 어디에 올리나요?",
+			"web": {
+				"label": "YouTube 또는 웹사이트",
+				"description": "와이드스크린, 최대 1080p 60fps"
+			},
+			"social": {
+				"label": "X 또는 LinkedIn",
+				"description": "와이드스크린, 최대 1080p 30fps, 더 작은 파일"
+			},
+			"vertical": {
+				"label": "Reels, Shorts, TikTok",
+				"description": "세로 9:16 캔버스, 최대 1080p"
+			},
+			"best": {
+				"label": "최고 화질",
+				"description": "원본 크기와 모양, 가장 선명한 디테일"
+			},
+			"custom": {
+				"label": "사용자 지정",
+				"description": "모든 설정을 직접 선택합니다"
+			}
+		},
+		"resolutionTitle": "해상도",
+		"resolutionOriginal": "원본",
+		"resolutionAboveSource": "원본({{width}} × {{height}})보다 큰 크기는 제공되지 않습니다.",
+		"outputSize": "출력 {{width}} × {{height}}",
+		"smoothnessTitle": "부드러움",
+		"frameRate": "{{fps}}fps",
+		"qualityTitle": "화질",
+		"encodingLevel": {
+			"fast": "작게",
+			"balanced": "균형",
+			"quality": "최고"
+		},
+		"encodingHint": {
+			"fast": "파일이 가장 작고 내보내기가 가장 빠릅니다. 세밀한 부분이 부드럽게 보일 수 있습니다.",
+			"balanced": "적당한 파일 크기로 선명한 텍스트를 유지합니다.",
+			"quality": "디테일을 가장 많이 유지합니다. 파일이 가장 큽니다."
+		},
+		"moreOptions": "추가 옵션",
+		"captionSidecar": {
+			"title": "자막 파일 내보내기",
+			"hint": "내보낸 동영상 옆에 .srt 및 .vtt 파일을 저장합니다.",
+			"formatLabel": "자막 파일 형식",
+			"format": {
+				"srt": "SRT",
+				"vtt": "VTT",
+				"both": "둘 다"
+			}
+		},
+		"saveLocation": {
+			"title": "저장 위치는 직접 선택합니다",
+			"hint": "내보내기가 끝나면 저장 창이 열립니다. 다운로드 폴더에서 시작합니다."
+		},
+		"summaryFormat": "MP4 동영상",
+		"estimate": "최대 약 {{size}}",
+		"exportButton": "동영상 내보내기",
+		"exportGifButton": "GIF 내보내기",
+		"summaryFormatGif": "반복 GIF",
+		"format": {
+			"title": "형식",
+			"mp4": "MP4 동영상",
+			"gif": "GIF"
+		},
+		"gif": {
+			"sizeTitle": "크기",
+			"hint": "GIF는 계속 반복되며 소리가 없습니다. 15fps의 짧은 클립은 공유하기에 충분히 작습니다."
+		}
+	},
+	"audio": {
+		"title": "오디오",
+		"volume": "볼륨",
+		"deleteRegion": "오디오 삭제",
+		"recorded": "녹음된 오디오",
+		"microphone": "마이크",
+		"systemAudio": "시스템 오디오",
+		"recordingTrack": "녹화",
+		"evenOutLoudness": "음량 고르게 맞추기",
+		"fadeIn": "페이드 인",
+		"fadeOut": "페이드 아웃",
+		"voiceCleanup": {
+			"label": "목소리 정리",
+			"description": "마이크에서 팬 소리나 웅웅거림 같은 일정한 배경 소음을 제거합니다. 원본 녹음은 그대로 유지됩니다.",
+			"processing": "마이크 정리 중…",
+			"skipped": "배경 소음을 학습할 쉬는 구간이 없어 마이크를 녹음된 그대로 둡니다.",
+			"unsupported": "사용할 수 없음: 이 FFmpeg로는 오디오를 정리할 수 없습니다. 마이크를 녹음된 그대로 둡니다.",
+			"error": "마이크를 정리하지 못했습니다. 원본 소리를 사용합니다.",
+			"muted": "마이크 볼륨이 너무 낮아 정리할 수 없습니다.",
+			"noMic": "별도의 마이크 트랙이 필요합니다. 이 녹화에는 마이크 트랙이 없거나 마이크가 다른 소리와 섞여 있습니다.",
+			"levels": {
+				"off": "끄기",
+				"light": "약하게",
+				"balanced": "균형",
+				"strong": "강하게"
+			}
+		},
+		"noRecordedAudio": "이 영상에는 녹음된 소리가 없습니다.",
+		"music": "음악 및 사운드",
+		"noMusic": "아직 음악이나 사운드가 없습니다. 추가한 파일은 재생 헤드 위치에서 시작합니다.",
+		"addFile": "오디오 파일 추가",
+		"untitled": "오디오 파일",
+		"sound": "소리"
+	},
+	"updates": {
+		"experimentalDescription": "Framelo의 새 버전을 정식 배포 전에 먼저 받습니다. 안정성이 떨어질 수 있습니다.",
+		"experimental": "실험적 업데이트",
+		"saveFailed": "업데이트 채널을 변경하지 못했습니다."
+	},
+	"inspector": {
+		"breadcrumb": "인스펙터 이동 경로",
+		"backTo": "{{tab}}(으)로 돌아가기",
+		"showSwitch": "표시",
+		"itemZoom": "확대 {{index}}",
+		"itemClip": "클립 {{index}}",
+		"itemCaption": "자막 {{index}}",
+		"itemAudio": "오디오 {{index}}",
+		"itemText": "텍스트 {{index}}",
+		"itemImage": "이미지 {{index}}",
+		"itemArrow": "화살표 {{index}}",
+		"itemBlur": "흐림 {{index}}"
+	},
+	"fineTune": {
+		"paddingPerSide": "방향별 여백",
+		"zoomTiming": "타이밍 세부 조정",
+		"cursorClicks": "클릭 세부 조정",
+		"cameraPosition": "위치 세부 조정",
+		"speechModel": "음성 모델",
+		"captionLayout": "레이아웃 세부 조정",
+		"cameraSize": "자르기 및 사용자 지정 크기",
+		"cursorPhysics": "물리 세부 조정"
+	},
+	"camera": {
+		"show": "카메라 표시",
+		"footage": "영상",
+		"noFootageTitle": "카메라 영상 없음",
+		"noFootageDescription": "카메라 녹화를 추가하면 영상 위에 표시됩니다.",
+		"cropNoFootage": "카메라 녹화를 추가하면 자를 수 있습니다.",
+		"footageShown": "이 영상에 표시됨",
+		"footageHidden": "연결됨, 숨겨짐",
+		"shape": "모양",
+		"shapes": {
+			"circle": "원형",
+			"rounded": "둥근 모서리",
+			"square": "사각형"
+		},
+		"size": "크기",
+		"shadow": "그림자",
+		"roundness": "둥글기",
+		"width": "너비",
+		"height": "높이",
+		"crop": "자르기",
+		"position": "위치",
+		"corner": "카메라 위치",
+		"positions": {
+			"topLeft": "왼쪽 위",
+			"top": "위",
+			"topRight": "오른쪽 위",
+			"left": "왼쪽",
+			"center": "가운데",
+			"right": "오른쪽",
+			"bottomLeft": "왼쪽 아래",
+			"bottom": "아래",
+			"bottomRight": "오른쪽 아래"
+		},
+		"margin": "여백",
+		"mirror": "미러링",
+		"shrinkWhileZoomed": "확대 중에는 작게 표시",
+		"customPosition": "사용자 지정 위치",
+		"horizontal": "가로",
+		"vertical": "세로"
+	},
+	"looks": {
+		"title": "저장된 스타일",
+		"hint": "배경, 프레임, 커서, 움직임을 한 번에 설정합니다.",
+		"clean": "깔끔",
+		"dusk": "황혼",
+		"sand": "모래",
+		"moss": "이끼",
+		"midnight": "자정",
+		"noBackground": "배경 없음",
+		"noBackgroundHint": "투명 배경을 켭니다. 커서와 확대 설정은 그대로 유지됩니다.",
+		"saveCurrent": "현재 저장",
+		"saveTitle": "현재 스타일 저장",
+		"saveDescription": "이 동영상의 현재 설정을 저장해 한 번의 클릭으로 다시 사용할 수 있습니다.",
+		"nameLabel": "스타일 이름",
+		"newRecordings": "새 녹화",
+		"newRecordingsLastUsed": "마지막으로 사용한 설정",
+		"usedForNewRecordings": "새 녹화에 사용됨",
+		"renameAction": "이름 변경…",
+		"renameTitle": "스타일 이름 변경",
+		"updateAction": "현재 설정으로 업데이트",
+		"exportAction": "JSON 내보내기",
+		"import": "가져오기",
+		"importAriaLabel": "JSON에서 스타일 가져오기"
+	},
+	"canvas": {
+		"aspectRatio": "화면 비율",
+		"ratios": {
+			"native": "녹화와 동일",
+			"widescreen": "16:9 · 와이드",
+			"vertical": "9:16 · 세로",
+			"square": "1:1 · 정사각형",
+			"standard": "4:3 · 표준",
+			"portrait": "4:5 · 세로형",
+			"laptop": "16:10 · 노트북",
+			"laptopVertical": "10:16 · 노트북 세로",
+			"custom": "사용자 지정 {{ratio}}"
+		},
+		"crop": "자르기",
+		"cropNone": "자르지 않음",
+		"cropSummary": "녹화의 {{width}}% × {{height}}%",
+		"cropRecording": "녹화 자르기…",
+		"resetCrop": "자르기 초기화",
+		"transparentBackground": "투명 배경",
+		"transparentBackgroundHint": "캔버스를 녹화에 맞추고 여백을 없애 배경이 보이지 않게 합니다."
+	},
+	"cursor": {
+		"style": "스타일",
+		"moreStyles": "스타일 더 보기",
+		"fewerStyles": "스타일 접기",
+		"size": "크기",
+		"smoothing": "부드러움",
+		"clicks": "클릭",
+		"clickEffect": "클릭 효과",
+		"effects": {
+			"none": {
+				"label": "효과 없음",
+				"description": "클릭 애니메이션이 없습니다."
+			},
+			"ripple": {
+				"label": "물결",
+				"description": "클릭할 때마다 고리가 퍼져 나갑니다."
+			},
+			"spotlight": {
+				"label": "집중 조명",
+				"description": "포인터 주위가 은은하게 빛납니다."
+			},
+			"echo": {
+				"label": "에코",
+				"description": "부드러운 고리 두 개가 바깥으로 퍼집니다."
+			}
+		},
+		"bounce": "클릭 시 튕기기",
+		"bounceDescription": "클릭할 때마다 커서가 살짝 눌립니다.",
+		"effectColor": "효과 색상",
+		"customEffectColor": "사용자 지정 효과 색상",
+		"effectSize": "효과 크기",
+		"effectOpacity": "효과 불투명도",
+		"effectDuration": "효과 시간",
+		"effectStyleHint": "위에서 클릭 효과를 고르면 색상, 크기, 불투명도, 시간을 바꿀 수 있습니다.",
+		"bounceStrength": "튕김 세기",
+		"bounceSpeed": "튕김 속도",
+		"motionBlur": "모션 블러",
+		"motionBlurDescription": "커서가 빠르게 움직일 때 흐리게 표시합니다.",
+		"sway": "움직일 때 흔들림",
+		"loop": "끝에서 시작 위치로 돌아가기",
+		"loopDescription": "반복 재생되는 동영상용입니다.",
+		"pressShrink": "클릭 시 눌림",
+		"pressShrinkDescription": "클릭 직전에 커서가 작아지고 버튼을 놓으면 원래대로 돌아옵니다.",
+		"hideWhenIdle": "움직임이 없으면 숨기기",
+		"hideWhenIdleDescription": "커서가 멈춰 있는 동안 서서히 숨깁니다.",
+		"hideWhenIdleDelay": "숨기기 전 대기",
+		"freezeAtEnd": "끝에서 멈추기",
+		"physicsHint": "확대 탭의 확대 움직임도 크기, 부드러움, 튕김과 함께 이 값을 설정합니다.",
+		"stiffness": "강성",
+		"damping": "감쇠",
+		"mass": "질량",
+		"show": "커서 표시",
+		"styleGrid": "커서 스타일"
+	},
+	"preferences": {
+		"title": "환경설정",
+		"sectionsLabel": "환경설정 항목",
+		"menuItem": "환경설정…",
+		"saveFailed": "이 설정을 저장하지 못했습니다.",
+		"sections": {
+			"general": "일반",
+			"recording": "녹화",
+			"shortcuts": "키보드 단축키",
+			"permissions": "권한",
+			"updates": "업데이트",
+			"about": "Framelo 정보",
+			"developer": "개발자"
+		},
+		"general": {
+			"appearance": "화면 모드",
+			"light": "라이트",
+			"dark": "다크",
+			"system": "시스템",
+			"onboarding": "시작 안내",
+			"onboardingDescription": "환영 화면과 권한 설정을 다시 진행합니다.",
+			"showOnboarding": "시작 안내 보기",
+			"whereProjectsGo": "프로젝트 저장 위치",
+			"projectsFolder": "프로젝트 폴더",
+			"projectsFolderDescription": "이름을 지정한 프로젝트는 여기에 자동 저장됩니다. 보관함으로 돌아가면 미리보기가 새로고침됩니다."
+		},
+		"folder": {
+			"showInFinder": "Finder에서 보기",
+			"change": "변경…",
+			"loading": "불러오는 중…",
+			"openFailed": "폴더를 열지 못했습니다."
+		},
+		"recording": {
+			"whereRecordingsGo": "녹화 저장 위치",
+			"recordingsFolder": "녹화 폴더",
+			"changeFailed": "녹화 폴더를 변경하지 못했습니다.",
+			"recordKeystrokes": "키 입력 기록",
+			"recordKeystrokesDescription": "누른 키를 보조 키와 시간 정보와 함께 새 녹화마다 영상 옆에 저장합니다.",
+			"recordKeystrokesMacNote": "암호 입력란에 입력한 키는 저장되지 않습니다. macOS에서 입력 모니터링 권한을 요청할 수 있습니다.",
+			"whileRecording": "녹화 중",
+			"countdown": "녹화 전 카운트다운",
+			"countdownOff": "끄기",
+			"countdownSeconds": "{{seconds}}초",
+			"hideRecorderBar": "녹화 화면에서 녹화 바 숨기기",
+			"hideRecorderBarDescription": "녹화 중에만 적용됩니다. 대기 중인 녹화 바는 스크린샷에 계속 나타납니다.",
+			"floatingCamera": "녹화 중 떠 있는 카메라 미리보기 표시",
+			"floatingCameraDescription": "카메라가 켜져 있을 때만 표시됩니다. 녹화 바의 카메라 메뉴에서 숨길 수도 있습니다.",
+			"videoQuality": "동영상 품질",
+			"frameRate": "프레임 속도",
+			"frameRateDescription": "새 녹화에 적용됩니다. 120fps는 120Hz 디스플레이가 필요합니다.",
+			"frameRateOption": "{{fps}}fps",
+			"quality": "품질",
+			"qualityCompatibility": "작은 파일",
+			"qualityBalanced": "균형",
+			"qualityHigh": "높은 디테일",
+			"qualityCompatibilityDescription": "디스크 공간을 덜 사용합니다. 작은 글자와 빠른 움직임의 디테일이 줄어듭니다.",
+			"qualityBalancedDescription": "적당한 파일 크기로 선명한 텍스트를 담습니다. 대부분의 녹화에 적합합니다.",
+			"qualityHighDescription": "가까운 확대에도 디테일을 최대한 유지합니다. 파일이 더 커집니다.",
+			"inTheEditor": "편집기에서",
+			"newRecordingLook": "스타일",
+			"newRecordingLookDescription": "새 녹화는 이 저장된 스타일로 열립니다. 스타일은 편집기의 스타일 탭에서 저장하세요.",
+			"afterRecordingGroup": "녹화 후",
+			"afterRecording": "녹화가 끝나면",
+			"afterRecordingDescription": "카드에서 편집기를 열지 않고 녹화를 편집, 열기, 복사, 폴더에서 보기 또는 삭제할 수 있습니다.",
+			"afterRecordingOpenEditor": "편집기 열기",
+			"afterRecordingShowCard": "카드 표시",
+			"autoGenerateCaptions": "자막 자동 생성",
+			"autoGenerateCaptionsDescription": "음성 모델이 이미 설치되어 있으면 새 녹화가 편집기에서 열릴 때 로컬에서 실행됩니다."
+		},
+		"shortcuts": {
+			"description": "텍스트 입력 중이 아닐 때 편집기에서 단축키를 사용할 수 있습니다.",
+			"customizeTitle": "편집기 단축키",
+			"customizeDescription": "확대 추가, 분할, 재생 등에 사용할 키를 직접 지정하세요.",
+			"customize": "사용자화…",
+			"editor": "편집기",
+			"app": "앱",
+			"openProjects": "프로젝트 열기",
+			"saveProject": "프로젝트 저장",
+			"saveProjectAs": "다른 이름으로 프로젝트 저장",
+			"global": {
+				"title": "녹화, 모든 앱에서",
+				"description": "Framelo가 활성 앱이 아니어도 작동합니다. 단축키를 클릭한 다음 키를 누르세요. Esc를 누르면 취소됩니다. 반응하지 않으면 다른 앱이 이미 사용 중일 수 있습니다.",
+				"actions": {
+					"toggleRecording": "녹화 시작 / 중지",
+					"togglePause": "녹화 일시정지 / 재개",
+					"restartRecording": "녹화 다시 시작",
+					"discardRecording": "녹화 삭제"
+				},
+				"notSet": "설정 안 됨",
+				"pressKeys": "키를 누르세요…",
+				"change": "{{action}} 단축키 변경",
+				"clear": "{{action}} 단축키 지우기",
+				"inUse": "다른 앱이 이 단축키를 사용 중이라 지금은 작동하지 않습니다.",
+				"problems": {
+					"unsupportedKey": "이 키는 단축키로 사용할 수 없습니다.",
+					"needsModifier": "⌘ 또는 Ctrl을 다른 보조 키와 함께 사용하거나 기능 키를 사용하세요.",
+					"reserved": "시스템에서 이미 사용 중인 단축키입니다.",
+					"duplicate": "이미 {{action}}에 사용 중입니다.",
+					"unavailable": "다른 앱이 이 단축키를 사용 중입니다. 다른 단축키를 선택하세요."
+				}
+			}
+		},
+		"permissions": {
+			"descriptionMac": "Framelo가 녹화하려면 이 권한이 필요합니다. 시스템 설정에서 허용한 후 여기로 돌아오세요. macOS에서 Framelo를 다시 시작하라고 할 수 있습니다.",
+			"checkFailed": "권한을 확인하지 못했습니다. 다시 시도하세요.",
+			"openFailed": "시스템 설정을 열지 못했습니다.",
+			"screen": "화면 기록",
+			"screenDescription": "화면, 창, 선택한 영역을 캡처합니다.",
+			"accessibility": "손쉬운 사용(커서)",
+			"accessibilityDescription": "커서를 추적하고 클릭을 강조합니다.",
+			"microphone": "마이크",
+			"microphoneDescription": "마이크로 목소리를 녹음합니다.",
+			"camera": "카메라",
+			"cameraDescription": "카메라로 자신을 녹화합니다.",
+			"checkAgain": "다시 확인",
+			"openSetup": "권한 설정 안내 열기…",
+			"checking": "확인 중…",
+			"allowed": "허용됨",
+			"onDemand": "처음 사용할 때 요청",
+			"blocked": "차단됨",
+			"allow": "허용…",
+			"allowNamed": "{{name}} 허용",
+			"opening": "여는 중…"
+		},
+		"about": {
+			"version": "버전 {{version}}"
+		},
+		"developer": {
+			"previewUpdate": "업데이트 UI 미리보기",
+			"preview": "미리보기"
+		}
+	}
+}
