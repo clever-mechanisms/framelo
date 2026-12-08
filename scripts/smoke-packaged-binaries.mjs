@@ -145,6 +145,7 @@ function getRequiredArchTags(unpackedRoot) {
 function getExpectedNativeHelperFiles(archTag) {
 	if (archTag.startsWith("darwin-")) {
 		return [
+			{ name: "framelo-vision-analyzer", label: "Apple Vision analyzer", executable: true },
 			{
 				name: "framelo-screencapturekit-helper",
 				label: "ScreenCaptureKit helper",

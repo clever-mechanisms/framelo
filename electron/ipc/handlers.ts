@@ -18,6 +18,7 @@ import {
 import { registerSettingsHandlers } from "./register/settings";
 import { registerSourceHandlers } from "./register/sources";
 import { registerUnfinishedRecordingHandlers } from "./register/unfinishedRecordings";
+import { registerVisionHandlers } from "./register/vision";
 import { registerVoiceCleanupHandlers } from "./register/voiceCleanup";
 
 export { cleanupAllExportStreams } from "./export/exportStream";
@@ -48,6 +49,7 @@ export function registerIpcHandlers(
 	registerAssetHandlers();
 	registerExportHandlers();
 	registerCaptionHandlers();
+	registerVisionHandlers();
 	registerProjectHandlers();
 	registerRecordingImportHandlers();
 	registerRecordingLibraryHandlers();

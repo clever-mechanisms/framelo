@@ -180,6 +180,8 @@ export interface ElectronAPI {
 	deleteWhisperSmallModel: Invoke<"delete-whisper-small-model">;
 	onWhisperSmallModelDownloadProgress: Subscribe<"whisper-small-model-download-progress">;
 	generateAutoCaptions: Invoke<"generate-auto-captions">;
+	analyzeVisionFrames: Invoke<"analyze-vision-frames">;
+	cancelVisionAnalysis: Invoke<"cancel-vision-analysis">;
 	importCaptionsFile?: Invoke<"import-captions-file">;
 	exportCaptionsFile?: Invoke<"export-captions-file">;
 

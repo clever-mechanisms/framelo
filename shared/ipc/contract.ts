@@ -31,6 +31,7 @@ import type {
 } from "./contract/settings";
 import type { SystemInvokeContract } from "./contract/system";
 import type { UpdatesEventContract, UpdatesInvokeContract } from "./contract/updates";
+import type { VisionInvokeContract } from "./contract/vision";
 import type {
 	WindowsEventContract,
 	WindowsInvokeContract,
@@ -47,6 +48,7 @@ interface IpcInvokeContract
 		CaptureInvokeContract,
 		RecordingInvokeContract,
 		CaptionsInvokeContract,
+		VisionInvokeContract,
 		ProjectsInvokeContract,
 		LibraryInvokeContract,
 		UpdatesInvokeContract,
