@@ -16,11 +16,7 @@ import {
 	streamedBoundsFresh,
 } from "./trackedWindowStream";
 
-export {
-	applyTrackedWindowBounds,
-	attachTrackedWindowBoundsStream,
-	parseWindowBoundsLine,
-} from "./trackedWindowStream";
+export { attachTrackedWindowBoundsStream, parseWindowBoundsLine } from "./trackedWindowStream";
 
 const execFileAsync = promisify(execFile);
 

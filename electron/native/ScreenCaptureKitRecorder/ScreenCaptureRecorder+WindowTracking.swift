@@ -7,8 +7,7 @@ func formatWindowBoundsLine(_ rect: CGRect) -> String {
 }
 
 private func emitWindowBounds(_ rect: CGRect) {
-	print(formatWindowBoundsLine(rect))
-	fflush(stdout)
+	writeStdoutLine(formatWindowBoundsLine(rect))
 }
 
 extension ScreenCaptureRecorder {
@@ -49,16 +48,14 @@ extension ScreenCaptureRecorder {
 						  !availableContent.windows.contains(where: { $0.windowID == trackedWindowId }) else {
 						continue
 					}
-					print("WINDOW_UNAVAILABLE")
-					fflush(stdout)
+					writeStdoutLine("WINDOW_UNAVAILABLE")
 					let finalization = await self.finalizeCapture(interactive: false)
 					if finalization.interactiveStopParticipated {
 						return
 					}
 					do {
 						let outputPath = try finalization.outputResult.get()
-						print("Recording stopped. Output path: \(outputPath)")
-						fflush(stdout)
+						writeStdoutLine("Recording stopped. Output path: \(outputPath)")
 						exit(0)
 					} catch {
 						fputs("Error stopping capture: \(error.localizedDescription)\n", stderr)

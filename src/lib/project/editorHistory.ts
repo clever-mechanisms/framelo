@@ -57,6 +57,7 @@ export function recordEditorHistorySnapshot(
 	snapshot: EditorHistorySnapshot,
 	options: {
 		applyingHistory?: boolean;
+		coalesce?: boolean;
 		maxEntries?: number;
 	} = {},
 ): EditorHistoryRecordResult {
@@ -74,6 +75,12 @@ export function recordEditorHistorySnapshot(
 
 	if (areEditorHistorySnapshotsEqual(stack.current, snapshot)) {
 		return "unchanged";
+	}
+
+	if (options.coalesce && stack.past.length > 0) {
+		stack.current = clonedSnapshot;
+		stack.future = [];
+		return "recorded";
 	}
 
 	stack.past.push(cloneEditorHistorySnapshot(stack.current));

@@ -6,6 +6,8 @@ import type { SliderControl } from "../controls/SliderControl";
 import { ZoomItemPanel } from "./ZoomItemPanel";
 
 const update = vi.fn();
+const endBatch = vi.fn();
+const beginBatch = vi.fn(() => endBatch);
 let slider: Parameters<typeof SliderControl>[0];
 let chips: Parameters<typeof ChoiceGroup>[0];
 vi.mock("@/contexts/I18nContext", () => {
@@ -17,6 +19,7 @@ vi.mock("../controllers/editorControllers", () => ({
 }));
 vi.mock("../state/editorStore", () => ({
 	useEditorTimeline: () => ({ update }),
+	useEditorRefs: () => ({ history: { beginBatch } }),
 	useSceneGroup: () => ({ value: { classicMode: false } }),
 }));
 vi.mock("./CameraMotionPicker", () => ({
@@ -54,7 +57,12 @@ it("writes continuous scale, compatibility depth and bounded focus in one edit, 
 	);
 	expect(html).toContain("5×");
 	expect(slider).toMatchObject({ value: 2.75, min: 1.1, max: 5, step: 0.05 });
+	expect(chips.value).toBe("");
 	slider.onChange(2.5);
+	slider.onChange(2.6);
+	expect(beginBatch).toHaveBeenCalledTimes(1);
+	slider.onChangeEnd?.(2.5);
+	expect(endBatch).toHaveBeenCalledTimes(1);
 	expect(update.mock.lastCall?.[1]([region])[0]).toMatchObject({
 		scale: 2.5,
 		depth: 4,
@@ -66,4 +74,20 @@ it("writes continuous scale, compatibility depth and bounded focus in one edit, 
 		depth: 2,
 		focus: { cx: 1 / 3, cy: 1 - 1 / 3 },
 	});
+
+	// Matching continuous scale selects the corresponding depth chip.
+	renderToStaticMarkup(
+		<ZoomItemPanel
+			item={{
+				kind: "zoom",
+				region: { ...region, depth: 3, scale: 2.2 },
+				id: "z",
+				parentTab: "zoom",
+				index: 1,
+				span: region,
+			}}
+			onBack={vi.fn()}
+		/>,
+	);
+	expect(chips.value).toBe("4");
 });

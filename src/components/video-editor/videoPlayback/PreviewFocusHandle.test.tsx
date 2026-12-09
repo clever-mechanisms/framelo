@@ -32,6 +32,8 @@ function mount(scaleCallback = true) {
 	};
 	const onZoomScaleChange = vi.fn();
 	const onZoomFocusChange = vi.fn();
+	const endBatch = vi.fn();
+	const onBeginZoomEditBatch = vi.fn(() => endBatch);
 	let handle!: ReturnType<typeof usePreviewFocusHandle>;
 	function Probe() {
 		handle = usePreviewFocusHandle(
@@ -43,6 +45,7 @@ function mount(scaleCallback = true) {
 				onSelectZoom: vi.fn(),
 				onZoomFocusChange,
 				onZoomScaleChange: scaleCallback ? onZoomScaleChange : undefined,
+				onBeginZoomEditBatch,
 			},
 		);
 		return null;
@@ -64,6 +67,8 @@ function mount(scaleCallback = true) {
 		event,
 		onZoomScaleChange,
 		onZoomFocusChange,
+		onBeginZoomEditBatch,
+		endBatch,
 		engine,
 		indicator,
 		region,
@@ -80,17 +85,28 @@ it("preserves grab offset and lets a click outside aim directly", () => {
 	handlers.onPointerDown(event(0, 0));
 	expect(onZoomFocusChange).toHaveBeenLastCalledWith("z", { cx: 0.25, cy: 0.25 });
 });
-it("resizes around the opposite corner, updates the indicator and ignores drags during playback", () => {
-	const { handlers, event, onZoomScaleChange, onZoomFocusChange, engine, indicator } = mount();
+it("resizes around the opposite corner without double focus dispatch, batches undo, and ignores drags during playback", () => {
+	const {
+		handlers,
+		event,
+		onZoomScaleChange,
+		onZoomFocusChange,
+		onBeginZoomEditBatch,
+		endBatch,
+		engine,
+		indicator,
+	} = mount();
 	handlers.onPointerDown(event(300, 150, "se"));
+	expect(onBeginZoomEditBatch).toHaveBeenCalledTimes(1);
 	handlers.onPointerMove(event(200, 100));
 	expect(onZoomScaleChange).toHaveBeenCalledWith("z", 4, { cx: 0.375, cy: 0.375 });
-	expect(onZoomFocusChange).toHaveBeenCalledWith("z", { cx: 0.375, cy: 0.375 });
+	expect(onZoomFocusChange).not.toHaveBeenCalled();
 	expect(indicator.style.width).toBe("100px");
 	handlers.onPointerCancel(event(200, 100));
+	expect(endBatch).toHaveBeenCalledTimes(1);
 	engine.isPlaying = true;
 	handlers.onPointerDown(event(0, 0));
-	expect(onZoomFocusChange).toHaveBeenCalledTimes(1);
+	expect(onZoomFocusChange).not.toHaveBeenCalled();
 });
 it("routes a resize to the selected editor when playback has no explicit scale callback", () => {
 	const { handlers, event, onZoomFocusChange } = mount(false);

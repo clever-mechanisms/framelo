@@ -114,10 +114,13 @@ function EditorTimelinePanelView({ panelRef }: { panelRef?: RefObject<HTMLDivEle
 		() => ({
 			keystrokeEvents: keystrokes,
 			loadTelemetryExtras,
-			frameSampler: () => {
+			frameSampler: (signal?: AbortSignal) => {
 				const video = videoPlaybackRef.current?.video;
 				return video
-					? createHtmlVideoFrameSampler(video, undefined, undefined, { isolated: true })
+					? createHtmlVideoFrameSampler(video, undefined, undefined, {
+							isolated: true,
+							signal,
+						})
 					: null;
 			},
 			onReplaceAutoZooms: zoomCommands.handleReplaceAutoZooms,

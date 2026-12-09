@@ -197,7 +197,7 @@ export function normalizeScreenPointToCaptureBounds(
 	return normalizeToBounds(point, bounds);
 }
 
-export function getNormalizedCursorPoint() {
+function getNormalizedCursorPoint() {
 	const cursor = getScreen().getCursorScreenPoint();
 	return normalizeScreenPointToCaptureBounds(cursor);
 }

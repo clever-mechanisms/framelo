@@ -58,6 +58,7 @@ function RecordingCard({ payload }: { payload: AfterRecordingCardPayload }) {
 	const t = useScopedT("launch");
 	const [collapsed, setCollapsed] = useState(false);
 	const [hovered, setHovered] = useState(false);
+	const [dragging, setDragging] = useState(false);
 	const [progress, setProgress] = useState(0);
 	const [duration, setDuration] = useState<number | null>(null);
 	const [previewFailed, setPreviewFailed] = useState(false);
@@ -132,8 +133,28 @@ function RecordingCard({ payload }: { payload: AfterRecordingCardPayload }) {
 		},
 		collapse,
 	);
+	useEffect(() => {
+		if (!dragging) return;
+		const finishDrag = () => setDragging(false);
+		const onMouseMove = (event: MouseEvent) => {
+			if (event.buttons === 0) setDragging(false);
+		};
+		window.addEventListener("pointerup", finishDrag);
+		window.addEventListener("mouseup", finishDrag);
+		window.addEventListener("dragend", finishDrag);
+		window.addEventListener("focus", finishDrag);
+		window.addEventListener("mousemove", onMouseMove);
+		return () => {
+			window.removeEventListener("pointerup", finishDrag);
+			window.removeEventListener("mouseup", finishDrag);
+			window.removeEventListener("dragend", finishDrag);
+			window.removeEventListener("focus", finishDrag);
+			window.removeEventListener("mousemove", onMouseMove);
+		};
+	}, [dragging]);
+
 	const timerBar = useAutoDismissTimer(
-		hovered || busy || status === "confirmDelete" || collapsed || Boolean(error),
+		hovered || dragging || busy || status === "confirmDelete" || collapsed || Boolean(error),
 		() => void run("close"),
 	);
 	if (collapsed)
@@ -184,8 +205,11 @@ function RecordingCard({ payload }: { payload: AfterRecordingCardPayload }) {
 					title={t("afterRecordingCard.drag", "Drag to share")}
 					onDragStart={(event) => {
 						event.preventDefault();
-						if (!busy) window.electronAPI.startAfterRecordingCardDrag();
+						if (busy || dragging) return;
+						setDragging(true);
+						window.electronAPI.startAfterRecordingCardDrag();
 					}}
+					onDragEnd={() => setDragging(false)}
 				>
 					{payload.mediaUrl && !previewFailed ? (
 						<video

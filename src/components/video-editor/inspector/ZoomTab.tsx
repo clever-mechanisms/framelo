@@ -67,17 +67,17 @@ const presets = {
 	dynamic: ["Dynamic", "Follow more interactions with closer framing."],
 } as const;
 
-function AutoZoomControls(props: ZoomTabProps) {
+function AutoZoomControls(
+	props: ZoomTabProps & {
+		preset: AutoZoomPreset;
+		onPickPreset: (preset: AutoZoomPreset) => void;
+	},
+) {
 	const t = useScopedT("settings");
 	const { update } = useEditorTimeline();
 	const { timelineRef } = useEditorRefs();
-	const [localPreset, setLocalPreset] = useState<AutoZoomPreset>("balanced");
-	const preset = props.autoZoomPreset ?? localPreset;
-	const pick = (choice: string) => {
-		const next = choice as AutoZoomPreset;
-		setLocalPreset(next);
-		props.onAutoZoomPresetChange?.(next);
-	};
+	const { preset, onPickPreset } = props;
+	const pick = (choice: string) => onPickPreset(choice as AutoZoomPreset);
 	const regenerate = () => {
 		if (props.onRegenerateAutoZooms) return props.onRegenerateAutoZooms(preset);
 		// The timeline's imperative handle must see the retained spans before finding slots.
@@ -90,7 +90,7 @@ function AutoZoomControls(props: ZoomTabProps) {
 				),
 			),
 		);
-		timelineRef.current?.suggestZooms();
+		timelineRef.current?.suggestZooms({ preset });
 	};
 	const label = t("zoom.autoPreset", "Auto-zoom preset");
 	return (
@@ -161,6 +161,12 @@ export function ZoomTab(props: ZoomTabProps = {}) {
 	const addZoomShortcut = formatBinding(shortcuts.addZoom);
 	const suggestLabel = tSettings("zoom.suggest", "Suggest zooms from cursor");
 	const { activePresetId, applyPreset } = useMotionPreset();
+	const [localPreset, setLocalPreset] = useState<AutoZoomPreset>("balanced");
+	const autoZoomPreset = props.autoZoomPreset ?? localPreset;
+	const handlePickAutoZoomPreset = (next: AutoZoomPreset) => {
+		setLocalPreset(next);
+		props.onAutoZoomPresetChange?.(next);
+	};
 	// Picking "Custom" keeps the current values: remember which preset they matched at the
 	// time, so the pick lasts until the values (and so the matching preset) change.
 	const [customPickedOver, setCustomPickedOver] = useState<CursorMotionPresetId | null>();
@@ -240,7 +246,9 @@ export function ZoomTab(props: ZoomTabProps = {}) {
 							variant="secondary"
 							size="sm"
 							className={ACTION_BUTTON_CLASS}
-							onClick={() => timelineRef.current?.suggestZooms()}
+							onClick={() =>
+								timelineRef.current?.suggestZooms({ preset: autoZoomPreset })
+							}
 						>
 							<MagicWand className={ACTION_ICON_CLASS} aria-hidden="true" />
 							<span className={ACTION_LABEL_CLASS}>{suggestLabel}</span>
@@ -260,7 +268,11 @@ export function ZoomTab(props: ZoomTabProps = {}) {
 					/>
 				</InspectorGroup>
 
-				<AutoZoomControls {...props} />
+				<AutoZoomControls
+					{...props}
+					preset={autoZoomPreset}
+					onPickPreset={handlePickAutoZoomPreset}
+				/>
 
 				<InspectorGroup title={tSettings("zoom.cameraMotion", "Zoom motion")}>
 					<CameraMotionPicker

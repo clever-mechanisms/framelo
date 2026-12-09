@@ -188,6 +188,20 @@ describe("ZoomTimeline", () => {
 		expect(camera.sample(3900).amount).toBeLessThan(1.05);
 	});
 
+	it("avoids 1-frame teleportation on 1ms linked gaps by falling through to spring transitions", () => {
+		const camera = timeline({
+			zoomRegions: [
+				region("a", 0, 1500, { mode: "manual", focus: { cx: 0.1, cy: 0.1 }, depth: 4 }),
+				region("b", 1501, 3000, { mode: "manual", focus: { cx: 0.9, cy: 0.9 }, depth: 2 }),
+			],
+			connectZooms: true,
+		});
+		const before = camera.sample(1500);
+		const after = camera.sample(1500 + ZOOM_TIMELINE_STEP_MS);
+		expect(Math.abs(after.centerX - before.centerX)).toBeLessThan(0.15);
+		expect(Math.abs(after.amount - before.amount)).toBeLessThan(0.15);
+	});
+
 	it("follows the cursor through clusters, in cursor time mapped through clips", () => {
 		// The clip plays source 10-20 s at timeline 0-10 s.
 		const clipRegions: ClipRegion[] = [

@@ -1,5 +1,14 @@
 import Foundation
 
+private let stdoutLock = NSLock()
+
+func writeStdoutLine(_ line: String) {
+	stdoutLock.lock()
+	defer { stdoutLock.unlock() }
+	fputs("\(line)\n", stdout)
+	fflush(stdout)
+}
+
 /// Runs the recorder's operations one at a time, in the order the commands arrive.
 final class RecorderService {
 	private let recorder = ScreenCaptureRecorder()
@@ -42,8 +51,7 @@ final class RecorderService {
 			self.captureStarted = false
 			do {
 				let outputPath = try await self.recorder.stopCapture()
-				print("Recording stopped. Output path: \(outputPath)")
-				fflush(stdout)
+				writeStdoutLine("Recording stopped. Output path: \(outputPath)")
 				self.completionGroup.leave()
 			} catch {
 				self.succeeded = false
@@ -57,8 +65,7 @@ final class RecorderService {
 	func pause() {
 		enqueue {
 			if await self.recorder.pauseCapture() {
-				print("Recording paused")
-				fflush(stdout)
+				writeStdoutLine("Recording paused")
 			}
 		}
 	}
@@ -66,8 +73,7 @@ final class RecorderService {
 	func resume() {
 		enqueue {
 			if await self.recorder.resumeCapture() {
-				print("Recording resumed")
-				fflush(stdout)
+				writeStdoutLine("Recording resumed")
 			}
 		}
 	}

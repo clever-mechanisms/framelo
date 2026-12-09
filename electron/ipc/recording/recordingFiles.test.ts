@@ -7,6 +7,7 @@ const stem = "recording-1700000000000";
 const bundle = [
 	video,
 	`${video}.cursor.json`,
+	`${video}.activity.json`,
 	`${video}.keystrokes.json`,
 	`${video}.webcam-ranges.json`,
 	`${stem}.system.m4a`,

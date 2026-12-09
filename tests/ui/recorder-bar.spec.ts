@@ -718,7 +718,10 @@ test("the mic waveform moves while speaking, goes flat and lets go of the mic wh
 	const status = controls.getByRole("img", { name: "Microphone: on" });
 	const waveform = status.locator("canvas[data-mic-waveform]");
 	await expect(waveform).toHaveAttribute("data-mic-waveform", "live");
-	await expect(page.locator("html")).toHaveAttribute("data-mic-opens", "1");
+	// Idle bar runs a live mic meter while visible, stops it on Record, and recording opens its own.
+	const opensWhileRecording = Number(await page.locator("html").getAttribute("data-mic-opens"));
+	const stopsWhileRecording = Number(await page.locator("html").getAttribute("data-mic-stops"));
+	expect(opensWhileRecording).toBeGreaterThanOrEqual(1);
 	// The recording's device, raw: no gain control touching its input volume.
 	expect(JSON.parse((await page.locator("html").getAttribute("data-mic-constraints"))!)).toEqual({
 		echoCancellation: false,
@@ -735,17 +738,26 @@ test("the mic waveform moves while speaking, goes flat and lets go of the mic wh
 
 	await controls.getByRole("button", { name: "Pause", exact: true }).click();
 	await expect(waveform).toHaveAttribute("data-mic-waveform", "paused");
-	await expect(page.locator("html")).toHaveAttribute("data-mic-stops", "1");
+	await expect(page.locator("html")).toHaveAttribute(
+		"data-mic-stops",
+		String(stopsWhileRecording + 1),
+	);
 	await expect.poll(() => tallestWaveformBar(page)).toBeLessThanOrEqual(3);
 
 	await controls.getByRole("button", { name: "Resume", exact: true }).click();
-	await expect(page.locator("html")).toHaveAttribute("data-mic-opens", "2");
+	await expect(page.locator("html")).toHaveAttribute(
+		"data-mic-opens",
+		String(opensWhileRecording + 1),
+	);
 	await expect.poll(() => tallestWaveformBar(page)).toBeGreaterThan(8);
 
 	await controls.getByRole("button", { name: "Discard recording", exact: true }).click();
 	await expect(page.getByRole("button", { name: "Record", exact: true })).toBeEnabled();
-	await expect(page.locator("html")).toHaveAttribute("data-mic-stops", "2");
-	await expect(page.locator("canvas[data-mic-waveform]")).toHaveCount(0);
+	await expect(page.locator("html")).toHaveAttribute(
+		"data-mic-stops",
+		String(stopsWhileRecording + 2),
+	);
+	await expect(page.locator("canvas[data-mic-waveform]")).toHaveCount(1);
 });
 
 test("without a mic or with a missing device the bar shows just the mic icon", async ({ page }) => {

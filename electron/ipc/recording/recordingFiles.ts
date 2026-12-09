@@ -1,5 +1,6 @@
 import path from "node:path";
 import { getKeystrokesPathForVideo } from "../../../src/lib/keystrokes";
+import { getActivityPathForVideo } from "../cursor/dirtyRects";
 
 // Only capture sidecars belonging to this exact recording, never adjacent recordings or projects.
 export function belongsToRecording(name: string, video: string) {
@@ -7,6 +8,7 @@ export function belongsToRecording(name: string, video: string) {
 	return (
 		name === video ||
 		name === `${video}.cursor.json` ||
+		name === getActivityPathForVideo(video) ||
 		name === getKeystrokesPathForVideo(video) ||
 		(name.startsWith(`${stem}.`) &&
 			/\.(?:system|mic|microphone|audio|webcam)\.(?:wav|webm|mp4|m4a)(?:\.json)?$/i.test(

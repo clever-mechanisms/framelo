@@ -140,3 +140,31 @@ it("discards asynchronous results when the edit changes during sampling", async 
 	await pending;
 	expect(replace).not.toHaveBeenCalled();
 });
+
+it("disposes factory-created frame samplers and aborts in-flight decode on edit change", async () => {
+	let capturedSignal: AbortSignal | undefined;
+	const dispose = vi.fn();
+	let resume!: () => void;
+	const gate = new Promise<void>((resolve) => {
+		resume = resolve;
+	});
+	const frameSampler = vi.fn((signal?: AbortSignal) => {
+		capturedSignal = signal;
+		return {
+			sampleFrame: vi.fn(async () => {
+				await gate;
+				return null;
+			}),
+			dispose,
+		};
+	});
+	const { actions, params, render, replace } = setup({ frameSampler });
+	const pending = actions.handleRegenerateAutoZooms();
+	expect(capturedSignal?.aborted).toBe(false);
+	render({ ...params, cursorTelemetry: [] });
+	expect(capturedSignal?.aborted).toBe(true);
+	resume();
+	await pending;
+	expect(dispose).toHaveBeenCalledTimes(1);
+	expect(replace).not.toHaveBeenCalled();
+});

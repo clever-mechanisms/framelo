@@ -200,8 +200,7 @@ final class ScreenCaptureRecorder: NSObject, SCStreamOutput, SCStreamDelegate {
 		}
 		if config.capturesMicrophone == true {
 			let deviceDescription = capturesMicrophone ? (resolvedMicrophoneDeviceID ?? "default") : "unavailable"
-			print("MICROPHONE_DEVICE:\(deviceDescription)")
-			fflush(stdout)
+			writeStdoutLine("MICROPHONE_DEVICE:\(deviceDescription)")
 		}
 		return resolvedMicrophoneDeviceID
 	}
@@ -478,8 +477,7 @@ final class ScreenCaptureRecorder: NSObject, SCStreamOutput, SCStreamDelegate {
 	/// prints WEBCAM_CAPTURE_UNAVAILABLE and the app records the webcam the old way.
 	private func startWebcam(config: CaptureConfig, outputPath: String) async {
 		func unavailable(_ reason: String) {
-			print("WEBCAM_CAPTURE_UNAVAILABLE \(reason)")
-			fflush(stdout)
+			writeStdoutLine("WEBCAM_CAPTURE_UNAVAILABLE \(reason)")
 		}
 		guard await WebcamRecorder.cameraAccessGranted() else {
 			return unavailable("camera access denied")
@@ -496,8 +494,7 @@ final class ScreenCaptureRecorder: NSObject, SCStreamOutput, SCStreamDelegate {
 			return unavailable(error.localizedDescription)
 		}
 		webcamRecorder = recorder
-		print("WEBCAM_CAPTURE_STARTED \(device.localizedName)")
-		fflush(stdout)
+		writeStdoutLine("WEBCAM_CAPTURE_STARTED \(device.localizedName)")
 	}
 
 	/// The screen file's time for a webcam frame at `hostTime`, on `queue`.

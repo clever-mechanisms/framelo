@@ -45,6 +45,7 @@ type CardState = {
 	payload: AfterRecordingCardPayload;
 	gifPath?: string;
 	encoding?: Promise<void>;
+	dragging?: boolean;
 	session: RecordingSessionData;
 	/**
 	 * Settles once the recorder has finished the recording's background work (webcam file,
@@ -285,16 +286,23 @@ async function encodeGif(state: CardState) {
 }
 
 async function startDrag(sender: WebContents, state: CardState) {
-	await waitUntilReady(state);
-	if (!state.gifPath) await finishAudioMix(state);
-	const file = state.gifPath ?? state.session.videoPath;
-	const size = { width: 48, height: 48 };
-	const preview = await nativeImage.createThumbnailFromPath(file, size).catch(() => null);
-	if (card !== state || sender !== getAfterRecordingCardWindow()?.webContents) return;
-	sender.startDrag({
-		file,
-		icon: preview && !preview.isEmpty() ? preview.resize(size) : createIdleTrayIcon(),
-	});
+	if (state.dragging) return;
+	state.dragging = true;
+	try {
+		await waitUntilReady(state);
+		if (!state.gifPath) await finishAudioMix(state);
+		const file = state.gifPath ?? state.session.videoPath;
+		if (!(await fs.stat(file).catch(() => null))?.isFile()) return;
+		const size = { width: 48, height: 48 };
+		const preview = await nativeImage.createThumbnailFromPath(file, size).catch(() => null);
+		if (card !== state || sender !== getAfterRecordingCardWindow()?.webContents) return;
+		sender.startDrag({
+			file,
+			icon: preview && !preview.isEmpty() ? preview.resize(size) : createIdleTrayIcon(),
+		});
+	} finally {
+		state.dragging = false;
+	}
 }
 
 async function deleteCardRecording(current: CardState) {

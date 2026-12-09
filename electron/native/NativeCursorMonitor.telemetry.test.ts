@@ -16,6 +16,20 @@ it("uses Quartz global coordinates for hit testing and restores disabled mouse t
 	);
 });
 
+it("routes all NativeCursorMonitor stdout writes through writeStdoutLine", () => {
+	for (const file of [
+		"main",
+		"InputEvents",
+		"ScrollEventThrottler",
+		"SemanticAccessibility",
+		"CursorShapes",
+	]) {
+		const source = native(file);
+		expect(source).not.toMatch(/\bprint\(/);
+		expect(source).toContain("writeStdoutLine");
+	}
+});
+
 describe.skipIf(!swiftcAvailable)("native input telemetry", () => {
 	let probe: SwiftProbe;
 	beforeAll(async () => {
@@ -42,6 +56,16 @@ if mode == "scroll" {
     var typing = TypingQuerySchedule()
     print(typing.shouldQuery(at: 0, keyCode: 55))
     print([0, 100, 800, 1400, 1500, 2300].map { typing.shouldQuery(at: $0, keyCode: 8) })
+} else if mode == "stdout" {
+    let group = DispatchGroup()
+    for thread in 0..<4 {
+        DispatchQueue.global().async(group: group) {
+            for i in 0..<25 {
+                writeStdoutLine("THREAD:\\(thread):\\(i):\\(String(repeating: "x", count: 40))")
+            }
+        }
+    }
+    group.wait()
 } else {
     let group = node("AXGroup", Int(CommandLine.arguments[2])!)
     let parents = mode == "priority" ? [group, node("AXScrollBar", 5), node("AXWindow", 90, "AXDialog")] : [group]
@@ -86,5 +110,12 @@ if mode == "scroll" {
 			expect(target("group", percent)).not.toHaveProperty("containerBounds");
 		expect(target("own", 10).isNoise).toBe(true);
 		expect(target("group", 10)).not.toHaveProperty("isNoise");
+	});
+	it("writes concurrent stdout lines atomically without splicing", () => {
+		const lines = probe.output(["stdout"]).trim().split("\n");
+		expect(lines).toHaveLength(100);
+		for (const line of lines) {
+			expect(line).toMatch(/^THREAD:[0-3]:\d{1,2}:x{40}$/);
+		}
 	});
 });

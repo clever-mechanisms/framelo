@@ -48,7 +48,8 @@ function resolveOutcome(
 		};
 	const dirty = extras.dirtyRects;
 	if (!dirty) return decoded.get(time);
-	const around = dirty.slice(timeIndex(dirty, time), timeIndex(dirty, time + 900, true));
+	const windowStart = Math.floor(time / 100) * 100;
+	const around = dirty.slice(timeIndex(dirty, windowStart), timeIndex(dirty, time + 900, true));
 	return analyzeDirtyRectOutcome(around, time, action.focus);
 }
 function lowImportance(

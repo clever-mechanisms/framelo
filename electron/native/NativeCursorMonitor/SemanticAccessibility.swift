@@ -50,8 +50,7 @@ private func displayBounds(at point: CGPoint) -> CGRect {
 
 private func emitJSON(_ prefix: String, _ fields: [String: Any]) {
 	guard let line = telemetryLine(prefix, fields: fields) else { return }
-	print(line)
-	fflush(stdout)
+	writeStdoutLine(line)
 }
 
 func querySemanticTarget(at point: CGPoint?, time: Double) {

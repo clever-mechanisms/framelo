@@ -1,6 +1,15 @@
 import Foundation
 import CoreGraphics
 
+private let stdoutLock = NSLock()
+
+func writeStdoutLine(_ line: String) {
+	stdoutLock.lock()
+	defer { stdoutLock.unlock() }
+	fputs("\(line)\n", stdout)
+	fflush(stdout)
+}
+
 func monotonicTimestampMs() -> Double {
 	Double(DispatchTime.now().uptimeNanoseconds) / 1_000_000.0
 }
@@ -43,8 +52,7 @@ func recordScroll(_ event: CGEvent, at time: Double) {
 	guard scrollEvents.accumulate(dx: dx, dy: dy, time: time) else { return }
 	DispatchQueue.main.asyncAfter(deadline: .now() + ScrollEventThrottler.windowMs / 1000) {
 		if let line = scrollEvents.flush(at: monotonicTimestampMs()) {
-			print(line)
-			fflush(stdout)
+			writeStdoutLine(line)
 		}
 	}
 }

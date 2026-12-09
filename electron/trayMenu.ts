@@ -52,16 +52,21 @@ export function buildTrayMenu(
 				),
 			);
 	}
-	const submenu: Item[] = state.recent
-		.slice(0, 5)
-		.map((file) => ({ label: path.basename(file), click: () => actions.openRecent(file) }));
+	const submenu: Item[] = state.recent.slice(0, 5).map((file) => ({
+		label: path.basename(file),
+		enabled: !state.recording,
+		click: () => actions.openRecent(file),
+	}));
 	if (!submenu.length) submenu.push({ label: "No recent recordings", enabled: false });
-	items.push({ type: "separator" }, { label: "Recent Recordings", submenu });
+	items.push(
+		{ type: "separator" },
+		{ label: "Recent Recordings", enabled: !state.recording, submenu },
+	);
 	if (!state.recording) items.push({ type: "separator" });
 	return [
 		...items,
-		{ label: "Open Library", click: actions.openLibrary },
-		{ label: "Preferences…", click: actions.openPreferences },
+		{ label: "Open Library", enabled: !state.recording, click: actions.openLibrary },
+		{ label: "Preferences…", enabled: !state.recording, click: actions.openPreferences },
 		{ type: "separator" },
 		{ label: "Quit Framelo", click: actions.quit },
 	];

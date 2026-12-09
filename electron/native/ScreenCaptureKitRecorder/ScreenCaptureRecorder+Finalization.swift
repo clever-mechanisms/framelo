@@ -19,8 +19,7 @@ extension ScreenCaptureRecorder {
 				return
 			}
 			if case let .success(outputPath) = finalization.outputResult {
-				print("Recording stopped. Output path: \(outputPath)")
-				fflush(stdout)
+				writeStdoutLine("Recording stopped. Output path: \(outputPath)")
 			}
 			exit(1)
 		}
@@ -151,11 +150,10 @@ extension ScreenCaptureRecorder {
 			self.webcamRecorder = nil
 			if let offset = await webcamRecorder.finish(screenEndTime: endTime) {
 				let offsetMs = Int((CMTimeGetSeconds(offset) * 1000).rounded())
-				print("WEBCAM_OUTPUT \(webcamRecorder.outputURL.path) OFFSET_MS \(offsetMs)")
+				writeStdoutLine("WEBCAM_OUTPUT \(webcamRecorder.outputURL.path) OFFSET_MS \(offsetMs)")
 			} else {
-				print("WEBCAM_OUTPUT_FAILED")
+				writeStdoutLine("WEBCAM_OUTPUT_FAILED")
 			}
-			fflush(stdout)
 		}
 		if let assetWriter, assetWriter.status == .writing {
 			assetWriter.endSession(atSourceTime: endTime)

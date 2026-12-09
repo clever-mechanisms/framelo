@@ -21,7 +21,7 @@ import type { EditorEffectSection } from "../../../lib/editorSections";
 import type { SuggestedZoomRegion } from "../autoZoom/smartAutoZoomEngine";
 import { useEditorRefs } from "../state/editorStore";
 import type { FreshRecordingAutoZoom } from "../state/freshRecordingAutoZoom";
-import type { SelectTimelineItem } from "../timeline/core/timelineSelection";
+import { type SelectTimelineItem, selectedIdOf } from "../timeline/core/timelineSelection";
 
 type SuggestionMetadata = SmartZoomRegionMetadata & { mode?: ZoomMode };
 
@@ -150,8 +150,10 @@ export function useZoomRegionCommands({
 			const next = suggestions.map((s) =>
 				makeRegion(ids.next("zoom"), s, s.focus, { ...s, source: "auto" }),
 			);
-			const selected = readLatest().timeline.edit.zoomRegions.find(
-				(r) => r.id === selectedZoomId,
+			const latest = readLatest();
+			const currentSelectedZoomId = selectedIdOf(latest.timeline.selection, "zoom");
+			const selected = latest.timeline.edit.zoomRegions.find(
+				(r) => r.id === currentSelectedZoomId,
 			);
 			freshZoom.markSuggested(videoPath);
 			update("zoomRegions", (current) => {
@@ -165,7 +167,7 @@ export function useZoomRegionCommands({
 			});
 			if (selected && isAutoZoomRegion(selected)) select("zoom", null);
 		},
-		[ids, update, readLatest, selectedZoomId, freshZoom, videoPath, select],
+		[ids, update, readLatest, freshZoom, videoPath, select],
 	);
 	return useMemo(
 		() => ({

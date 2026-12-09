@@ -73,7 +73,14 @@ describe("discardNativeMacCaptureOutput", () => {
 		const systemAudioPath = path.join(root, "recording-1.system.m4a");
 		const microphonePath = path.join(root, "recording-1.mic.m4a");
 		const telemetryPath = `${videoPath}.cursor.json`;
-		for (const filePath of [videoPath, systemAudioPath, microphonePath, telemetryPath]) {
+		const activityPath = `${videoPath}.activity.json`;
+		for (const filePath of [
+			videoPath,
+			systemAudioPath,
+			microphonePath,
+			telemetryPath,
+			activityPath,
+		]) {
 			await fs.writeFile(filePath, "data");
 		}
 		setLastNativeCaptureDiagnostics({
@@ -87,7 +94,13 @@ describe("discardNativeMacCaptureOutput", () => {
 
 		await expect(session.discard()).resolves.toBe(true);
 
-		for (const filePath of [videoPath, systemAudioPath, microphonePath, telemetryPath]) {
+		for (const filePath of [
+			videoPath,
+			systemAudioPath,
+			microphonePath,
+			telemetryPath,
+			activityPath,
+		]) {
 			expect(await exists(filePath)).toBe(false);
 		}
 	});

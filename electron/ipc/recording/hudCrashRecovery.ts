@@ -1,4 +1,5 @@
 import { getKeystrokesPathForVideo } from "../../../src/lib/keystrokes";
+import { getActivityPathForVideo } from "../cursor/dirtyRects";
 import { findAudioMixTempPaths } from "./audioMixTempFiles";
 
 export type StopResult = {
@@ -163,6 +164,7 @@ export function createHudCrashRecoveryDeps(io: {
 			for (const filePath of [
 				videoPath,
 				io.telemetryPathFor(videoPath),
+				getActivityPathForVideo(videoPath),
 				io.diagnosticsPathFor(videoPath),
 				getKeystrokesPathForVideo(videoPath),
 				...(await nativeCaptureLeftoverPaths(videoPath)),

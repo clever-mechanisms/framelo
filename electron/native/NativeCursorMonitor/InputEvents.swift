@@ -51,8 +51,7 @@ func mouseInteractionCallback(
 		return Unmanaged.passUnretained(event)
 	}
 
-	print(String(format: "INTERACTION:%@:%d:%.2f:%.2f:%.1f", action, button, location.x, location.y, ts))
-	fflush(stdout)
+	writeStdoutLine(String(format: "INTERACTION:%@:%d:%.2f:%.2f:%.1f", action, button, location.x, location.y, ts))
 	if action == "mousedown" { querySemanticTarget(at: location, time: ts) }
 	return Unmanaged.passUnretained(event)
 }
@@ -69,8 +68,7 @@ func keyboardInteractionCallback(
 		}
 		// Releases may have been missed while the tap was off; forget held keys so a
 		// stuck key is not mistaken for auto-repeat later.
-		print("KEY:reset")
-		fflush(stdout)
+		writeStdoutLine("KEY:reset")
 		return Unmanaged.passUnretained(event)
 	}
 
@@ -79,8 +77,7 @@ func keyboardInteractionCallback(
 	if IsSecureEventInputEnabled() {
 		if !secureInputWasEnabled {
 			secureInputWasEnabled = true
-			print("KEY:reset")
-			fflush(stdout)
+			writeStdoutLine("KEY:reset")
 		}
 		return Unmanaged.passUnretained(event)
 	}
@@ -104,7 +101,6 @@ func keyboardInteractionCallback(
 		return Unmanaged.passUnretained(event)
 	}
 
-	print("KEY:\(action):\(keyCode):\(event.flags.rawValue)")
-	fflush(stdout)
+	writeStdoutLine("KEY:\(action):\(keyCode):\(event.flags.rawValue)")
 	return Unmanaged.passUnretained(event)
 }

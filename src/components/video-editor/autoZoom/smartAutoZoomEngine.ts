@@ -52,6 +52,7 @@ export interface SmartAutoZoomOptions {
 	telemetryExtras?: SmartZoomTelemetryExtras;
 	preset?: SmartAutoZoomPreset;
 	frameSampler?: VideoFrameSampler;
+	signal?: AbortSignal;
 }
 interface Segment {
 	clip: ZoomClip;
@@ -288,9 +289,14 @@ export async function buildSmartAutoZoomSuggestions(
 	input: SmartAutoZoomOptions,
 ): Promise<InteractionZoomSuggestionResult> {
 	const prepared = prepare(input);
-	if (input.frameSampler && !input.telemetryExtras?.dirtyRects?.length) {
-		const budget = new FrameBudget();
+	if (
+		input.frameSampler &&
+		!input.telemetryExtras?.dirtyRects?.length &&
+		!input.signal?.aborted
+	) {
+		const budget = new FrameBudget(input.signal);
 		for (const segment of prepared.segments) {
+			if (input.signal?.aborted) break;
 			await decodeSegment(segment, input.frameSampler, budget);
 		}
 	}

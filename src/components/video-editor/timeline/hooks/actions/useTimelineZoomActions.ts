@@ -32,7 +32,7 @@ interface SmartZoomInputs {
 	keystrokeEvents?: KeystrokeEvent[];
 	telemetryExtras?: SmartZoomTelemetryExtras;
 	autoZoomPreset?: SmartAutoZoomPreset;
-	frameSampler?: VideoFrameSampler | (() => VideoFrameSampler | null);
+	frameSampler?: VideoFrameSampler | ((signal?: AbortSignal) => VideoFrameSampler | null);
 	onReplaceAutoZooms?: (suggestions: SuggestedZoomRegion[]) => void;
 }
 type NativeExtrasReader = () => Promise<SmartZoomTelemetryExtras | undefined>;
@@ -70,13 +70,32 @@ const emptyMessage = {
 	"no-interactions": ["zoom.noInteractionMoments", "zoom.tryRecording"],
 	"no-slots": ["zoom.noAutoZoomSlots", "zoom.dwellPointsOverlap"],
 } as const;
+function resolveEmptyZoomMessage(
+	status: Exclude<InteractionZoomSuggestionResult["status"], "ok">,
+	hasInputTelemetry: boolean,
+) {
+	if (status === "no-telemetry" && !hasInputTelemetry) {
+		return ["zoom.noTelemetry", "zoom.recordFirst"] as const;
+	}
+	return emptyMessage[status];
+}
 function generateSuggestions(
 	params: Parameters<typeof buildInteractionZoomSuggestions>[0],
 	frames: SmartZoomInputs["frameSampler"],
+	signal: AbortSignal,
 ) {
 	if (frames && !params.telemetryExtras?.dirtyRects?.length) {
-		const sampler = typeof frames === "function" ? frames() : frames;
-		if (sampler) return buildSmartAutoZoomSuggestions({ ...params, frameSampler: sampler });
+		const owned = typeof frames === "function";
+		const sampler = owned ? frames(signal) : frames;
+		if (sampler) {
+			return buildSmartAutoZoomSuggestions({
+				...params,
+				frameSampler: sampler,
+				signal,
+			}).finally(() => {
+				if (owned) sampler.dispose?.();
+			});
+		}
 	}
 	return buildInteractionZoomSuggestions(params);
 }
@@ -169,6 +188,7 @@ export function useTimelineZoomActions({
 	};
 	const { loadTelemetryExtras } = context;
 	const runId = useRef(0);
+	const activeController = useRef<AbortController | null>(null);
 	const committedHandler = useRef<((opts?: boolean | SuggestZoomsOptions) => void) | null>(null);
 	const finish = useCallback(
 		(result: InteractionZoomSuggestionResult, opts: SuggestZoomsOptions) => {
@@ -177,7 +197,10 @@ export function useTimelineZoomActions({
 				status !== "ok" &&
 				!(opts.replaceAuto && onReplaceAutoZooms && status !== "no-telemetry")
 			) {
-				const [title, detail] = emptyMessage[status];
+				const [title, detail] = resolveEmptyZoomMessage(
+					status,
+					cursorTelemetry.length > 0 || Boolean(keystrokeEvents?.length),
+				);
 				if (!opts.quiet) timelineNotifications.info(t(title), t(detail));
 				return;
 			}
@@ -194,7 +217,7 @@ export function useTimelineZoomActions({
 						: "zoom.addedSuggestionsMany";
 			timelineNotifications.success(t(key, undefined, { count }));
 		},
-		[onZoomSuggested, onReplaceAutoZooms, t],
+		[cursorTelemetry.length, keystrokeEvents?.length, onZoomSuggested, onReplaceAutoZooms, t],
 	);
 	const handleSuggestZooms = useCallback(
 		(quietOrOptions?: boolean | SuggestZoomsOptions): void | Promise<void> => {
@@ -212,6 +235,9 @@ export function useTimelineZoomActions({
 				timelineNotifications.error(t("zoom.suggestHandlerUnavailable"));
 				return;
 			}
+			activeController.current?.abort();
+			const controller = new AbortController();
+			activeController.current = controller;
 			const run = ++runId.current;
 			const params = {
 				cursorTelemetry,
@@ -226,7 +252,9 @@ export function useTimelineZoomActions({
 					.map((r) => ({ start: r.startMs, end: r.endMs })),
 			};
 			const current = () =>
-				run === runId.current && committedHandler.current === handleSuggestZooms;
+				!controller.signal.aborted &&
+				run === runId.current &&
+				committedHandler.current === handleSuggestZooms;
 			const apply = (result: InteractionZoomSuggestionResult) => {
 				if (current()) finish(result, opts);
 			};
@@ -237,11 +265,12 @@ export function useTimelineZoomActions({
 							await generateSuggestions(
 								{ ...params, telemetryExtras: extras },
 								frameSampler,
+								controller.signal,
 							),
 						);
 				});
 			}
-			const result = generateSuggestions(params, frameSampler);
+			const result = generateSuggestions(params, frameSampler, controller.signal);
 			if (result instanceof Promise) return result.then(apply);
 			finish(result, opts);
 		},
@@ -269,6 +298,8 @@ export function useTimelineZoomActions({
 		committedHandler.current = handleSuggestZooms;
 		return () => {
 			committedHandler.current = null;
+			activeController.current?.abort();
+			activeController.current = null;
 		};
 	}, [handleSuggestZooms]);
 	const handleRegenerateAutoZooms = useCallback(

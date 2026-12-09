@@ -4,6 +4,11 @@ export async function installDesktopBridge(page: Page, videoFixture = "preview.m
 		const success = async () => ({ success: true });
 		const subscribe = () => () => undefined;
 		const ignore = () => undefined;
+		let appShellPrefs = {
+			menuBarIconEnabled: true,
+			hideDockWhenIdle: false,
+			launchAtLogin: false,
+		};
 		const source = {
 			id: "screen:1:0",
 			name: "Screen 1 (Primary)",
@@ -12,6 +17,25 @@ export async function installDesktopBridge(page: Page, videoFixture = "preview.m
 		};
 		Object.assign(window, {
 			electronAPI: {
+				getAppShellPreferences: async () => ({ success: true, ...appShellPrefs }),
+				setAppShellPreferences: async (patch: Partial<typeof appShellPrefs>) => {
+					appShellPrefs = { ...appShellPrefs, ...patch };
+					return { success: true, ...appShellPrefs };
+				},
+				getLastCaptureArea: async () => null,
+				selectLastCaptureArea: async () => ({ success: false }),
+				onLastCaptureAreaChanged: subscribe,
+				onTrayRecorderCommand: subscribe,
+				startAfterRecordingCardDrag: ignore,
+				setAfterRecordingCardCollapsed: success,
+				onAfterRecordingCardGifProgress: subscribe,
+				analyzeVisionFrames: async () => ({
+					success: false,
+					available: false,
+					frames: [],
+					reason: "unsupported-platform",
+				}),
+				cancelVisionAnalysis: async () => ({ success: true, canceled: true }),
 				getAppSetting: (key: string) =>
 					key === "framelo.onboarding.v1.seen" ? true : null,
 				finishRecordingStartup: async () => undefined,

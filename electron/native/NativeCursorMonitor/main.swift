@@ -40,8 +40,7 @@ if CommandLine.arguments.contains("--export-images") {
 	exit(0)
 }
 
-print("CLOCK_SYNC:\(Date().timeIntervalSince1970 * 1000):\(monotonicTimestampMs())")
-fflush(stdout)
+writeStdoutLine("CLOCK_SYNC:\(Date().timeIntervalSince1970 * 1000):\(monotonicTimestampMs())")
 let activationObserver = NSWorkspace.shared.notificationCenter.addObserver(
 	forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main
 ) { notification in
@@ -115,8 +114,7 @@ func emitStateIfNeeded() {
 	let state = currentSystemCursorType()
 	if state != lastState {
 		lastState = state
-		print("STATE:\(state)")
-		fflush(stdout)
+		writeStdoutLine("STATE:\(state)")
 	}
 }
 

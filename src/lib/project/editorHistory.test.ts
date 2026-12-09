@@ -116,6 +116,20 @@ describe("editorHistory", () => {
 		expect(stack).toEqual(createEditorHistoryStack());
 	});
 
+	it("coalesces continuous drag updates into a single past entry", () => {
+		const stack = createEditorHistoryStack();
+		recordEditorHistorySnapshot(stack, createSnapshot("initial"));
+		recordEditorHistorySnapshot(stack, createSnapshot("drag-1"), { coalesce: false });
+		recordEditorHistorySnapshot(stack, createSnapshot("drag-2"), { coalesce: true });
+		recordEditorHistorySnapshot(stack, createSnapshot("drag-3"), { coalesce: true });
+
+		expect(stack.past.map((snapshot) => snapshot.selectedZoomId)).toEqual(["initial"]);
+		expect(stack.current?.selectedZoomId).toBe("drag-3");
+		expect(undoEditorHistoryStack(stack, createSnapshot("drag-3"))?.selectedZoomId).toBe(
+			"initial",
+		);
+	});
+
 	it("clones snapshots before storing them", () => {
 		const snapshot = createSnapshot("first");
 		const cloned = cloneEditorHistorySnapshot(snapshot);

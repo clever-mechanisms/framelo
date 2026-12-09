@@ -27,6 +27,7 @@ type Handlers = Pick<
 	| "onSelectZoom"
 	| "onZoomFocusChange"
 	| "onZoomScaleChange"
+	| "onBeginZoomEditBatch"
 	| "onEditAutoCaption"
 	| "onSelectAnnotation"
 	| "onAnnotationPositionChange"

@@ -250,6 +250,7 @@ const pendingTrayCommands = new WeakMap<WebContents, TrayRecorderCommand>();
 const shellCleanup: Array<() => void> = [];
 
 function sendEditorAction(action: "menu-open-preferences" | "menu-load-project") {
+	if (recordingActive) return;
 	openDashboard?.();
 	const win = openEditorWindow();
 	const send = () => {
@@ -278,10 +279,11 @@ async function saveBeforeChangingRecording() {
 }
 
 async function openRecent(videoPath: string) {
+	if (recordingActive) return;
 	const session = (await resolveRecordingSession(videoPath)) ?? { videoPath };
 	await rememberApprovedLocalReadPath(session.videoPath);
 	await rememberApprovedLocalReadPath(session.webcamPath ?? null);
-	if (!(await saveBeforeChangingRecording())) return;
+	if (recordingActive || !(await saveBeforeChangingRecording()) || recordingActive) return;
 	const existing = getExistingEditorWindow();
 	setCurrentVideoPath(videoPath);
 	setCurrentRecordingSession(session);
@@ -312,6 +314,7 @@ async function dispatchTrayCommand(kind: TrayRecorderCommand["kind"]) {
 			readyHuds.delete(hud.webContents);
 			hud.reload();
 		}
+		if (hud.isMinimized()) hud.restore();
 		hud.showInactive();
 	} else if (!hud || hud.webContents.isCrashed()) {
 		if (kind === "pause" || kind === "resume") {

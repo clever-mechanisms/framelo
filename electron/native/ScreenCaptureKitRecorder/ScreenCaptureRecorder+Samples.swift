@@ -2,6 +2,19 @@ import AVFoundation
 import Foundation
 import ScreenCaptureKit
 
+func decodeDirtyRects(_ raw: Any?) -> [CGRect] {
+	guard let items = raw as? [Any], !items.isEmpty else { return [] }
+	return items.compactMap { item in
+		if let value = item as? NSValue {
+			return value.rectValue
+		}
+		if let dict = item as? NSDictionary {
+			return CGRect(dictionaryRepresentation: dict as CFDictionary)
+		}
+		return nil
+	}
+}
+
 /// Writing what the stream delivers: video frames (with the anchor, first and still
 /// frames) and the audio tracks. Everything here runs on the recorder queue.
 extension ScreenCaptureRecorder {
@@ -127,8 +140,7 @@ extension ScreenCaptureRecorder {
 				let now = CMClockGetTime(CMClockGetHostTimeClock())
 				let captureLatency = max(0, CMTimeGetSeconds(now - timeline.firstSampleTime))
 				let captureEpochMs = Int((Date().timeIntervalSince1970 * 1000).rounded() - captureLatency * 1000)
-				print("Recording started \(captureEpochMs)")
-				fflush(stdout)
+				writeStdoutLine("Recording started \(captureEpochMs)")
 			}
 		} else if frameCount == 0 {
 			// A failed append must not leave an empty interval before frame one.
@@ -137,13 +149,14 @@ extension ScreenCaptureRecorder {
 	}
 
 	private func recordDamage(_ buffer: CMSampleBuffer, at time: CMTime) {
-		guard let info = CMSampleBufferGetSampleAttachmentsArray(buffer, createIfNecessary: false) as? [[SCStreamFrameInfo: Any]],
-			  let rects = info.first?[.dirtyRects] as? [NSDictionary], !rects.isEmpty else { return }
+		guard let info = CMSampleBufferGetSampleAttachmentsArray(buffer, createIfNecessary: false) as? [[SCStreamFrameInfo: Any]] else { return }
+		let rects = decodeDirtyRects(info.first?[.dirtyRects])
+		guard !rects.isEmpty else { return }
 		let image = CMSampleBufferGetImageBuffer(buffer)
 		let width = image.map(CVPixelBufferGetWidth) ?? streamConfiguration?.width ?? 0
 		let height = image.map(CVPixelBufferGetHeight) ?? streamConfiguration?.height ?? 0
 		dirtyRectTracker.recordFrame(timeMs: CMTimeGetSeconds(time) * 1000,
-									 dirtyRects: rects.compactMap { CGRect(dictionaryRepresentation: $0 as CFDictionary) },
+									 dirtyRects: rects,
 									 frameWidth: Double(width), frameHeight: Double(height))
 	}
 

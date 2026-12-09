@@ -14,7 +14,7 @@ import { clamp } from "@/lib/valueNormalization";
 import type { VisionAnalyzeResult, VisionFrameInput } from "../../../../shared/ipc/contract/vision";
 import type { VideoPlaybackRef } from "../videoPlayback/videoPlaybackRef";
 
-export type EditorialAiZoomPhase =
+type EditorialAiZoomPhase =
 	| "idle"
 	| "sampling-frames"
 	| "analyzing-vision"
@@ -22,7 +22,7 @@ export type EditorialAiZoomPhase =
 	| "done"
 	| "canceled"
 	| "error";
-export interface EditorialAiZoomProgress {
+interface EditorialAiZoomProgress {
 	phase: EditorialAiZoomPhase;
 	completed: number;
 	total: number;
@@ -40,6 +40,8 @@ export interface UseEditorialAiZoomParams {
 	cursorTelemetry?: readonly CursorTelemetryPoint[];
 	videoPlaybackRef?: RefObject<Pick<VideoPlaybackRef, "video"> | null>;
 	videoElement?: HTMLVideoElement | null;
+	sourceKey?: string | null;
+	mapTimeToSourceMs?: (timelineMs: number) => number;
 	onApplyZoomRegions?: (regions: ZoomRegion[], summary: EditorialAiZoomRunSummary) => void;
 	maxVisionKeyframes?: number;
 	fastVision?: boolean;
@@ -87,33 +89,50 @@ export function selectEditorialKeyframeTimes({
 	return [...selected].sort((a, b) => a - b);
 }
 
-function seek(video: HTMLVideoElement, time: number, signal?: AbortSignal) {
+function waitForVideoEvent(
+	video: HTMLVideoElement,
+	event: "seeked" | "loadedmetadata",
+	start: () => void,
+	signal?: AbortSignal,
+) {
 	signal?.throwIfAborted();
-	if (!video.seeking && Math.abs(video.currentTime - time) < 0.0001 && video.readyState >= 2)
-		return Promise.resolve();
 	return new Promise<void>((resolve, reject) => {
 		const finish = (error?: Error) => {
 			clearTimeout(timer);
-			video.removeEventListener("seeked", ready);
+			video.removeEventListener(event, ready);
 			video.removeEventListener("error", fail);
 			signal?.removeEventListener("abort", fail);
 			if (error) reject(error);
 			else resolve();
 		};
 		const ready = () => {
-			if (!video.seeking) finish();
+			if (event !== "seeked" || !video.seeking) finish();
 		};
 		const fail = () => finish(new Error("Frame seek interrupted."));
 		const timer = setTimeout(fail, 1500);
-		video.addEventListener("seeked", ready);
+		video.addEventListener(event, ready);
 		video.addEventListener("error", fail, { once: true });
 		signal?.addEventListener("abort", fail, { once: true });
 		try {
-			video.currentTime = time;
+			start();
 		} catch {
 			fail();
 		}
 	});
+}
+
+function seek(video: HTMLVideoElement, time: number, signal?: AbortSignal) {
+	signal?.throwIfAborted();
+	if (!video.seeking && Math.abs(video.currentTime - time) < 0.0001 && video.readyState >= 2)
+		return Promise.resolve();
+	return waitForVideoEvent(
+		video,
+		"seeked",
+		() => {
+			video.currentTime = time;
+		},
+		signal,
+	);
 }
 
 type Capture = NonNullable<UseEditorialAiZoomParams["captureFrameAtMs"]>;
@@ -141,27 +160,45 @@ async function collectFrames(
 	return frames;
 }
 
-const videoSessions = new WeakMap<HTMLVideoElement, Promise<unknown>>();
-
 async function sampleVideo(
-	video: HTMLVideoElement,
+	source: HTMLVideoElement,
 	times: number[],
 	signal: AbortSignal,
 	progress: Progress,
+	mapTimeToSourceMs?: (timelineMs: number) => number,
 ) {
-	const canvas = document.createElement("canvas");
+	const src = source.currentSrc || source.src;
+	if (!src) return [];
+	const doc = source.ownerDocument ?? document;
+	const video = doc.createElement("video");
+	const canvas = doc.createElement("canvas");
 	const context = canvas.getContext("2d");
-	if (!context || !video.videoWidth || !video.videoHeight) return [];
-	canvas.width = Math.min(1280, video.videoWidth);
-	canvas.height = Math.max(1, Math.round((video.videoHeight * canvas.width) / video.videoWidth));
-	const original = video.currentTime;
-	const playing = !video.paused;
-	video.pause();
+	if (!context) return [];
+	video.preload = "metadata";
+	video.muted = true;
 	try {
+		await waitForVideoEvent(
+			video,
+			"loadedmetadata",
+			() => {
+				video.src = src;
+			},
+			signal,
+		);
+		const width = video.videoWidth || source.videoWidth;
+		const height = video.videoHeight || source.videoHeight;
+		if (!width || !height) return [];
+		canvas.width = Math.min(1280, width);
+		canvas.height = Math.max(1, Math.round((height * canvas.width) / width));
 		return await collectFrames(
 			times,
-			async (time) => {
-				await seek(video, Math.min(time / 1000, video.duration || Infinity), signal);
+			async (timelineMs) => {
+				const sourceMs = mapTimeToSourceMs ? mapTimeToSourceMs(timelineMs) : timelineMs;
+				const maxSeconds =
+					Number.isFinite(video.duration) && video.duration > 0
+						? video.duration
+						: Infinity;
+				await seek(video, Math.max(0, Math.min(sourceMs / 1000, maxSeconds)), signal);
 				context.drawImage(video, 0, 0, canvas.width, canvas.height);
 				return canvas.toDataURL("image/jpeg", 0.82);
 			},
@@ -169,8 +206,12 @@ async function sampleVideo(
 			progress,
 		);
 	} finally {
-		await seek(video, original).catch(() => undefined);
-		if (playing) void video.play().catch(() => undefined);
+		video.pause?.();
+		video.removeAttribute?.("src");
+		video.src = "";
+		video.load?.();
+		canvas.width = 0;
+		canvas.height = 0;
 	}
 }
 
@@ -181,20 +222,8 @@ async function sample(params: UseEditorialAiZoomParams, signal: AbortSignal, pro
 		return collectFrames(times, params.captureFrameAtMs, signal, progress);
 	const video = params.videoElement ?? params.videoPlaybackRef?.current?.video;
 	if (!video || typeof document === "undefined") return [];
-	// A superseding run on the same element must start after playback has been restored.
-	const previous = videoSessions.get(video) ?? Promise.resolve();
-	const session = previous
-		.catch(() => undefined)
-		.then(() => {
-			signal.throwIfAborted();
-			return sampleVideo(video, times, signal, progress);
-		});
-	videoSessions.set(video, session);
-	try {
-		return await session;
-	} finally {
-		if (videoSessions.get(video) === session) videoSessions.delete(video);
-	}
+	signal.throwIfAborted();
+	return sampleVideo(video, times, signal, progress, params.mapTimeToSourceMs);
 }
 
 async function analyzeKeyframes(
@@ -260,7 +289,17 @@ export function useEditorialAiZoom(params: UseEditorialAiZoomParams): UseEditori
 		total: 0,
 	});
 	const [lastSummary, setSummary] = useState<EditorialAiZoomRunSummary | null>(null);
-	const active = useRef<{ id: string; controller: AbortController } | null>(null);
+	const active = useRef<{
+		id: string;
+		controller: AbortController;
+		snapshot: {
+			totalMs: number;
+			captionCues: readonly CaptionCue[];
+			zoomRegions: readonly ZoomRegion[];
+			videoElement: HTMLVideoElement | null | undefined;
+			sourceKey: string | null | undefined;
+		};
+	} | null>(null);
 	const mounted = useRef(true);
 	const stop = useCallback(() => {
 		const run = active.current;
@@ -277,6 +316,29 @@ export function useEditorialAiZoom(params: UseEditorialAiZoomParams): UseEditori
 			stop();
 		};
 	}, [stop]);
+	// Cancel an in-flight run if the timeline, zooms, captions, or project source change.
+	useEffect(() => {
+		const run = active.current;
+		if (!run) return;
+		const { snapshot } = run;
+		if (
+			snapshot.totalMs !== params.totalMs ||
+			snapshot.captionCues !== params.captionCues ||
+			snapshot.zoomRegions !== params.zoomRegions ||
+			snapshot.videoElement !== params.videoElement ||
+			snapshot.sourceKey !== params.sourceKey
+		) {
+			stop();
+			if (mounted.current) setProgress({ phase: "canceled", completed: 0, total: 0 });
+		}
+	}, [
+		params.totalMs,
+		params.captionCues,
+		params.zoomRegions,
+		params.videoElement,
+		params.sourceKey,
+		stop,
+	]);
 	const cancel = useCallback(() => {
 		if (stop() && mounted.current) setProgress({ phase: "canceled", completed: 0, total: 0 });
 	}, [stop]);
@@ -285,7 +347,17 @@ export function useEditorialAiZoom(params: UseEditorialAiZoomParams): UseEditori
 		async (options?: EditorialAiZoomOptions) => {
 			stop();
 			if (!mounted.current) return null;
-			const run = { id: crypto.randomUUID(), controller: new AbortController() };
+			const run = {
+				id: crypto.randomUUID(),
+				controller: new AbortController(),
+				snapshot: {
+					totalMs: params.totalMs,
+					captionCues: params.captionCues,
+					zoomRegions: params.zoomRegions,
+					videoElement: params.videoElement,
+					sourceKey: params.sourceKey,
+				},
+			};
 			active.current = run;
 			const current = () => active.current === run && mounted.current;
 			const update: Progress = (phase, completed = 0, total = 0) => {
@@ -313,10 +385,12 @@ export function useEditorialAiZoom(params: UseEditorialAiZoomParams): UseEditori
 					visionAvailable: vision?.available ?? false,
 					visionReason: vision?.reason,
 				};
-				params.onApplyZoomRegions?.(plan.regions.map(plainRegion), summary);
 				if (!current()) return null;
+				active.current = null;
+				params.onApplyZoomRegions?.(plan.regions.map(plainRegion), summary);
+				if (!mounted.current) return null;
 				setSummary(summary);
-				update("done", 1, 1);
+				setProgress({ phase: "done", completed: 1, total: 1 });
 				return summary;
 			} catch {
 				update("error");

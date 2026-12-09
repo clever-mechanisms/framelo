@@ -19,19 +19,36 @@ export function projectCaptionCues(cues: CaptionCue[], clips: ClipRegion[]) {
 	return sortClipRegions(clips).flatMap((clip) => {
 		const sourceStart = getClipSourceStartMs(clip);
 		const sourceEnd = getClipSourceEndMs(clip);
+		const speed = Number.isFinite(clip.speed) && clip.speed > 0 ? clip.speed : 1;
 		return cues.flatMap((cue) => {
 			const start = Math.max(cue.startMs, sourceStart);
 			const end = Math.min(cue.endMs, sourceEnd);
 			if (start >= end) return [];
+			const projectedStart = clip.startMs + (start - sourceStart) / speed;
+			const projectedEnd = clip.startMs + (end - sourceStart) / speed;
+			const clampToCue = (ms: number) => Math.max(projectedStart, Math.min(projectedEnd, ms));
+			const words = cue.words
+				?.filter((w) => w.endMs > sourceStart && w.startMs < sourceEnd)
+				.map((w) => {
+					const wordStart = Math.max(w.startMs, sourceStart);
+					const wordEnd = Math.min(w.endMs, sourceEnd);
+					return {
+						...w,
+						startMs: clampToCue(clip.startMs + (wordStart - sourceStart) / speed),
+						endMs: clampToCue(clip.startMs + (wordEnd - sourceStart) / speed),
+					};
+				})
+				.filter((w) => w.endMs > w.startMs);
 			return [
 				{
 					...cue,
+					...(words !== undefined ? { words } : {}),
 					id: JSON.stringify([cue.id, clip.id]),
 					sourceCueId: cue.id,
 					sourceCue: cue,
 					clip,
-					startMs: clip.startMs + (start - sourceStart) / clip.speed,
-					endMs: clip.startMs + (end - sourceStart) / clip.speed,
+					startMs: projectedStart,
+					endMs: projectedEnd,
 				},
 			];
 		});

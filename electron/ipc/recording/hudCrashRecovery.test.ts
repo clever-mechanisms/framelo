@@ -222,14 +222,15 @@ describe("createHudCrashRecoveryDeps", () => {
 
 		crash();
 
-		await vi.waitFor(() => expect(io.deleteFile).toHaveBeenCalledTimes(11));
+		await vi.waitFor(() => expect(io.deleteFile).toHaveBeenCalledTimes(12));
 		expect(io.deleteFile).toHaveBeenNthCalledWith(1, "/rec/recording-1.mp4");
 		expect(io.deleteFile).toHaveBeenNthCalledWith(2, "/rec/recording-1.mp4.cursor.json");
+		expect(io.deleteFile).toHaveBeenNthCalledWith(3, "/rec/recording-1.mp4.activity.json");
 		expect(io.deleteFile).toHaveBeenNthCalledWith(
-			3,
+			4,
 			"/rec/recording-1.recording-diagnostics.json",
 		);
-		expect(io.deleteFile).toHaveBeenNthCalledWith(4, "/rec/recording-1.mp4.keystrokes.json");
+		expect(io.deleteFile).toHaveBeenNthCalledWith(5, "/rec/recording-1.mp4.keystrokes.json");
 		expect(io.reportRecovered).not.toHaveBeenCalled();
 	});
 
@@ -251,8 +252,9 @@ describe("createHudCrashRecoveryDeps", () => {
 
 		crash();
 
-		await vi.waitFor(() => expect(io.deleteFile).toHaveBeenCalledTimes(11));
+		await vi.waitFor(() => expect(io.deleteFile).toHaveBeenCalledTimes(12));
 		expect(io.deleteFile).toHaveBeenNthCalledWith(1, "/rec/recording-1.mp4");
+		expect(io.deleteFile).toHaveBeenCalledWith("/rec/recording-1.mp4.activity.json");
 		expect(io.deleteFile).toHaveBeenCalledWith("/rec/recording-1.system.m4a");
 		// Its background audio mix is stopped before any file goes.
 		expect(io.discardAudioMix).toHaveBeenCalledWith("/rec/recording-1.mp4");
@@ -332,6 +334,30 @@ describe("nativeCaptureSidecarPaths", () => {
 });
 
 describe("nativeCaptureLeftoverPaths", () => {
+	it("deletes the activity sidecar during HUD crash-recovery discard", async () => {
+		const deleted: string[] = [];
+		const deps = createHudCrashRecoveryDeps({
+			captureState: () => ({
+				nativeActive: false,
+				nativeStopRequested: false,
+				userRecording: false,
+			}),
+			startSettled: async () => {},
+			stopNativeScreenRecording: async () => ({ success: true }),
+			stoppedCountdownPath: () => null,
+			clearStoppedCountdownPath: () => {},
+			fileExists: async () => false,
+			deleteFile: async (filePath) => {
+				deleted.push(filePath);
+			},
+			telemetryPathFor: (v) => `${v}.cursor.json`,
+			diagnosticsPathFor: (v) => `${v}.diagnostics.json`,
+			setRecordingState: () => {},
+			reportRecovered: async () => {},
+		});
+		await deps.discardRecording("/rec/recording-1.mp4");
+		expect(deleted).toContain("/rec/recording-1.mp4.activity.json");
+	});
 	it("adds the capture's leftover audio-mix staging files to its sidecars", async () => {
 		const dir = await fs.mkdtemp(path.join(os.tmpdir(), "framelo-leftovers-"));
 		try {

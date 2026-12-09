@@ -3,17 +3,23 @@ import type {
 	VisionNormalizedRect,
 } from "../../../../shared/ipc/contract/vision";
 import { clamp } from "../../valueNormalization";
-import { ZOOM_DEPTH_SCALES, type ZoomDepth, type ZoomFocus } from "../model/zoom";
+import {
+	nearestZoomDepth,
+	resolveZoomScale,
+	ZOOM_DEPTH_SCALES,
+	type ZoomDepth,
+	type ZoomFocus,
+} from "../model/zoom";
 
-type Framing = { focus: ZoomFocus; depth: ZoomDepth };
+type Framing = { focus: ZoomFocus; depth: ZoomDepth; scale?: number };
 type Rect = VisionNormalizedRect;
 const margin = 0.015;
 
-function viewport({ focus, depth }: Framing): Rect {
-	const size = 1 / ZOOM_DEPTH_SCALES[depth];
+function viewport(framing: Framing): Rect {
+	const size = 1 / resolveZoomScale(framing);
 	return {
-		x: clamp(focus.cx - size / 2, 0, 1 - size),
-		y: clamp(focus.cy - size / 2, 0, 1 - size),
+		x: clamp(framing.focus.cx - size / 2, 0, 1 - size),
+		y: clamp(framing.focus.cy - size / 2, 0, 1 - size),
 		width: size,
 		height: size,
 	};
@@ -95,7 +101,7 @@ function bestNudge(
 			cx: nudgeAxis(view.x, view.width, rect.x, rect.width, anchor.cx, base.focus.cx),
 			cy: nudgeAxis(view.y, view.height, rect.y, rect.height, anchor.cy, base.focus.cy),
 		};
-		const candidate = { focus, depth: base.depth };
+		const candidate: Framing = { focus, depth: base.depth, scale: base.scale };
 		const next = score(candidate);
 		if (next < penalty - 1e-8) {
 			best = candidate;
@@ -112,16 +118,22 @@ export function snapZoomToVisionEdges(region: Framing, frame: VisionFrameAnalysi
 	const cut = rects.filter((r) => crosses(r, original) && clipping(r, original) > 1e-8);
 	if (!cut.length) return region;
 	const score = (candidate: Framing) => scoreView(viewport(candidate), rects, original);
-	const depths = [region.depth];
-	const shallower = Math.max(1, region.depth - 1) as ZoomDepth;
+	const currentScale = resolveZoomScale(region);
+	const baseDepth = Math.min(region.depth, nearestZoomDepth(currentScale));
+	const shallower = Math.max(1, baseDepth - 1) as ZoomDepth;
 	const fitsShallower = (r: Rect) => {
 		const span = Math.max(r.width, r.height);
 		return span > original.width && span <= 1 / ZOOM_DEPTH_SCALES[shallower];
 	};
-	if (region.depth > 1 && cut.some(fitsShallower)) depths.push(shallower);
+	const candidates: Framing[] = [
+		{ focus: region.focus, depth: region.depth, scale: region.scale },
+	];
+	if (ZOOM_DEPTH_SCALES[shallower] < currentScale - 1e-6 && cut.some(fitsShallower)) {
+		candidates.push({ focus: region.focus, depth: shallower, scale: undefined });
+	}
 	let best = region;
-	for (const depth of depths) {
-		const first = bestNudge({ focus: region.focus, depth }, region.focus, cut, score);
+	for (const start of candidates) {
+		const first = bestNudge(start, region.focus, cut, score);
 		// A second line can require an independent nudge on the other axis.
 		const candidate = bestNudge(first, region.focus, cut, score);
 		if (score(candidate) < score(best) - 1e-8) best = candidate;

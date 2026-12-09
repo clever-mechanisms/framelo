@@ -35,10 +35,6 @@ export interface ClickCluster {
 	startTimeMs: number;
 }
 
-function clusterCenter(cluster: ClickCluster) {
-	return { x: (cluster.minX + cluster.maxX) / 2, y: (cluster.minY + cluster.maxY) / 2 };
-}
-
 function isFinitePoint(point: CursorTelemetryPoint) {
 	return Number.isFinite(point.cx) && Number.isFinite(point.cy) && Number.isFinite(point.timeMs);
 }
@@ -140,17 +136,4 @@ export function buildCursorClusters(
 	}
 	clusters.push(current);
 	return clusters;
-}
-
-/** The cluster the cursor is in at `timeMs` (the first one before any movement). */
-export function clusterCenterAt(clusters: ClickCluster[], timeOrdered: boolean, timeMs: number) {
-	if (clusters.length === 0) return null;
-	if (timeOrdered) {
-		const through = partitionPoint(clusters, (cluster) => cluster.startTimeMs <= timeMs);
-		return clusterCenter(clusters[Math.max(0, through - 1)]);
-	}
-	for (let index = clusters.length - 1; index >= 0; index -= 1) {
-		if (clusters[index].startTimeMs <= timeMs) return clusterCenter(clusters[index]);
-	}
-	return clusterCenter(clusters[0]);
 }

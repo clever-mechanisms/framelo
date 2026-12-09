@@ -29,7 +29,9 @@ function normalizeRendererTimestampMs(value: unknown) {
 export function registerRecordingTelemetryHandlers() {
 	configureTrackedWindowStream(() => {
 		const stream = nativeCaptureSession.process?.stdout;
-		return stream ? { stream, initialOutput: nativeCaptureSession.output } : null;
+		return stream
+			? { stream, initialOutput: nativeCaptureSession.latestWindowBoundsOutput }
+			: null;
 	});
 	ipc.handle("pause-cursor-capture", (_, pausedAtMs?: unknown) => {
 		pauseCursorCaptureAtBoundary(normalizeRendererTimestampMs(pausedAtMs));

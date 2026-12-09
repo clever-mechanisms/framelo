@@ -65,6 +65,28 @@ describe("caption timeline projection", () => {
 			endMs: 7800,
 		});
 	});
+	it("projects and clips cue.words into timeline time while keeping sourceCue.words untouched", () => {
+		const originalWords = [
+			{ text: "before", startMs: 1500, endMs: 2400 },
+			{ text: "cut", startMs: 3600, endMs: 5400 },
+			{ text: "after", startMs: 6300, endMs: 7200 },
+		];
+		const fragments = projectCaptionCues(
+			[
+				{
+					id: "cue",
+					startMs: 1500,
+					endMs: 7500,
+					text: "before cut after",
+					words: originalWords,
+				},
+			],
+			clips,
+		);
+		expect(fragments[0].words).toEqual([{ text: "before", startMs: 500, endMs: 800 }]);
+		expect(fragments[1].words).toEqual([{ text: "after", startMs: 2100, endMs: 2400 }]);
+		expect(fragments[0].sourceCue.words).toEqual(originalWords);
+	});
 });
 
 describe("selected caption fragment", () => {

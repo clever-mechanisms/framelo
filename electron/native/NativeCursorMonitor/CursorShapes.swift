@@ -217,8 +217,7 @@ func exportCursorImages() {
 		let hotspotXRatio = hotspot.x / size.width
 		let hotspotYRatio = hotspot.y / size.height
 		let aspectRatio = size.width / size.height
-		print("CURSOR_IMAGE:\(name):\(hotspotXRatio):\(hotspotYRatio):\(aspectRatio):\(base64)")
-		fflush(stdout)
+		writeStdoutLine("CURSOR_IMAGE:\(name):\(hotspotXRatio):\(hotspotYRatio):\(aspectRatio):\(base64)")
 	}
 }
 

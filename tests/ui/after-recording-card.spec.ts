@@ -54,7 +54,7 @@ test("the card shows the take, copies, reveals and opens it, and closes on Escap
 	await expect(card.getByRole("button", { name: "Copy to clipboard" })).toBeVisible();
 	await card.getByRole("button", { name: "Show in folder" }).click();
 	await card.getByRole("button", { name: "Open", exact: true }).click();
-	await card.getByRole("button", { name: "Edit", exact: true }).click();
+	await card.getByRole("button", { name: /^Edit\b/ }).click();
 	await expect(actions(page)).toHaveAttribute("data-card-actions", "copy,reveal,open,edit");
 	await page.keyboard.press("Escape");
 	await expect(actions(page)).toHaveAttribute("data-card-actions", /,close$/);
@@ -92,7 +92,7 @@ test("a failed action says why, and a new recording clears the message", async (
 	// A preview that can't load falls back to the placeholder.
 	await expect(card.getByLabel("Preview unavailable")).toBeVisible();
 	const alert = card.getByRole("alert");
-	await card.getByRole("button", { name: "Edit", exact: true }).click();
+	await card.getByRole("button", { name: /^Edit\b/ }).click();
 	await expect(alert).toHaveText(
 		"The recording file can’t be found. It may have been moved or deleted.",
 	);

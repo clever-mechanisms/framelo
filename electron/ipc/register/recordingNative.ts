@@ -122,7 +122,14 @@ export function registerNativeCaptureHandlers(
 	nativeCaptureSession.onInterrupted(() => {
 		recordingState.setRecordingState(false);
 		const hud = getHudOverlayWindow();
-		if (hud && !hud.webContents.isDestroyed() && !hud.webContents.isCrashed()) return;
+		if (
+			hud &&
+			!hud.webContents.isDestroyed() &&
+			!hud.webContents.isCrashed() &&
+			!hud.webContents.isLoadingMainFrame?.()
+		) {
+			return;
+		}
 		void recoverWithoutHud(showRecovered).catch((error) =>
 			console.warn("Could not present recovered recording", error),
 		);

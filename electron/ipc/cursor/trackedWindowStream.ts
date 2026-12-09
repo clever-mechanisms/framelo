@@ -19,7 +19,7 @@ export function parseWindowBoundsLine(line: string): WindowBounds | null {
 	return width > 0 && height > 0 ? { x, y, width, height } : null;
 }
 
-export function applyTrackedWindowBounds(bounds: WindowBounds, nowMs = Date.now()) {
+function applyTrackedWindowBounds(bounds: WindowBounds, nowMs = Date.now()) {
 	cursorCaptureSession.setWindowBounds(bounds);
 	lastUpdate = nowMs;
 }

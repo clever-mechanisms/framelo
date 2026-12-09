@@ -56,7 +56,10 @@ export function observeDockVisibility(
 		const hasVisibleAppWindow =
 			sheets.size > 0 ||
 			BrowserWindow.getAllWindows().some(
-				(win) => !win.isDestroyed() && win.isVisible() && isFullWindow(win),
+				(win) =>
+					!win.isDestroyed() &&
+					(win.isVisible() || win.isMinimized?.()) &&
+					isFullWindow(win),
 			);
 		const next = shouldShowDockIcon({ ...prefs, hasVisibleAppWindow });
 		if (next === visible || !app.dock) return;
@@ -64,7 +67,13 @@ export function observeDockVisibility(
 		if (next)
 			void app.dock
 				.show()
-				.catch((error) => console.warn("Could not show the Dock icon", error));
+				.then(() => {
+					if (visible === false) app.dock?.hide();
+				})
+				.catch((error) => {
+					if (visible === true) visible = undefined;
+					console.warn("Could not show the Dock icon", error);
+				});
 		else app.dock.hide();
 	};
 	const watch = (win: BrowserWindow) => {
@@ -82,12 +91,16 @@ export function observeDockVisibility(
 		};
 		win.on("show", reconcile);
 		win.on("hide", reconcile);
+		win.on("minimize", reconcile);
+		win.on("restore", reconcile);
 		win.on("sheet-begin", beginSheet);
 		win.on("sheet-end", endSheet);
 		win.once("closed", closed);
 		watched.set(win, () => {
 			win.off("show", reconcile);
 			win.off("hide", reconcile);
+			win.off("minimize", reconcile);
+			win.off("restore", reconcile);
 			win.off("sheet-begin", beginSheet);
 			win.off("sheet-end", endSheet);
 			win.off("closed", closed);

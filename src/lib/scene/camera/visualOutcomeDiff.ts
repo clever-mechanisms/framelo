@@ -16,24 +16,21 @@ import {
 	winningComponent,
 } from "./visualOutcomeComponents";
 
-export {
-	DIFF_GRID_COLS,
-	DIFF_GRID_ROWS,
-	downsampleFrameToRgbGrid,
-} from "./visualOutcomeComponents";
-export const DIFF_FRAME_WIDTH = 160,
+export { downsampleFrameToRgbGrid } from "./visualOutcomeComponents";
+
+const DIFF_FRAME_WIDTH = 160,
 	DIFF_FRAME_HEIGHT = 90;
-export const MAX_VISUAL_OUTCOME_FRAMES = 96,
+const MAX_VISUAL_OUTCOME_FRAMES = 96,
 	MAX_ANALYZED_ACTIONS = 24;
-export const PRE_ACTION_OFFSET_MS = 120,
+const PRE_ACTION_OFFSET_MS = 120,
 	POST_ACTION_OFFSETS_MS = [160, 420, 740, 1120, 1580] as const;
-export const FRAME_DELTA_THRESHOLD = 0.042,
+const FRAME_DELTA_THRESHOLD = 0.042,
 	BASELINE_DELTA_THRESHOLD = 0.048;
-export const FULL_SCREEN_COVERAGE_THRESHOLD = 0.34,
-	SUSTAINED_MOTION_COVERAGE_THRESHOLD = 0.14,
+export const FULL_SCREEN_COVERAGE_THRESHOLD = 0.34;
+const SUSTAINED_MOTION_COVERAGE_THRESHOLD = 0.14,
 	SUSTAINED_MOTION_RATIO_THRESHOLD = 0.72;
-export const REMOTE_RESULT_DISTANCE_THRESHOLD = 0.26;
-export const AUTONOMOUS_GAP_MIN_MS = 2600,
+const REMOTE_RESULT_DISTANCE_THRESHOLD = 0.26;
+const AUTONOMOUS_GAP_MIN_MS = 2600,
 	AUTONOMOUS_SCAN_STEP_MS = 1200,
 	AUTONOMOUS_STABILITY_OFFSETS_MS = [550, 1150] as const,
 	AUTONOMOUS_STABILITY_MAX_DELTA = 0.02,
@@ -54,8 +51,9 @@ export class FrameBudget {
 	private frames = 0;
 	private scans = 0;
 	private actions = 0;
+	constructor(private readonly signal?: AbortSignal) {}
 	get remaining() {
-		return MAX_VISUAL_OUTCOME_FRAMES - this.frames;
+		return this.signal?.aborted ? 0 : MAX_VISUAL_OUTCOME_FRAMES - this.frames;
 	}
 	get canScan() {
 		return this.remaining > 0 && this.scans < MAX_AUTONOMOUS_FRAMES;
@@ -72,6 +70,7 @@ export class FrameBudget {
 		try {
 			const frame = await sampler.sampleFrame(timeMs);
 			if (
+				this.signal?.aborted ||
 				!frame ||
 				frame.width < 1 ||
 				frame.height < 1 ||
@@ -195,8 +194,9 @@ export function analyzeDirtyRectOutcome(
 	actionTimeMs: number,
 	actionPoint: ZoomFocus,
 ) {
+	const windowStart = Math.floor(actionTimeMs / 100) * 100;
 	const window = envelopes.filter(
-		(e) => e.timeMs >= actionTimeMs && e.timeMs <= actionTimeMs + 900,
+		(e) => e.timeMs >= windowStart && e.timeMs <= actionTimeMs + 900,
 	);
 	let peak = emptyChange;
 	let full = false;
@@ -209,7 +209,7 @@ export function analyzeDirtyRectOutcome(
 		);
 		peak = peakChange(peak, { coverage: e.totalCoverage, bounds, timeMs: e.timeMs });
 		if (e.totalCoverage > 0)
-			movingBins.add(Math.min(2, Math.floor((e.timeMs - actionTimeMs) / 300)));
+			movingBins.add(Math.max(0, Math.min(2, Math.floor((e.timeMs - actionTimeMs) / 300))));
 		if (e.isFullScreenTransition) full = true;
 	}
 	return classify(
@@ -318,12 +318,15 @@ function waitForVideo(
 	video: HTMLVideoElement,
 	event: "seeked" | "loadedmetadata",
 	start: () => void,
+	signal?: AbortSignal,
 ) {
+	if (signal?.aborted) return Promise.resolve(false);
 	return new Promise<boolean>((resolve) => {
 		const finish = (ok: boolean) => {
 			clearTimeout(timeout);
 			video.removeEventListener(event, done);
 			video.removeEventListener("error", failed);
+			signal?.removeEventListener("abort", failed);
 			resolve(ok);
 		};
 		const done = () => finish(true);
@@ -331,6 +334,7 @@ function waitForVideo(
 		const timeout = setTimeout(failed, 1500);
 		video.addEventListener(event, done);
 		video.addEventListener("error", failed);
+		signal?.addEventListener("abort", failed, { once: true });
 		try {
 			start();
 		} catch {
@@ -338,20 +342,31 @@ function waitForVideo(
 		}
 	});
 }
-function seek(video: HTMLVideoElement, time: number) {
+function seek(video: HTMLVideoElement, time: number, signal?: AbortSignal) {
+	if (signal?.aborted) return Promise.resolve(false);
 	if (!video.seeking && video.readyState >= 2 && Math.abs(video.currentTime - time) < 0.0005)
 		return Promise.resolve(true);
-	return waitForVideo(video, "seeked", () => {
-		video.currentTime = time;
-	});
+	return waitForVideo(
+		video,
+		"seeked",
+		() => {
+			video.currentTime = time;
+		},
+		signal,
+	);
 }
-function detachedDecoder(source: HTMLVideoElement) {
+function detachedDecoder(source: HTMLVideoElement, signal?: AbortSignal) {
 	const video = source.ownerDocument.createElement("video");
 	video.preload = "metadata";
 	video.muted = true;
-	const ready = waitForVideo(video, "loadedmetadata", () => {
-		video.src = source.currentSrc || source.src;
-	});
+	const ready = waitForVideo(
+		video,
+		"loadedmetadata",
+		() => {
+			video.src = source.currentSrc || source.src;
+		},
+		signal,
+	);
 	return { video, ready };
 }
 /** Serialize seeks on a paused video and restore its playhead. An isolated decoder
@@ -360,21 +375,43 @@ export function createHtmlVideoFrameSampler(
 	source: HTMLVideoElement,
 	width = DIFF_FRAME_WIDTH,
 	height = DIFF_FRAME_HEIGHT,
-	options: { isolated?: boolean } = {},
+	options: { isolated?: boolean; signal?: AbortSignal } = {},
 ): VideoFrameSampler {
+	const controller = new AbortController();
+	const onExternalAbort = () => controller.abort();
+	if (options.signal?.aborted) controller.abort();
+	else options.signal?.addEventListener("abort", onExternalAbort, { once: true });
 	const { video, ready } = options.isolated
-		? detachedDecoder(source)
+		? detachedDecoder(source, controller.signal)
 		: { video: source, ready: Promise.resolve(true) };
 	const canvas = video.ownerDocument.createElement("canvas");
 	canvas.width = width;
 	canvas.height = height;
 	const ctx = canvas.getContext("2d", { willReadFrequently: true });
+	let disposed = false;
 	async function sample(timeMs: number) {
-		if (!ctx || !(await ready) || !video.paused || !Number.isFinite(video.duration))
+		if (
+			disposed ||
+			controller.signal.aborted ||
+			!ctx ||
+			!(await ready) ||
+			disposed ||
+			controller.signal.aborted ||
+			!video.paused ||
+			!Number.isFinite(video.duration)
+		)
 			return null;
 		const original = video.currentTime;
 		try {
-			if (!(await seek(video, Math.max(0, Math.min(timeMs / 1000, video.duration)))))
+			if (
+				!(await seek(
+					video,
+					Math.max(0, Math.min(timeMs / 1000, video.duration)),
+					controller.signal,
+				)) ||
+				disposed ||
+				controller.signal.aborted
+			)
 				return null;
 			ctx.drawImage(video, 0, 0, width, height);
 			return ctx.getImageData(0, 0, width, height);
@@ -388,12 +425,27 @@ export function createHtmlVideoFrameSampler(
 	let queue = Promise.resolve();
 	return {
 		sampleFrame(timeMs) {
+			if (disposed || controller.signal.aborted) return Promise.resolve(null);
 			const result = queue.then(() => sample(timeMs));
 			queue = result.then(
 				() => undefined,
 				() => undefined,
 			);
 			return result;
+		},
+		dispose() {
+			if (disposed) return;
+			disposed = true;
+			options.signal?.removeEventListener("abort", onExternalAbort);
+			controller.abort();
+			if (options.isolated) {
+				video.pause?.();
+				video.removeAttribute?.("src");
+				video.src = "";
+				video.load?.();
+			}
+			canvas.width = 0;
+			canvas.height = 0;
 		},
 	};
 }

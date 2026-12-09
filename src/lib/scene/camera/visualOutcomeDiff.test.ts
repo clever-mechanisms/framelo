@@ -179,6 +179,10 @@ describe("visual outcome analysis", () => {
 				action.focus,
 			),
 		).toMatchObject({ kind: "fullScreenTransition", isSustainedMotion: true });
+		// Fast <100ms UI updates land in the floored 100ms bucket (e.g. click at 1040ms -> bucket 1000ms).
+		expect(
+			analyzeDirtyRectOutcome([{ ...env, timeMs: 1000 }], 1040, action.focus),
+		).toMatchObject({ source: "dirtyRects", kind: "localNearClick" });
 	});
 	it("serializes HTML video seeks, reuses its canvas and restores the playhead", async () => {
 		let time = 0.1;
@@ -216,14 +220,25 @@ describe("visual outcome analysis", () => {
 it("samples a detached source while the preview is playing", async () => {
 	let seek = 0;
 	const pixels = frame();
+	const pause = vi.fn();
+	const load = vi.fn();
+	const removeAttribute = vi.fn();
 	const decoder = Object.assign(new EventTarget(), {
 		paused: true,
 		duration: 4,
 		readyState: 2,
 		seeking: false,
+		pause,
+		load,
+		removeAttribute,
 	});
+	let srcValue = "";
 	Object.defineProperty(decoder, "src", {
-		set: () => queueMicrotask(() => decoder.dispatchEvent(new Event("loadedmetadata"))),
+		get: () => srcValue,
+		set: (v: string) => {
+			srcValue = v;
+			if (v) queueMicrotask(() => decoder.dispatchEvent(new Event("loadedmetadata")));
+		},
 	});
 	Object.defineProperty(decoder, "currentTime", {
 		get: () => seek,
@@ -233,11 +248,13 @@ it("samples a detached source while the preview is playing", async () => {
 		},
 	});
 	const drawImage = vi.fn();
+	const canvas = {
+		width: 32,
+		height: 18,
+		getContext: () => ({ drawImage, getImageData: () => pixels }),
+	};
 	const ownerDocument = {
-		createElement: (name: string) =>
-			name === "video"
-				? decoder
-				: { getContext: () => ({ drawImage, getImageData: () => pixels }) },
+		createElement: (name: string) => (name === "video" ? decoder : canvas),
 	};
 	Object.assign(decoder, { ownerDocument });
 	const preview = {
@@ -251,4 +268,21 @@ it("samples a detached source while the preview is playing", async () => {
 	expect(drawImage).toHaveBeenCalledWith(decoder, 0, 0, 32, 18);
 	expect(preview.currentTime).toBe(3);
 	expect(seek).toBe(1.5);
+	sampler.dispose?.();
+	expect(pause).toHaveBeenCalledOnce();
+	expect(removeAttribute).toHaveBeenCalledWith("src");
+	expect(load).toHaveBeenCalledOnce();
+	expect(canvas.width).toBe(0);
+	expect(canvas.height).toBe(0);
+	expect(await sampler.sampleFrame(2000)).toBeNull();
+});
+
+it("halts FrameBudget sampling immediately when AbortSignal aborts", async () => {
+	const controller = new AbortController();
+	const sampler = { sampleFrame: vi.fn(async () => frame()) };
+	const budget = new FrameBudget(controller.signal);
+	controller.abort();
+	expect(budget.remaining).toBe(0);
+	expect(await budget.sample(sampler, 100)).toBeNull();
+	expect(sampler.sampleFrame).not.toHaveBeenCalled();
 });

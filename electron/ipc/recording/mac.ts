@@ -8,6 +8,7 @@ import {
 } from "../../ipcCore/state";
 import type { NativeCaptureDiagnostics } from "../../ipcCore/types";
 import { getTelemetryPathForVideo } from "../../ipcCore/utils";
+import { getActivityPathForVideo } from "../cursor/dirtyRects";
 import {
 	persistPendingCursorTelemetry,
 	snapshotCursorTelemetryForPersistence,
@@ -153,6 +154,7 @@ export async function discardNativeMacCaptureOutput(session: NativeCaptureView) 
 		[
 			candidatePath,
 			getTelemetryPathForVideo(candidatePath),
+			getActivityPathForVideo(candidatePath),
 			getKeystrokesPathForVideo(candidatePath),
 			systemAudioPath,
 			microphonePath,

@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
 	send: vi.fn(),
+	recover: vi.fn(),
+	discard: vi.fn(),
 	helper: null as unknown as EventEmitter & {
 		stdout: EventEmitter;
 		stderr: EventEmitter;
@@ -33,7 +35,10 @@ vi.mock("../../ipcCore/utils", async (importOriginal) => ({
 	getRecordingsDir: async () => "/unused-recordings",
 }));
 vi.mock("./diagnostics", () => ({ recordNativeCaptureDiagnostics: vi.fn() }));
-vi.mock("./mac", () => ({}));
+vi.mock("./mac", () => ({
+	recoverNativeMacCaptureOutput: mocks.recover,
+	discardNativeMacCaptureOutput: mocks.discard,
+}));
 vi.mock("./nativeCaptureStop", () => ({}));
 vi.mock("./unfinishedRecordings", () => ({
 	writeCaptureMarker: async () => {},
@@ -57,6 +62,8 @@ async function recordingSession() {
 describe("NativeCaptureSession helper exit", () => {
 	beforeEach(() => {
 		mocks.send.mockClear();
+		mocks.recover.mockReset();
+		mocks.discard.mockReset();
 		mocks.helper = Object.assign(new EventEmitter(), {
 			stdout: new EventEmitter(),
 			stderr: new EventEmitter(),
@@ -128,5 +135,49 @@ describe("NativeCaptureSession helper exit", () => {
 			success: false,
 			message: "A native screen recording is already active.",
 		});
+	});
+
+	it("keeps only the latest WINDOW_BOUNDS line without growing output", async () => {
+		const session = await recordingSession();
+		for (let i = 0; i < 200; i++) {
+			mocks.helper.stdout.emit("data", Buffer.from(`WINDOW_BOUNDS:${i}:10:640:480\n`));
+		}
+		mocks.helper.stdout.emit("data", Buffer.from("WINDOW_BOU"));
+		expect(session.output).not.toContain("WINDOW_BOUNDS:");
+		expect(session.latestWindowBoundsOutput).toBe("WINDOW_BOUNDS:199:10:640:480\nWINDOW_BOU");
+		mocks.helper.stdout.emit("data", Buffer.from("NDS:200:20:800:600\n"));
+		expect(session.latestWindowBoundsOutput).toBe("WINDOW_BOUNDS:200:20:800:600\n");
+		expect(session.output).not.toContain("WINDOW_BOUNDS:");
+	});
+
+	it("blocks start during pending interruption recovery, clears stale interrupted state once recovered, and remembers stop-sharing path", async () => {
+		const session = await recordingSession();
+		const targetPath = session.targetPath!;
+		mocks.helper.stderr.emit("data", Buffer.from("STREAM_STOPPED: stopped by the user\n"));
+		mocks.helper.emit("close", 1);
+
+		await expect(session.start(SCREEN, undefined, null)).resolves.toEqual({
+			success: false,
+			message: "The previous recording is still being saved.",
+		});
+
+		mocks.recover.mockResolvedValueOnce({ success: true, path: targetPath });
+		await expect(session.recover()).resolves.toEqual({ success: true, path: targetPath });
+		expect(session.wasStoppedFromSharingControls(targetPath)).toBe(true);
+
+		mocks.recover.mockResolvedValueOnce(null);
+		await expect(session.recover()).resolves.toBeNull();
+		expect(mocks.recover).toHaveBeenLastCalledWith(session);
+
+		mocks.helper = Object.assign(new EventEmitter(), {
+			stdout: new EventEmitter(),
+			stderr: new EventEmitter(),
+			stdin: { write: vi.fn() },
+			kill: vi.fn(),
+		});
+		const nextStart = session.start(SCREEN, undefined, null);
+		await vi.waitFor(() => expect(mocks.helper.stdout.listenerCount("data")).toBe(2));
+		mocks.helper.stdout.emit("data", Buffer.from("Recording started 1700000001000\n"));
+		await expect(nextStart).resolves.toMatchObject({ success: true });
 	});
 });

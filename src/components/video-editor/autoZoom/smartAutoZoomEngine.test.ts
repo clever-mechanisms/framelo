@@ -254,6 +254,13 @@ describe("smart interactions", () => {
 			},
 		]);
 	});
+	it("captures fast <100ms post-click dirty rects stored in the floored 100ms bucket", () => {
+		const regions = generate([click(1040, 0.2, 0.5)], {
+			telemetryExtras: { dirtyRects: [{ ...dirty, timeMs: 1000 }] },
+		});
+		expect(regions).toHaveLength(1);
+		expect(regions[0].visualOutcome).toBe("localRemoteResult");
+	});
 });
 it("keeps a rounded last source frame with its own clip", () => {
 	const regions = generate([click(2199)], {

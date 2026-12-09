@@ -350,3 +350,20 @@ it("treats the exact onset after a pause as a natural cut", () => {
 		endMs: 2000,
 	});
 });
+
+it("evaluates continuous scale in vision edge-snapping and clears stale scale when depth changes or OCR matches", () => {
+	const card = rect(0.25, 0.37, 0.5, 0.26);
+	const frame = vision("Export", rect(0.46, 0.48, 0.08, 0.04));
+	frame.rectangles = [{ confidence: 0.95, rect: card }];
+	const continuous = { ...region(0, 1000), depth: 3 as const, scale: 3.2 };
+	const snapped = snapZoomToVisionEdges(continuous, frame);
+	expect(snapped.depth).toBe(2);
+	expect(snapped.scale).toBeUndefined();
+
+	const ocrResult = plan({
+		cues: [cue("click Export")],
+		candidates: [{ ...region(1100, 2300), depth: 5, scale: 3.8 }],
+		visionFrames: [frame],
+	});
+	expect(ocrResult.regions[0].scale).toBeUndefined();
+});

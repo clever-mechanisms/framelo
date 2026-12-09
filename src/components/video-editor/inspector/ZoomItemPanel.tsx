@@ -1,5 +1,5 @@
 import { Description } from "@heroui/react";
-import { useCallback, useLayoutEffect } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { ChoiceGroup, ChoiceItem } from "@/components/ui/choice-group";
 import { CaretDown } from "@/components/ui/icons";
@@ -26,7 +26,7 @@ import {
 	InspectorStack,
 } from "../controls/primitives";
 import { SliderControl } from "../controls/SliderControl";
-import { useEditorTimeline, useSceneGroup } from "../state/editorStore";
+import { useEditorRefs, useEditorTimeline, useSceneGroup } from "../state/editorStore";
 import { bindZoomScaleChange } from "../videoPlayback/overlayUtils";
 import { getCameraMotionLabel, useMotionPreset } from "./CameraMotionPicker";
 import { InspectorBreadcrumb } from "./InspectorHeader";
@@ -65,7 +65,17 @@ export function ZoomItemPanel({ item, onBack }: InspectorItemPanelProps<"zoom">)
 	// Classic animation (Zoom tab > Fine-tune timing): zooms hold their spot and skip the motion setting.
 	const zoomClassicMode = useSceneGroup("camera").value.classicMode;
 	const { update } = useEditorTimeline();
+	const { history } = useEditorRefs();
+	const sliderBatchRef = useRef<(() => void) | null>(null);
+	useEffect(
+		() => () => {
+			sliderBatchRef.current?.();
+			sliderBatchRef.current = null;
+		},
+		[],
+	);
 	const scale = resolveZoomScale(item.region);
+	const matchedDepth = ZOOM_DEPTHS.find((d) => Math.abs(ZOOM_DEPTH_SCALES[d] - scale) < 1e-3);
 	const setAmount = useCallback(
 		(depth: ZoomDepth, continuous?: number, focus?: ZoomFocus) => {
 			update("zoomRegions", (regions) =>
@@ -86,6 +96,21 @@ export function ZoomItemPanel({ item, onBack }: InspectorItemPanelProps<"zoom">)
 			);
 		},
 		[item.id, update],
+	);
+	const handleScaleSliderChange = useCallback(
+		(value: number) => {
+			sliderBatchRef.current ??= history.beginBatch();
+			setAmount(nearestZoomDepth(value), value);
+		},
+		[history, setAmount],
+	);
+	const handleScaleSliderChangeEnd = useCallback(
+		(value: number) => {
+			setAmount(nearestZoomDepth(value), value);
+			sliderBatchRef.current?.();
+			sliderBatchRef.current = null;
+		},
+		[setAmount],
 	);
 	useLayoutEffect(
 		() =>
@@ -114,7 +139,7 @@ export function ZoomItemPanel({ item, onBack }: InspectorItemPanelProps<"zoom">)
 				<InspectorGroup title={tSettings("zoom.amount", "Amount")}>
 					<ChoiceGroup
 						aria-label={tSettings("zoom.level", "Zoom level")}
-						value={item.region.scale === undefined ? String(item.region.depth) : ""}
+						value={matchedDepth !== undefined ? String(matchedDepth) : ""}
 						onValueChange={(value) => setAmount(Number(value) as ZoomDepth)}
 						className="grid grid-cols-3 gap-2"
 					>
@@ -131,7 +156,8 @@ export function ZoomItemPanel({ item, onBack }: InspectorItemPanelProps<"zoom">)
 						max={MAX_ZOOM_SCALE}
 						step={ZOOM_SCALE_STEP}
 						formatValue={formatZoomScaleLabel}
-						onChange={(value) => setAmount(nearestZoomDepth(value), value)}
+						onChange={handleScaleSliderChange}
+						onChangeEnd={handleScaleSliderChangeEnd}
 					/>
 					<Description className={HINT_CLASS}>
 						{tSettings(

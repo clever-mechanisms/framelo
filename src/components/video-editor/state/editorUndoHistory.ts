@@ -13,12 +13,37 @@ export class EditorUndoHistory {
 	readonly stack: EditorHistoryStack = createEditorHistoryStack();
 	/** True while an undo or redo step is being applied (the next record skips it). */
 	applying = false;
+	private batchDepth = 0;
+	private batchPushed = false;
 	private readonly resetListeners = new Set<() => void>();
+
+	/** Coalesces continuous drag/slider updates into one undo entry until the returned finisher runs. */
+	beginBatch(): () => void {
+		if (this.batchDepth === 0) this.batchPushed = false;
+		this.batchDepth++;
+		let ended = false;
+		return () => {
+			if (ended) return;
+			ended = true;
+			this.batchDepth = Math.max(0, this.batchDepth - 1);
+			if (this.batchDepth === 0) this.batchPushed = false;
+		};
+	}
+
+	shouldCoalesce(): boolean {
+		return this.batchDepth > 0 && this.batchPushed;
+	}
+
+	markRecorded(): void {
+		if (this.batchDepth > 0) this.batchPushed = true;
+	}
 
 	/** Empties the history (a new source or project). */
 	reset(): void {
 		resetEditorHistoryStack(this.stack);
 		this.applying = false;
+		this.batchDepth = 0;
+		this.batchPushed = false;
 		for (const listener of this.resetListeners) listener();
 	}
 

@@ -1,7 +1,9 @@
-import { createElement } from "react";
+import { act, createElement } from "react";
+import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { VisionAnalyzeResult } from "../../../../shared/ipc/contract/vision";
+import { installMinimalDom } from "../testing/minimalDom";
 import {
 	selectEditorialKeyframeTimes,
 	type UseEditorialAiZoomParams,
@@ -190,26 +192,47 @@ describe("editorial zoom controller", () => {
 		expect(apply).not.toHaveBeenCalled();
 		expect(analyzeVisionFrames).not.toHaveBeenCalled();
 	});
-	it("samples the video at bounded resolution, skips a failed draw and restores playback", async () => {
+	it("samples via an isolated detached video in mapped source time, leaves live preview untouched, and disposes decoder", async () => {
 		const { analyzeVisionFrames } = stubVision();
-		const video = Object.assign(new EventTarget(), {
+		const preview = {
+			currentSrc: "framelo-media://local/demo.mp4",
 			videoWidth: 2560,
 			videoHeight: 1440,
 			paused: false,
+			currentTime: 3.2,
 			pause: vi.fn(),
 			play: vi.fn(async () => {}),
-			duration: 6,
+		};
+		const pause = vi.fn();
+		const load = vi.fn();
+		const removeAttribute = vi.fn();
+		const decoder = Object.assign(new EventTarget(), {
+			videoWidth: 2560,
+			videoHeight: 1440,
+			paused: true,
+			duration: 20,
 			readyState: 2,
 			seeking: false,
+			pause,
+			load,
+			removeAttribute,
 		});
-		let time = 3.2;
+		let srcValue = "";
+		Object.defineProperty(decoder, "src", {
+			get: () => srcValue,
+			set: (v: string) => {
+				srcValue = v;
+				if (v) queueMicrotask(() => decoder.dispatchEvent(new Event("loadedmetadata")));
+			},
+		});
+		let time = 0;
 		const seeks: number[] = [];
-		Object.defineProperty(video, "currentTime", {
+		Object.defineProperty(decoder, "currentTime", {
 			get: () => time,
 			set: (t: number) => {
 				seeks.push(t);
 				time = t;
-				queueMicrotask(() => video.dispatchEvent(new Event("seeked")));
+				queueMicrotask(() => decoder.dispatchEvent(new Event("seeked")));
 			},
 		});
 		const drawImage = vi.fn().mockImplementationOnce(() => {
@@ -221,10 +244,13 @@ describe("editorial zoom controller", () => {
 			getContext: () => ({ drawImage }),
 			toDataURL: vi.fn(() => image),
 		};
-		vi.stubGlobal("document", { createElement: () => canvas });
+		vi.stubGlobal("document", {
+			createElement: (tag: string) => (tag === "video" ? decoder : canvas),
+		});
 		const result = await render({
 			...base,
-			videoElement: video as unknown as HTMLVideoElement,
+			videoElement: preview as unknown as HTMLVideoElement,
+			mapTimeToSourceMs: (timelineMs) => timelineMs * 2 + 1000,
 			fastVision: false,
 		}).runEditorialAiZoom();
 		expect(result?.visionAvailable).toBe(true);
@@ -234,39 +260,108 @@ describe("editorial zoom controller", () => {
 				frames: [{ timeMs: 1750, imageDataUrl: image }],
 			}),
 		);
-		expect(seeks).toEqual([1.7, 1.75, 3.2]);
-		expect(canvas).toMatchObject({ width: 1280, height: 720 });
+		expect(seeks).toEqual([4.4, 4.5]);
+		expect(preview.pause).not.toHaveBeenCalled();
+		expect(preview.play).not.toHaveBeenCalled();
+		expect(preview.currentTime).toBe(3.2);
+		expect(pause).toHaveBeenCalledOnce();
+		expect(removeAttribute).toHaveBeenCalledWith("src");
+		expect(load).toHaveBeenCalledOnce();
+		expect(canvas.width).toBe(0);
+		expect(canvas.height).toBe(0);
 		expect(canvas.toDataURL).toHaveBeenCalledWith("image/jpeg", 0.82);
-		expect(video.play).toHaveBeenCalledOnce();
+	});
+
+	it("cancels an in-flight run without overwriting when zoomRegions change mid-analysis", async () => {
+		const dom = installMinimalDom();
+		const { analyzeVisionFrames, cancelVisionAnalysis } = stubVision();
+		let finish = (_: VisionAnalyzeResult) => {};
+		analyzeVisionFrames.mockImplementationOnce(
+			() =>
+				new Promise((resolve) => {
+					finish = resolve;
+				}),
+		);
+		const apply = vi.fn();
+		const root = createRoot(dom.container as unknown as HTMLElement);
+		let controller!: UseEditorialAiZoomResult;
+		function Probe({ params }: { params: UseEditorialAiZoomParams }) {
+			controller = useEditorialAiZoom(params);
+			return null;
+		}
+		try {
+			const initial: UseEditorialAiZoomParams = {
+				...base,
+				captureFrameAtMs: async () => image,
+				onApplyZoomRegions: apply,
+			};
+			act(() => root.render(createElement(Probe, { params: initial })));
+			const pending = controller.runEditorialAiZoom();
+			await vi.waitFor(() => expect(analyzeVisionFrames).toHaveBeenCalledTimes(1));
+			act(() =>
+				root.render(
+					createElement(Probe, {
+						params: { ...initial, zoomRegions: [] },
+					}),
+				),
+			);
+			expect(cancelVisionAnalysis).toHaveBeenCalledOnce();
+			finish({ success: true, available: true, frames: [] });
+			expect(await pending).toBeNull();
+			expect(apply).not.toHaveBeenCalled();
+		} finally {
+			act(() => root.unmount());
+			dom.cleanup();
+		}
 	});
 });
 
-it("restores a stalled video seek and completes with speech-only planning", async () => {
+it("disposes a stalled detached decoder and completes with speech-only planning", async () => {
 	vi.useFakeTimers();
 	try {
 		const { analyzeVisionFrames } = stubVision();
-		const video = Object.assign(new EventTarget(), {
+		const preview = {
+			currentSrc: "framelo-media://local/demo.mp4",
 			currentTime: 3.2,
+			paused: true,
+			videoWidth: 100,
+			videoHeight: 100,
+			pause: vi.fn(),
+			play: vi.fn(),
+		};
+		const load = vi.fn();
+		const decoder = Object.assign(new EventTarget(), {
+			currentTime: 0,
 			duration: 6,
 			paused: true,
 			videoWidth: 100,
 			videoHeight: 100,
 			readyState: 2,
 			pause: vi.fn(),
-			play: vi.fn(),
+			load,
+			removeAttribute: vi.fn(),
+		});
+		Object.defineProperty(decoder, "src", {
+			set: (v: string) => {
+				if (v) queueMicrotask(() => decoder.dispatchEvent(new Event("loadedmetadata")));
+			},
 		});
 		vi.stubGlobal("document", {
-			createElement: () => ({ getContext: () => ({ drawImage: vi.fn() }) }),
+			createElement: (tag: string) =>
+				tag === "video"
+					? decoder
+					: { width: 0, height: 0, getContext: () => ({ drawImage: vi.fn() }) },
 		});
 		const run = render({
 			...base,
 			maxVisionKeyframes: 1,
-			videoElement: video as unknown as HTMLVideoElement,
+			videoElement: preview as unknown as HTMLVideoElement,
 		}).runEditorialAiZoom();
 		await vi.runAllTimersAsync();
 		expect(await run).toMatchObject({ visionAvailable: false, speechPacedCount: 1 });
-		expect(video.currentTime).toBe(3.2);
-		expect(video.play).not.toHaveBeenCalled();
+		expect(preview.currentTime).toBe(3.2);
+		expect(preview.pause).not.toHaveBeenCalled();
+		expect(load).toHaveBeenCalledOnce();
 		expect(analyzeVisionFrames).not.toHaveBeenCalled();
 	} finally {
 		vi.useRealTimers();

@@ -1,8 +1,21 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
+import { mapCursorTelemetryToTimeline } from "../../autoZoom/clipTelemetryMapping";
 import { ZoomEnvelopeLayer } from "../item/ZoomEnvelopeLayer";
 import { buildZoomActivityTicks } from "./zoomActivityTicks";
+
+it("does not double-project already timeline-mapped cursor telemetry while projecting keystrokes once", () => {
+	const clips = [{ id: "trimmed", startMs: 0, endMs: 1000, sourceStartMs: 2000, speed: 2 }];
+	const mappedCursor = mapCursorTelemetryToTimeline(
+		[{ timeMs: 2400, cx: 0.5, cy: 0.5, interactionType: "click" }],
+		clips,
+	);
+	expect(buildZoomActivityTicks(mappedCursor, [2800], clips)).toEqual([
+		{ timeMs: 200, kind: "click" },
+		{ timeMs: 400, kind: "typing" },
+	]);
+});
 
 it("maps clicks and typing across cuts, speed changes and repeated source spans", () => {
 	const clips = [

@@ -551,4 +551,18 @@ describe("quick access", () => {
 		expect(await cardAction("quickGif")).toEqual(failure("failed"));
 		expect(await fs.readdir(mocks.root)).toEqual([path.basename(videoPath)]);
 	});
+	it("guards startDrag against missing files and concurrent re-entrant calls", async () => {
+		mocks.hud = makeHud();
+		const { videoPath } = await finishRecording();
+		await invoke("after-recording-card:start-drag", fromCard);
+		await invoke("after-recording-card:start-drag", fromCard);
+		await invoke("after-recording-card:recording-ready", {}, videoPath);
+		await vi.waitFor(() => expect(mocks.cardContents.startDrag).toHaveBeenCalledTimes(1));
+
+		mocks.cardContents.startDrag.mockClear();
+		await fs.rm(videoPath);
+		await invoke("after-recording-card:start-drag", fromCard);
+		await new Promise((resolve) => setTimeout(resolve, 20));
+		expect(mocks.cardContents.startDrag).not.toHaveBeenCalled();
+	});
 });

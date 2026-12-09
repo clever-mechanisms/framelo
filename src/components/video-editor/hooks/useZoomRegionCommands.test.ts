@@ -1,18 +1,28 @@
-import { createElement } from "react";
+import { act, createElement } from "react";
+import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it, vi } from "vitest";
 import type { SmartZoomRegion } from "@/lib/scene/camera/smartZoomTypes";
 import { EditorIds } from "@/lib/scene/editorIds";
 import { FreshRecordingAutoZoom } from "../state/freshRecordingAutoZoom";
 import type { UpdateEditTimeline } from "../state/useTimelineState";
+import { installMinimalDom } from "../testing/minimalDom";
+import type { TimelineSelection } from "../timeline/core/timelineSelection";
 import { useZoomRegionCommands } from "./useZoomRegionCommands";
 
-const store = vi.hoisted(() => ({ zoomRegions: [] as SmartZoomRegion[] }));
+const store = vi.hoisted(() => ({
+	zoomRegions: [] as SmartZoomRegion[],
+	selection: null as TimelineSelection,
+}));
+const readLatest = vi.hoisted(() => () => ({
+	timeline: { edit: store, selection: store.selection },
+}));
 vi.mock("../state/editorStore", () => ({
-	useEditorRefs: () => ({ readLatest: () => ({ timeline: { edit: store } }) }),
+	useEditorRefs: () => ({ readLatest }),
 }));
 function commands(selectedZoomId: string | null, initial: SmartZoomRegion[] = []) {
 	store.zoomRegions = initial;
+	store.selection = selectedZoomId ? { kind: "zoom", id: selectedZoomId } : null;
 	const select = vi.fn(),
 		ids = new EditorIds(),
 		freshZoom = new FreshRecordingAutoZoom();
@@ -100,4 +110,36 @@ it("atomically replaces automatic regions, preserves legacy/manual regions and c
 	expect(store.zoomRegions[1]).toBe(manual);
 	expect(store.zoomRegions[2]).toMatchObject({ id: "zoom-3", source: "auto", scale: 2 });
 	expect(select).toHaveBeenCalledWith("zoom", null);
+});
+
+it("keeps handleReplaceAutoZooms referentially stable across selectedZoomId changes", () => {
+	const dom = installMinimalDom();
+	const root = createRoot(dom.container as unknown as HTMLElement);
+	const select = vi.fn();
+	const ids = new EditorIds();
+	const freshZoom = new FreshRecordingAutoZoom();
+	const update = vi.fn() as unknown as UpdateEditTimeline;
+	const setActiveEffectSection = vi.fn();
+	let latest!: ReturnType<typeof useZoomRegionCommands>;
+	function Probe({ selectedZoomId }: { selectedZoomId: string | null }) {
+		latest = useZoomRegionCommands({
+			ids,
+			freshZoom,
+			videoPath: "video",
+			selectedZoomId,
+			select,
+			setActiveEffectSection,
+			update,
+		});
+		return null;
+	}
+	try {
+		act(() => root.render(createElement(Probe, { selectedZoomId: null })));
+		const firstReplace = latest.handleReplaceAutoZooms;
+		act(() => root.render(createElement(Probe, { selectedZoomId: "zoom-1" })));
+		expect(latest.handleReplaceAutoZooms).toBe(firstReplace);
+	} finally {
+		act(() => root.unmount());
+		dom.cleanup();
+	}
 });

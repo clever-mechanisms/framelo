@@ -65,8 +65,14 @@ export function EditorPreviewPanel({
 	const timeline = useEditorTimeline();
 	const { isPlaying, previewVolume } = useEditorPlayback();
 	const { previewVersion, duration, isPreviewReady } = useEditorPreview();
-	const { videoPlaybackRef, setPreviewVolume, setDuration, setIsPreviewReady, setIsPlaying } =
-		useEditorRefs();
+	const {
+		history,
+		videoPlaybackRef,
+		setPreviewVolume,
+		setDuration,
+		setIsPreviewReady,
+		setIsPlaying,
+	} = useEditorRefs();
 	const effectiveShowCursor = useEffectiveShowCursor();
 	const projectController = useProjectController();
 	const editing = useEditingController();
@@ -132,6 +138,7 @@ export function EditorPreviewPanel({
 										onSelectZoom: zoomCommands.handleSelectZoom,
 										onZoomFocusChange: zoomCommands.handleZoomFocusChange,
 										onZoomScaleChange: zoomCommands.handleZoomScaleForId,
+										onBeginZoomEditBatch: () => history.beginBatch(),
 										onEditAutoCaption: handleSaveAutoCaptionEdit,
 										onSelectAnnotation: handleSelectAnnotation,
 										onAnnotationPositionChange:

@@ -9,6 +9,7 @@ interface SliderControlProps {
 	max: number;
 	step: number;
 	onChange: (value: number) => void;
+	onChangeEnd?: (value: number) => void;
 	formatValue: (value: number) => string;
 }
 export const SliderControl = memo(function SliderControl({
@@ -19,6 +20,7 @@ export const SliderControl = memo(function SliderControl({
 	max,
 	step,
 	onChange,
+	onChangeEnd,
 	formatValue,
 }: SliderControlProps) {
 	return (
@@ -29,6 +31,7 @@ export const SliderControl = memo(function SliderControl({
 			maxValue={max}
 			step={step}
 			onChange={(value) => onChange(Number(value))}
+			onChangeEnd={onChangeEnd ? (value) => onChangeEnd(Number(value)) : undefined}
 			className="w-full"
 		>
 			{/* Label 12/500, value 12 tabular muted; track and thumb come from index.css. */}

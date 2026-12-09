@@ -47,6 +47,14 @@ export function PreviewFocusIndicator({
 	);
 }
 
+export interface PreviewZoomFocusHandlers {
+	selectedZoomId: string | null;
+	onSelectZoom: (id: string | null) => void;
+	onZoomFocusChange: (id: string, focus: ZoomFocus) => void;
+	onZoomScaleChange?: (id: string, scale: number, focus?: ZoomFocus) => void;
+	onBeginZoomEditBatch?: () => () => void;
+}
+
 /** The focus box and the overlay's pointer handlers that drag it. */
 export function usePreviewFocusHandle(
 	engine: PreviewSceneEngine,
@@ -57,13 +65,8 @@ export function usePreviewFocusHandle(
 		onSelectZoom,
 		onZoomFocusChange,
 		onZoomScaleChange,
-	}: {
-		zoomRegions: ZoomRegion[];
-		selectedZoomId: string | null;
-		onSelectZoom: (id: string | null) => void;
-		onZoomFocusChange: (id: string, focus: ZoomFocus) => void;
-		onZoomScaleChange?: (id: string, scale: number, focus?: ZoomFocus) => void;
-	},
+		onBeginZoomEditBatch,
+	}: PreviewZoomFocusHandlers & { zoomRegions: ZoomRegion[] },
 ) {
 	const focusIndicatorRef = useRef<HTMLDivElement | null>(null);
 
@@ -74,7 +77,16 @@ export function usePreviewFocusHandle(
 		corner?: FrameCorner;
 		offsetX: number;
 		offsetY: number;
+		endBatch?: () => void;
 	} | null>(null);
+
+	useEffect(
+		() => () => {
+			drag.current?.endBatch?.();
+			drag.current = null;
+		},
+		[],
+	);
 
 	const updateOverlayForRegion = useCallback(
 		(region: ZoomRegion | null, focusOverride?: ZoomFocus) => {
@@ -129,18 +141,19 @@ export function usePreviewFocusHandle(
 					),
 				};
 		if (corner) {
-			previewScaleHandler(onZoomFocusChange, onZoomScaleChange)?.(
-				region.id,
-				frame.scale,
-				frame.focus,
-			);
+			const scaleHandler = previewScaleHandler(onZoomFocusChange, onZoomScaleChange);
+			if (scaleHandler) scaleHandler(region.id, frame.scale, frame.focus);
+			else onZoomFocusChange(region.id, frame.focus);
+		} else {
+			onZoomFocusChange(region.id, frame.focus);
 		}
-		onZoomFocusChange(region.id, frame.focus);
 		updateOverlayForRegion({ ...region, ...frame });
 	};
 
 	const endFocusDrag = (event: React.PointerEvent<HTMLDivElement>) => {
-		if (drag.current?.id !== event.pointerId) return;
+		const active = drag.current;
+		if (active?.id !== event.pointerId) return;
+		active.endBatch?.();
 		drag.current = null;
 		if (event.currentTarget.hasPointerCapture(event.pointerId))
 			event.currentTarget.releasePointerCapture(event.pointerId);
@@ -158,7 +171,8 @@ export function usePreviewFocusHandle(
 			);
 			const corner = handle?.dataset.zoomResizeHandle as FrameCorner | undefined;
 			const grab = frameGrabOffset(box, x, y, corner);
-			drag.current = { id: event.pointerId, region, box, corner, ...grab };
+			const endBatch = onBeginZoomEditBatch?.();
+			drag.current = { id: event.pointerId, region, box, corner, ...grab, endBatch };
 			onSelectZoom(region.id);
 			event.preventDefault();
 			event.currentTarget.setPointerCapture(event.pointerId);

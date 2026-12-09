@@ -34,4 +34,10 @@ describe("ScreenCaptureKit helper source", () => {
 			"streamConfig.colorMatrix = CGDisplayStream.yCbCrMatrix_ITU_R_709_2",
 		);
 	});
+
+	it("routes every ScreenCaptureKit helper stdout write through synchronized writeStdoutLine", () => {
+		const printCallers = Object.entries(sources).filter(([, text]) => /\bprint\(/.test(text));
+		expect(printCallers).toEqual([]);
+		expect(sources["RecorderService.swift"]).toContain("func writeStdoutLine(");
+	});
 });

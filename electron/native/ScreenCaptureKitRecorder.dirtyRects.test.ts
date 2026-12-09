@@ -28,6 +28,15 @@ func rect(_ x: Int, _ y: Int, _ width: Int, _ height: Int) -> CGRect {
     CGRect(x: x, y: y, width: width, height: height)
 }
 switch url.lastPathComponent {
+case "decode-dirty":
+    let first = CGRect(x: 10, y: 20, width: 30, height: 40)
+    let second = CGRect(x: 50, y: 60, width: 70, height: 80)
+    let mixed: [Any] = [NSValue(rect: first), second.dictionaryRepresentation as NSDictionary, "ignored"]
+    let decoded = decodeDirtyRects(mixed)
+    for r in decoded {
+        writeStdoutLine("\\(Int(r.origin.x)),\\(Int(r.origin.y)),\\(Int(r.width)),\\(Int(r.height))")
+    }
+    exit(0)
 case "noise": frame(0, [rect(0, 0, 1, 1), rect(150, 0, 100, 100)])
 case "limits":
     let regions = (0..<9).map { rect(($0 % 3) * 32, ($0 / 3) * 32, 10, 10) }
@@ -78,5 +87,9 @@ print(formatWindowBoundsLine(CGRect(x: -50.125, y: 37.5, width: 640, height: 480
 		const { dirtyRects } = read("limits");
 		expect(dirtyRects).toHaveLength(12000);
 		expect(dirtyRects[0].rects).toHaveLength(8);
+	});
+	it("decodes SCStreamFrameInfo.dirtyRects from both NSValue and NSDictionary", () => {
+		const path = join(probe.directory, "decode-dirty");
+		expect(probe.output([path]).trim().split("\n")).toEqual(["10,20,30,40", "50,60,70,80"]);
 	});
 });

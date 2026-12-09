@@ -129,8 +129,10 @@ export function useEditorHistory() {
 	useEffect(() => {
 		const result = recordEditorHistorySnapshot(history.stack, buildSnapshot(), {
 			applyingHistory: history.applying,
+			coalesce: history.shouldCoalesce(),
 		});
 		if (result === "applied") history.applying = false;
+		if (result === "recorded") history.markRecorded();
 		if (result !== "unchanged") syncButtons();
 	}, [history, buildSnapshot, syncButtons]);
 

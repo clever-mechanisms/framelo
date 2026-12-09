@@ -155,6 +155,10 @@ it("changes menus on transitions, keeps an open menu stable on ticks and exclude
 	expect(deps.quit).toHaveBeenCalledOnce();
 	tray.setRecordingState({ recording: true, paused: false, startedAtMs: 19_000 });
 	expect(find("Recording · 00:01").enabled).toBe(false);
+	expect(find("Recent Recordings").enabled).toBe(false);
+	expect(find("Recent Recordings").submenu[0].enabled).toBe(false);
+	expect(find("Open Library").enabled).toBe(false);
+	expect(find("Preferences…").enabled).toBe(false);
 	const menus = f.menu.mock.calls.length;
 	vi.advanceTimersByTime(2000);
 	expect(f.menu).toHaveBeenCalledTimes(menus);
@@ -180,7 +184,7 @@ it("changes menus on transitions, keeps an open menu stable on ticks and exclude
 	tray.dispose();
 });
 
-it("applies startup preferences and restores the Dock as a full window opens", () => {
+it("applies startup preferences and restores the Dock as a full window opens", async () => {
 	const initial = getAppShellPreferences();
 	expect(initial).toEqual({
 		success: true,
@@ -192,9 +196,11 @@ it("applies startup preferences and restores the Dock as a full window opens", (
 	expect(f.login).toBe(true);
 	expect(getAppShellPreferences()).toEqual(prefs);
 	let shown = false;
+	let minimized = false;
 	const win = Object.assign(new EventEmitter(), {
 		isDestroyed: () => false,
 		isVisible: () => shown,
+		isMinimized: () => minimized,
 	});
 	const dock = observeDockVisibility(() => true, prefs);
 	expect(f.hide).toHaveBeenCalledOnce();
@@ -204,10 +210,21 @@ it("applies startup preferences and restores the Dock as a full window opens", (
 	win.emit("show");
 	expect(f.dockShow).toHaveBeenCalledOnce();
 	shown = false;
+	minimized = true;
+	win.emit("minimize");
+	expect(f.hide).toHaveBeenCalledOnce();
+	minimized = false;
 	win.emit("hide");
 	expect(f.hide).toHaveBeenCalledTimes(2);
+	f.dockShow.mockRejectedValueOnce(new Error("dock unavailable"));
+	shown = true;
+	win.emit("show");
+	await Promise.resolve();
+	await Promise.resolve();
+	win.emit("show");
+	expect(f.dockShow).toHaveBeenCalledTimes(3);
 	dock.update(setAppShellPreferences({ menuBarIconEnabled: false, launchAtLogin: false }));
-	expect(f.dockShow).toHaveBeenCalledTimes(2);
+	expect(f.dockShow).toHaveBeenCalledTimes(3);
 	expect(f.login).toBe(false);
 	dock.dispose();
 	for (const menuBarIconEnabled of [false, true])

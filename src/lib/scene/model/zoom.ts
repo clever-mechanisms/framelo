@@ -11,14 +11,10 @@ export const MIN_ZOOM_SCALE = 1.1;
 export const MAX_ZOOM_SCALE = 5;
 export const ZOOM_SCALE_STEP = 0.05;
 export type AutoZoomPreset = "subtle" | "balanced" | "dynamic";
-export type ZoomSource = "manual" | "auto";
-export type ZoomVisualOutcome =
-	| "none"
-	| "localNearClick"
-	| "localRemoteResult"
-	| "fullScreenTransition";
+type ZoomSource = "manual" | "auto";
+type ZoomVisualOutcome = "none" | "localNearClick" | "localRemoteResult" | "fullScreenTransition";
 
-export interface ZoomTargetRect {
+interface ZoomTargetRect {
 	x: number;
 	y: number;
 	width: number;

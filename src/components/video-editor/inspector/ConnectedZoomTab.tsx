@@ -5,13 +5,14 @@ import type { AutoZoomPreset, ZoomRegion } from "@/lib/scene/model/zoom";
 import { mapCursorTelemetryToTimeline } from "../autoZoom/clipTelemetryMapping";
 import { useEditingController } from "../controllers/editorControllers";
 import { type EditorialAiZoomRunSummary, useEditorialAiZoom } from "../hooks/useEditorialAiZoom";
-import { useEditorRefs, useEditorTimeline } from "../state/editorStore";
+import { useEditorProject, useEditorRefs, useEditorTimeline } from "../state/editorStore";
 import { ZoomTab } from "./ZoomTab";
 
 /** Connects ZoomTab to Smart Auto-Zoom presets (Lane 4) and Editorial AI Zoom (Lane 5). */
 export function ConnectedZoomTab() {
 	const tSettings = useScopedT("settings");
 	const { edit, update } = useEditorTimeline();
+	const { videoPath, videoSourcePath } = useEditorProject();
 	const { timelineRef, videoPlaybackRef } = useEditorRefs();
 	const { cursor, projection } = useEditingController();
 	const [autoZoomPreset, setAutoZoomPreset] = useState<AutoZoomPreset>("balanced");
@@ -40,8 +41,12 @@ export function ConnectedZoomTab() {
 					count: regions.length,
 				}),
 			);
-			if (!summary.visionAvailable && summary.visionReason) {
-				toast.info(
+			if (summary.visionReason) {
+				const notify =
+					summary.visionReason === "timeout" || summary.visionReason === "failed"
+						? toast.warning
+						: toast.info;
+				notify(
 					tSettings(
 						"zoom.editorialAi.visionUnavailableFallback",
 						"Visual analysis is unavailable. Zooms use narration and cursor activity.",
@@ -58,6 +63,8 @@ export function ConnectedZoomTab() {
 		zoomRegions: edit.zoomRegions,
 		cursorTelemetry: timelineCursorTelemetry,
 		videoPlaybackRef,
+		sourceKey: videoSourcePath ?? videoPath,
+		mapTimeToSourceMs: projection.mapTimelineTimeToSourceTime,
 		onApplyZoomRegions: handleApplyEditorialZooms,
 	});
 

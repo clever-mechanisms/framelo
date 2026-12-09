@@ -6,48 +6,19 @@ import {
 	type ZoomFocus,
 	type ZoomRegion,
 } from "@/lib/scene/model/zoom";
+import type {
+	AppSwitchTelemetryEvent,
+	AXSemanticTarget,
+	DirtyRectEnvelope,
+	NormalizedTelemetryRect,
+	ScrollTelemetryEvent,
+} from "../../../../shared/ipc/types";
 
-export interface NormalizedRect {
-	x: number;
-	y: number;
-	width: number;
-	height: number;
-}
-export interface AXSemanticTarget {
-	role: string;
-	subrole?: string;
-	bounds?: NormalizedRect;
-	containerRole?: string;
-	containerBounds?: NormalizedRect;
-	caretBounds?: NormalizedRect;
-	isNoise?: boolean;
-	pid?: number;
-}
-export interface DirtyRectEnvelope {
-	timeMs: number;
-	rects: NormalizedRect[];
-	totalCoverage: number;
-	isFullScreenTransition?: boolean;
-}
-export interface ScrollTelemetryEvent {
-	timeMs: number;
-	deltaX: number;
-	deltaY: number;
-	velocity?: number;
-}
-export interface AppSwitchTelemetryEvent {
-	timeMs: number;
-	appName: string;
-	bundleId?: string;
-	windowTitle?: string;
-}
-export type VisualOutcomeKind =
-	| "none"
-	| "localNearClick"
-	| "localRemoteResult"
-	| "fullScreenTransition";
+export type { DirtyRectEnvelope };
+export type NormalizedRect = NormalizedTelemetryRect;
+type VisualOutcomeKind = "none" | "localNearClick" | "localRemoteResult" | "fullScreenTransition";
 export type SmartAutoZoomPreset = "subtle" | "balanced" | "dynamic";
-export type SmartZoomSource = "manual" | "auto";
+type SmartZoomSource = "manual" | "auto";
 export type ExtendedCursorTelemetryPoint = CursorTelemetryPoint & {
 	inBounds?: boolean;
 	semanticTarget?: AXSemanticTarget;
@@ -88,6 +59,7 @@ export interface VideoFrameRgba {
 }
 export interface VideoFrameSampler {
 	sampleFrame: (timeMs: number) => Promise<VideoFrameRgba | null>;
+	dispose?: () => void;
 }
 
 export function scaleToNearestZoomDepth(scale: number): ZoomDepth {

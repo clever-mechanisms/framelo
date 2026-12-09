@@ -9,6 +9,7 @@ const update = vi.fn(),
 	suggestZooms = vi.fn();
 let presets: Parameters<typeof ChoiceGroup>[0];
 let regenerate: () => void;
+let suggestButton: () => void;
 const editorial = vi.fn();
 const region = {
 	id: "a",
@@ -55,6 +56,18 @@ vi.mock("@/components/ui/button", () => ({
 			props.children.includes("Regenerate auto zooms (replace)")
 		)
 			regenerate = props.onClick as () => void;
+		if (
+			Array.isArray(props.children) &&
+			props.children.some(
+				(child) =>
+					typeof child === "object" &&
+					child !== null &&
+					"props" in child &&
+					(child as { props?: { children?: unknown } }).props?.children ===
+						"Suggest zooms from cursor",
+			)
+		)
+			suggestButton = props.onClick as () => void;
 		if (props.children === "Analyzing recording…") editorial(props.disabled);
 		return (
 			<button type="button" disabled={props.disabled}>
@@ -100,5 +113,8 @@ it("passes the controlled preset to regeneration and disables editorial analysis
 	expect(onAutoZoomPresetChange).toHaveBeenCalledWith("dynamic");
 	regenerate();
 	expect(onRegenerateAutoZooms).toHaveBeenCalledWith("subtle");
+	suggestZooms.mockClear();
+	suggestButton();
+	expect(suggestZooms).toHaveBeenCalledWith({ preset: "subtle" });
 	expect(editorial).toHaveBeenCalledWith(true);
 });

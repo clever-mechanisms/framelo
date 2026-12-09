@@ -117,7 +117,7 @@ export function travelCenterToFocus(center: number, amount: number) {
 	return center * (1 - 1 / safeAmount) + 1 / (2 * safeAmount);
 }
 
-export function getSoftEdgeMargin(amount: number) {
+function getSoftEdgeMargin(amount: number) {
 	return Math.min(0.12, 0.4 / Math.max(1, amount));
 }
 
@@ -172,13 +172,15 @@ interface GlideWindow {
 	to: PreparedRegion;
 }
 
+const MIN_CHAINED_ZOOM_GLIDE_GAP_MS = 200;
+
 function glideWindows(regions: PreparedRegion[]) {
 	const windows: GlideWindow[] = [];
 	for (let i = 1; i < regions.length; i++) {
 		const from = regions[i - 1];
 		const to = regions[i];
 		const gap = to.startMs - from.endMs;
-		if (gap > 0 && gap <= CHAINED_ZOOM_PAN_GAP_MS)
+		if (gap >= MIN_CHAINED_ZOOM_GLIDE_GAP_MS && gap <= CHAINED_ZOOM_PAN_GAP_MS)
 			windows.push({ from, to, startMs: from.endMs, endMs: to.startMs });
 	}
 	return windows;

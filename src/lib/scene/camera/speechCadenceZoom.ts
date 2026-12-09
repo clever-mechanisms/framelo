@@ -18,13 +18,13 @@ import {
 import { matchSpokenLabelsToVision, nearestVisionFrame } from "./spokenLabelMatch";
 import { framingForLabel, snapZoomToVisionEdges } from "./visionEdgeSnap";
 
-export type EditorialZoomProvenance =
+type EditorialZoomProvenance =
 	| "speech-paced"
 	| "deictic-boost"
 	| "ocr-matched"
 	| "edge-snapped"
 	| "created-from-speech";
-export interface EditorialZoomCandidate extends ZoomRegion {
+interface EditorialZoomCandidate extends ZoomRegion {
 	confidence?: number;
 }
 export interface EditorialZoomRegion extends ZoomRegion {
@@ -168,7 +168,11 @@ function refineLabel(
 		!region.provenance.includes("deictic-boost")
 	)
 		return;
-	Object.assign(region, framing, { mode: "manual", matchedLabel: label.block.text });
+	Object.assign(region, framing, {
+		scale: undefined,
+		mode: "manual",
+		matchedLabel: label.block.text,
+	});
 	tag(region, "ocr-matched");
 }
 
@@ -252,7 +256,8 @@ function snapRegion(
 	used.add(frame);
 	const snapped = snapZoomToVisionEdges(region, frame);
 	if (snapped === region) return;
-	Object.assign(region, snapped, { mode: "manual" });
+	const nextScale = snapped.depth !== region.depth ? undefined : snapped.scale;
+	Object.assign(region, snapped, { scale: nextScale, mode: "manual" });
 	tag(region, "edge-snapped");
 }
 

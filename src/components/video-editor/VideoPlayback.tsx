@@ -5,7 +5,6 @@ import type { FrameTimeline } from "@/lib/scene/editTimeline";
 import { getDeviceFrameShadowIntensity } from "@/lib/scene/frame/deviceFrame";
 import { getSceneEffectMetrics } from "@/lib/scene/frame/sceneEffects";
 import { mapTimelineTimeToSourceTime } from "@/lib/scene/model/clips";
-import type { ZoomFocus } from "@/lib/scene/model/zoom";
 import type { SceneSettings } from "@/lib/scene/sceneSettings";
 import { type AspectRatio, formatAspectRatioForCSS } from "@/utils/aspectRatioUtils";
 import {
@@ -15,6 +14,7 @@ import {
 import { findPreviewClipAtTimelineTime } from "./videoPlayback/clipPlayback";
 import { useCaptionEditSession } from "./videoPlayback/PreviewCaptionEditor";
 import {
+	type PreviewZoomFocusHandlers,
 	usePreviewFocusHandle,
 	usePreviewFocusOverlaySync,
 } from "./videoPlayback/PreviewFocusHandle";
@@ -42,7 +42,7 @@ import type { VideoPlaybackRef } from "./videoPlayback/videoPlaybackRef";
 // The editor preview: a Pixi canvas driven by PreviewSceneEngine, with DOM layers around
 // it (wallpaper, webcam bubble, captions, annotations, keystrokes, zoom focus handle).
 
-interface VideoPlaybackProps extends PreviewAnnotationCallbacks {
+interface VideoPlaybackProps extends PreviewAnnotationCallbacks, PreviewZoomFocusHandlers {
 	autoPlay?: boolean;
 	/**
 	 * What the scene shows when: the regions, captions, cursor and keystrokes. Its lists keep
@@ -58,10 +58,6 @@ interface VideoPlaybackProps extends PreviewAnnotationCallbacks {
 	onError: (error: string) => void;
 	/** Everything about how the scene looks (cursor visibility included). */
 	settings: SceneSettings;
-	selectedZoomId: string | null;
-	onSelectZoom: (id: string | null) => void;
-	onZoomFocusChange: (id: string, focus: ZoomFocus) => void;
-	onZoomScaleChange?: (id: string, scale: number, focus?: ZoomFocus) => void;
 	isPlaying: boolean;
 	webcamVideoPath?: string | null;
 	aspectRatio: AspectRatio;
@@ -128,6 +124,7 @@ const VideoPlayback = forwardRef<VideoPlaybackRef, VideoPlaybackProps>(
 			onSelectZoom,
 			onZoomFocusChange,
 			onZoomScaleChange,
+			onBeginZoomEditBatch,
 			isPlaying,
 			webcamVideoPath,
 			aspectRatio,
@@ -162,6 +159,7 @@ const VideoPlayback = forwardRef<VideoPlaybackRef, VideoPlaybackProps>(
 			onSelectZoom,
 			onZoomFocusChange,
 			onZoomScaleChange,
+			onBeginZoomEditBatch,
 		});
 		const captionEdit = useCaptionEditSession(onEditAutoCaption, elements.pausePlayback);
 		const layoutWebcamBubble = webcamLayout.applyWebcamBubbleLayout;

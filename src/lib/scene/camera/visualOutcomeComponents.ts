@@ -1,8 +1,8 @@
 import type { ZoomFocus } from "@/lib/scene/model/zoom";
 import type { NormalizedRect, VideoFrameRgba } from "./smartZoomTypes";
 
-export const DIFF_GRID_COLS = 32;
-export const DIFF_GRID_ROWS = 18;
+const DIFF_GRID_COLS = 32;
+const DIFF_GRID_ROWS = 18;
 export const CELL_COUNT = DIFF_GRID_COLS * DIFF_GRID_ROWS;
 
 function averageCell(frame: VideoFrameRgba, col: number, row: number, grid: Float32Array) {
