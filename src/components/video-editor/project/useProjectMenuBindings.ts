@@ -31,9 +31,9 @@ export function useProjectMenuBindings({
 	}, [handleOpenProjectBrowser, projectBrowser]);
 
 	useEffect(() => {
-		const removeLoad = window.electronAPI.onMenuLoadProject(
-			() => void handleOpenProjectBrowser(),
-		);
+		const removeLoad = window.electronAPI.onMenuLoadProject(() => {
+			if (!projectBrowser.isOpen()) void handleOpenProjectBrowser();
+		});
 		const removeSave = window.electronAPI.onMenuSaveProject(handleSaveProject);
 		const removeSaveAs = window.electronAPI.onMenuSaveProjectAs(handleSaveProjectAs);
 		return () => {
@@ -41,7 +41,7 @@ export function useProjectMenuBindings({
 			removeSave?.();
 			removeSaveAs?.();
 		};
-	}, [handleOpenProjectBrowser, handleSaveProject, handleSaveProjectAs]);
+	}, [handleOpenProjectBrowser, handleSaveProject, handleSaveProjectAs, projectBrowser]);
 
 	// A project double-clicked in Finder while this editor is open replaces the
 	// current one the same way as opening it from the project library.

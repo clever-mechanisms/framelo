@@ -38,6 +38,13 @@
 	letter-spacing: 0;
 }
 
+.headerActions {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	flex-shrink: 0;
+}
+
 .preview {
 	display: flex;
 	align-items: center;

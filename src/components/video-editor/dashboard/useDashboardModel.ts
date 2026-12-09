@@ -81,6 +81,16 @@ export function useDashboardModel({
 		setSelecting(false);
 		setSelected([]);
 	}, [open, preferencesRequest]);
+	useEffect(() => {
+		if (!open) return;
+		return window.electronAPI?.onMenuLoadProject?.(() => {
+			setLibrary("projects");
+			setSection("projects");
+			setQuery("");
+			setSelecting(false);
+			setSelected([]);
+		});
+	}, [open]);
 	const raw = useRawLibrary(open && library === "raw");
 	const [rawPreview, setRawPreview] = useState<ProjectLibraryEntry | null>(null);
 	const isRaw = library === "raw";

@@ -1,7 +1,7 @@
 import { Card } from "@heroui/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { FilmStrip, X } from "@/components/ui/icons";
+import { CaretDown, FilmStrip, X } from "@/components/ui/icons";
 import { useScopedT } from "@/contexts/I18nContext";
 import {
 	type AfterRecordingCardAction,
@@ -178,25 +178,27 @@ function RecordingCard({ payload }: { payload: AfterRecordingCardPayload }) {
 			>
 				<div className={styles.header}>
 					<h1>{t("afterRecordingCard.title", "Recording saved")}</h1>
-					<Button
-						variant="ghost"
-						size="icon-xs"
-						disabled={busy}
-						aria-label={t("afterRecordingCard.collapse", "Collapse to edge")}
-						title={t("afterRecordingCard.collapse", "Collapse to edge") + " (⌥H)"}
-						onClick={collapse}
-					>
-						‹
-					</Button>
-					<Button
-						variant="ghost"
-						size="icon-xs"
-						disabled={busy}
-						title={t("afterRecordingCard.close", "Close") + " (Esc)"}
-						onClick={() => void run("close")}
-					>
-						<X />
-					</Button>
+					<div className={styles.headerActions}>
+						<Button
+							variant="ghost"
+							size="icon-xs"
+							disabled={busy}
+							aria-label={t("afterRecordingCard.collapse", "Collapse to edge")}
+							title={t("afterRecordingCard.collapse", "Collapse to edge") + " (⌥H)"}
+							onClick={collapse}
+						>
+							<CaretDown className="rotate-90" aria-hidden="true" />
+						</Button>
+						<Button
+							variant="ghost"
+							size="icon-xs"
+							disabled={busy}
+							title={t("afterRecordingCard.close", "Close") + " (Esc)"}
+							onClick={() => void run("close")}
+						>
+							<X />
+						</Button>
+					</div>
 				</div>
 
 				<div
